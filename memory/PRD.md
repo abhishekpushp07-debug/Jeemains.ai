@@ -137,3 +137,10 @@ Live strip; spectator duo/list/team layouts; circle-only watching (max 100); gan
 - Multi-chapter sessions (chapter_ids 1-5, merged pool, cross-chapter ambiguity exclusions, ceiling = min) with goldens + 4,000/4,000 parity; /catalog features.multi_chapter.
 - Ops fixes: bundle checksum writer (files_ok true), fixed per-phase countgate baseline with explained/unexplained drops, gold.py hidden_reason, 139 reasonless hidden cards backfilled, stale tests -> baseline invariants.
 - Next: W4 Chemistry factory run (root decision), coverage repair for the remaining chapters, fit-queue rewrites (11 queued).
+
+## Phase 102 (S1) - speed & stability - Dec 2026
+- Home art via server-derived webp (`/api/art/v1`, immutable cache, original URLs as fallback): cold images 3.8 MB -> 0.43 MB, Home art painted 16.1 s -> 8.8 s (6x CPU, Fast 4G); scroll 55.5 fps, 0 long frames.
+- Colleges: 60 s server cache + single-flight, pre-gzipped bodies, ETag/304; route code prefetched on web. Backend at 0.25 CPU/100 students: p95 5.6 s -> 0.39 s, 45 errors -> 0.
+- Stability: per-route error boundary + Retry, offline banner, client-error telemetry, capped slow log, loop-lag probe, owner CLI `python -m features.telemetry`.
+- Fixed: Gang War board pile-up; stories bundle manifest lost `resync: hash` (importer now preserves it); false "Soon" flash on Stories rings.
+- Open: cold TTI ~5.4 s (JS parse), loop-lag max 705 ms, RF card pool in memory, memory soak / Play readiness not run. Details: memory/product/phase102/perf_after.md

@@ -6,6 +6,7 @@
 - Gang War legends: everyone who played Gang vs Gang, all time, by points scored for their gang (bots excluded), then wins.
 - Champions Wall: tonight's (from start) or last night's (until doors open) Cup Night champions, real players only.
 The reference has no tiers, divisions or promotion, so neither do we."""
+import asyncio
 import time
 from bisect import bisect_left
 from datetime import datetime, timedelta
@@ -199,7 +200,11 @@ async def claim_friends(authorization: Optional[str] = Header(None), x_guest_id:
 
 # ---------- Gang War legends ----------
 _wars: dict = {}
-TOTALS = [{"$match": {"team_mode": True, "status": "finished"}}, {"$unwind": "$players"}, {"$match": {"players.bot": {"$ne": True}}},
+_wars_lock = asyncio.Lock()
+TOTALS = [{"$match": {"team_mode": True, "status": "finished"}},
+          # Phase 102: carry only the fields the totals read (a finished battle also holds its whole question log)
+          {"$project": {"_id": 0, "winner": 1, "players.uid": 1, "players.score": 1, "players.bot": 1, "players.team": 1, "players.forfeit": 1}},
+          {"$unwind": "$players"}, {"$match": {"players.bot": {"$ne": True}}},
           {"$group": {"_id": "$players.uid", "score": {"$sum": "$players.score"}, "matches": {"$sum": 1},
                       "wins": {"$sum": {"$cond": [{"$and": [{"$eq": [{"$concat": ["team:", {"$ifNull": ["$players.team", ""]}]}, "$winner"]}, {"$ne": ["$players.forfeit", True]}]}, 1, 0]}}}},
           {"$sort": {"score": -1, "wins": -1, "_id": 1}}]
@@ -208,13 +213,10 @@ TOTALS = [{"$match": {"team_mode": True, "status": "finished"}}, {"$unwind": "$p
 @router.get("/league/gangwar")
 async def gang_war_board(authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     uid = await player(authorization, x_guest_id)
-    if time.time() - _wars.get("ts", 0) > 20:  # one pass over the battles every 20 s serves everybody; test players get their own board
-        rows = await db()["rf_duels"].aggregate(TOTALS, allowDiskUse=True).to_list(None)
-        _wars.clear()
-        _wars["ts"] = time.time()
-        for t in (False, True):
-            mine = [x for x in rows if await is_test(x["_id"]) == t]
-            _wars[t] = (mine[:BOARD_SIZE + 50], [(-x["score"], -x["wins"]) for x in mine], {x["_id"]: x for x in mine})
+    # one pass over the battles every 20 s serves everybody; test players get their own board. Phase 102: one pass at a
+    # time - requests arriving while it runs wait for it and share it (no pile-up of identical aggregates)
+    if time.time() - _wars.get("ts", 0) > 20:
+        await _refresh_wars()  # one aggregate at a time; the requests waiting on it then share its result
     top, keys, mine_of = _wars[await is_test(uid)]
     hidden = await hidden_for(uid)
     top = [x for x in top if x["_id"] not in hidden][:BOARD_SIZE]
@@ -229,6 +231,18 @@ async def gang_war_board(authorization: Optional[str] = Header(None), x_guest_id
 
 
 # ---------- Champions Wall ----------
+
+async def _refresh_wars():
+    async with _wars_lock:
+        if time.time() - _wars.get("ts", 0) > 20:
+            rows = await db()["rf_duels"].aggregate(TOTALS, allowDiskUse=True).to_list(None)
+            fresh = {"ts": time.time()}
+            for t in (False, True):
+                mine = [x for x in rows if await is_test(x["_id"]) == t]
+                fresh[t] = (mine[:BOARD_SIZE + 50], [(-x["score"], -x["wins"]) for x in mine], {x["_id"]: x for x in mine})
+            _wars.clear()
+            _wars.update(fresh)
+
 @router.get("/cups/champions")
 async def champions(authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     """The last Cup Night's champions (real players only), shown until the next night's doors open."""

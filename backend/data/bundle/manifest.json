@@ -131,8 +131,8 @@
   "story_rings": {
    "key": "key",
    "file": "story_rings.jsonl.gz",
-   "count": 44,
-   "sha256": "fb8b7af5095f41dc52682d6bd5aaa9700840f58076f9c2fb1ed2a1ebfc8dfa49",
+   "count": 46,
+   "sha256": "f4bc985c38bef4218795592b20a01955d7217529ced40957166f2f58041897b8",
    "indexes": [
     {
      "keys": [
@@ -142,7 +142,7 @@
       ]
      ],
      "unique": true,
-     "name": "key_unique"
+     "name": "key_1"
     },
     {
      "keys": [
@@ -158,7 +158,8 @@
      "unique": false,
      "name": "id_version"
     }
-   ]
+   ],
+   "resync": "hash"
   },
   "webimg_block": {
    "key": "_id",

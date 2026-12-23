@@ -1,34 +1,35 @@
 // Pocket L1 (owner art, 22 Dec): the Wit Cards subject and Colleges logos, owner-made glass tiles referenced by their
 // public URLs and used EXACTLY as made: no recolouring, no redrawing, nothing drawn on top, aspect kept. Only cropped.
-// Phase 103 (owner art v3, 23 Dec): every tile is cropped to its glass SLAB alone (no studio margin, no glow, no base
-// reflection) and clipped with the slab's own corner radius, so it reads as a real glass card on any background. Bounds
-// measured per file (edge profile + background mask, in 1600-px source coordinates, 3 px inside the rim); one shared crop
-// shape (903 : 1040) centred on each slab, so a row of tiles lines up. NOT for Match, Stories, Rapid Fire or Colleges viewers.
-//   slab (left, top, right, bottom)   Physics 343,293,1247,1335 · Chemistry 342,292,1245,1335 · Maths 342,294,1241,1332
-//   English 342,294,1243,1334 · LR 343,294,1250,1338 · College 342,294,1256,1338 · Botany, Zoology, Profile 344,294,1250,1336
-//   · 22 Dec Biology (2000 px, same layout) 342,294,1248,1334 (of 1600). Corner radius: 90–100 px on a 910 px slab = 0.105 × width.
+// Phase 103 / 103b (owner art v4 "small words", 23 Dec): every tile is cropped to its glass SLAB alone (no studio
+// margin, no base reflection) and clipped with the slab's own corner radius, so it reads as a real glass card on any
+// background. Bounds measured per file (outer-rim edge profile in 1600-px source coordinates, checked on zoomed overlays);
+// one shared crop shape (900 : 1018, ~3 px inside every rim) centred on each slab, so every tile has the same outer size.
+// A swap is one line: the URL plus slab(x, y). NOT for Match, Stories, Rapid Fire or Colleges viewers.
+//   rim (left, top, right, bottom) of 1600: Physics WA0312 341,291,1246,1316 · Chemistry WA0313 340,290,1246,1316 ·
+//   Maths WA0314 339,291,1243,1315 · LR WA0315 340,292,1252,1316 · English WA0317 339,291,1246,1315 ·
+//   College WA0318 339,291,1259,1314 · Profile WA0319 340,291,1248,1316 · Zoology WA0320 340,291,1249,1321 ·
+//   Botany WA0321 339,292,1248,1316. Corner radius: ~95 px on a 905 px slab = 0.105 × width.
 const BASE = "https://customer-assets-lqy194kg.emergentagent.net/job_witcards-jee--7dwx0gi8/artifacts/";
 
 /** the crop box in fractions of the (square) source image (x, y = top-left); r = the slab's corner radius / crop width */
 export type ArtCrop = { x: number; y: number; w: number; h: number; r: number };
-const slab = (x: number, y: number): ArtCrop => ({ x, y, w: 0.5644, h: 0.65, r: 0.105 });
+const slab = (x: number, y: number): ArtCrop => ({ x, y, w: 0.5625, h: 0.63625, r: 0.105 });
 /** the tiles' shared shape, width / height */
-export const TILE_ASPECT = 0.5644 / 0.65;
-const OLD = slab(0.2147, 0.1837);
+export const TILE_ASPECT = 0.5625 / 0.63625;
+const OLD = slab(0.2147, 0.1841); // the 22 Dec layout (Biology chooser only)
 
 export type ArtId = "physics" | "chemistry" | "mathematics" | "biology" | "botany" | "zoology" | "colleges" | "english" | "lr" | "profile";
 export const SUBJECT_ART: Record<ArtId, { uri: string; crop: ArtCrop; label: string }> = {
-  // phase 103: the owner's v3 tiles (1600×1600 webp, ~0.2 MB each), JEE and NEET alike
-  physics: { uri: `${BASE}691fcb07ee735fb1_IMG-20261223-WA0220.webp`, crop: slab(0.2147, 0.1837), label: "Physics" },
-  chemistry: { uri: `${BASE}129d9dea594d4f84_IMG-20261223-WA0219.webp`, crop: slab(0.2137, 0.1834), label: "Chemistry" },
-  mathematics: { uri: `${BASE}fb63ed09fb727611_IMG-20261223-WA0218.webp`, crop: slab(0.2125, 0.1831), label: "Mathematics" },
-  english: { uri: `${BASE}6d0b7712892e72cc_IMG-20261223-WA0238.webp`, crop: slab(0.2131, 0.1837), label: "English" },
-  lr: { uri: `${BASE}e8bfd12b8f7c3b41_IMG-20261223-WA0239.webp`, crop: slab(0.2156, 0.185), label: "LR" },
-  colleges: { uri: `${BASE}f61251b523b8cb3c_IMG-20261223-WA0241.webp`, crop: slab(0.2172, 0.185), label: "Colleges" }, // the red-label College
-  // phase 103 add-on 2 (owner v3, NEET): same slab, same crop rule (measured: 344,294 → 1250,1336 of 1600)
-  botany: { uri: `${BASE}3cc64bdd8982aa44_IMG-20261223-WA0259.webp`, crop: slab(0.215, 0.184), label: "Botany" },
-  zoology: { uri: `${BASE}7e8c0b1e4441d0ca_IMG-20261223-WA0258.webp`, crop: slab(0.215, 0.184), label: "Zoology" },
-  profile: { uri: `${BASE}40ec73c20d431261_IMG-20261223-WA0264.webp`, crop: slab(0.215, 0.184), label: "Profile" }, // the generated Profile tile is retired
+  // phase 103b: the owner's v4 small-word tiles (1600×1600 webp, ~0.15–0.2 MB each), JEE and NEET alike
+  physics: { uri: `${BASE}b74c7f3c5f700157_IMG-20261223-WA0312.webp`, crop: slab(0.2147, 0.1841), label: "Physics" },
+  chemistry: { uri: `${BASE}75ad986fae89d747_IMG-20261223-WA0313.webp`, crop: slab(0.2144, 0.1837), label: "Chemistry" },
+  mathematics: { uri: `${BASE}790486d87f456903_IMG-20261223-WA0314.webp`, crop: slab(0.2131, 0.1837), label: "Mathematics" },
+  english: { uri: `${BASE}c22c9608fd06139e_IMG-20261223-WA0317.webp`, crop: slab(0.2141, 0.1837), label: "English" },
+  lr: { uri: `${BASE}c5b2ad973485a898_IMG-20261223-WA0315.webp`, crop: slab(0.2162, 0.1844), label: "LR" },
+  colleges: { uri: `${BASE}f9fcdcc09885fc66_IMG-20261223-WA0318.webp`, crop: slab(0.2181, 0.1834), label: "Colleges" },
+  botany: { uri: `${BASE}d6f2a44891f68413_IMG-20261223-WA0321.webp`, crop: slab(0.2147, 0.1844), label: "Botany" },
+  zoology: { uri: `${BASE}40ea710ab9a9ddd0_IMG-20261223-WA0320.webp`, crop: slab(0.2153, 0.1856), label: "Zoology" },
+  profile: { uri: `${BASE}7f331bd54d8e98bd_IMG-20261223-WA0319.webp`, crop: slab(0.215, 0.1841), label: "Profile" },
   // 22 Dec art (2000 px, same layout), shown nowhere on Home now (the Biology chooser only)
   biology: { uri: `${BASE}c8db86ef56200e6c_IMG-20261222-WA0451.webp`, crop: OLD, label: "Biology" },
 };
@@ -64,21 +65,31 @@ export const BUBBLE_ART: Record<BubbleId, { uri: string; crop: BubbleCrop }> = {
   lr: { uri: `${BASE}492e42230abe32f1_IMG-20261223-WA0248.webp`, crop: { x: 0.1219, y: 0.1625, s: 0.7563 } },
 };
 
-// Pocket L2: the Home background, a still water-droplet world. Phase 103 (owner: "lighter, droplets to the sides, the
-// middle clean"): generated in the same style, droplets only along the side edges and corners, the centre plain; a tall
-// one (848×1264) for portrait screens and a wide one (1264×848) for landscape, so the droplets stay at the sides at
-// every size (cover never crops the sides away). Light is the very pale sky blue; dark stays navy.
+// Pocket L2: the Home background, a still water-droplet world. Phase 103: lighter, droplets only at the side edges and
+// corners, the centre plain; a tall (848×1264) and a wide (1264×848) variant so the droplets stay at the sides at every
+// size. Phase 103b (owner: "far too many droplets"): regenerated in the same style and colour with ~0.1× the droplets
+// (measured ~13 / 12 / 18 / 17 against 196 / 153 / 141 / 165), a mostly clean glass.
 const IMG = "https://static.prod-images.emergentagent.com/jobs/85b19c14-2fc7-42c1-ba50-6c9a06467db9/images/";
 export const HOME_BG = {
-  light: { tall: `${IMG}62d93ebf2133601a8a50f3e077f6ec24df181eb0d7c1bc8b79967b099671da93.jpeg`, wide: `${IMG}d41afb7013c252f3271de1cf8583419bdb7968eb4b8f861689a0b99d296a0222.jpeg` },
-  dark: { tall: `${IMG}ced2494aadb5c644c0651c25df4d50fa1747c5f7735c95817d8be80c012a33ea.jpeg`, wide: `${IMG}640269dddcd12daf4e22f7760559b1c848979ac75f3581cfd772262c19e30484.jpeg` },
+  light: { tall: `${IMG}34295d754bdd06735f135b6428ec687c717a777534d6c26f2c1fee0ccb205f81.jpeg`, wide: `${IMG}21293628624f5af04595b69cb567d9c8067eb79ea32c9b4835b76f072c7cea04.jpeg` },
+  dark: { tall: `${IMG}3303612db2ccaffe410feb147931b2453d7c597b30b9427d6f42ee3b2c87afed.jpeg`, wide: `${IMG}b6fd2d46ff39ce363d4217235434424d43ea8a160bd1f85b40be2cbffb54b59d.jpeg` },
 } as const;
 /** the background shape for a screen: wide on landscape (aspect > 1.1), tall otherwise */
 export const bgShape = (w: number, h: number): "tall" | "wide" => (w / h > 1.1 ? "wide" : "tall");
 
 /** What Home shows (and so warms at idle) for one exam: its 6 tiles and its ring bubbles. */
+/** Phase 102: the same art, smaller. The backend derives a webp of the WHOLE image (uniform resize, same crop fractions,
+ *  visually identical at display size: PSNR 40–45 dB measured) and caches it with a one-year immutable header. The
+ *  public original stays the source of truth and the fallback (the components switch to it on any load error).
+ *  Widths: 1024 for tiles, 384 for bubbles, 0 (native size, re-encoded only) for the backgrounds. */
+const ART_API = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api/art/v1`;
+export function small(uri: string, w: 0 | 384 | 1024): string {
+  const host = uri.startsWith(BASE) ? "ca" : uri.startsWith(IMG) ? "pi" : null;
+  return host ? `${ART_API}/${host}/${w}/${uri.slice(uri.lastIndexOf("/") + 1)}` : uri;
+}
+
 export function homeArt(exam: "JEE" | "NEET"): string[] {
   const tiles: ArtId[] = exam === "JEE" ? ["physics", "chemistry", "mathematics", "english", "lr", "colleges"] : ["botany", "zoology", "physics", "chemistry", "colleges", "profile"];
   const rings: BubbleId[] = exam === "JEE" ? ["college", "physics", "chemistry", "maths", "english", "lr"] : ["college", "physics", "chemistry", "botany", "zoology"];
-  return [...tiles.map((t) => SUBJECT_ART[t].uri), ...rings.map((b) => BUBBLE_ART[b].uri)];
+  return [...tiles.map((t) => small(SUBJECT_ART[t].uri, 1024)), ...rings.map((b) => small(BUBBLE_ART[b].uri, 384))];
 }

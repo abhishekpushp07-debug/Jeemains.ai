@@ -4,7 +4,7 @@
 // lens with its liquid stretch-and-settle, the press squish + glow on every tab, and the Phoenix as a raised droplet.
 import type { BottomTabBarProps } from "expo-router/build/layouts/Tabs";
 import { useIsFocused } from "expo-router";
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -13,9 +13,17 @@ import { GlassSurface, tapFeedback } from "@/src/glass/Glass";
 import { DropletLens, LiquidMaterial, LiquidOrb, PressGlow, useDroplet, useLiquidPress } from "@/src/glass/liquid";
 import { Icon, IconName } from "@/src/icons/Icon";
 import { phoenixRaise, TAB_BAR_GAP, TAB_BAR_H, usePhoenixSize } from "@/src/nav/tabSpace";
-import { ArenaBar } from "@/src/rapid/ArenaBar";
 import { fonts, quizKey, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { SilentBoundary } from "@/src/boot/Stability";
+
+// Phase 102 part 2 (P2): the arena's bar (drawn only while the Quiz tab is open) brought the whole Rapid Fire kit into
+// every cold start. It is now loaded 4 s after the tab bar mounts, so it is ready long before a tap on the Phoenix;
+// opening the app straight onto Quiz shows it as soon as it arrives (about a third of a second).
+type ArenaBarType = typeof import("@/src/rapid/ArenaBar").ArenaBar;
+let Arena: ArenaBarType | null = null;
+const loadArena = () => import("@/src/rapid/ArenaBar").then((m) => (Arena = m.ArenaBar));
+const ArenaLazy = lazy(() => loadArena().then((C) => ({ default: C })));
 
 // Five places in the old app's order (Revision 2): Home, Rank, the raised Phoenix "Quiz", Battles, Mission.
 const META: Record<string, { label: string; icon?: IconName }> = {
@@ -39,10 +47,13 @@ export function GlassTabBar({ state, emitter, navigateToTab }: BottomTabBarProps
   const step = w > 0 ? (w - PAD * 2) / state.routes.length : 0;
   const lens = useDroplet(state.index, step);
   const onPhoenix = state.routes[state.index]?.name === PHOENIX_ROUTE;
+  useEffect(() => { const t = setTimeout(() => { loadArena().catch(() => undefined); }, 4000); return () => clearTimeout(t); }, []);
+  const [arenaBroken, setArenaBroken] = useState(false); // its code failed to load: the normal tab bar stays
   // Phase 13 (REQ-209): the Phoenix opens the Rapid Fire arena, which has its own bar in the old app's placement.
   if (onPhoenix) {
     const home = state.routes.find((r) => r.name === "home");
-    return <ArenaBar onHome={() => home && navigateToTab(home.key)} />;
+    const onHome = () => home && navigateToTab(home.key);
+    if (!arenaBroken) return <SilentBoundary onError={() => setArenaBroken(true)}>{Arena ? <Arena onHome={onHome} /> : <Suspense fallback={null}><ArenaLazy onHome={onHome} /></Suspense>}</SilentBoundary>;
   }
 
   return (

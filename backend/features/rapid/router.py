@@ -59,18 +59,39 @@ def chapters_for(exam: str) -> dict:
 _pools: dict = {}
 
 
+# Phase 102 part 2 (P3): the pool and the bank parts are rebuilt every POOL_TTL. The rebuild ran on the event loop
+# (~0.2 s and ~0.6 s of CPU for JEE; several seconds of stall at 0.25 CPU) and every request arriving at expiry
+# rebuilt it again. Now: one rebuild at a time per exam, and the per-card work (fingerprints, public cards, the JSON
+# bodies and their hashes) runs in a worker thread. Same cards, same order, same bytes, same hashes.
+_build_locks: dict = {}
+
+
+def _lock(name: str) -> asyncio.Lock:
+    return _build_locks.setdefault(name, asyncio.Lock())
+
+
+def _pool_groups(docs: list, chs: dict) -> dict:
+    groups: dict = {}
+    for c in docs:
+        for link in c["wc"]["links"]:
+            if link in chs:
+                groups.setdefault(link, []).append([c["id"], fingerprint(c["prompt"])])
+    return groups
+
+
 async def pool(exam: str) -> dict:
     hit = _pools.get(exam)
     if hit and time.monotonic() - hit[0] < POOL_TTL:
         return hit[1]
-    chs = chapters_for(exam)
-    groups: dict = {}
-    async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0, "id": 1, "prompt": 1, "wc.links": 1}).batch_size(4000):
-        for link in c["wc"]["links"]:
-            if link in chs:
-                groups.setdefault(link, []).append([c["id"], fingerprint(c["prompt"])])
-    _pools[exam] = (time.monotonic(), groups)
-    return groups
+    async with _lock(f"pool:{exam}"):
+        hit = _pools.get(exam)
+        if hit and time.monotonic() - hit[0] < POOL_TTL:
+            return hit[1]
+        chs = chapters_for(exam)
+        docs = [c async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0, "id": 1, "prompt": 1, "wc.links": 1}).batch_size(4000)]
+        groups = await asyncio.to_thread(_pool_groups, docs, chs)
+        _pools[exam] = (time.monotonic(), groups)
+        return groups
 
 
 def squash(s: str) -> str:
@@ -489,13 +510,9 @@ async def catalog(exam: Literal["JEE", "NEET"]):
 _parts: dict = {}
 
 
-async def parts(exam: str) -> dict:
-    hit = _parts.get(exam)
-    if hit and time.monotonic() - hit[0] < POOL_TTL:
-        return hit[1]
-    chs = chapters_for(exam)
+def _build_parts(docs: list, chs: dict) -> dict:
     by: dict = {}
-    async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0}).batch_size(4000):
+    for c in docs:
         link = next(x for x in c["wc"]["links"] if x in chs)
         card = public_card(c, link, chs)
         by.setdefault(card["subject"], []).append(card)
@@ -504,8 +521,22 @@ async def parts(exam: str) -> dict:
         cards.sort(key=lambda x: x["id"])
         text = json.dumps({"subject": subject, "cards": cards}, ensure_ascii=False, separators=(",", ":")).encode()
         built[subject] = {"subject": subject, "hash": hashlib.sha256(text).hexdigest()[:24], "cards": len(cards), "bytes": len(text), "body": text}
-    _parts[exam] = (time.monotonic(), built)
     return built
+
+
+async def parts(exam: str) -> dict:
+    hit = _parts.get(exam)
+    if hit and time.monotonic() - hit[0] < POOL_TTL:
+        return hit[1]
+    async with _lock(f"parts:{exam}"):
+        hit = _parts.get(exam)
+        if hit and time.monotonic() - hit[0] < POOL_TTL:
+            return hit[1]
+        chs = chapters_for(exam)
+        docs = [c async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0}).batch_size(4000)]
+        built = await asyncio.to_thread(_build_parts, docs, chs)
+        _parts[exam] = (time.monotonic(), built)
+        return built
 
 
 @router.get("/bank")

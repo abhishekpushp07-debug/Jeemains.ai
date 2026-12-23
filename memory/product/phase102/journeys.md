@@ -1,5 +1,18 @@
 # Phase 102 journeys: whole app fast and stable, Colleges first
 
+- id: JRN-10210
+  steps: Cold-open the app (6× CPU, Fast 4G). Scroll Home top to bottom and back twice. Open each Home tile and each Stories bubble, then go back.
+  expected:
+    - Home is interactive in ≤ 3 s, and art appears with no layout shift.
+    - Scrolling holds ≥ 55 FPS median with no blank flash.
+    - Each tile and bubble opens a usable screen in ≤ 1.5 s (Must ≤ 2.5 s), with a skeleton shown within 100 ms.
+
+- id: JRN-10211
+  steps: Open Physics, then Botany, in a fresh browser profile with an empty cache (the old > 60 s first syllabus load).
+  expected:
+    - The chapter list is usable in ≤ 2 s.
+    - The offline card never appears on a healthy network.
+
 - id: JRN-10201
   steps: Cold-open Colleges, search for a college, apply two filters, fling the list to the end, and open three college details with their images and drawings (6× CPU, Fast 4G).
   expected:

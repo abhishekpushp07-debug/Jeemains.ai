@@ -282,6 +282,11 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
         - Then S1 "whole app fast and stable", with a special focus on Colleges ([phase102](phase102/requirement.md)).
         - Then NEET Match.
         - English and LR come LAST.
+      - **Owner order (23 Dec), supersedes the order above:**
+        - Finish Phase 103/103b: v4 small-word tiles, and only 15% of the droplets.
+        - Then, immediately, S1/102 whole-app speed: Home load and scroll, all of Colleges, every screen open.
+        - Then W11, then W12, then NEET, then English and LR.
+        - No pauses and no status stops: root decides as CEO.
       - W10 / 99 JEE content QA (strong-model audit, level calibration from play data, Physics/Chemistry coverage repair, Maths)
       - W11 / 100 JEE polish (low-end Android performance, sound and haptics, accessibility, onboarding)
       - **W12 / 101 JEE PERFECT** (full JEE regression and a real-phone pass by the owner)

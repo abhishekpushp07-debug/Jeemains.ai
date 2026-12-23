@@ -55,8 +55,12 @@ def bundle(db, out: Path = BUNDLE) -> dict:
         for d in docs:
             f.write(json.dumps(d, sort_keys=True, ensure_ascii=False) + "\n")
     m = json.loads((out / "manifest.json").read_text())
+    # Phase 102: keep the entry's release settings (Phase 98 "resync": "hash", so production picks up changed rings) and
+    # the index names production already has (key_1); a re-export once dropped both
+    prev = m["collections"].get(COLL, {})
     m["collections"][COLL] = {"key": "key", "file": path.name, "count": len(docs), "sha256": hashlib.sha256(gzip.open(path, "rb").read()).hexdigest(),
-                              "indexes": [{"keys": [["key", 1]], "unique": True, "name": "key_unique"}, {"keys": [["id", 1], ["version", -1]], "unique": False, "name": "id_version"}]}
+                              "indexes": [{"keys": [["key", 1]], "unique": True, "name": "key_1"}, {"keys": [["id", 1], ["version", -1]], "unique": False, "name": "id_version"}],
+                              "resync": prev.get("resync", "hash")}
     (out / "manifest.json").write_text(json.dumps(m, indent=1))
     return {"count": len(docs)}
 

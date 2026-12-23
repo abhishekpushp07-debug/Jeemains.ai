@@ -43,7 +43,19 @@ def content_hash(sets: list) -> str:
     return "sha256:" + hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
+_SYL: dict = {}
+
+
 def syllabus_chapters() -> dict:
+    # Phase 102 part 2 (P3): parsed once per change of the syllabus files (it re-read and re-parsed every file on every
+    # catalog request). Keyed by the files' names, sizes and mtimes, so an edited file is read again.
+    sig = tuple((f, st.st_size, st.st_mtime_ns) for f in sorted(os.listdir(SYLLABUS)) for st in [os.stat(f"{SYLLABUS}/{f}")])
+    if _SYL.get("sig") != sig:
+        _SYL.update(sig=sig, out=_syllabus_chapters())
+    return {k: dict(v) for k, v in _SYL["out"].items()}  # a fresh copy per call (each value is a flat dict), as before
+
+
+def _syllabus_chapters() -> dict:
     out = {}
     for f in sorted(os.listdir(SYLLABUS)):
         d = json.load(open(f"{SYLLABUS}/{f}"))

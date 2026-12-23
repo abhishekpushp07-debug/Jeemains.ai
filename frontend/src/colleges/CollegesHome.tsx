@@ -22,6 +22,7 @@ import { EmptyState, GlassError, GlassSheet, GlassSkeleton } from "@/src/kit/Wat
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { EXAM_LABEL, IndexRow, prefetchCollege, search, setBrowseList, streamOf, useDream, useIndex } from "./api";
 import { Chip, Cover, Eyebrow, Rise, Tag } from "./parts";
+import { afterPaint } from "@/src/kit/afterPaint";
 
 const TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS", "Central University", "Institute of National Importance"];
 const MED_TYPES = ["AIIMS", "JIPMER", "Govt Medical", "Central University", "ESIC", "AFMC", "Deemed", "Private", "Institute of National Importance"];
@@ -67,23 +68,16 @@ export function CollegesHome() {
   const current = sheet === "type" ? type : sheet === "exam" ? exam : state;
   const choose = (v: string | null) => { tapFeedback(); (sheet === "type" ? setType : sheet === "exam" ? setExam : setState)(v); setSheet(null); };
 
+  const renderTop = useCallback(({ item }: { item: IndexRow }) => <TopCard c={item} />, []);
   const head = <View style={{ gap: space.xl, paddingBottom: space.md }}>
     {!filtered ? <Rise i={0}><DreamCard /></Rise> : null}
     {!filtered && top.length ? <Rise i={1} style={{ gap: space.md }}>
       <Eyebrow text={med ? "TOP NEET COLLEGES" : "TOP BY NIRF 2025"} />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -space.lg }} contentContainerStyle={{ gap: space.md, paddingHorizontal: space.lg }}>
-        {top.map((c) => <PressScale key={c.id} testID={`colleges-top-${c.id}`} onPressIn={() => prefetchCollege(c.id)} onPress={() => router.push(`/colleges/${c.id}`)} style={styles.topCard} accessibilityRole="button" accessibilityLabel={typeof c.nirf === "number" ? `${c.short}, NIRF ${c.nirf_year ?? ""} ${c.nirf}` : `${c.short}, list #${c.list_pos}`}>
-          <View style={styles.topPhoto}>
-            <Cover c={c} mono={36} style={StyleSheet.absoluteFill} />
-            <LinearGradient colors={["rgba(6,10,28,0)", "rgba(6,10,28,0.55)"]} style={styles.topScrim} />
-            <View style={styles.nirf} testID={`colleges-top-${c.id}-nirf`}><T variant="eyebrow" style={styles.onPhoto}>{typeof c.nirf === "number" ? (c.nirf_year ? `NIRF '${String(c.nirf_year).slice(2)}` : "NIRF") : "LIST"}</T><T style={styles.nirfNum}>#{String(typeof c.nirf === "number" ? c.nirf : c.list_pos)}</T></View>
-          </View>
-          <View style={styles.topText}>
-            <T variant="headline" numberOfLines={2}>{c.short}</T>
-            <T variant="caption" tone="secondary" numberOfLines={1}>{place(c)}</T>
-          </View>
-        </PressScale>)}
-      </ScrollView>
+      {/* Phase 102 part 2 (P1): the rail is virtualised - it held all ~99 NIRF cards at once, ~600 ms of work (and ~350
+          layout reads) on every open at 6x CPU. Same cards, same order, same gap; the off-screen ones mount as you swipe. */}
+      <FlatList testID="colleges-top-rail" horizontal data={top} keyExtractor={(c) => c.id} renderItem={renderTop} getItemLayout={topLayout}
+        initialNumToRender={3} maxToRenderPerBatch={4} windowSize={5} showsHorizontalScrollIndicator={false}
+        style={{ marginHorizontal: -space.lg }} contentContainerStyle={{ gap: space.md, paddingHorizontal: space.lg }} />
     </Rise> : null}
     <Rise i={2}><Eyebrow testID="colleges-count" text={rows ? `${filtered ? `${shown.length} / ` : ""}${med ? rows.filter((r) => r.has_content && !r.id.startsWith("test-")).length : rows.length} COLLEGES` : " "} /></Rise>
   </View>;
@@ -113,7 +107,7 @@ export function CollegesHome() {
     {error && !rows ? <View style={styles.state}><GlassError textTestID="colleges-error" text={error} retry={{ label: "Retry", testID: "colleges-retry", onPress: retry }} /></View> : null}
     {!rows && !error ? <View style={styles.state}><GlassSkeleton shape="colleges" testID="colleges-loading" /></View> : null}
     {rows ? <FlatList testID="colleges-list" data={shown} keyExtractor={(c) => c.id} renderItem={renderRow} ListHeaderComponent={head}
-      initialNumToRender={4} maxToRenderPerBatch={4} updateCellsBatchingPeriod={30} windowSize={7} removeClippedSubviews keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
+      initialNumToRender={4} maxToRenderPerBatch={8} updateCellsBatchingPeriod={30} windowSize={11} scrollEventThrottle={16} removeClippedSubviews={Platform.OS !== "web"} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
       contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: insets.bottom + space.xl, gap: space.sm }}
       ListEmptyComponent={med && !rows.length ? <EmptyState kind="search" testID="colleges-medical-soon-art"><T tone="secondary" testID="colleges-medical-soon" style={{ textAlign: "center" }}>Medical colleges jald aa rahe hain</T></EmptyState>
         : <EmptyState kind="search" testID="colleges-empty-art"><T tone="secondary" testID="colleges-empty" style={{ textAlign: "center" }}>Koi college nahi mila. Naam chhota likho ya filter hatao.</T></EmptyState>} /> : null}
@@ -144,7 +138,7 @@ function DreamCard() {
       <T variant="callout" tone="secondary">{"Kisi college ko kholo aur \u201cDream banao\u201d dabao. Wo yahan aur Home par dikhega."}</T>
     </View>
   </GlassCard>;
-  return <PressScale testID="colleges-dream" onPress={() => router.push(`/colleges/${c.id}`)} style={styles.dream} accessibilityRole="button" accessibilityLabel={`Mera Dream: ${c.short}`}>
+  return <PressScale testID="colleges-dream" onPress={() => afterPaint(() => router.push(`/colleges/${c.id}`))} style={styles.dream} accessibilityRole="button" accessibilityLabel={`Mera Dream: ${c.short}`}>
     {/* Phase 36b: the Dream card wears the one story ring as its frame */}
     <RingFrame testID="colleges-dream-ring" r={radius.xl} fill={colors.surface} slot={{ i: 0, n: 4 }} style={StyleSheet.absoluteFill} inner={styles.dreamInner}>
     <Cover c={c} size="full" mono={56} style={StyleSheet.absoluteFill} />
@@ -163,7 +157,7 @@ function DreamCard() {
 const Row = memo(function Row({ c, i }: { c: IndexRow; i: number }) {
   const { colors } = useTheme();
   const moves = useMoves();
-  const body = <Pressable testID={`colleges-row-${c.id}`} onPressIn={() => prefetchCollege(c.id)} onPress={() => { tapFeedback(); router.push(`/colleges/${c.id}`); }} accessibilityRole="button"
+  const body = <Pressable testID={`colleges-row-${c.id}`} onPressIn={() => prefetchCollege(c.id)} onPress={() => { tapFeedback(); afterPaint(() => router.push(`/colleges/${c.id}`)); }} accessibilityRole="button"
     accessibilityLabel={`${c.short}, ${place(c)}`} style={({ pressed }) => [styles.row, { backgroundColor: colors.glassTop, borderColor: colors.border }, pressed && (moves ? styles.pressed : styles.dim)]}>
     <Cover c={c} style={styles.thumb} testID={`colleges-row-${c.id}-cover`} />
     <View style={{ flex: 1, gap: 4 }}>
@@ -174,6 +168,25 @@ const Row = memo(function Row({ c, i }: { c: IndexRow; i: number }) {
     </View>
   </Pressable>;
   return i < 4 ? <Rise i={i + 3}>{body}</Rise> : body; // only the first screenful enters; rows met while scrolling just appear
+});
+
+const TOP_W = 228; // styles.topCard width
+// the tallest a card can be (photo 156 + gap 8 + a 2-line name 48 + 2 + one caption line 16): the eager rail stretched every
+// card to its tallest one (230 on JEE and NEET, measured), the virtualised rail keeps that height whatever is on screen
+const TOP_H = 156 + space.sm + 2 * 24 + 2 + 16;
+const topLayout = (_: unknown, index: number) => ({ length: TOP_W, offset: space.lg + index * (TOP_W + space.md), index });
+const TopCard = memo(function TopCard({ c }: { c: IndexRow }) {
+  return <PressScale key={c.id} testID={`colleges-top-${c.id}`} onPressIn={() => prefetchCollege(c.id)} onPress={() => afterPaint(() => router.push(`/colleges/${c.id}`))} style={styles.topCard} accessibilityRole="button" accessibilityLabel={typeof c.nirf === "number" ? `${c.short}, NIRF ${c.nirf_year ?? ""} ${c.nirf}` : `${c.short}, list #${c.list_pos}`}>
+          <View style={styles.topPhoto}>
+            <Cover c={c} mono={36} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={["rgba(6,10,28,0)", "rgba(6,10,28,0.55)"]} style={styles.topScrim} />
+            <View style={styles.nirf} testID={`colleges-top-${c.id}-nirf`}><T variant="eyebrow" style={styles.onPhoto}>{typeof c.nirf === "number" ? (c.nirf_year ? `NIRF '${String(c.nirf_year).slice(2)}` : "NIRF") : "LIST"}</T><T style={styles.nirfNum}>#{String(typeof c.nirf === "number" ? c.nirf : c.list_pos)}</T></View>
+          </View>
+          <View style={styles.topText}>
+            <T variant="headline" numberOfLines={2}>{c.short}</T>
+            <T variant="caption" tone="secondary" numberOfLines={1}>{place(c)}</T>
+          </View>
+        </PressScale>;
 });
 
 const styles = StyleSheet.create({
@@ -197,7 +210,7 @@ const styles = StyleSheet.create({
   onPhotoSoft: { color: "rgba(255,255,255,0.86)" },
   open: { position: "absolute", top: space.md, right: space.md, paddingLeft: 14, paddingRight: 10, height: 32, borderRadius: radius.pill, flexDirection: "row", alignItems: "center", gap: 4,
     backgroundColor: "rgba(10,14,36,0.42)", borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(255,255,255,0.45)" }, // dark glass on the photo, both themes
-  topCard: { width: 228, gap: space.sm },
+  topCard: { width: 228, minHeight: TOP_H, gap: space.sm },
   topPhoto: { width: 228, height: 156, borderRadius: radius.xl, overflow: "hidden" },
   topScrim: { position: "absolute", left: 0, right: 0, bottom: 0, height: 70 },
   nirf: { position: "absolute", top: space.md, left: space.md, paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.md, flexDirection: "row", alignItems: "baseline", gap: 6,

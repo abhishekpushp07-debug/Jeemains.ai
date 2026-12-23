@@ -13,6 +13,7 @@ GET /api/colleges/{id}/section/{key} is one whole story (a college.v3 story's ph
 import base64
 import hashlib
 import io
+import asyncio
 import json
 import re
 from collections import Counter
@@ -22,6 +23,7 @@ from functools import lru_cache
 import time
 from typing import Optional
 
+from core.pregzip import gz, wants_gzip
 from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 from fastapi.concurrency import run_in_threadpool
@@ -185,7 +187,7 @@ async def build_index(db, stream: str = "engineering") -> list:
     for c in out:
         if c["id"] in pos:  # Phase 42c (REQ-1028): the 200-list's order, for the Top rail
             c["list_pos"] = pos[c["id"]]
-    al = aliases(out)
+    al = await asyncio.to_thread(aliases, out)  # Phase 102 p2 (P3): ~400 regex searches, off the event loop (same result)
     for c in out:
         c["aliases"] = al[c["id"]]
     if stream == "medical":  # Phase 53: a city's spelling variants for search ('BJ Ahmedabad' finds 'Ahmadabad'); medical rows only
@@ -197,18 +199,49 @@ async def build_index(db, stream: str = "engineering") -> list:
     return out
 
 
+# Phase 102 (load test at 0.25 CPU: the index was rebuilt from 5 collection scans on EVERY request, p50 4.5 s at 100
+# students): the built body is kept for 60 s (the app already caches it 300 s by ETag), one rebuild at a time per stream.
+_INDEX: dict = {}
+_INDEX_LOCK: dict = {}
+INDEX_TTL = 60.0
+
+
+async def _index_body(stream: str) -> tuple:
+    stream_key = (get_db().name, stream)
+    hit = _INDEX.get(stream_key)
+    if hit and time.monotonic() - hit[2] < INDEX_TTL:
+        return hit[0], hit[1]
+    lock = _INDEX_LOCK.setdefault(stream_key, asyncio.Lock())
+    if hit and lock.locked():
+        return hit[0], hit[1]  # a rebuild is running: the previous body meanwhile
+    async with lock:
+        hit = _INDEX.get(stream_key)
+        if hit and time.monotonic() - hit[2] < INDEX_TTL:
+            return hit[0], hit[1]
+        rows = await build_index(get_db(), stream)
+        if stream == "medical":  # Phase 51: "King George`s" -> "King George’s" (medical only; engineering frozen)
+            rows = [medical_present.fix_names(r) for r in rows]
+        if mode.production():  # Phase 43c (REQ-1084): no test-marked row reaches students
+            rows = [r for r in rows if not mode.is_test(r["id"])]
+        def pack():  # off the event loop: ~115 KB of JSON, its hash and its gzip (loop-lag probe, 0.25 CPU)
+            b = json.dumps({"v": 1, "count": len(rows), "colleges": rows}, ensure_ascii=False, separators=(",", ":")).encode()
+            t = '"' + hashlib.sha1(b).hexdigest()[:20] + '"'
+            gz(t, b)
+            return b, t
+        body, tag = await asyncio.to_thread(pack)
+        _INDEX[stream_key] = (body, tag, time.monotonic())
+        return body, tag
+
+
 @router.get("/index")
 async def index(request: Request, stream: str = Query("engineering", pattern="^(engineering|medical)$")):
-    rows = await build_index(get_db(), stream)
-    if stream == "medical":  # Phase 51: "King George`s" -> "King George’s" (medical only; engineering frozen)
-        rows = [medical_present.fix_names(r) for r in rows]
-    if mode.production():  # Phase 43c (REQ-1084): no test-marked row reaches students
-        rows = [r for r in rows if not mode.is_test(r["id"])]
-    body = json.dumps({"v": 1, "count": len(rows), "colleges": rows}, ensure_ascii=False, separators=(",", ":")).encode()
-    tag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'
+    body, tag = await _index_body(stream)
     head = {"ETag": tag, "Cache-Control": "public, max-age=300"}
-    if request.headers.get("if-none-match") == tag:
+    inm = request.headers.get("if-none-match") or ""
+    if tag in [t.strip().removeprefix("W/") for t in inm.split(",")]:  # Phase 102: weak tags and tag lists match too
         return Response(status_code=304, headers=head)
+    if wants_gzip(request.headers.get("accept-encoding")):  # Phase 102: gzipped once per ETag
+        return Response(gz(tag, body), media_type="application/json", headers={**head, "Content-Encoding": "gzip", "Vary": "Accept-Encoding"})
     return Response(body, media_type="application/json", headers=head)
 
 
@@ -555,5 +588,17 @@ async def college_section(cid: str, key: str):
 
 @router.get("/{cid}", summary="One college: the whole page (as before), or with ?cover=1 the light cover whose stories are lazy stubs")
 async def college(cid: str, cover_only: int = Query(0, ge=0, le=1, alias="cover", description="1 = the light cover (stories as lazy stubs; fetch each from /section/{key})")):
+    # Phase 102: the assembled page is kept 60 s per (college, cover) - it was rebuilt from several collections per request
+    key = (get_db().name, cid, cover_only)
+    hit = _PAGE.get(key)
+    if hit and time.monotonic() - hit[1] < INDEX_TTL:
+        return hit[0]
     doc = eng_hero(medical_present.present(await medical_doc(get_db(), cid)))  # Phase 50: medical; Phase 56: engineering v2 pilots
-    return cover(doc) if cover_only else doc
+    out = cover(doc) if cover_only else doc
+    _PAGE[key] = (out, time.monotonic())
+    while len(_PAGE) > 400:
+        _PAGE.pop(next(iter(_PAGE)))
+    return out
+
+
+_PAGE: dict = {}

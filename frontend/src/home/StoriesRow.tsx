@@ -16,12 +16,13 @@ import { useNote } from "@/src/note/Note";
 import { StoryRing } from "@/src/objects/StoryRing";
 import { radius, storyRing, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
-import { hasContent, isDone, useStoriesHome, useStoriesTick } from "@/src/stories/api";
+import { hasContent, ringsKnown, isDone, useStoriesHome, useStoriesTick } from "@/src/stories/api";
 import { usePortal } from "@/src/match/state/portal";
 import { MatchPortals } from "@/src/match/ui/portal/PortalRings";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { BubbleFace, useAfterFirstPaint } from "@/src/witcards/SubjectArt";
 import type { BubbleId } from "@/src/witcards/subjectArt";
+import { afterPaint } from "@/src/kit/afterPaint";
 
 const ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flask", Maths: "pi", Botany: "leaf", Zoology: "paw" };
 // Pocket L2: the subject rings (both exams) wear the owner's water-bubble faces
@@ -63,7 +64,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
           testID={`story-ring-${s.id}`}
           accessibilityRole="button"
           accessibilityLabel={live ? `${s.subject}, Class ${s.cls}. Story${done ? "" : ", nayi"}` : `${s.subject}, Class ${s.cls}. ${STORIES_SOON_NOTE}`}
-          onPress={() => { tapFeedback(); if (live) router.push(`/stories/${s.id}`); else note(STORIES_SOON_NOTE); }}
+          onPress={() => { tapFeedback(); if (live) afterPaint(() => router.push(`/stories/${s.id}`)); else note(STORIES_SOON_NOTE); }}
           style={[styles.item, { width: col }]}
         >
           <View testID={live ? `story-ring-${s.id}-${done ? "seen" : "new"}` : undefined}>
@@ -71,7 +72,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
               <BubbleFace testID={`story-ring-${s.id}-bubble`} id={BUBBLE[s.subject]} placeholder={<RingFace item={s} />} />
             </StoryRing>
             <RingGloss size={ring} />
-            {live ? null : <SoonTag />}
+            {live || !ringsKnown() ? null : <SoonTag />}
           </View>
           <T testID={`story-label-${s.id}`} variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{`${s.subject}\nClass ${s.cls}`}</T>
         </PressScale>
@@ -106,7 +107,7 @@ function DreamRing({ col, ring, running, slot }: { col: number; ring: number; ru
       testID="story-ring-dream"
       accessibilityRole="button"
       accessibilityLabel={c ? `Mera Dream: ${c.short}. Kholo` : "Dream college chuno"}
-      onPress={() => { tapFeedback(); router.push(c ? `/colleges/${c.id}` : "/colleges"); }}
+      onPress={() => { tapFeedback(); afterPaint(() => router.push(c ? `/colleges/${c.id}` : "/colleges")); }}
       style={[styles.item, { width: col }]}
     >
       <StoryRing size={ring} running={running} pearl={storyRing.tint.Dream} slot={slot}>

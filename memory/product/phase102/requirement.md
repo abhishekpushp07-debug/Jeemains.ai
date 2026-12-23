@@ -1,6 +1,14 @@
 # Phase 102 (S1): Whole app fast and stable, Colleges first, ready for the Play Store
 
-Version: phase-102. It runs after W12 JEE PERFECT, by owner order (22 Dec 2026): "JEE complete karke pehle pura app fast karenge, especially college feature."
+Version: phase-102. **It now runs immediately after Phase 103b, before W11 and W12**, by owner order of 23 Dec 2026: "अब यही पूरा complete करो … और साथ में पूरा speed fast करो। बहुत ज्यादा slow है। Home loading, home का scrolling, college का पूरा, कोई भी चीज़ खोलते हैं, it's too slow … Do not stop for anything … You are the CEO." This supersedes the 22 Dec order, which had S1 after W12. After S1, W11 (Match polish) and then W12 resume.
+
+Owner symptoms (23 Dec, production and preview): Home loading is slow, Home scrolling is slow, all of Colleges is slow, and opening anything is slow.
+Baseline facts measured by root on 23 Dec from the pod, on production:
+- `/api/health` ≈ 0.31 s and `/` ≈ 0.61 s TTFB.
+- The web JS is 3.6 MB raw (925 KB gzip): `__common` 2.48 MB and `entry` 1.14 MB, sent with `cache-control: max-age=14400` only.
+- Production `/api/openapi.json` returns 404 (fine for production; preview must keep it).
+
+The preview pod is now large (16 cores, 62 GB), so measure with throttling. Production is still assumed small: 0.25 vCPU, 1 GiB.
 
 The owner's goal: "मेरे student को Play Store पे app एकदम butter smooth मिले। कहीं भी उसको थोड़ा भी lag या crash ना हो।" Product: [overview](../overview.md).
 
@@ -46,6 +54,10 @@ The backend stays fast on the small production pod (0.25 vCPU, 1 GiB). The app i
   - Home does no work that isn't needed for first paint.
   - Owner art is large (0.3–1 MB each): audit its first-open cost.
 - **Nothing changes for students:** no behaviour, content or data change.
+- **Owner art derivatives (23 Dec):** for speed, the app may serve smaller cropped and resized copies of the owner art. They must look identical at display size. They are hosted in Emergent Object Storage, or derived on the server and cached, never copied into the app folders. They are served with long immutable cache headers, and the originals stay the source of truth.
+- **Hashed static assets** (JS bundles, fonts) are served with long immutable caching wherever the platform allows it.
+- **Bundle diet:** split routes and lazy-load heavy screens (Colleges, Match, Rapid Fire, Stories viewers, Rank). Remove dead code, and never import whole libraries for one function.
+- **Data diet:** first-screen API payloads are trimmed to the fields shown, paginated, and cached, client-side with stale-while-revalidate and server-side where safe. In particular, the Wit Cards syllabus and catalog, the Colleges list, search and detail, and Home.
 - **Owner steps:**
   - the Google Play Developer account ($25);
   - Publish → Publish to Play Store → Generate new build;

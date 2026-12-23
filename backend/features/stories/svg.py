@@ -65,7 +65,7 @@ def _put(path: str, data: bytes) -> None:
 
 def get(name: str) -> bytes:
     for attempt in (0, 1):
-        r = requests.get(f"{_url()}/objects/{PREFIX}{name}", headers={"X-Storage-Key": init(force=bool(attempt))}, timeout=15)  # bounded: a storage outage must not hold the thread pool
+        r = requests.get(f"{_url()}/objects/{PREFIX}{name}", headers={"X-Storage-Key": init(force=bool(attempt))}, timeout=(4, 8))  # bounded (phase 102 p2: was 15 s): a storage outage must not hold the thread pool
         if r.status_code != 404 or attempt:
             break
     r.raise_for_status()

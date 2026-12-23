@@ -1,13 +1,36 @@
 // Five places, in the old app's order (Revision 2): Home, Rank, the raised Phoenix "Quiz", Battles, Mission.
 // Wit Cards' own floating glass bar on every platform (iOS 26+ included), so the Phoenix always shows.
 import { Redirect, Tabs } from "expo-router";
+import { lazy, Suspense, useEffect, useState } from "react";
 
-import { NightReminder } from "@/src/cup/NightReminder";
-import { ChallengeBanner } from "@/src/duel/ChallengeBanner";
 import { LiquidTarget, LiquidTargetProvider } from "@/src/glass/liquid";
 import { Screen } from "@/src/layout/Screen";
 import { GlassTabBar } from "@/src/nav/GlassTabBar";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
+import { RouteError, SilentBoundary } from "@/src/boot/Stability";
+import { useAfterFirstPaint } from "@/src/witcards/SubjectArt";
+
+// Phase 102 part 2 (P2): the challenge banner and the Cup Night reminder are overlays that show nothing at launch; with
+// them came the whole Rapid Fire kit (its theme, sounds, the 180 KB icon font map) into every cold start. They now load
+// a few seconds after Home's first paint - the same components, mounted ~3 s later at launch only.
+const ChallengeBanner = lazy(() => import("@/src/duel/ChallengeBanner").then((m) => ({ default: m.ChallengeBanner })));
+const NightReminder = lazy(() => import("@/src/cup/NightReminder").then((m) => ({ default: m.NightReminder })));
+
+function Overlays() {
+  const painted = useAfterFirstPaint();
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!painted) return;
+    const t = setTimeout(() => setOn(true), 2500); // after Home's own first work (tiles, art), not racing it
+    return () => clearTimeout(t);
+  }, [painted]);
+  return on ? <SilentBoundary><Suspense fallback={null}><ChallengeBanner /><NightReminder /></Suspense></SilentBoundary> : null;
+}
+
+// Phase 102 (REQ-10201): a tab screen that throws shows "Something went wrong · Retry"
+export function ErrorBoundary(props: { error: Error; retry: () => Promise<void> }) {
+  return <RouteError {...props} />;
+}
 
 export default function TabsLayout() {
   const { ready, exam } = usePrefs();
@@ -24,8 +47,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="battles" options={{ title: "Battles" }} />
       <Tabs.Screen name="mission" options={{ title: "Mission" }} />
     </Tabs>
-    <ChallengeBanner />
-    <NightReminder />
+    <Overlays />
     </LiquidTargetProvider>
   );
 }

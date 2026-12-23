@@ -2,8 +2,8 @@
 // that drift slowly, so the glass always has light behind it. The orbs are already fully blurred light, which is also
 // what Android's glass shows through (no live blur needed there). Still under Reduce Motion and Smooth Mode.
 import { useEffect, useState } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
+import { Platform, StyleSheet, useWindowDimensions, View } from "react-native";
+import Animated, { cancelAnimation, css, cubicBezier, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
 
 import { useMotion } from "@/src/motion/MotionProvider";
@@ -16,6 +16,13 @@ const ORBS: OrbSpec[] = [
   { key: "orbB", x: 0.05, y: 0.48, r: 0.85, dx: 30, dy: -28, ms: 29000, k: 0.8 },
   { key: "orbC", x: 0.9, y: 0.86, r: 0.8, dx: -32, dy: -22, ms: 26000, k: 0.7 },
 ];
+
+// Phase 102 part 2 (P5, Match frames): on web the drift is a CSS animation - the browser moves the orb on its compositor
+// (no JS each frame, no repaint of the big gradient), where the worklet path wrote three transforms from JS every frame
+// at 60 fps. Same path, same period, same back-and-forth, the sine ease as its cubic-bezier; held still while covered.
+// Native keeps the worklet, which already runs on the UI thread.
+const WEB_DRIFT = Object.fromEntries(ORBS.map((o) => [o.key, css.keyframes({ from: { transform: [{ translateX: 0 }, { translateY: 0 }] }, to: { transform: [{ translateX: o.dx }, { translateY: o.dy }] } })]));
+const SINE = cubicBezier(0.37, 0, 0.63, 1);
 
 // Phase 43c (Q-426, measured): an opaque full-screen page (a college's page and its stories) hides the root backdrop,
 // yet its 3 drifting orbs kept running every frame under it (3 animation callbacks + a repaint per frame). Such a page
@@ -41,6 +48,7 @@ function Orb({ spec, w, h, live }: { spec: OrbSpec; w: number; h: number; live: 
   const hidden = useCovered();
   const move = live && decor && !hidden;
   useEffect(() => {
+    if (Platform.OS === "web") return;
     if (move) t.value = withRepeat(withTiming(t.value < 0.5 ? 1 : 0, { duration: spec.ms, easing: Easing.inOut(Easing.sin) }), -1, true);
     else { cancelAnimation(t); if (!decor || !live) t.value = 0; } // covered: hold still where it is
     return () => cancelAnimation(t);
@@ -49,7 +57,9 @@ function Orb({ spec, w, h, live }: { spec: OrbSpec; w: number; h: number; live: 
   const size = spec.r * w * 2;
   const id = `orb-${colors.name}-${spec.key}`;
   return (
-    <Animated.View pointerEvents="none" style={[{ position: "absolute", left: spec.x * w - size / 2, top: spec.y * h - size / 2, width: size, height: size }, drift]}>
+    <Animated.View pointerEvents="none" style={[{ position: "absolute", left: spec.x * w - size / 2, top: spec.y * h - size / 2, width: size, height: size },
+      Platform.OS !== "web" ? drift : live && decor ? { animationName: WEB_DRIFT[spec.key], animationDuration: spec.ms, animationIterationCount: "infinite",
+        animationDirection: "alternate", animationTimingFunction: SINE, animationPlayState: hidden ? "paused" : "running" } : null]}>
       <Svg width={size} height={size}>
         <Defs>
           <RadialGradient id={id} cx="0.5" cy="0.5" r="0.5">

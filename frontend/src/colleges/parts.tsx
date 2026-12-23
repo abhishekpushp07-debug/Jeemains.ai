@@ -2,8 +2,9 @@
 import { GlossOverlay, LiquidMaterial } from "@/src/glass/liquid";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
+import { getLinearGradientBackgroundImage } from "expo-linear-gradient/build/NativeLinearGradient.web";
 import { useEffect, useState } from "react";
-import { Linking, Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
+import { Linking, Platform, Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
 
 import { PressScale, tapFeedback } from "@/src/glass/Glass";
@@ -42,8 +43,15 @@ export function Cover({ c, size = "thumb", mono = 22, style, testID, monoTop }: 
   const pic = c.hero ?? (c.hero_thumb ? { kind: "real" as const, thumb: c.hero_thumb, full: c.hero_thumb, preview: "", colour: c.preview ?? "", width: 0, height: 0, caption: c.short, credit: null } : null);
   if (pic) return <Photo pic={pic} size={size} style={style} testID={testID} />;
   const tone = toneOf(c.type, c.preview);
+  const shades = [mix(tone, 255, 0.22), tone, mix(tone, 0, 0.3)] as const;
+  // Phase 102 part 2 (Q-10207): on web a fixed-size cover (the list thumbs) paints the very CSS gradient expo-linear-gradient
+  // would, computed from its known size - the library measures every instance after mount and renders it again, which
+  // made each list row cost twice while flinging. Covers of unknown size keep the component.
+  const f = Platform.OS === "web" ? StyleSheet.flatten(style) : undefined;
+  const fixed = f && typeof f.width === "number" && typeof f.height === "number";
   return <View testID={testID} style={[{ overflow: "hidden" }, style]} accessibilityLabel={`${c.short} cover`}>
-    <LinearGradient colors={[mix(tone, 255, 0.22), tone, mix(tone, 0, 0.3)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+    {fixed ? <View style={[StyleSheet.absoluteFill, { backgroundImage: getLinearGradientBackgroundImage(shades, null, [0, 0], [1, 1], f.width as number, f.height as number) } as ViewStyle]} />
+      : <LinearGradient colors={shades} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />}
     <View style={[StyleSheet.absoluteFill, styles.rim, { borderRadius: StyleSheet.flatten(style)?.borderRadius ?? 0 }]} />
     <View style={monoTop ? [styles.monoBox, { justifyContent: "flex-start", paddingTop: monoTop }] : styles.monoBox}>
       <T style={[styles.mono, { fontSize: mono, lineHeight: Math.round(mono * 1.15), letterSpacing: mono * 0.06 }]} numberOfLines={1}>{monogram(c.short, c.type)}</T>

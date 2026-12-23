@@ -2,6 +2,10 @@
 
 superseded: none. The 22 Dec art slots are replaced only where new owner art exists. Layout, routes and tile order are unchanged.
 
+- id: JRN-10310
+  steps: Open Home on JEE and on NEET, phone and tablet sizes.
+  expected: Physics, Chemistry, Maths, LR and English show the v4 small-word tiles. College, Botany, Zoology and Profile show v3 until their v4 files arrive. All tiles are the same size, with no white edge.
+
 - id: JRN-10301
   steps: On a phone (412×915), in light mode with JEE selected, open Home.
   expected: Six tiles in the usual order. Physics, Chemistry, Maths, English, LR and College show the new clear-glass art with red labels. No tile shows a white square around its glass. The background is lighter than before, with the droplets at the sides and none behind the tiles.

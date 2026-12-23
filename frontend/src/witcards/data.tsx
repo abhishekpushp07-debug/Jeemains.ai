@@ -33,11 +33,19 @@ type Exam = "JEE" | "NEET";
 type Syllabus = { subjects: { name: string; classes?: { name: string; chapters: Chapter[] }[]; groups?: { name: string; classes: { name: string; chapters: Chapter[] }[] }[] }[] };
 
 // The storage util keeps primitives, so cached payloads are kept as their JSON text.
+// Phase 102 (JRN-10211): stale-while-revalidate. A copy on the phone answers at once while the network refreshes it in
+// the background, for the next open; with no copy yet, the network answers (8 s timeout, then the screen's retry card).
+const fresh = new Set<string>(); // refreshed in this session already
 async function cached<T>(key: string, path: string): Promise<T | null> {
-  const r = await call<T>("GET", path);
-  if (r.ok) { void storage.setItem(key, JSON.stringify(r.data)); return r.data; }
   const raw = await storage.getItem(key, "");
-  try { return typeof raw === "string" && raw ? (JSON.parse(raw) as T) : null; } catch { return null; }
+  let saved: T | null = null;
+  try { saved = typeof raw === "string" && raw ? (JSON.parse(raw) as T) : null; } catch { saved = null; }
+  const net = call<T>("GET", path).then((r) => {
+    if (r.ok) { fresh.add(key); void storage.setItem(key, JSON.stringify(r.data)); return r.data; }
+    return saved;
+  });
+  if (saved !== null && !fresh.has(key)) { void net; return saved; }
+  return net;
 }
 
 export const loadSyllabus = (exam: Exam) => cached<Syllabus>(`witcards.syllabus.${exam}`, `/content/syllabus?exam=${exam}`);

@@ -7,6 +7,7 @@ import { StyleSheet, View } from "react-native";
 import { setHeaderTarget, useHeaderWordmarkHidden } from "@/src/boot/handoff";
 import { RubyWordmark, WORDMARK_ASPECT } from "@/src/brand/RubyWordmark";
 import { RoundButton } from "@/src/glass/Glass";
+import { afterPaint } from "@/src/kit/afterPaint";
 
 export function HomeHeader({ compact }: { compact: boolean }) {
   const router = useRouter();
@@ -21,7 +22,7 @@ export function HomeHeader({ compact }: { compact: boolean }) {
         style={{ width: h * WORDMARK_ASPECT, height: h, opacity: hidden ? 0 : 1 }}>
         <RubyWordmark height={h} />
       </View>
-      <RoundButton testID="home-profile-button" accessibilityLabel="Open Me" icon="me" size={compact ? 40 : 42} onPress={() => router.push("/me")} />
+      <RoundButton testID="home-profile-button" accessibilityLabel="Open Me" icon="me" size={compact ? 40 : 42} onPress={() => afterPaint(() => router.push("/me"))} />
     </View>
   );
 }

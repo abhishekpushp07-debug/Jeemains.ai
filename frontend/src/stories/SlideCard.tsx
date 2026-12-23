@@ -7,7 +7,7 @@
 // matches it. Text is never cut: it wraps. Its room: 72 below the top inset to 144 above the bottom inset.
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from "react-native";
 import Animated, { Keyframe } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -63,7 +63,7 @@ export const SlideCard = React.memo(function SlideCard({ slide, look, subject, f
           ) : null}
           {f ? (
             <View testID="story-slide-formula" onLayout={onFormulaRoom} style={styles.formula}>
-              {room ? <Image source={{ uri: `${BASE}${f.url}` }} accessibilityLabel={slide.latex} contentFit="contain" transition={0} style={{ width: w * scale, height: h * scale }} /> : <View style={{ height: h }} />}
+              {room ? <Formula uri={`${BASE}${f.url}`} latex={slide.latex} width={w * scale} height={h * scale} /> : <View style={{ height: h }} />}
             </View>
           ) : null}
           <T testID="story-slide-title" variant="title" style={[styles.title, compact && styles.titleCompact]}>{slide.title}</T>
@@ -113,3 +113,49 @@ const styles = StyleSheet.create({
   tags: { flexDirection: "row", flexWrap: "wrap", gap: space.sm, marginTop: space.xs },
   tag: { borderRadius: radius.pill, borderWidth: 1, paddingHorizontal: space.md, paddingVertical: space.xs },
 });
+
+/** Phase 102 part 2 (P4): the formula image, retried once after 1.5 s if it fails (storage was slow in production);
+ *  if it still fails, the formula is shown as text in its place - never a broken or empty image. */
+function Formula({ uri, latex, width, height }: { uri: string; latex?: string; width: number; height: number }) {
+  const [tries, setTries] = useState(0);
+  useEffect(() => {
+    if (tries !== 1) return;
+    const t = setTimeout(() => setTries(2), 1500);
+    return () => clearTimeout(t);
+  }, [tries]);
+  if (tries === 1) return <View style={{ width, height }} />;
+  if (tries >= 3) return <T testID="story-slide-formula-text" variant="body" style={{ textAlign: "center" }}>{readable(latex ?? "")}</T>;
+  return <Image key={tries} source={{ uri: tries ? `${uri}?r=${tries}` : uri }} accessibilityLabel={latex} contentFit="contain" transition={0}
+    onError={() => setTries((n) => (n === 0 ? 1 : 3))} style={{ width, height }} />;
+}
+
+const SYM: Record<string, string> = {
+  alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", nu: "ν", pi: "π",
+  rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ", omega: "ω", eta: "η", kappa: "κ", chi: "χ", psi: "ψ", xi: "ξ", zeta: "ζ",
+  Delta: "Δ", Gamma: "Γ", Theta: "Θ", Lambda: "Λ", Sigma: "Σ", Phi: "Φ", Omega: "Ω", Pi: "Π", Psi: "Ψ",
+  times: "×", cdot: "·", pm: "±", mp: "∓", div: "÷", to: "→", rightarrow: "→", leftarrow: "←", Rightarrow: "⇒",
+  rightleftharpoons: "⇌", leftrightarrow: "↔", approx: "≈", neq: "≠", ne: "≠", le: "≤", leq: "≤", ge: "≥", geq: "≥", infty: "∞",
+  propto: "∝", circ: "°", degree: "°", partial: "∂", nabla: "∇", int: "∫", sum: "Σ", prod: "Π", sqrt: "√", ln: "ln", log: "log",
+  sin: "sin", cos: "cos", tan: "tan", exp: "exp", lim: "lim", hbar: "ħ", ell: "ℓ", angle: "∠", parallel: "∥", perp: "⊥",
+};
+const SUP: Record<string, string> = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "+": "⁺", "-": "⁻", n: "ⁿ", "°": "°" };
+const SUB: Record<string, string> = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉", "+": "₊", "-": "₋", a: "ₐ", e: "ₑ", o: "ₒ", x: "ₓ", i: "ᵢ", j: "ⱼ", r: "ᵣ", u: "ᵤ", v: "ᵥ", n: "ₙ", m: "ₘ", k: "ₖ", p: "ₚ", s: "ₛ", t: "ₜ", h: "ₕ", l: "ₗ" };
+// x² / xᵢ when every character has a Unicode form; else a superscript keeps its caret (^c, ^(n+1)), a subscript is just written after (Kc)
+const script = (t: string, map: Record<string, string>, sup: boolean) => ([...t].every((c) => map[c]) ? [...t].map((c) => map[c]).join("")
+  : sup ? (t.length > 1 ? `^(${t})` : `^${t}`) : t);
+
+/** A formula the image of which could not load, as readable text (the LaTeX source is the fallback's input, not its output). */
+function readable(latex: string): string {
+  let t = latex.replace(/\\(?:left|right|displaystyle|limits)\b/g, "").replace(/\\[,;:! ]|\\quad|\\qquad|~/g, " ");
+  t = t.replace(/\\([A-Za-z]+)/g, (m, w: string) => (w !== "sqrt" && SYM[w]) || m); // symbols first, so ^{\circ} is ^{°}
+  for (let k = 0; k < 6; k++) {
+    t = t.replace(/\\(?:text|mathrm|mathbf|mathit|operatorname|mathsf|textbf|vec|bar|hat|overline)\s*\{([^{}]*)\}/g, "$1")
+      .replace(/\^\s*\{([^{}]*)\}/g, (_, a: string) => script(a, SUP, true)).replace(/_\s*\{([^{}]*)\}/g, (_, a: string) => script(a, SUB, false))
+      .replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, a: string, b: string) => `${a.length > 1 ? `(${a})` : a}/${b.length > 1 ? `(${b})` : b}`)
+      .replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)");
+  }
+  t = t.replace(/\\([A-Za-z]+)/g, (m, w: string) => SYM[w] ?? w).replace(/\\%/g, "%").replace(/\\([{}_^#$&])/g, "$1")
+    .replace(/\^\s*([^\s{}])/g, (_, a: string) => script(a, SUP, true)).replace(/_\s*([^\s{}])/g, (_, a: string) => script(a, SUB, false))
+    .replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
+  return t;
+}

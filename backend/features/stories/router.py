@@ -31,10 +31,12 @@ def _slide(s: dict) -> dict:
 @router.get("/rings")
 async def rings(exam: str | None = Query(None, pattern="^(JEE|NEET)$")):
     m = {"exam": exam} if exam else {}
+    # Phase 102 part 2 (P3): the database counts the slides; it used to send every ring's every slide to be counted here
     rows = await get_db().story_rings.aggregate([{"$match": m}, {"$sort": {"version": -1}},
-                                                 {"$group": {"_id": "$id", "d": {"$first": "$$ROOT"}}}]).to_list(None)
-    out = [{"id": r["d"]["id"], "exam": r["d"]["exam"], "subject": r["d"]["subject"], "class": r["d"]["class"],
-            "count": len(r["d"]["slides"]), "version": r["d"]["version"]} for r in rows]
+                                                 {"$group": {"_id": "$id", "exam": {"$first": "$exam"}, "subject": {"$first": "$subject"},
+                                                             "class": {"$first": "$class"}, "count": {"$first": {"$size": "$slides"}},
+                                                             "version": {"$first": "$version"}}}]).to_list(None)
+    out = [{"id": r["_id"], "exam": r["exam"], "subject": r["subject"], "class": r["class"], "count": r["count"], "version": r["version"]} for r in rows]
     return {"rings": sorted(out, key=lambda r: r["id"])}
 
 
@@ -55,9 +57,21 @@ async def formula(name: str):
         raise HTTPException(404, "No such formula")
     data = _svg_cache.get(name)
     if data is None:
-        if not await get_db().story_rings.find_one({"$or": [{"slides.svg.light.name": name}, {"slides.svg.navy.name": name}]}, {"_id": 1}):
-            raise HTTPException(404, "No such formula")
-        data = await run_in_threadpool(svg.get, name)
+        # Phase 102 part 2 (P4): object storage timed out in production (186 failures in 24 h). Each formula (2-5 KB,
+        # named by its content hash) is now also kept in Mongo after its first fetch, so a storage outage only hurts a
+        # formula never served before; the storage call is bounded (svg.get) and a failure is a quick 503 the app retries.
+        db = get_db()
+        doc = await db.story_svg_cache.find_one({"_id": name}, {"data": 1})
+        if doc:
+            data = bytes(doc["data"])
+        else:
+            if not await db.story_rings.find_one({"$or": [{"slides.svg.light.name": name}, {"slides.svg.navy.name": name}]}, {"_id": 1}):
+                raise HTTPException(404, "No such formula")
+            try:
+                data = await run_in_threadpool(svg.get, name)
+            except Exception:
+                raise HTTPException(503, "Formula storage is slow, try again", headers={"Retry-After": "2", "Cache-Control": "no-store"})
+            await db.story_svg_cache.update_one({"_id": name}, {"$set": {"data": data}}, upsert=True)
         if len(_svg_cache) < 2000:
             _svg_cache[name] = data
     return Response(data, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=31536000, immutable"})

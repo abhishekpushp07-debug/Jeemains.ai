@@ -12,7 +12,7 @@ import { Image } from "expo-image";
 import { useEffect, useState } from "react";
 import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from "react-native";
 
-import { BUBBLE_ART, artFor, homeArt, type BubbleId } from "@/src/witcards/subjectArt";
+import { BUBBLE_ART, artFor, homeArt, small, type BubbleId } from "@/src/witcards/subjectArt";
 
 export function prefetchHome(exam: "JEE" | "NEET"): void {
   void Image.prefetch(homeArt(exam), "memory-disk").catch(() => undefined);
@@ -72,12 +72,13 @@ export function BubbleFace({ id, placeholder, testID }: { id: BubbleId; placehol
   const ready = useArtTurn();
   const [loaded, setLoaded] = useState(false);
   const { uri, crop: c } = BUBBLE_ART[id];
+  const [orig, setOrig] = useState(false); // phase 102: the small copy failed - use the original
   return (
     <>
       {!loaded ? placeholder : null}
       {ready ? <View testID={testID} pointerEvents="none" style={styles.fill}>
-        <Image testID={testID ? `${testID}-image` : undefined} source={{ uri }} cachePolicy="memory-disk" recyclingKey={`bubble-${id}`} transition={120}
-          contentFit="fill" allowDownscaling onLoad={() => setLoaded(true)}
+        <Image testID={testID ? `${testID}-image` : undefined} source={{ uri: orig ? uri : small(uri, 384) }} cachePolicy="memory-disk" recyclingKey={`bubble-${id}`} transition={120}
+          contentFit="fill" allowDownscaling onLoad={() => setLoaded(true)} onError={() => setOrig(true)}
           style={{ position: "absolute", width: `${100 / c.s}%`, height: `${100 / c.s}%`, left: `${(-100 * c.x) / c.s}%`, top: `${(-100 * c.y) / c.s}%` }} />
       </View> : null}
     </>
@@ -90,6 +91,7 @@ export function SubjectArt({ id, width, height, radius, placeholder, style, test
 }) {
   const art = artFor(id);
   const [loaded, setLoaded] = useState(false);
+  const [orig, setOrig] = useState(false); // phase 102: the small copy failed - use the original
   const [box, setBox] = useState<{ W: number; H: number } | null>(width !== undefined && height !== undefined ? { W: width, H: height } : null);
   const turn = useArtTurn();
   if (!art) return <>{placeholder}</>;
@@ -113,8 +115,8 @@ export function SubjectArt({ id, width, height, radius, placeholder, style, test
       style={[styles.box, { borderRadius: radius }, sized ? { width, height } : styles.fill, style]}>
       {!loaded ? placeholder : null}
       {defer || !turn ? null : <View pointerEvents="none" style={[styles.crop, tall ? { height: "100%" } : { width: "100%" }, { aspectRatio: c.w / c.h }, own ? { overflow: "hidden", borderRadius: c.r * cropW / grow } : null, grow > 1 ? { transform: [{ scale: grow }] } : null]}>
-        <Image testID={testID ? `${testID}-image` : undefined} source={{ uri: art.uri }} cachePolicy="memory-disk" recyclingKey={id}
-          transition={120} contentFit="fill" allowDownscaling onLoad={() => setLoaded(true)}
+        <Image testID={testID ? `${testID}-image` : undefined} source={{ uri: orig ? art.uri : small(art.uri, 1024) }} cachePolicy="memory-disk" recyclingKey={id}
+          transition={120} contentFit="fill" allowDownscaling onLoad={() => setLoaded(true)} onError={() => setOrig(true)}
           style={{ position: "absolute", width: `${100 / c.w}%`, height: `${100 / c.h}%`, left: `${(-100 * c.x) / c.w}%`, top: `${(-100 * c.y) / c.h}%` }} />
       </View>}
     </View>

@@ -2,7 +2,7 @@
 // Phase 26: each tile is a deck folder (DeckFolder.tsx); size, spacing, text and tint unchanged.
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, SharedValue, useSharedValue, withSpring } from "react-native-reanimated";
 
 import { DeckPeek } from "@/src/explore/DeckFolder";
@@ -15,6 +15,7 @@ import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { SubjectArt, prefetchHome, useAfterFirstPaint } from "@/src/witcards/SubjectArt";
 import { TILE_ASPECT, type ArtId } from "@/src/witcards/subjectArt";
+import { afterPaint } from "@/src/kit/afterPaint";
 
 // Pocket L2 (owner's final layout): 6 tiles per exam, 2 columns × 3 rows, in this order, each the owner's logo.
 // NEET has no Biology tile: Botany and Zoology open Biology focused on that group. English and LR have no Wit Cards yet:
@@ -59,18 +60,37 @@ export function ExploreGrid({ exam, compact, width, wideShelf = false }: { exam:
   // The owner's art starts only once Home has painted (with the still tiles) and gone idle, so it never competes with
   // first paint; the same moment warms this exam's Home set into the memory-disk cache.
   const art = useAfterFirstPaint();
+  // Phase 102 part 2 (P2): tiles 5 and 6 mount two frames after first paint (they waited for the art's idle moment,
+  // which at 6x CPU came ~3 s later, so the College tile was the last thing on Home to become tappable)
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    let f2 = 0;
+    const f1 = requestAnimationFrame(() => { f2 = requestAnimationFrame(() => setLate(true)); });
+    return () => { cancelAnimationFrame(f1); cancelAnimationFrame(f2); };
+  }, []);
   const { animate } = useMotion();
   useEffect(() => { if (art) prefetchHome(exam); }, [art, exam]);
+  // Phase 102 (web, async routes): once Home has settled, fetch the code of the screens its tiles open, so a tap does not
+  // wait on a chunk download (measured ~0.4–0.7 s at Fast 4G). Same chunks the router loads; native has no chunks.
+  useEffect(() => {
+    if (!art || Platform.OS !== "web") return;
+    const t = setTimeout(() => {
+      void import("@/app/subject/[subject]").catch(() => undefined);
+      void import("@/app/colleges/index").catch(() => undefined);
+      void import("@/app/colleges/[id]").catch(() => undefined);
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [art]);
   return (
     <View testID="home-explore-grid" style={[styles.grid, { gap: L.gap }]}>
       {rows.map((row, r) => (
-        // tiles 5 and 6 (measured: the 2 extra tiles cost first paint ~60–100 ms at 4× CPU) mount just after first paint,
+        // tiles 5 and 6 (measured: the 2 extra tiles cost first paint ~60–100 ms at 4× CPU) mount just after first paint (phase 102 p2: two frames after),
         // in a slot already their size (nothing moves), with a short fade inside Home's own staggered entrance
         <View key={r} style={[styles.row, { gap: L.gap }]}>
           {row.map((t, i) => {
             const k = r * L.cols + i;
             return k < 4 ? <Tile key={t.id} t={t} compact={compact} index={k} art={art} w={L.w} h={L.h} />
-              : <View key={t.id} style={{ width: L.w, height: L.h }}>{art ? <Animated.View entering={animate ? FadeIn.duration(200) : undefined}><Tile t={t} compact={compact} index={k} art={art} w={L.w} h={L.h} /></Animated.View> : null}</View>;
+              : <View key={t.id} style={{ width: L.w, height: L.h }}>{late || art ? <Animated.View entering={animate ? FadeIn.duration(200) : undefined}><Tile t={t} compact={compact} index={k} art={art} w={L.w} h={L.h} /></Animated.View> : null}</View>;
           })}
         </View>
       ))}
@@ -114,7 +134,7 @@ function Tile({ t, compact, index, art, w, h }: { t: TileData; compact: boolean;
         style={{ borderRadius: r }}
         onPressIn={() => { if (moves) { if (!pressed) setPressed(true); lift.set(withSpring(1, spring)); } }}
         onPressOut={() => { if (moves) lift.set(withSpring(0, spring)); }}
-        onPress={() => (moves ? setTimeout(go, 160) : go())}>
+        onPress={() => (moves ? setTimeout(go, 160) : afterPaint(go))}>
         <DeckSlot id={t.id} lift={lift} still={!moves} index={index} dark={scheme === "dark"} pressed={pressed} />
         <View testID={`home-tile-${t.id}-card`} style={[styles.card, { width: w, height: h, borderRadius: r, boxShadow: `0 10px 22px -12px ${colors.shadow}` }]}>
           {/* the owner's slab fills the card (it carries the name itself); a plain glass card with the name is its

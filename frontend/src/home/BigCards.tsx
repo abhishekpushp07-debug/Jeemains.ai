@@ -15,6 +15,7 @@ import { GlassDial, GlassOrb } from "@/src/objects/GlassObjects";
 import type { Exam } from "@/src/prefs/PrefsProvider";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { afterPaint } from "@/src/kit/afterPaint";
 
 const polar = (a: number, r: number) => [50 + r * Math.cos((a * Math.PI) / 180), 50 + r * Math.sin((a * Math.PI) / 180)];
 const arc = (from: number, to: number, r: number) => {
@@ -75,7 +76,7 @@ export function DreamCollegeCard({ compact }: { compact: boolean }) {
   const router = useRouter();
   const { colors } = useTheme();
   return (
-    <PressScale testID="dream-college-card" accessibilityRole="button" accessibilityLabel="Dream college. Apne 5 dream colleges chuno" onPress={() => router.push("/colleges")}>
+    <PressScale testID="dream-college-card" accessibilityRole="button" accessibilityLabel="Dream college. Apne 5 dream colleges chuno" onPress={() => afterPaint(() => router.push("/colleges"))}>
       <GlassCard style={[styles.card, compact && styles.cardCompact]}>
         <View style={styles.words}>
           <T variant="eyebrow" tone="tertiary">COLLEGES</T>

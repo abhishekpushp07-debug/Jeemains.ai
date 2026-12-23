@@ -7,6 +7,30 @@ Use the owner's new glass art on Home. Make Home look intentional and beautiful 
 
 See [overview](../overview.md), "Owner art v3 (23 Dec)". The six-tile layout and the routes stay as they are.
 
+## Tile art v4: small words (owner, 23 Dec, later the same day)
+Owner feedback on v3: "looking good, but it hurt the eyes; the words were written too big". The v4 tiles have small labels. They supersede the v3 tiles for these slots (JEE and NEET wherever the subject appears):
+| Slot | File |
+|---|---|
+| Tile Physics | `b74c7f3c5f700157_IMG-20261223-WA0312.webp` |
+| Tile Chemistry | `75ad986fae89d747_IMG-20261223-WA0313.webp` |
+| Tile Maths | `790486d87f456903_IMG-20261223-WA0314.webp` |
+| Tile LR | `c5b2ad973485a898_IMG-20261223-WA0315.webp` |
+| Tile English | `c22c9608fd06139e_IMG-20261223-WA0317.webp` |
+| Tile College (JEE and NEET) | `f9fcdcc09885fc66_IMG-20261223-WA0318.webp` |
+| Tile Profile (NEET) | `7f331bd54d8e98bd_IMG-20261223-WA0319.webp` |
+| Tile Zoology (NEET) | `40ea710ab9a9ddd0_IMG-20261223-WA0320.webp` |
+| Tile Botany (NEET) | `d6f2a44891f68413_IMG-20261223-WA0321.webp` |
+
+All 9 tiles are now v4, and v3 tiles are retired.
+
+Droplets (owner, 23 Dec): "far too many droplets; keep only 15%, remove 85%".
+- REQ-10317 [always] The system shall show about 15% of the current droplet count on the Home background, light and dark, every variant. The droplets stay at the sides and the centre stays clean (interpreted: count about 0.15× the current visible droplets per variant).
+
+The owner says more are coming, expected to be College, Botany, Zoology and Profile. Until they arrive, those slots keep their v3 tiles. The v4 glass slab is a portrait rectangle, so all tiles must still render at one equal size in the grid. Bubbles are unchanged.
+
+- REQ-10315 [always] The system shall use the v4 small-word tiles for Physics, Chemistry, Maths, LR and English, and v3 for any slot without a v4 file yet.
+- REQ-10316 [always] The system shall render every Home tile at the same outer size, whatever the source slab's aspect ratio (interpreted).
+
 ## Owner art (public URLs, use exactly; cropping is allowed, no redrawing or recolouring)
 Prefix: `https://customer-assets-lqy194kg.emergentagent.net/job_witcards-jee--7dwx0gi8/artifacts/`
 

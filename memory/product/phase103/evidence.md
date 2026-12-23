@@ -98,3 +98,36 @@ Method: `p103_contrast.mjs` (a copy of phase99/l2_contrast.mjs with more sizes: 
 - `p103_{jee,neet}_{light,dark}_{412x915,360x800,673x841,884x1104,800x1280,1280x800,1024x1366}.jpg`
 - Stories close-ups (3×): `p103_stories_{jee,jee_portal,neet}_{light,dark}_{start,end}.jpg`
 - Re-lay frames: `p103_fold_*`, `p103_rotate_*`, `p103_rotate_dark_*`
+
+## Phase 103b: v4 small-word tiles and sparse droplets (23 Dec, later)
+- **Tiles:** all 9 Home tiles are v4 and v3 is retired. They are used on JEE and NEET wherever the subject appears.
+  - Each crop is measured per file on the outer rim (edge profile in 1600-px coordinates, checked on zoomed overlays of the bottom and right edges). The v3 bottom bound included ~18 px of base reflection; the v4 bounds stop at the rim.
+  - Rim bounds (left, top, right, bottom):
+    - Physics WA0312: 341, 291, 1246, 1316
+    - Chemistry WA0313: 340, 290, 1246, 1316
+    - Maths WA0314: 339, 291, 1243, 1315
+    - LR WA0315: 340, 292, 1252, 1316
+    - English WA0317: 339, 291, 1246, 1315
+    - College WA0318: 339, 291, 1259, 1314
+    - Profile WA0319: 340, 291, 1248, 1316
+    - Zoology WA0320: 340, 291, 1249, 1321
+    - Botany WA0321: 339, 292, 1248, 1316
+  - The crop shape is shared by all tiles: 900 × 1018, ~3 px inside every rim, centred on each slab. So the grid uses one cell aspect, 0.884, and every tile has the same outer size. The corner is 0.105 × width.
+  - A future swap is one line in subjectArt.ts: the URL plus `slab(x, y)`.
+  - Nothing is recoloured, redrawn or stretched.
+- **Background:** regenerated in the same style and colour with roughly 0.1× the droplets, at the sides and corners only.
+  - Measured droplet counts: light tall 196 → 13, light wide 153 → 12, dark tall 141 → 18, dark wide 165 → 17.
+  - The centre stays clean: light rgb(236, 246, 253), dark rgb(5, 23, 48).
+  - Files: 0.47 / 0.35 / 0.55 / 0.46 MB, about the same as before. The generator always returns its own fixed jpeg encoding, so they could not be made lighter; smaller files need a host, which is phase102 work.
+  - The tall/wide swap with no flash is unchanged.
+- **Layout and Soon badges:** unchanged (2×3 / 3×2 / 1×6). The Soon badges sit in the slab corner, clear of the small labels.
+- **Checks** (`p103b_shots.mjs`): 20 Home shots plus the fold and rotate runs, 0 fails. That covers equal tile sizes, no overlap, a centred grid, the background covering the screen, and a clean re-lay.
+- **Label readability at 360×800:**
+  - **Size:** the printed labels are ~12 CSS px cap height, so they read.
+  - **Contrast** (owner art, estimated over the label band):
+    - Botany (green on pale green) and Zoology (blue on pale blue) are low, ~2.1–2.4 : 1.
+    - LR's red LR is bold and large, so it reads.
+    - The red labels are ~3.5–4.5 : 1.
+  - No text overlay was added. Each tile's accessibility label carries the name.
+- **First-open art weight** (tiles + bubbles + the first background, from the hosts): JEE 2.94 → 2.86 MB, NEET 2.78 → 2.62 MB. No regression.
+- **Shots:** `shots/p103b_{jee,neet}_{light,dark}_{360x800,412x915,673x841,800x1280,1280x800}.jpg`, plus `p103b_fold_*` and `p103b_rotate*`.

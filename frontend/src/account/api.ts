@@ -14,7 +14,7 @@ export async function call<T>(method: "GET" | "POST" | "PUT", path: string, body
   const url = `${BASE}/api${path}`;
   if (!isOwnServer(url)) return { ok: false, status: 0, detail: OFFLINE_TEXT, retryAfter: 0 };
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 12000);
+  const timer = setTimeout(() => ctrl.abort(), 8000); // Phase 102 (REQ-10203): never wait without end - 8 s, then the screen's retry
   try {
     const res = await fetch(url, {
       method,

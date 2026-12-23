@@ -41,6 +41,8 @@ const subscribe = (f: () => void) => { listeners.add(f); return () => { listener
 export const useStoriesTick = () => useSyncExternalStore(subscribe, () => tick, () => tick);
 
 export const hasContent = (id: string) => (rows[id]?.count ?? 0) > 0;
+/** Phase 102: the ring list has arrived (or the phone has a copy). Until then a ring is "not known yet", not "Soon". */
+export const ringsKnown = () => Object.keys(rows).length > 0;
 export const ringDoc = (id: string) => docs.get(id) ?? null;
 const readSet = (id: string) => new Set(read[id] ?? []);
 /** Every slide of the ring's current version has been read (unknown until its slides are on the phone). */
@@ -116,10 +118,11 @@ export function loadDoc(id: string): Promise<Ring | null> {
   return p;
 }
 
-/** The formulas of a ring, fetched ahead into the image cache (the look in use only). */
-export function prefetchFormulas(d: Ring | null, look: Look) {
+/** The formulas of a ring, fetched ahead into the image cache (the look in use only). Phase 102: `first` limits it to the
+ *  ring's opening slides (Home warms only those; the viewer warms the whole ring when it opens). */
+export function prefetchFormulas(d: Ring | null, look: Look, first?: number) {
   if (!d) return;
-  const urls = d.slides.map((s) => s.svg?.[look]?.url).filter(Boolean).map((u) => `${BASE}${u}`);
+  const urls = d.slides.slice(0, first ?? d.slides.length).map((s) => s.svg?.[look]?.url).filter(Boolean).map((u) => `${BASE}${u}`);
   if (urls.length) void Image.prefetch(urls).catch(() => false);
 }
 
@@ -190,11 +193,15 @@ export function useStoriesHome(items: StoryItem[], look: Look) {
   const ids = items.map((s) => s.id).join(",");
   useEffect(() => {
     let live = true;
+    // Phase 102: measured on a cold Home (6× CPU, Fast 4G), warming every formula of every ring here was ~240 image
+    // requests racing the Home art. Now: the ring list and slides (small JSON) at 600 ms, as before; the formulas of each
+    // ring's first 3 slides only (~25 small requests, early, so nothing runs during a scroll). A ring still opens at once; the viewer warms the
+    // rest of its own ring when it opens (StoryPage).
     const t = setTimeout(() => {
       void loadRows().then(async () => {
         for (const id of ids.split(",")) {
           if (!live) return;
-          if (hasContent(id)) prefetchFormulas(await loadDoc(id), look);
+          if (hasContent(id)) prefetchFormulas(await loadDoc(id), look, 3);
         }
       });
     }, 600);

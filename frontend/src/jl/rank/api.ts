@@ -46,7 +46,7 @@ export type CollegeReq = FormBody & { inst: number; prog?: number; quota?: strin
 
 export async function call<T>(path: string, body?: unknown): Promise<T> {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 15000);
+  const timer = setTimeout(() => ctrl.abort(), 8000); // Phase 102 (REQ-10203)
   try {
     const res = await fetch(`${BACKEND}/api/rank${path}`, {
       method: body === undefined ? "GET" : "POST", signal: ctrl.signal,

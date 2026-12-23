@@ -253,7 +253,12 @@ class Wb(Exam):
     def need(self, st, s, close):
         if s.kind == "J":
             return None
-        return next((m for m in range(0, self.max_marks + 1) if self.mid_rank(m) <= close), self.max_marks)
+        # Phase 102 part 2 (P3): the same scan over a table of mid_rank(0..max_marks), computed once per exam (it is a pure
+        # function of the fixed curves) - it was recomputed for every cell of every row, ~0.5 s of loop time per request
+        mids = self.__dict__.get("_mids")
+        if mids is None:
+            mids = self._mids = [self.mid_rank(m) for m in range(0, self.max_marks + 1)]
+        return next((m for m, r in enumerate(mids) if r <= close), self.max_marks)
 
     def own_path(self, st, seats):
         def score(s):

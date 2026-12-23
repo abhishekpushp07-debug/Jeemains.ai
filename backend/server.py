@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
-from starlette.middleware.gzip import GZipMiddleware
+from core.gzip_mw import ThreadedGZipMiddleware
 
 from core.db import get_db, close_client
 from features.accounts.router import ensure_indexes as ensure_account_indexes
@@ -26,6 +26,8 @@ from features.store import store as store_mod
 from features.trophy import trophy as trophy_mod
 from features.rank import router as rank_mod
 from features.colleges.router import router as colleges_router  # Phase 31: Colleges pipeline (read API)
+from features.art.router import router as art_router  # Phase 102: owner-art derivatives (cached, immutable)
+from features import telemetry  # Phase 102: client-error reports, capped slow log (REQ-10202/10206)
 from features.colleges import errorlog as college_errorlog, release as college_release  # Phase 43c: error log + release loader
 from features.stories.router import router as stories_router  # Phase 34: Stories content (read API)
 from features.match.router import router as match_router  # Phase 90: Match API v1 (read-only pilot sets)
@@ -106,6 +108,14 @@ async def lifespan(_: FastAPI):
     _release_task.append(asyncio.create_task(guarded("trophy", trophy_mod.ensure_indexes(get_db()))))  # its indexes + backfill (RF code unchanged)
     _release_task.append(asyncio.create_task(guarded("college_release", asyncio.to_thread(_college_release_in_thread))))  # Phase 43c, off the loop
     _release_task.append(asyncio.create_task(_content_release()))  # R1: after a grace period, off the event loop
+    # Phase 102 part 2 (P3): full (gen 2) garbage collections were the longest event-loop pauses left under load (up to
+    # ~220 ms at 0.25 CPU), mostly re-scanning the long-lived objects of imports and warm caches. gc.freeze() moves the
+    # objects alive at that moment out of future collections (no object is freed or changed). Run at 20 s, 1 and 3 minutes,
+    # after the startup work and the first caches; each call is a cheap list move, never a scan.
+    import gc
+    loop = asyncio.get_running_loop()
+    for after in (20, 60, 180):
+        loop.call_later(after, gc.freeze)
     yield
     close_client()
 
@@ -120,7 +130,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-app.add_middleware(GZipMiddleware, minimum_size=1024)
+app.add_middleware(ThreadedGZipMiddleware, minimum_size=1024, compresslevel=5)  # Phase 102 p2: big bodies compressed off the loop (core/gzip_mw.py);  # Phase 102: level 9 (the default) cost ~3× the CPU for ~2% smaller bodies; 0.25-CPU load test
 
 
 MAX_BODY = 1024 * 1024  # Phase 71 (REQ-7105): no API input is larger than 1 MB
@@ -133,6 +143,7 @@ async def body_limit(request, call_next):
         from fastapi.responses import JSONResponse
         return JSONResponse({"detail": "Request too large"}, status_code=413)
     return await call_next(request)
+telemetry.install_slow_log(app)  # Phase 102 (REQ-10206): > 1 s and 5xx to the capped app_slow_log, fire-and-forget
 college_errorlog.install(app)  # Phase 43c (REQ-1090): college-route errors to a rotated file, no personal data
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST", "PUT"], allow_headers=["*"], expose_headers=["ETag", "Retry-After"])
 
@@ -174,6 +185,8 @@ app.include_router(rank_mod.router, prefix="/api")
 from features.rank.neet import router as neet_router  # noqa: E402  Phase 50: NEET Cut off / College world
 app.include_router(neet_router, prefix="/api")
 app.include_router(colleges_router, prefix="/api")
+app.include_router(art_router, prefix="/api")
+app.include_router(telemetry.router, prefix="/api")
 app.include_router(stories_router, prefix="/api")
 from features.legal.router import router as legal_router  # noqa: E402  Phase 71 (REQ-7106)
 app.include_router(legal_router, prefix="/api")
