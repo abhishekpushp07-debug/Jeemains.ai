@@ -1,5 +1,7 @@
 # Requirements: Wit Cards
 
+> **Fork / new session:** start with [HANDOVER.md](HANDOVER.md) (23 Dec 2026), which has the current state, what is live versus preview-only, and the next steps.
+
 ## Core Value
 Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIVE.AI's three best features: **Rank**, **Rapid Fire (Quiz)** and **Stories**. Each one works for **JEE and NEET**. Everything runs on Wit Cards' own server and database, so JEELIVE never gets heavier. The UX matches JEELIVE's, but the look is new: frosted and glossy glass, calm and sophisticated, never kid-style.
 
@@ -287,6 +289,13 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
         - Then, immediately, S1/102 whole-app speed: Home load and scroll, all of Colleges, every screen open.
         - Then W11, then W12, then NEET, then English and LR.
         - No pauses and no status stops: root decides as CEO.
+      - **Phase 104 Formula section (owner, 23 Dec, before the fork)** ([requirement](phase104/requirement.md), [journeys](phase104/journeys.md)):
+        - The JEE Home rings became Match portals, so the old Stories formula content moves to "Formula".
+        - Each Wit Cards subject screen gets a Class 11 / Class 12 ring row above Important.
+        - Home gets a coloured-star "Formula" bubble after "+ Dream College", which opens a Formula screen with all the exam's rings.
+        - The Dream College empty bubble gets a 3D arrow-on-target icon (REQ-10411).
+        - After that, the JEE Match portal turns ON in preview (REQ-10410).
+      - **Phase 105 S2, "butter smooth everywhere" (owner overnight order, 23 Dec)** ([requirement](phase105/requirement.md), [journeys](phase105/journeys.md)): every touch and every screen, warm-start cache, prefetch, render, animation, bundle, backend and image pockets, and a low-end tier. It absorbs Phase 102 part 3.
       - W10 / 99 JEE content QA (strong-model audit, level calibration from play data, Physics/Chemistry coverage repair, Maths)
       - W11 / 100 JEE polish (low-end Android performance, sound and haptics, accessibility, onboarding)
       - **W12 / 101 JEE PERFECT** (full JEE regression and a real-phone pass by the owner)

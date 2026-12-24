@@ -1,5 +1,7 @@
 # HANDOFF: read this first (for a forked / new orchestrator session) — 14 Dec 2026
 
+> **SUPERSEDED for current state: read [HANDOVER.md](HANDOVER.md) (23 Dec 2026, fork point) first.** This file is kept as history: colleges pipeline, content lanes rules, Phases 43–94.
+
 ## 1. What this is
 **Wit Cards** is an independent, premium JEE / NEET study app based on the mechanics of the owner's earlier JEELIVE app. It has its own FastAPI + MongoDB backend, accounts and data.
 - **Stack:** Expo / React Native in **/app/frontend** (yes, the Expo app lives there); backend in /app/backend.
