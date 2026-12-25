@@ -2,6 +2,8 @@
 // the 2×2 grid, then Rank's three big cards — Cut off, Rank World, Target marks — in that order. Home scrolls; the bar
 // stays in view. (The countdown, Dream college and share cards in src/home/BigCards.tsx are kept, off Home.)
 // Phase 39b: the Dream ring leads the Stories row for NEET too (a medical Dream college).
+import { afterPaint } from "@/src/kit/afterPaint";
+import { AfterPaint } from "@/src/kit/AfterPaint";
 import { useRouter } from "expo-router";
 import { useWindowDimensions, View } from "react-native";
 import Animated, { FadeInDown, useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
@@ -75,11 +77,12 @@ export default function Home() {
           <ExploreGrid exam={ex} compact={compact} width={inner} wideShelf={shelf} />
         </Animated.View>
         <View testID="home-big-cards" onLayout={(e) => { cardsY.value = e.nativeEvent.layout.y; }} style={{ marginTop: compact ? 22 : 30, gap: compact ? 12 : 16 }}>
-          {RANK_TOOLS.map((t) => (
+          {/* Phase 105 part 2 (Q-10508): the three Rank cards (below the fold, with their art) mount one frame after Home's first frame */}
+          <AfterPaint>{RANK_TOOLS.map((t) => (
             <Reveal key={t.id} scrollY={scrollY} viewH={viewH} offsetY={cardsY}>
-              <FeatureCard testID={`rank-card-${t.id}`} skin={SKIN[t.id]} compact={compact} eyebrow="Rank" title={t.title} subtitle={t.line(ex)} art={ART[t.id](compact ? 92 : 108)} onPress={() => router.navigate({ pathname: "/rank", params: { tool: t.id } })} />
+              <FeatureCard testID={`rank-card-${t.id}`} skin={SKIN[t.id]} compact={compact} eyebrow="Rank" title={t.title} subtitle={t.line(ex)} art={ART[t.id](compact ? 92 : 108)} onPress={() => afterPaint(() => router.navigate({ pathname: "/rank", params: { tool: t.id } }))} />
             </Reveal>
-          ))}
+          ))}</AfterPaint>
         </View>
       </Animated.ScrollView>
     </Screen>

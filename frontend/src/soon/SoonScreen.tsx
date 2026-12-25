@@ -1,6 +1,7 @@
 // "Soon" screens (pocket u + Revision 2): the Quiz, Rank, Battles and Mission tabs, and the subject / Colleges pages
 // (mode "page": a back button on top, no tab bar), until their phases land.
 import { useRouter } from "expo-router";
+import { afterPaint } from "@/src/kit/afterPaint";
 import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -57,7 +58,7 @@ export function SoonScreen({ id, title, subtitle, art, mode = "tab", note = SOON
             ) : null}
           </GlassCard>
         </Animated.View>
-        {mode === "tab" && !action ? <PressScale testID={`${id}-back-home`} accessibilityRole="button" accessibilityLabel="Back to Home" onPress={() => router.navigate("/home")} style={[styles.back, { borderColor: colors.hairline, backgroundColor: colors.surfaceSecondary }]}>
+        {mode === "tab" && !action ? <PressScale testID={`${id}-back-home`} accessibilityRole="button" accessibilityLabel="Back to Home" onPress={() => afterPaint(() => router.navigate("/home"))} style={[styles.back, { borderColor: colors.hairline, backgroundColor: colors.surfaceSecondary }]}>
           <View style={styles.backRow}>
             <Icon name="home" size={17} color={colors.onSurface} />
             <T variant="label">Back to Home</T>

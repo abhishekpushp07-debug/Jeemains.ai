@@ -51,15 +51,27 @@ async def _who(authorization, x_guest_id):
 
 
 # ---------------------------------------------------------------------------------------------------------------- flag
+_flags_memo: list = [0.0, None]  # Phase 105: (monotonic time, flags) of the last read
+FLAGS_TTL_S = 5.0  # a flip by the orchestrator shows within 5 s; every catalog read was one Mongo round trip before
+
+
 async def portal_flags(db=None) -> dict:
     """features.portal for the catalog: {"JEE": bool, "NEET": bool}, false unless the orchestrator set it."""
+    import time
+    shared = db is None or db is get_db()  # the app's own database (tests pass their own)
+    if shared and _flags_memo[1] is not None and time.monotonic() - _flags_memo[0] < FLAGS_TTL_S:
+        return dict(_flags_memo[1])
     doc = await (db if db is not None else get_db())[FLAGS].find_one({"flag": "portal"}, {"_id": 0})
-    return {e: bool((doc or {}).get(e, DEFAULT_PORTAL[e])) for e in EXAMS}
+    out = {e: bool((doc or {}).get(e, DEFAULT_PORTAL[e])) for e in EXAMS}
+    if shared:
+        _flags_memo[0], _flags_memo[1] = time.monotonic(), dict(out)
+    return out
 
 
 def set_portal(db, exam: str, on: bool, by: str) -> dict:
     """Orchestrator-only (CLI, sync pymongo). NEET stays off until NEET Match is ready (W18) unless explicitly forced."""
     now = datetime.now(timezone.utc)
+    _flags_memo[1] = None  # an in-process flip shows at once (the CLI's flip shows within FLAGS_TTL_S)
     db[FLAGS].update_one({"flag": "portal"}, {"$set": {"flag": "portal", exam: on, "updated_at": now, "updated_by": by}}, upsert=True)
     db[FLAGS_LOG].insert_one({"flag": "portal", "exam": exam, "on": on, "by": by, "at": now})
     doc = db[FLAGS].find_one({"flag": "portal"}, {"_id": 0})

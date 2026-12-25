@@ -9,6 +9,14 @@ It builds on Phase 102 parts 1+2 (`phase102/perf_after.md`): Home art derivative
 - The owner judges the app on his phone: production web and/or the installed app. Measure **production as he uses it** (rapid-rank.emergent.host, mobile emulation, 6× CPU, Fast 4G and Slow 4G, cold and warm), and preview after every pocket.
 - Production only gets the work after the owner presses Deploy, so the final morning message must say so.
 
+## Updates of 24 Dec (after Phase 104, independent test iteration_126: 8/8 passed)
+- The current preview is `https://jee-match-preview--6m5g9ita.preview.emergentagent.com` (env_slug `jee-match-preview--6m5g9ita`). The old preview link errors from the container.
+- The owner uses **both the web link and the installed APK**. Measure web on a **production web export** (not the Expo dev bundle) and native via a release-like build / Hermes profile where possible; note what still needs his real phone.
+- iteration_126 measured Colleges usable at **3.3–5.5 s** at 6× CPU on the dev bundle. Re-measure on the production export first; Q-10503 (≤ 2 s cold) applies.
+- The preview ingress rate-limits repeated full-page dev-bundle loads (HTTP 429). Run heavy harness loops on localhost against a production export; spot-check via the public URL.
+- New Home items from 104 are in scope: the ⭐ Formula, 🎯 Dream and rotating ∞ Match bubbles, the Formula screen, and the Match glass subject tabs (tab switch Plan ≤ 100 ms, now 126–157 ms).
+- The JEE Match portal is ON in preview and must stay ON.
+
 ## Method pockets, in order; each is measured before and after and is reversible
 1. **Touch-and-screen audit harness.** Crawl every route in `app/`, and every pressable on each screen, with the throttles.
    - Record:

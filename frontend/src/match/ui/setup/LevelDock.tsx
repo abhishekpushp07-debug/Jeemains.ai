@@ -14,8 +14,10 @@ import { T } from "@/src/type/Text";
 import { LevelSlider } from "./LevelSlider";
 import { tierOf } from "./subjects";
 
-export function LevelDock({ level, onLevel, note, count, onPlay, onHeight, extra }: {
+export function LevelDock({ level, onLevel, note, count, onPlay, onHeight, extra, max }: {
   level: number; onLevel: (v: number) => void; note: string; count: number; onPlay: () => void; onHeight: (h: number) => void; extra?: React.ReactNode; // phase 96b: the duel entries, below Play
+  /** phase 104: a round plays at most this many chapters (the server's limit); above it Play says so instead of failing */
+  max?: number;
 }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -38,8 +40,8 @@ export function LevelDock({ level, onLevel, note, count, onPlay, onHeight, extra
         </View>
         <LevelSlider value={level} onChange={onLevel} />
         <T testID="match-level-note" variant="caption" numberOfLines={2} style={{ color: colors.textSecondary, minHeight: 16 }}>{note}</T>
-        <GlossyCTA testID="match-play" icon="bolt" disabled={!count} onPress={onPlay}
-          label={count ? `Play ${count} chapter${count === 1 ? "" : "s"}` : "Pick a chapter to play"} />
+        <GlossyCTA testID="match-play" icon="bolt" disabled={!count || (max !== undefined && count > max)} onPress={onPlay}
+          label={max !== undefined && count > max ? `Pick up to ${max} chapters` : count ? `Play ${count} chapter${count === 1 ? "" : "s"}` : "Pick a chapter to play"} />
         {extra}
       </GlassSurface>
     </View>

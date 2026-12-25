@@ -4,6 +4,7 @@ import { Image } from "expo-image";
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming } from "react-native-reanimated";
 import { arena } from "@/src/jl/theme";
 import { useLowMotion, useStill } from "@/src/jl/motion";
+import { WEB_LOOP, ease, loop, sampled, track } from "@/src/jl/webLoop";
 
 // Original arena artwork, bundled with the app (made once with tools/make_arena_art.py). Each picture carries its own glow.
 const ICONS = {
@@ -48,8 +49,9 @@ const EMBLEMS: Record<string, number> = {
 export function Alive({ children, kind = "float", delay = 0, style, once }: { children: React.ReactNode; kind?: "float" | "breathe" | "wiggle" | "hop"; delay?: number; style?: StyleProp<ImageStyle>; once?: boolean }) {
   const reduced = useStill();
   const t = useSharedValue(0);
+  const webLoop = WEB_LOOP && !(once && (kind === "wiggle" || kind === "hop")); // web: endless loops as CSS keyframes
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || webLoop) return;
     t.value = 0; // a loop always starts from rest, also when it resumes after the screen was covered
     const calm = Easing.inOut(Easing.sin), rest = withDelay(2600, withTiming(0, { duration: 0 }));
     // float and breathe never stop; wiggle and hop are a quick burst of fun, then a rest. `once`: one burst, then still.
@@ -58,12 +60,25 @@ export function Alive({ children, kind = "float", delay = 0, style, once }: { ch
       : withSequence(withTiming(1, { duration: 1500, easing: calm }), withTiming(0, { duration: 1500, easing: calm }));
     t.value = withDelay(delay, once && (kind === "wiggle" || kind === "hop") ? loop : withRepeat(loop, -1, false));
     return () => cancelAnimation(t);
-  }, [reduced, t, delay, kind, once]);
+  }, [reduced, t, delay, kind, once, webLoop]);
   const a = useAnimatedStyle(() => (kind === "float" ? { transform: [{ translateY: -3 * t.value }, { rotate: `${-2 + 4 * t.value}deg` }] }
     : kind === "breathe" ? { transform: [{ scale: 1 + 0.05 * t.value }] }
     : kind === "wiggle" ? { transform: [{ rotate: `${t.value * 10}deg` }] }
     : { transform: [{ translateY: -10 * t.value }, { scaleY: 1 + 0.07 * t.value }] }));
+  if (webLoop && !reduced) return <Animated.View style={[aliveWeb(kind), { animationDelay: delay } as object, style as any]}>{children}</Animated.View>;
   return <Animated.View style={[a, style as any]}>{children}</Animated.View>;
+}
+
+const ALIVE_POSE = (kind: string, v: number) => (kind === "float" ? { transform: [{ translateY: -3 * v }, { rotate: `${-2 + 4 * v}deg` }] }
+  : kind === "breathe" ? { transform: [{ scale: 1 + 0.05 * v }] }
+  : kind === "wiggle" ? { transform: [{ rotate: `${v * 10}deg` }] }
+  : { transform: [{ translateY: -10 * v }, { scaleY: 1 + 0.07 * v }] });
+/** Web: Alive's worklet sequence, sampled (float / breathe 1.5 s out and back in-out-sine; wiggle and hop a burst, then 2.6 s rest). */
+function aliveWeb(kind: "float" | "breathe" | "wiggle" | "hop") {
+  const [cycle, t] = kind === "wiggle" ? track([[110, 0, 1, ease.inOutQuad], [170, 1, -1, ease.inOutQuad], [140, -1, 0.6, ease.inOutQuad], [120, 0.6, 0, ease.inOutQuad], [2600, 0, 0, ease.linear]])
+    : kind === "hop" ? track([[240, 0, 1, ease.outQuad], [420, 1, 0, ease.bounce], [2600, 0, 0, ease.linear]])
+    : track([[1500, 0, 1, ease.inOutSine], [1500, 1, 0, ease.inOutSine]]);
+  return [ALIVE_POSE(kind, 0), loop(sampled(`alive-${kind}`, (u) => ALIVE_POSE(kind, t(u)), kind === "wiggle" || kind === "hop" ? 96 : 40), cycle)];
 }
 
 export function GameIcon({ name, size = 40, testID, style }: { name: GameIconName; size?: number; testID?: string; style?: StyleProp<ImageStyle> }) {
@@ -94,7 +109,7 @@ export function PhoenixDiamond({ width = 220, color = "red", breathe, burst, win
       return;
     }
     if (burst) open.value = withDelay(120, withSpring(1, { damping: 8, stiffness: 110 }));
-    if (breathe) {
+    if (breathe && !(WEB_LOOP && !burst)) { // web without a burst: the beat is CSS keyframes (phoenixWeb)
       const calm = Easing.inOut(Easing.sin);
       beat.value = 0.5;
       beat.value = withRepeat(withSequence(withTiming(1, { duration: 1300, easing: calm }), withTiming(0, { duration: 1300, easing: calm })), -1, false);
@@ -109,11 +124,26 @@ export function PhoenixDiamond({ width = 220, color = "red", breathe, burst, win
   const wing = { width: half, height };
   // The wings always wear the colour of the diamond they carry.
   const art = WINGS[color];
+  const web = WEB_LOOP && breathe && !burst && !still ? phoenixWeb() : null;
   return <View testID={testID} accessible={false} style={{ width, height }}>
-    <Animated.View style={[{ position: "absolute", left: 0, top: 0, transformOrigin: "100% 76%" }, wing, leftWing]}><Image source={art} contentFit="fill" style={wing} /></Animated.View>
-    <Animated.View style={[{ position: "absolute", left: half, top: 0, transformOrigin: "0% 76%" }, wing, rightWing]}><Image source={art} contentFit="fill" style={[wing, { transform: [{ scaleX: -1 }] }]} /></Animated.View>
-    {wingsOnly ? null : <Animated.View style={[{ position: "absolute", left: (width - centre) / 2, top: height * 0.27 }, gem]}>
+    <Animated.View style={[{ position: "absolute", left: 0, top: 0, transformOrigin: "100% 76%" }, wing, web ? web.left : leftWing]}><Image source={art} contentFit="fill" style={wing} /></Animated.View>
+    <Animated.View style={[{ position: "absolute", left: half, top: 0, transformOrigin: "0% 76%" }, wing, web ? web.right : rightWing]}><Image source={art} contentFit="fill" style={[wing, { transform: [{ scaleX: -1 }] }]} /></Animated.View>
+    {wingsOnly ? null : <Animated.View style={[{ position: "absolute", left: (width - centre) / 2, top: height * 0.27 }, web ? web.gem : gem]}>
       <Image testID={testID ? `${testID}-gem` : undefined} source={CENTRES[color]} contentFit="fill" style={{ width: centre, height: centre * CENTRE_RATIO }} />
     </Animated.View>}
   </View>;
+}
+
+/** Web: the open phoenix's beat (0.5 -> 1 -> 0 -> 1 ..., 1.3 s each way, in-out-sine) on wings and diamond, as CSS keyframes. */
+function phoenixWeb() {
+  const [cycle, t] = track([[1300, 0, 1, ease.inOutSine], [1300, 1, 0, ease.inOutSine]]);
+  const start = -650; // the worklet starts at 0.5 on its way up
+  const left = (b: number) => ({ opacity: 1, transform: [{ rotate: `${(b - 0.5) * 7}deg` }, { scale: 1 }] });
+  const right = (b: number) => ({ opacity: 1, transform: [{ rotate: `${-(b - 0.5) * 7}deg` }, { scale: 1 }] });
+  const gem = (b: number) => ({ transform: [{ scale: 1 + 0.05 * b }] });
+  return {
+    left: [left(0.5), loop(sampled("phx-l", (u) => left(t(u)), 40), cycle, start)],
+    right: [right(0.5), loop(sampled("phx-r", (u) => right(t(u)), 40), cycle, start)],
+    gem: [gem(0.5), loop(sampled("phx-g", (u) => gem(t(u)), 40), cycle, start)],
+  };
 }

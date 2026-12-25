@@ -144,3 +144,33 @@ Live strip; spectator duo/list/team layouts; circle-only watching (max 100); gan
 - Stability: per-route error boundary + Retry, offline banner, client-error telemetry, capped slow log, loop-lag probe, owner CLI `python -m features.telemetry`.
 - Fixed: Gang War board pile-up; stories bundle manifest lost `resync: hash` (importer now preserves it); false "Soon" flash on Stories rings.
 - Open: cold TTI ~5.4 s (JS parse), loop-lag max 705 ms, RF card pool in memory, memory soak / Play readiness not run. Details: memory/product/phase102/perf_after.md
+
+## Phase 104 - Formula, Dream target, ∞ Match bubble, glass subject tabs - 24 Dec 2026 (preview only)
+- Formula row (Class 11/12 story rings) above Important on every subject screen; ⭐ Formula bubble first on Home → new /formula screen (JEE 6 / NEET 8 rings, error card + Retry).
+- Dream College empty bubble = 3D arrow-in-target art; JEE Home: one rotating ∞ Match bubble replaces the three portal rings (UI-thread / CSS-compositor spin, still under reduced motion / low-end).
+- Match setup: coloured glass subject tabs with per-tab counts, choices kept across tabs, deep links; Play caps at 5 chapters with a note.
+- JEE Match portal ON in preview (portal CLI); NEET off. Numbers and art derivation: memory/product/phase104/evidence.md.
+- Next: owner review of shots → independent e2e of 102+103+104 → Phase 105 (butter smooth everywhere) → Deploy.
+
+## Phase 105 (S2) - butter smooth everywhere - 25 Dec 2026 (preview only)
+- Measured on the production web export (before vs after: `memory/product/phase105/audit_*.json`, `perf_after.md`).
+- **Web animation loops moved to compositor CSS keyframes, on plain Views.** These are the Quiz orb, the Important tab ray, the Rank dial, the Story glow and the Glass sheen. Home idle main thread went from 2.3 s to 0.23–0.32 s per 4 s. Native is unchanged.
+- **Taps paint first.** The tab bar, Rank cards and profile navigate after the press frame. Rank tools and Quiz lists mount after the first frame (`src/kit/AfterPaint.tsx`). Hidden tabs freeze. INP p95 went from 408 to 192 ms.
+- **Low-end tier.** A web `deviceMemory ≤ 2` or `≤ 4 cores` hint starts Smooth Mode level 2: no blur and fewer loops, same layout.
+- **Backend.**
+  - FastAPI's lazy route build now happens before serving (`_warm_routes`). Loop lag went from 406–420 to 88–109 ms.
+  - Logging goes through a QueueListener.
+  - `gc.freeze` runs at startup.
+  - Portal flags are memoised for 5 s.
+  - First-screen endpoint p95 is 79–88 ms (100 students, 0.25 CPU, 5 min, 0 errors).
+- Pixel compares are identical. Goldens are 86/86. Match, Stories and Phase 102 suites are green.
+- **Missed:** Colleges fling blanks and FPS (next: FlashList), cold and warm start of 5.2 s / 3.7 s (next: split the 2.4 MB common bundle), long tasks of 300–425 ms, the RF arena at 47 fps, and Story viewer cold open.
+
+## Phase 105 part 2 - 25 Dec 2026 (preview only)
+- **Colleges:** 0 blanks over 8 flings at 4× CPU and 57 fps. The old "flashes" were the meter's probe resting on the 8 px gap between rows; the list code is unchanged.
+- **RF arena loops on the web** now run as Reanimated CSS keyframes (`src/jl/webLoop.ts`). Idle JS style writes went from about 4,400 to 147 per 4 s. Native is unchanged.
+- **Story viewer** warms on press-in and on idle. It opens in 0.5–1.2 s at 6× CPU.
+- **Hidden web tabs** use `content-visibility: hidden`. Home's Rank cards mount after Home's first frame.
+- **INP p95** went from 192 to 152 ms.
+- **Still missed:** cold start 4.8 s and warm start 3.7–3.9 s (strict meter), long tasks of 370–560 ms on first screen mounts, and the Colleges open after a Home return (2.7 s). The bundle stays 3.5 MB, because the shared `__common` chunk needs a `metro.config.js` change.
+- Independent test `e1_test_reports/iteration_129.json`: all passed.

@@ -347,6 +347,8 @@ Owner symptom (23 Dec): "बहुत ज्यादा slow है". That cove
 - Never end a turn waiting on a stuck instance (the 23→24 Dec lesson, §0).
 
 ### 12.2 Phase 104 kickoff brief (send as-is, adjusting only if the code moved)
+> **SUPERSEDED on 24 Dec (forked session):** phase104/requirement.md + journeys.md were revised (⭐ Formula first, the rotating ∞ Match bubble replacing the three JEE portal rings on Home, glass subject tabs in Match setup, generated Formula/Match art). The brief actually sent is the one in the 24 Dec session; the spec files are the source of truth.
+>
 > You are the builder for an EXISTING app, Wit Cards: Expo SDK 58 / RN 0.88 / expo-router in /app/frontend, and FastAPI + Mongo in /app/backend (all routes under /api). Preview: https://witcards-jee--7dwx0gi8.preview.emergentagent.com. Production is touched only by the owner's Deploy.
 >
 > Context:

@@ -58,6 +58,22 @@ type Props = {
   autoPause?: boolean;
 };
 
+
+// Phase 105 (pocket 5): on the web the orb's loops are CSS keyframes (the compositor), not a JS clock that rewrote six
+// inline transforms every frame: the tab bar's Quiz orb alone kept ~half of a 6×-throttled main thread busy on an idle
+// Home (style recalc + layerize each frame). Same motion: the keyframes sample the very same functions as the worklets
+// below (linear clock, the slosh between 0.5 and 1 with an in-out sine, the out-quad splash after its pause, the bubbles
+// from their start phase to 1). Native keeps the Reanimated worklets (UI thread).
+const WEB = Platform.OS === "web";
+const SINE = "cubic-bezier(0.37, 0, 0.63, 1)"; // Easing.inOut(Easing.sin)
+const kfCache = new Map<string, ViewStyle>();
+const kf = (key: string, make: () => object) => {
+  let v = kfCache.get(key);
+  if (!v) { v = StyleSheet.create({ k: make() as ViewStyle }).k; kfCache.set(key, v); }
+  return v;
+};
+const frames = (n: number, at: (u: number) => object) => Object.fromEntries(Array.from({ length: n + 1 }, (_, j) => [`${((j / n) * 100).toFixed(2)}%`, at(j / n)]));
+
 function useOnScreen(enabled: boolean) {
   const ref = useRef<ComponentRef<typeof View>>(null);
   const { height } = useWindowDimensions();
@@ -90,7 +106,7 @@ export const LiquidOrb = memo(function LiquidOrb({ size: S, tone, color, level =
   const kick = useSharedValue(0); // the press surge
   const splash = useSharedValue(0);
   useEffect(() => {
-    if (!run) { cancelAnimation(t); cancelAnimation(slosh); cancelAnimation(splash); return; }
+    if (!run || WEB) { cancelAnimation(t); cancelAnimation(slosh); cancelAnimation(splash); return; } // web: CSS keyframes
     t.set(0);
     t.set(withRepeat(withTiming(1, { duration: 4200 / speed, easing: Easing.linear }), -1, false));
     slosh.set(withRepeat(withTiming(1, { duration: 5200 / speed, easing: Easing.inOut(Easing.sin) }), -1, true));
@@ -130,10 +146,12 @@ export const LiquidOrb = memo(function LiquidOrb({ size: S, tone, color, level =
       {/* the light spill under the orb */}
       <View style={[styles.spill, { left: -S * 0.15, right: -S * 0.15, bottom: -S * 0.2, height: S * 0.5 }, css(`radial-gradient(closest-side, rgba(${toneSet.glow},${light ? 0.28 : 0.5}) 0%, rgba(${toneSet.glow},0) 100%)`)]} />
       <View style={[styles.clip, { width: S, height: S, borderRadius: S / 2 }, solid ? { backgroundColor: glass } : css(glass)]}>
-        <Animated.View style={[styles.wave, { width: S * 2, height: S * 1.3 }, backStyle]}>
+        {WEB ? <WebWave S={S} level={level} speed={speed} run={run} front={false} amp={ampB} kick={kick}>
           <Svg width={S * 2} height={S * 1.3}><Path d={wavePath(S, ampB, phase + 1.7)} fill={deep} fillOpacity={0.8} /></Svg>
-        </Animated.View>
-        <Animated.View style={[styles.wave, { width: S * 2, height: S * 1.3 }, frontStyle]}>
+        </WebWave> : <Animated.View style={[styles.wave, { width: S * 2, height: S * 1.3 }, backStyle]}>
+          <Svg width={S * 2} height={S * 1.3}><Path d={wavePath(S, ampB, phase + 1.7)} fill={deep} fillOpacity={0.8} /></Svg>
+        </Animated.View>}
+        {WEB ? <WebWave S={S} level={level} speed={speed} run={run} front amp={ampF} kick={kick}>
           <Svg width={S * 2} height={S * 1.3}>
             <Defs>
               <SvgGradient id={gid} x1="0" y1="0" x2="0" y2="1">
@@ -143,11 +161,23 @@ export const LiquidOrb = memo(function LiquidOrb({ size: S, tone, color, level =
             </Defs>
             <Path d={wavePath(S, ampF, phase)} fill={`url(#${gid})`} />
           </Svg>
-        </Animated.View>
+        </WebWave> : <Animated.View style={[styles.wave, { width: S * 2, height: S * 1.3 }, frontStyle]}>
+          <Svg width={S * 2} height={S * 1.3}>
+            <Defs>
+              <SvgGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0" stopColor={top} stopOpacity="1" />
+                <Stop offset="0.75" stopColor={deep} stopOpacity="1" />
+              </SvgGradient>
+            </Defs>
+            <Path d={wavePath(S, ampF, phase)} fill={`url(#${gid})`} />
+          </Svg>
+        </Animated.View>}
         {/* the liquid lighting the glass from inside */}
         <View style={[StyleSheet.absoluteFill, css(`radial-gradient(circle at 50% 78%, rgba(${toneSet.glow},${light ? 0.3 : 0.55}) 0%, rgba(${toneSet.glow},0) 62%)`)]} />
         {Array.from({ length: bubbles }, (_, i) => <Bubble key={i} i={i} S={S} level={level} run={run} speed={speed} spark={sparks} phase={phase} />)}
-        <Animated.View style={[styles.drop, { left: S * 0.56, width: S * 0.07, height: S * 0.09, borderRadius: S * 0.05, backgroundColor: top }, drop]} />
+        {/* web: a plain View, since Reanimated's Animated.View takes animation* props for its own CSS system and drops RNW keyframes */}
+        {WEB ? <View style={[styles.drop, { left: S * 0.56, width: S * 0.07, height: S * 0.09, borderRadius: S * 0.05, backgroundColor: top }, webDrop(S, level, phase, run)]} />
+          : <Animated.View style={[styles.drop, { left: S * 0.56, width: S * 0.07, height: S * 0.09, borderRadius: S * 0.05, backgroundColor: top }, drop]} />}
         {/* glass: the inner shadow at the bottom, the specular arc top-left and a glint */}
         <View style={[StyleSheet.absoluteFill, { borderRadius: S / 2, boxShadow: `inset 0 ${-S * 0.08}px ${S * 0.16}px rgba(0,0,0,${light ? 0.22 : 0.45}), inset 0 ${S * 0.04}px ${S * 0.1}px rgba(255,255,255,${light ? 0.55 : 0.25})` }]} />
         <View style={[styles.arc, { top: S * 0.08, left: S * 0.12, width: S * 0.56, height: S * 0.5, borderTopLeftRadius: S * 0.5, borderTopWidth: Math.max(1.5, S * 0.045), borderLeftWidth: Math.max(1, S * 0.025) }]} />
@@ -164,7 +194,7 @@ export const LiquidOrb = memo(function LiquidOrb({ size: S, tone, color, level =
 function Bubble({ i, S, level, run, speed, spark, phase }: { i: number; S: number; level: number; run: boolean; speed: number; spark?: boolean; phase: number }) {
   const p = useSharedValue(((i * 0.37 + phase) % 1));
   useEffect(() => {
-    if (!run) { cancelAnimation(p); return; }
+    if (!run || WEB) { cancelAnimation(p); return; } // web: CSS keyframes (webBubble)
     const dur = (spark ? 1800 : 3200 + i * 700) / speed;
     p.set(withDelay(i * 450, withRepeat(withTiming(1, { duration: dur, easing: Easing.linear }), -1, false)));
     return () => cancelAnimation(p);
@@ -176,7 +206,9 @@ function Bubble({ i, S, level, run, speed, spark, phase }: { i: number; S: numbe
     const y = S * 0.92 - v * S * (level + 0.02);
     return { opacity: run ? Math.sin(v * Math.PI) * (spark ? 0.95 : 0.75) : 0, transform: [{ translateY: y }, { translateX: Math.sin(v * 6 + i) * S * 0.02 }] };
   }, [run]);
-  return <Animated.View style={[styles.bubble, { left: x, width: r * 2, height: r * 2, borderRadius: r, backgroundColor: spark ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.7)", boxShadow: spark ? "0 0 4px rgba(200,240,255,0.9)" : undefined }, st]} />;
+  const look = { left: x, width: r * 2, height: r * 2, borderRadius: r, backgroundColor: spark ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.7)", boxShadow: spark ? "0 0 4px rgba(200,240,255,0.9)" : undefined };
+  if (WEB) return <View style={[styles.bubble, look, webBubble(S, level, i, phase, run, speed, spark)]} />;
+  return <Animated.View style={[styles.bubble, look, st]} />;
 }
 
 const styles = StyleSheet.create({
@@ -189,3 +221,48 @@ const styles = StyleSheet.create({
   glint: { position: "absolute", backgroundColor: "rgba(255,255,255,0.92)", transform: [{ rotate: "-30deg" }] },
   centre: { position: "absolute", left: 0, top: 0, right: 0, bottom: 0, alignItems: "center", justifyContent: "center" },
 });
+
+/** Web: one wave as three nested boxes: the slosh (translateY keyframes), the scroll (translateX keyframes) and the press
+ *  surge (a short Reanimated style, idle otherwise), composed exactly like the worklet's [translateX, translateY, scaleY]. */
+function WebWave({ S, level, speed, run, front, amp, kick, children }: { S: number; level: number; speed: number; run: boolean; front: boolean; amp: number; kick: { get: () => number }; children: React.ReactNode }) {
+  const y = (sl: number) => S * (1 - level - (sl - 0.5) * 0.08) - (front ? amp : amp + S * 0.022);
+  const from = front ? 0.5 : 0.5, to = front ? 1 : 0; // slosh 0.5 → 1; the back surface bobs against it (1 − slosh)
+  const slosh = kf(`ws${S}|${level}|${front}|${amp}`, () => ({ animationKeyframes: [{ "0%": { transform: `translateY(${y(from)}px)` }, "100%": { transform: `translateY(${y(to)}px)` } }], animationTimingFunction: SINE, animationIterationCount: "infinite", animationDirection: "alternate" }));
+  const scroll = kf(`wx${S}|${front}`, () => ({ animationKeyframes: [{ "0%": { transform: "translateX(" + (front ? 0 : -S) + "px)" }, "100%": { transform: "translateX(" + (front ? -S : 0) + "px)" } }], animationTimingFunction: "linear", animationIterationCount: "infinite" }));
+  const surge = useAnimatedStyle(() => { const k = kick.get(); return { transform: [{ translateY: -S * k * 0.16 }, { scaleY: 1 + k * 0.7 }] }; });
+  const box = { position: "absolute" as const, left: 0, top: 0, width: S * 2, height: S * 1.3 };
+  const still = { transform: [{ translateY: y(from) }] };
+  return (
+    <View style={[box, run ? [slosh, { animationDuration: `${5200 / speed}ms` } as ViewStyle] : still]}>
+      <View style={[box, run ? [scroll, { animationDuration: `${(front ? 4200 : 2100) / speed}ms` } as ViewStyle] : front ? null : { transform: [{ translateX: -S }] }]}>
+        <Animated.View style={[box, surge]}>{children}</Animated.View>
+      </View>
+    </View>
+  );
+}
+
+/** Web: the splash drop every 6–9 s (the worklet's pause, then 520 ms out-quad), sampled into keyframes. */
+function webDrop(S: number, level: number, phase: number, run: boolean): ViewStyle {
+  const surf = S * (1 - level);
+  if (!run) return { opacity: 0, transform: [{ translateY: surf }] };
+  const gap = 6000 + ((phase * 997) % 3000), cycle = gap + 520, rest = gap / cycle;
+  return [kf(`wd${S}|${level}|${phase}`, () => ({
+    animationKeyframes: [{ "0%": { opacity: 0, transform: `translateY(${surf}px)` }, ...Object.fromEntries(Array.from({ length: 13 }, (_, j) => {
+      const v = j / 12, p = 1 - (1 - v) * (1 - v), s2 = Math.sin(p * Math.PI);
+      return [`${((rest + (1 - rest) * v) * 100).toFixed(3)}%`, { opacity: p > 0 && p < 1 ? s2 : 0, transform: `translateY(${surf - s2 * S * 0.22}px)` }];
+    })) }], animationTimingFunction: "linear", animationIterationCount: "infinite",
+  })), { animationDuration: `${cycle}ms` } as ViewStyle] as unknown as ViewStyle;
+}
+
+/** Web: one bubble from its start phase to the surface, on its own loop (the worklet's clock, sampled). */
+function webBubble(S: number, level: number, i: number, phase: number, run: boolean, speed: number, spark?: boolean): ViewStyle {
+  const p0 = (i * 0.37 + phase) % 1;
+  const at = (v: number) => ({ opacity: run ? Math.sin(v * Math.PI) * (spark ? 0.95 : 0.75) : 0, transform: `translateY(${S * 0.92 - v * S * (level + 0.02)}px) translateX(${Math.sin(v * 6 + i) * S * 0.02}px)` });
+  const still = at(p0);
+  if (!run) return { opacity: 0, transform: [{ translateY: S * 0.92 - p0 * S * (level + 0.02) }, { translateX: Math.sin(p0 * 6 + i) * S * 0.02 }] };
+  const dur = (spark ? 1800 : 3200 + i * 700) / speed;
+  return [{ opacity: still.opacity, transform: [{ translateY: S * 0.92 - p0 * S * (level + 0.02) }, { translateX: Math.sin(p0 * 6 + i) * S * 0.02 }] },
+    kf(`wb${S}|${level}|${i}|${phase}|${!!spark}`, () => ({ animationKeyframes: [frames(16, (u) => at(p0 + (1 - p0) * u))], animationTimingFunction: "linear", animationIterationCount: "infinite" })),
+    { animationDuration: `${dur}ms`, animationDelay: `${i * 450}ms` } as ViewStyle] as unknown as ViewStyle;
+}
+

@@ -107,7 +107,7 @@ export function CollegesHome() {
     {error && !rows ? <View style={styles.state}><GlassError textTestID="colleges-error" text={error} retry={{ label: "Retry", testID: "colleges-retry", onPress: retry }} /></View> : null}
     {!rows && !error ? <View style={styles.state}><GlassSkeleton shape="colleges" testID="colleges-loading" /></View> : null}
     {rows ? <FlatList testID="colleges-list" data={shown} keyExtractor={(c) => c.id} renderItem={renderRow} ListHeaderComponent={head}
-      initialNumToRender={4} maxToRenderPerBatch={8} updateCellsBatchingPeriod={30} windowSize={11} scrollEventThrottle={16} removeClippedSubviews={Platform.OS !== "web"} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
+      initialNumToRender={4} maxToRenderPerBatch={LIST_BATCH} updateCellsBatchingPeriod={LIST_PERIOD} windowSize={LIST_WINDOW} scrollEventThrottle={16} removeClippedSubviews={Platform.OS !== "web"} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
       contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: insets.bottom + space.xl, gap: space.sm }}
       ListEmptyComponent={med && !rows.length ? <EmptyState kind="search" testID="colleges-medical-soon-art"><T tone="secondary" testID="colleges-medical-soon" style={{ textAlign: "center" }}>Medical colleges jald aa rahe hain</T></EmptyState>
         : <EmptyState kind="search" testID="colleges-empty-art"><T tone="secondary" testID="colleges-empty" style={{ textAlign: "center" }}>Koi college nahi mila. Naam chhota likho ya filter hatao.</T></EmptyState>} /> : null}
@@ -170,6 +170,12 @@ const Row = memo(function Row({ c, i }: { c: IndexRow; i: number }) {
   return i < 4 ? <Rise i={i + 3}>{body}</Rise> : body; // only the first screenful enters; rows met while scrolling just appear
 });
 
+// Phase 105 (Q-10507): the web list rendered 8 rows per 30 ms batch inside 5 screens either side, so a fast fling outran it
+// (1-3 blank flashes of ~233 ms per 8 flings at 4x CPU). With the main thread no longer busy at idle (LiquidOrb on CSS),
+// the web window holds 10 screens either side and fills 10 rows per 16 ms batch. Native keeps its values (removeClippedSubviews).
+// Measured: 3 → 2 flashes, longest still 233 ms, and Colleges scroll fell 40.9 → 37.3 fps at 4x: reverted to the old values
+// (kept as named constants); the real fix is cell recycling (FlashList), see phase105/perf_after.md.
+const LIST_WINDOW = 11, LIST_BATCH = 8, LIST_PERIOD = 30;
 const TOP_W = 228; // styles.topCard width
 // the tallest a card can be (photo 156 + gap 8 + a 2-line name 48 + 2 + one caption line 16): the eager rail stretched every
 // card to its tallest one (230 on JEE and NEET, measured), the virtualised rail keeps that height whatever is on screen

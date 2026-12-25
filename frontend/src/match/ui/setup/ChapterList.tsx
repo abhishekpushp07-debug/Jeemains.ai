@@ -14,9 +14,11 @@ import { type MatchSubjectId, SUBJECT } from "./subjects";
 
 type Section = { cls: string; chapters: Chapter[] }[];
 
-export const SubjectSection = memo(function SubjectSection({ id, classes, picked, levels, soon, onToggle, onAll, onClear }: {
+export const SubjectSection = memo(function SubjectSection({ id, classes, picked, levels, soon, onToggle, onAll, onClear, head = true }: {
   id: MatchSubjectId; classes: Section; picked: Set<string>; levels: Record<string, number | undefined>; soon?: Set<string>;
   onToggle: (id: string) => void; onAll: (id: MatchSubjectId) => void; onClear: (id: MatchSubjectId) => void;
+  /** phase 104: false under the subject tabs (the tab and the setup bar carry the name, count, Select all and Clear) */
+  head?: boolean;
 }) {
   const { colors } = useTheme();
   const s = SUBJECT[id];
@@ -25,7 +27,7 @@ export const SubjectSection = memo(function SubjectSection({ id, classes, picked
   const n = all.filter((c) => picked.has(c.id)).length;
   return (
     <View testID={`match-section-${id}`} style={styles.section}>
-      <View style={styles.head}>
+      {head ? <View style={styles.head}>
         <View style={[styles.dot, { backgroundColor: hue.stroke }]} />
         <View style={{ flex: 1 }}>
           <T variant="section" accessibilityRole="header">{s.name}</T>
@@ -33,7 +35,7 @@ export const SubjectSection = memo(function SubjectSection({ id, classes, picked
         </View>
         <TextPill testID={`match-select-all-${id}`} label="Select all" a11y={`Select all ${s.name} chapters`} onPress={() => onAll(id)} off={n === all.length} />
         <TextPill testID={`match-clear-${id}`} label="Clear" a11y={`Clear ${s.name} chapters`} onPress={() => onClear(id)} off={n === 0} />
-      </View>
+      </View> : null}
       {classes.map((c) => c.chapters.length ? (
         <View key={c.cls} style={{ gap: 8 }}>
           <T testID={`match-class-${id}-${c.cls.slice(-2)}`} variant="eyebrow" style={{ color: colors.textTertiary, marginLeft: 4 }}>{c.cls.toUpperCase()}</T>

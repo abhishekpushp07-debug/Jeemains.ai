@@ -31,6 +31,8 @@ router = APIRouter(prefix="/art/v1", tags=["art"])
 HOSTS = {
     "ca": "https://customer-assets-lqy194kg.emergentagent.net/job_witcards-jee--7dwx0gi8/artifacts/",
     "pi": "https://static.prod-images.emergentagent.com/jobs/85b19c14-2fc7-42c1-ba50-6c9a06467db9/images/",
+    # Phase 104: the generated Formula star and Match bubble art (one more exact job path, nothing wider)
+    "pf": "https://static.prod-images.emergentagent.com/jobs/e040b72a-f0e4-4d3b-bdb9-c67176298512/images/",
 }
 WIDTHS = {0: 80, 384: 86, 1024: 86}  # width -> webp quality (bubbles 384, tiles 1024, backgrounds 0 = native)
 FILE = re.compile(r"^[A-Za-z0-9_.-]{8,120}\.(webp|jpe?g|png)$")

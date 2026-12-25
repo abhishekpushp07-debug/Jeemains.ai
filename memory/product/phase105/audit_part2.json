@@ -1,0 +1,432 @@
+{
+ "label": "audit_part2",
+ "summary": {
+  "taps": 92,
+  "tap_errors": 18,
+  "inp_p95": 152,
+  "inp_max": 384,
+  "longtask_max": 424,
+  "screen_cold_p95": 3837,
+  "screen_warm_p95": 2272,
+  "start": {
+   "JEE": {
+    "cold": 6476,
+    "warm": 5482,
+    "warm_fresh_profile": 4906
+   },
+   "NEET": {
+    "cold": 5126,
+    "warm": 3716,
+    "warm_fresh_profile": 8319
+   }
+  },
+  "scroll_min_fps": 43.1,
+  "blanks": 0,
+  "page_errors": 0
+ },
+ "offenders": [
+  {
+   "kind": "start.warm",
+   "where": "JEE",
+   "value": 5482,
+   "must": 2000,
+   "plan": 1200,
+   "score": 2.74
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/match → story-ring-neet-chemistry-12 (/stories/neet-chemistry-12)",
+   "value": 4860,
+   "must": 2000,
+   "plan": 1200,
+   "score": 2.43
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/match → story-ring-neet-chemistry-11 (/stories/neet-chemistry-11)",
+   "value": 4836,
+   "must": 2000,
+   "plan": 1200,
+   "score": 2.42
+  },
+  {
+   "kind": "screen.warm",
+   "where": "home → tab-quiz (/quiz)",
+   "value": 2272,
+   "must": 1000,
+   "plan": 500,
+   "score": 2.27
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/subject/chemistry → formula-ring-neet-chemistry-11",
+   "value": 424,
+   "must": 200,
+   "plan": 100,
+   "score": 2.12
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → tab-quiz",
+   "value": 422,
+   "must": 200,
+   "plan": 100,
+   "score": 2.11
+  },
+  {
+   "kind": "tap.inp",
+   "where": "/colleges → colleges-top-king-george-s-medical-university-lucknow",
+   "value": 384,
+   "must": 200,
+   "plan": 100,
+   "score": 1.92
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/match → story-ring-neet-physics-11 (/stories/neet-physics-11)",
+   "value": 3837,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.92
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/mission → mission-back-home (/home)",
+   "value": 3836,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.92
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/match → story-ring-neet-physics-12",
+   "value": 379,
+   "must": 200,
+   "plan": 100,
+   "score": 1.9
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/mission → mission-back-home",
+   "value": 379,
+   "must": 200,
+   "plan": 100,
+   "score": 1.9
+  },
+  {
+   "kind": "start.warm",
+   "where": "NEET",
+   "value": 3716,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.86
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/match → story-ring-neet-physics-12 (/stories/neet-physics-12)",
+   "value": 3659,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.83
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/match → story-ring-neet-chemistry-11",
+   "value": 359,
+   "must": 200,
+   "plan": 100,
+   "score": 1.79
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/battles → battles-open-quiz",
+   "value": 355,
+   "must": 200,
+   "plan": 100,
+   "score": 1.77
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → match-bubble",
+   "value": 352,
+   "must": 200,
+   "plan": 100,
+   "score": 1.76
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-world",
+   "value": 332,
+   "must": 200,
+   "plan": 100,
+   "score": 1.66
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-target",
+   "value": 324,
+   "must": 200,
+   "plan": 100,
+   "score": 1.62
+  },
+  {
+   "kind": "start.cold",
+   "where": "JEE",
+   "value": 6476,
+   "must": 4000,
+   "plan": 3000,
+   "score": 1.62
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/formula → formula-ring-neet-physics-11",
+   "value": 319,
+   "must": 200,
+   "plan": 100,
+   "score": 1.59
+  },
+  {
+   "kind": "screen.warm",
+   "where": "home → home-tile-physics (/subject/physics)",
+   "value": 1574,
+   "must": 1000,
+   "plan": 500,
+   "score": 1.57
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/match → story-ring-neet-chemistry-12",
+   "value": 315,
+   "must": 200,
+   "plan": 100,
+   "score": 1.57
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-world",
+   "value": 310,
+   "must": 200,
+   "plan": 100,
+   "score": 1.55
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/subject/chemistry → formula-ring-neet-chemistry-12",
+   "value": 309,
+   "must": 200,
+   "plan": 100,
+   "score": 1.54
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-cutoff",
+   "value": 306,
+   "must": 200,
+   "plan": 100,
+   "score": 1.53
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/match → story-ring-neet-botany-11",
+   "value": 304,
+   "must": 200,
+   "plan": 100,
+   "score": 1.52
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/match → story-ring-neet-physics-11",
+   "value": 303,
+   "must": 200,
+   "plan": 100,
+   "score": 1.51
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-target",
+   "value": 301,
+   "must": 200,
+   "plan": 100,
+   "score": 1.5
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/subject/physics → formula-ring-neet-physics-12",
+   "value": 300,
+   "must": 200,
+   "plan": 100,
+   "score": 1.5
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/subject/physics → formula-ring-neet-physics-11",
+   "value": 292,
+   "must": 200,
+   "plan": 100,
+   "score": 1.46
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/formula → formula-ring-neet-chemistry-11",
+   "value": 289,
+   "must": 200,
+   "plan": 100,
+   "score": 1.45
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/subject/chemistry → formula-ring-neet-chemistry-11 (/stories/neet-chemistry-11)",
+   "value": 2872,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.44
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → tab-rank",
+   "value": 286,
+   "must": 200,
+   "plan": 100,
+   "score": 1.43
+  },
+  {
+   "kind": "screen.warm",
+   "where": "home → home-tile-mathematics (/subject/mathematics)",
+   "value": 1432,
+   "must": 1000,
+   "plan": 500,
+   "score": 1.43
+  },
+  {
+   "kind": "screen.warm",
+   "where": "home → tab-battles (/battles)",
+   "value": 1411,
+   "must": 1000,
+   "plan": 500,
+   "score": 1.41
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/formula → formula-ring-neet-physics-12",
+   "value": 281,
+   "must": 200,
+   "plan": 100,
+   "score": 1.41
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → home-tile-colleges",
+   "value": 265,
+   "must": 200,
+   "plan": 100,
+   "score": 1.32
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/subject/physics → subject-important-open (/cards/important?subject=physics)",
+   "value": 2617,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.31
+  },
+  {
+   "kind": "screen.warm",
+   "where": "home → home-tile-chemistry (/subject/chemistry)",
+   "value": 1288,
+   "must": 1000,
+   "plan": 500,
+   "score": 1.29
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → tab-rank",
+   "value": 259,
+   "must": 200,
+   "plan": 100,
+   "score": 1.29
+  }
+ ],
+ "scroll": [
+  {
+   "route": "/home",
+   "fps": 59,
+   "long50": 0,
+   "worst": 33,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/colleges",
+   "fps": 43.1,
+   "long50": 32,
+   "worst": 100,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/subject/physics",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/match",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/quiz",
+   "fps": 48.5,
+   "long50": 8,
+   "worst": 133,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/rank",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/battles",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/mission",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/formula",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/me",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  }
+ ],
+ "errors": []
+}

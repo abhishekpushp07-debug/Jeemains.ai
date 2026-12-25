@@ -2,6 +2,7 @@
 // raised Phoenix key in the middle (the old app's placement). Same bar on every platform.
 // Phase 63a (JRN-6301/6302): a Liquid Glass pill (real blur, denser tint over the scrolling content), the water-droplet
 // lens with its liquid stretch-and-settle, the press squish + glow on every tab, and the Phoenix as a raised droplet.
+import { afterPaint } from "@/src/kit/afterPaint";
 import type { BottomTabBarProps } from "expo-router/build/layouts/Tabs";
 import { useIsFocused } from "expo-router";
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -69,7 +70,8 @@ export function GlassTabBar({ state, emitter, navigateToTab }: BottomTabBarProps
             const on = state.index === i;
             const onPress = () => {
               const ev = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-              if (!on && !ev.defaultPrevented) { tapFeedback(); navigateToTab(route.key); }
+              // Phase 105 (Q-10501): the press paints first; the tab's screen mounts in the task after that frame
+              if (!on && !ev.defaultPrevented) { tapFeedback(); afterPaint(() => navigateToTab(route.key)); }
             };
             const label = <T testID={`tab-${route.name}-label`} variant="caption" tone={on ? "primary" : "secondary"} numberOfLines={1} style={styles.label}>{meta.label}</T>;
             if (route.name === PHOENIX_ROUTE) {

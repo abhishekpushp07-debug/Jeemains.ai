@@ -1,0 +1,1479 @@
+{
+ "label": "audit_after",
+ "cpu": 6,
+ "net": "fast4g",
+ "at": "2026-12-25T01:03:19.788Z",
+ "start": {
+  "JEE": {
+   "cold": 5899,
+   "warm": 3703,
+   "warm_fresh_profile": 4912
+  },
+  "NEET": {
+   "cold": 5540,
+   "warm": 3959,
+   "warm_fresh_profile": 5064
+  }
+ },
+ "taps": [
+  {
+   "id": "home-profile-button",
+   "from": "/home",
+   "to": "/me",
+   "inp": 64,
+   "long": 115,
+   "usable": 708,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "story-ring-formula",
+   "from": "/home",
+   "to": "/formula",
+   "inp": 40,
+   "long": 88,
+   "usable": 944,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "story-ring-dream",
+   "from": "/home",
+   "to": "/colleges",
+   "inp": 32,
+   "long": 135,
+   "usable": 1201,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "match-bubble",
+   "from": "/home",
+   "to": "/match",
+   "inp": 32,
+   "long": 121,
+   "usable": 1422,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "story-ring-english",
+   "from": "/home",
+   "to": "/home",
+   "inp": 72,
+   "long": 52,
+   "usable": 169,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "story-ring-lr",
+   "from": "/home",
+   "to": "/home",
+   "inp": 80,
+   "long": 65,
+   "usable": 161,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-physics",
+   "from": "/home",
+   "to": "/subject/physics",
+   "inp": 88,
+   "long": 215,
+   "usable": 1435,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-chemistry",
+   "from": "/home",
+   "to": "/subject/chemistry",
+   "inp": 32,
+   "long": 142,
+   "usable": 1341,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-mathematics",
+   "from": "/home",
+   "to": "/subject/mathematics",
+   "inp": 40,
+   "long": 139,
+   "usable": 1208,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-english",
+   "from": "/home",
+   "to": "/home",
+   "inp": 32,
+   "long": 0,
+   "usable": 158,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-lr",
+   "from": "/home",
+   "to": "/home",
+   "inp": 40,
+   "long": 0,
+   "usable": 204,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-colleges",
+   "from": "/home",
+   "to": "/colleges",
+   "inp": 48,
+   "long": 306,
+   "usable": 896,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "rank-card-cutoff",
+   "from": "/home",
+   "to": "/rank?tool=cutoff",
+   "inp": 32,
+   "long": 174,
+   "usable": 86,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "rank-card-world",
+   "from": "/home",
+   "to": "/rank?tool=world",
+   "inp": 88,
+   "long": 365,
+   "usable": 1184,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "rank-card-target",
+   "from": "/home",
+   "to": "/rank?tool=target",
+   "inp": 72,
+   "long": 319,
+   "usable": 821,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "tab-home",
+   "from": "/home",
+   "to": "/home",
+   "inp": 40,
+   "long": 0,
+   "usable": 106,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "tab-rank",
+   "from": "/home",
+   "to": "/rank",
+   "inp": 344,
+   "long": 276,
+   "usable": 768,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "tab-quiz",
+   "from": "/home",
+   "to": "/quiz",
+   "inp": 48,
+   "long": 154,
+   "usable": 364,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "tab-battles",
+   "from": "/home",
+   "to": "/battles",
+   "inp": 40,
+   "long": 106,
+   "usable": 101,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "tab-mission",
+   "from": "/home",
+   "to": "/mission",
+   "inp": 40,
+   "long": 99,
+   "usable": 551,
+   "pass": "cold",
+   "screen": "home"
+  },
+  {
+   "id": "home-profile-button",
+   "from": "/home",
+   "to": "/me",
+   "inp": 48,
+   "long": 140,
+   "usable": 414,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "story-ring-formula",
+   "from": "/home",
+   "to": "/formula",
+   "inp": 48,
+   "long": 137,
+   "usable": 773,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "story-ring-dream",
+   "from": "/home",
+   "to": "/colleges",
+   "inp": 48,
+   "long": 183,
+   "usable": 703,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "match-bubble",
+   "from": "/home",
+   "to": "/match",
+   "inp": 64,
+   "long": 336,
+   "usable": 1084,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "story-ring-english",
+   "from": "/home",
+   "to": "/home",
+   "inp": 56,
+   "long": 0,
+   "usable": 138,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "story-ring-lr",
+   "from": "/home",
+   "to": "/home",
+   "inp": 88,
+   "long": 60,
+   "usable": 158,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-physics",
+   "from": "/home",
+   "to": "/subject/physics",
+   "inp": 56,
+   "long": 190,
+   "usable": 1289,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-chemistry",
+   "from": "/home",
+   "to": "/subject/chemistry",
+   "inp": 40,
+   "long": 137,
+   "usable": 1132,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-mathematics",
+   "from": "/home",
+   "to": "/subject/mathematics",
+   "inp": 56,
+   "long": 146,
+   "usable": 1218,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-english",
+   "from": "/home",
+   "to": "/home",
+   "inp": 24,
+   "long": 0,
+   "usable": 153,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-lr",
+   "from": "/home",
+   "to": "/home",
+   "inp": 40,
+   "long": 0,
+   "usable": 196,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "home-tile-colleges",
+   "from": "/home",
+   "to": "/colleges",
+   "inp": 48,
+   "long": 237,
+   "usable": 743,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "rank-card-cutoff",
+   "from": "/home",
+   "to": "/rank?tool=cutoff",
+   "inp": 64,
+   "long": 315,
+   "usable": 801,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "rank-card-world",
+   "from": "/home",
+   "to": "/rank?tool=world",
+   "inp": 72,
+   "long": 333,
+   "usable": 939,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "rank-card-target",
+   "from": "/home",
+   "to": "/rank?tool=target",
+   "inp": 64,
+   "long": 303,
+   "usable": 795,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "tab-home",
+   "from": "/home",
+   "to": "/home",
+   "inp": 40,
+   "long": 0,
+   "usable": 102,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "tab-rank",
+   "from": "/home",
+   "to": "/rank",
+   "inp": 368,
+   "long": 305,
+   "usable": 808,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "tab-quiz",
+   "from": "/home",
+   "to": "/quiz",
+   "inp": 64,
+   "long": 369,
+   "usable": 1495,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "tab-battles",
+   "from": "/home",
+   "to": "/battles",
+   "inp": 56,
+   "long": 159,
+   "usable": 1010,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "tab-mission",
+   "from": "/home",
+   "to": "/mission",
+   "inp": 56,
+   "long": 155,
+   "usable": 426,
+   "pass": "warm",
+   "screen": "home"
+  },
+  {
+   "id": "me-sign-in-button",
+   "from": "/me",
+   "to": "/entry",
+   "inp": 40,
+   "long": 58,
+   "usable": 702,
+   "pass": "cold",
+   "screen": "/me"
+  },
+  {
+   "id": "look-system",
+   "from": "/me",
+   "to": "/me",
+   "inp": 88,
+   "long": 0,
+   "usable": 141,
+   "pass": "cold",
+   "screen": "/me"
+  },
+  {
+   "id": "look-light",
+   "from": "/me",
+   "to": "/me",
+   "inp": 88,
+   "long": 67,
+   "usable": 127,
+   "pass": "cold",
+   "screen": "/me"
+  },
+  {
+   "id": "look-dark",
+   "from": "/me",
+   "to": "/me",
+   "inp": 160,
+   "long": 111,
+   "usable": 189,
+   "pass": "cold",
+   "screen": "/me"
+  },
+  {
+   "id": "me-exam-jee",
+   "from": "/me",
+   "to": "/me",
+   "inp": 40,
+   "long": 0,
+   "usable": 93,
+   "pass": "cold",
+   "screen": "/me"
+  },
+  {
+   "id": "me-exam-neet",
+   "from": "/me",
+   "to": "/me",
+   "inp": 104,
+   "long": 73,
+   "usable": 157,
+   "pass": "cold",
+   "screen": "/me"
+  },
+  {
+   "id": "me-privacy-link",
+   "from": "/me",
+   "to": "/privacy",
+   "inp": 48,
+   "long": 52,
+   "usable": 588,
+   "pass": "cold",
+   "screen": "/me"
+  },
+  {
+   "id": "me-terms-link",
+   "from": "/me",
+   "to": "/terms",
+   "inp": 56,
+   "long": 58,
+   "usable": 726,
+   "pass": "cold",
+   "screen": "/me"
+  },
+  {
+   "id": "formula-ring-neet-physics-11",
+   "from": "/formula",
+   "to": "/stories/neet-physics-11",
+   "inp": 40,
+   "long": 92,
+   "usable": 1192,
+   "pass": "cold",
+   "screen": "/formula"
+  },
+  {
+   "id": "formula-ring-neet-physics-12",
+   "from": "/formula",
+   "to": "/stories/neet-physics-12",
+   "inp": 40,
+   "long": 304,
+   "usable": 684,
+   "pass": "cold",
+   "screen": "/formula"
+  },
+  {
+   "id": "formula-ring-neet-chemistry-11",
+   "from": "/formula",
+   "to": "/stories/neet-chemistry-11",
+   "inp": 72,
+   "long": 333,
+   "usable": 2328,
+   "pass": "cold",
+   "screen": "/formula"
+  },
+  {
+   "id": "formula-ring-neet-chemistry-12",
+   "from": "/formula",
+   "to": "/stories/neet-chemistry-12",
+   "inp": 48,
+   "long": 268,
+   "usable": 638,
+   "pass": "cold",
+   "screen": "/formula"
+  },
+  {
+   "id": "formula-ring-neet-botany-11",
+   "from": "/formula",
+   "to": "/stories/neet-botany-11",
+   "inp": 48,
+   "long": 257,
+   "usable": 1269,
+   "pass": "cold",
+   "screen": "/formula"
+  },
+  {
+   "id": "formula-ring-neet-botany-12",
+   "from": "/formula",
+   "to": "/stories/neet-botany-12",
+   "inp": 32,
+   "long": 218,
+   "usable": 517,
+   "pass": "cold",
+   "screen": "/formula"
+  },
+  {
+   "id": "formula-ring-neet-zoology-11",
+   "from": "/formula",
+   "to": "/stories/neet-zoology-11",
+   "inp": 32,
+   "long": 222,
+   "usable": 517,
+   "pass": "cold",
+   "screen": "/formula"
+  },
+  {
+   "id": "formula-ring-neet-zoology-12",
+   "from": "/formula",
+   "to": "/stories/neet-zoology-12",
+   "inp": 48,
+   "long": 194,
+   "usable": 463,
+   "pass": "cold",
+   "screen": "/formula"
+  },
+  {
+   "id": "colleges-filter-type",
+   "from": "/colleges",
+   "to": "/colleges",
+   "inp": 152,
+   "long": 117,
+   "usable": 338,
+   "pass": "cold",
+   "screen": "/colleges"
+  },
+  {
+   "id": "colleges-filter-state",
+   "from": "/colleges",
+   "to": "/colleges",
+   "inp": 144,
+   "long": 113,
+   "usable": 443,
+   "pass": "cold",
+   "screen": "/colleges"
+  },
+  {
+   "id": "colleges-top-aiims-delhi-new-delhi",
+   "from": "/colleges",
+   "to": "/colleges/aiims-delhi-new-delhi",
+   "inp": 80,
+   "long": 60,
+   "usable": 1306,
+   "pass": "cold",
+   "screen": "/colleges"
+  },
+  {
+   "id": "colleges-top-christian-medical-college-vellore",
+   "from": "/colleges",
+   "to": "/colleges/christian-medical-college-vellore",
+   "inp": 48,
+   "long": 72,
+   "usable": 1031,
+   "pass": "cold",
+   "screen": "/colleges"
+  },
+  {
+   "id": "colleges-top-jipmer-puducherry",
+   "from": "/colleges",
+   "to": "/colleges/jipmer-puducherry",
+   "inp": 48,
+   "long": 92,
+   "usable": 871,
+   "pass": "cold",
+   "screen": "/colleges"
+  },
+  {
+   "id": "colleges-top-banaras-hindu-university-varanasi",
+   "from": "/colleges",
+   "to": "/colleges/banaras-hindu-university-varanasi",
+   "inp": 384,
+   "long": 88,
+   "usable": 823,
+   "pass": "cold",
+   "screen": "/colleges"
+  },
+  {
+   "id": "colleges-top-national-institute-of-mental-health-and-neuro-sciences-banga",
+   "from": "/colleges",
+   "to": "/colleges/national-institute-of-mental-health-and-neuro-sciences-banga",
+   "inp": 48,
+   "long": 79,
+   "usable": 1040,
+   "pass": "cold",
+   "screen": "/colleges"
+  },
+  {
+   "id": "colleges-top-king-george-s-medical-university-lucknow",
+   "from": "/colleges",
+   "to": "/colleges/king-george-s-medical-university-lucknow",
+   "inp": 376,
+   "long": 77,
+   "usable": 793,
+   "pass": "cold",
+   "screen": "/colleges"
+  },
+  {
+   "id": "home-profile-button",
+   "from": "/home",
+   "to": "/me",
+   "inp": 128,
+   "long": 125,
+   "usable": 2006,
+   "pass": "cold",
+   "screen": "/match"
+  },
+  {
+   "id": "story-ring-formula",
+   "from": "/home",
+   "to": "/formula",
+   "inp": 96,
+   "long": 124,
+   "usable": 2166,
+   "pass": "cold",
+   "screen": "/match"
+  },
+  {
+   "id": "story-ring-dream",
+   "from": "/home",
+   "to": "/colleges",
+   "inp": 128,
+   "long": 179,
+   "usable": 2312,
+   "pass": "cold",
+   "screen": "/match"
+  },
+  {
+   "id": "story-ring-neet-physics-11",
+   "from": "/home",
+   "to": "/stories/neet-physics-11",
+   "inp": 160,
+   "long": 226,
+   "usable": 3577,
+   "pass": "cold",
+   "screen": "/match"
+  },
+  {
+   "id": "story-ring-neet-physics-12",
+   "from": "/home",
+   "to": "/stories/neet-physics-12",
+   "inp": 120,
+   "long": 262,
+   "usable": 5321,
+   "pass": "cold",
+   "screen": "/match"
+  },
+  {
+   "id": "story-ring-neet-chemistry-11",
+   "from": "/home",
+   "to": "/stories/neet-chemistry-11",
+   "inp": 160,
+   "long": 279,
+   "usable": 5432,
+   "pass": "cold",
+   "screen": "/match"
+  },
+  {
+   "id": "story-ring-neet-chemistry-12",
+   "from": "/home",
+   "to": "/stories/neet-chemistry-12",
+   "inp": 136,
+   "long": 273,
+   "usable": 4440,
+   "pass": "cold",
+   "screen": "/match"
+  },
+  {
+   "id": "story-ring-neet-botany-11",
+   "from": "/home",
+   "to": "/stories/neet-botany-11",
+   "inp": 120,
+   "long": 255,
+   "usable": 3159,
+   "pass": "cold",
+   "screen": "/match"
+  },
+  {
+   "id": "subject-favourites-button",
+   "from": "/subject/physics",
+   "to": "/favourites/physics",
+   "inp": 56,
+   "long": 70,
+   "usable": 497,
+   "pass": "cold",
+   "screen": "/subject/physics"
+  },
+  {
+   "id": "formula-ring-neet-physics-11",
+   "from": "/subject/physics",
+   "to": "/stories/neet-physics-11",
+   "inp": 48,
+   "long": 118,
+   "usable": 2060,
+   "pass": "cold",
+   "screen": "/subject/physics"
+  },
+  {
+   "id": "formula-ring-neet-physics-12",
+   "from": "/subject/physics",
+   "to": "/stories/neet-physics-12",
+   "inp": 72,
+   "long": 332,
+   "usable": 1195,
+   "pass": "cold",
+   "screen": "/subject/physics"
+  },
+  {
+   "id": "subject-important-open",
+   "from": "/subject/physics",
+   "to": "/cards/important?subject=physics",
+   "inp": 32,
+   "long": 148,
+   "usable": 2287,
+   "pass": "cold",
+   "screen": "/subject/physics"
+  },
+  {
+   "id": "subject-tab-11",
+   "from": "/subject/physics",
+   "to": "/subject/physics",
+   "inp": 40,
+   "long": 0,
+   "usable": 115,
+   "pass": "cold",
+   "screen": "/subject/physics"
+  },
+  {
+   "id": "subject-tab-12",
+   "from": "/subject/physics",
+   "to": "/subject/physics",
+   "inp": 192,
+   "long": 132,
+   "usable": 377,
+   "pass": "cold",
+   "screen": "/subject/physics"
+  },
+  {
+   "id": "chapter-row-neet-phy-11-units-and-measurement",
+   "pass": "cold",
+   "screen": "/subject/physics",
+   "error": "Error: click chapter-row-neet-phy-11-units-and-measurement: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "chapter-row-neet-phy-11-motion-in-a-straight-line",
+   "pass": "cold",
+   "screen": "/subject/physics",
+   "error": "Error: click chapter-row-neet-phy-11-motion-in-a-straight-line: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "subject-favourites-button",
+   "from": "/subject/chemistry",
+   "to": "/favourites/chemistry",
+   "inp": 48,
+   "long": 66,
+   "usable": 516,
+   "pass": "cold",
+   "screen": "/subject/chemistry"
+  },
+  {
+   "id": "formula-ring-neet-chemistry-11",
+   "from": "/subject/chemistry",
+   "to": "/stories/neet-chemistry-11",
+   "inp": 48,
+   "long": 74,
+   "usable": 538,
+   "pass": "cold",
+   "screen": "/subject/chemistry"
+  },
+  {
+   "id": "formula-ring-neet-chemistry-12",
+   "from": "/subject/chemistry",
+   "to": "/stories/neet-chemistry-12",
+   "inp": 72,
+   "long": 334,
+   "usable": 1739,
+   "pass": "cold",
+   "screen": "/subject/chemistry"
+  },
+  {
+   "id": "subject-important-open",
+   "from": "/subject/chemistry",
+   "to": "/cards/important?subject=chemistry",
+   "inp": 32,
+   "long": 67,
+   "usable": 2045,
+   "pass": "cold",
+   "screen": "/subject/chemistry"
+  },
+  {
+   "id": "subject-tab-11",
+   "from": "/subject/chemistry",
+   "to": "/subject/chemistry",
+   "inp": 32,
+   "long": 0,
+   "usable": 107,
+   "pass": "cold",
+   "screen": "/subject/chemistry"
+  },
+  {
+   "id": "subject-tab-12",
+   "from": "/subject/chemistry",
+   "to": "/subject/chemistry",
+   "inp": 176,
+   "long": 132,
+   "usable": 340,
+   "pass": "cold",
+   "screen": "/subject/chemistry"
+  },
+  {
+   "id": "chapter-row-neet-chem-11-some-basic-concepts-of-chemistry",
+   "pass": "cold",
+   "screen": "/subject/chemistry",
+   "error": "Error: click chapter-row-neet-chem-11-some-basic-concepts-of-chemistry: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "chapter-row-neet-chem-11-structure-of-atom",
+   "pass": "cold",
+   "screen": "/subject/chemistry",
+   "error": "Error: click chapter-row-neet-chem-11-structure-of-atom: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "subject-favourites-button",
+   "from": "/subject/mathematics",
+   "to": "/favourites/mathematics",
+   "inp": 40,
+   "long": 54,
+   "usable": 489,
+   "pass": "cold",
+   "screen": "/subject/mathematics"
+  },
+  {
+   "id": "subject-important-open",
+   "from": "/subject/mathematics",
+   "to": "/cards/important?subject=mathematics",
+   "inp": 32,
+   "long": 152,
+   "usable": 2357,
+   "pass": "cold",
+   "screen": "/subject/mathematics"
+  },
+  {
+   "id": "subject-tab-11",
+   "from": "/subject/mathematics",
+   "to": "/subject/mathematics",
+   "inp": 32,
+   "long": 0,
+   "usable": 103,
+   "pass": "cold",
+   "screen": "/subject/mathematics"
+  },
+  {
+   "id": "subject-tab-12",
+   "from": "/subject/mathematics",
+   "to": "/subject/mathematics",
+   "inp": 72,
+   "long": 52,
+   "usable": 142,
+   "pass": "cold",
+   "screen": "/subject/mathematics"
+  },
+  {
+   "id": "rank-tile-cutoff",
+   "from": "/rank?tool=cutoff",
+   "to": "/rank?tool=cutoff",
+   "inp": 48,
+   "long": 0,
+   "usable": 120,
+   "pass": "cold",
+   "screen": "/rank"
+  },
+  {
+   "id": "rank-tile-college",
+   "from": "/rank?tool=cutoff",
+   "to": "/rank?tool=cutoff",
+   "inp": 184,
+   "long": 151,
+   "usable": 234,
+   "pass": "cold",
+   "screen": "/rank"
+  },
+  {
+   "id": "neet-cut-course-MBBS",
+   "pass": "cold",
+   "screen": "/rank",
+   "error": "Error: click neet-cut-course-MBBS: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "neet-cut-course-BDS",
+   "pass": "cold",
+   "screen": "/rank",
+   "error": "Error: click neet-cut-course-BDS: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "neet-cut-pick",
+   "pass": "cold",
+   "screen": "/rank",
+   "error": "Error: click neet-cut-pick: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "neet-cut-cat-Open",
+   "pass": "cold",
+   "screen": "/rank",
+   "error": "Error: click neet-cut-cat-Open: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "neet-cut-cat-EWS",
+   "pass": "cold",
+   "screen": "/rank",
+   "error": "Error: click neet-cut-cat-EWS: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "neet-cut-cat-OBC",
+   "pass": "cold",
+   "screen": "/rank",
+   "error": "Error: click neet-cut-cat-OBC: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "arena-top-profile",
+   "pass": "cold",
+   "screen": "/quiz",
+   "error": "Error: click arena-top-profile: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "arena-top-settings",
+   "pass": "cold",
+   "screen": "/quiz",
+   "error": "Error: click arena-top-settings: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "arena-top-diamonds",
+   "pass": "cold",
+   "screen": "/quiz",
+   "error": "Error: click arena-top-diamonds: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "arena-top-coins",
+   "pass": "cold",
+   "screen": "/quiz",
+   "error": "Error: click arena-top-coins: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "rf-daily-quests",
+   "pass": "cold",
+   "screen": "/quiz",
+   "error": "Error: click rf-daily-quests: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "rf-weak-cards",
+   "pass": "cold",
+   "screen": "/quiz",
+   "error": "Error: click rf-weak-cards: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "rf-chapter-picker",
+   "pass": "cold",
+   "screen": "/quiz",
+   "error": "Error: click rf-chapter-picker: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "rf-play-friends",
+   "pass": "cold",
+   "screen": "/quiz",
+   "error": "Error: click rf-play-friends: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for "
+  },
+  {
+   "id": "battles-open-quiz",
+   "from": "/battles",
+   "to": "/quiz",
+   "inp": 96,
+   "long": 416,
+   "usable": 2359,
+   "pass": "cold",
+   "screen": "/battles"
+  },
+  {
+   "id": "mission-back-home",
+   "from": "/mission",
+   "to": "/home",
+   "inp": 80,
+   "long": 425,
+   "usable": 3898,
+   "pass": "cold",
+   "screen": "/mission"
+  }
+ ],
+ "screens": {},
+ "scroll": [
+  {
+   "route": "/home",
+   "fps": 58.8,
+   "long50": 0,
+   "worst": 33,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/colleges",
+   "fps": 37.3,
+   "long50": 36,
+   "worst": 267,
+   "blanks100": 1,
+   "blankWorst": 117
+  },
+  {
+   "route": "/subject/physics",
+   "fps": 58.7,
+   "long50": 2,
+   "worst": 67,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/match",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/quiz",
+   "fps": 47.4,
+   "long50": 7,
+   "worst": 133,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/rank",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/battles",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/mission",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/formula",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  },
+  {
+   "route": "/me",
+   "fps": 60,
+   "long50": 0,
+   "worst": 17,
+   "blanks100": 0,
+   "blankWorst": 0
+  }
+ ],
+ "errors": [],
+ "summary": {
+  "taps": 92,
+  "tap_errors": 18,
+  "inp_p95": 192,
+  "inp_max": 384,
+  "longtask_max": 425,
+  "screen_cold_p95": 4440,
+  "screen_warm_p95": 1495,
+  "start": {
+   "JEE": {
+    "cold": 5899,
+    "warm": 3703,
+    "warm_fresh_profile": 4912
+   },
+   "NEET": {
+    "cold": 5540,
+    "warm": 3959,
+    "warm_fresh_profile": 5064
+   }
+  },
+  "scroll_min_fps": 37.3,
+  "blanks": 1,
+  "page_errors": 0
+ },
+ "offenders": [
+  {
+   "kind": "scroll.blanks",
+   "where": "/colleges",
+   "value": 1,
+   "must": 0,
+   "plan": 0,
+   "score": 99
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/match → story-ring-neet-chemistry-11 (/stories/neet-chemistry-11)",
+   "value": 5432,
+   "must": 2000,
+   "plan": 1200,
+   "score": 2.72
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/match → story-ring-neet-physics-12 (/stories/neet-physics-12)",
+   "value": 5321,
+   "must": 2000,
+   "plan": 1200,
+   "score": 2.66
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/match → story-ring-neet-chemistry-12 (/stories/neet-chemistry-12)",
+   "value": 4440,
+   "must": 2000,
+   "plan": 1200,
+   "score": 2.22
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/mission → mission-back-home",
+   "value": 425,
+   "must": 200,
+   "plan": 100,
+   "score": 2.13
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/battles → battles-open-quiz",
+   "value": 416,
+   "must": 200,
+   "plan": 100,
+   "score": 2.08
+  },
+  {
+   "kind": "start.warm",
+   "where": "NEET",
+   "value": 3959,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.98
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/mission → mission-back-home (/home)",
+   "value": 3898,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.95
+  },
+  {
+   "kind": "tap.inp",
+   "where": "/colleges → colleges-top-banaras-hindu-university-varanasi",
+   "value": 384,
+   "must": 200,
+   "plan": 100,
+   "score": 1.92
+  },
+  {
+   "kind": "tap.inp",
+   "where": "/colleges → colleges-top-king-george-s-medical-university-lucknow",
+   "value": 376,
+   "must": 200,
+   "plan": 100,
+   "score": 1.88
+  },
+  {
+   "kind": "start.warm",
+   "where": "JEE",
+   "value": 3703,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.85
+  },
+  {
+   "kind": "tap.inp",
+   "where": "home → tab-rank",
+   "value": 368,
+   "must": 200,
+   "plan": 100,
+   "score": 1.84
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → tab-quiz",
+   "value": 369,
+   "must": 200,
+   "plan": 100,
+   "score": 1.84
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-world",
+   "value": 365,
+   "must": 200,
+   "plan": 100,
+   "score": 1.82
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/match → story-ring-neet-physics-11 (/stories/neet-physics-11)",
+   "value": 3577,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.79
+  },
+  {
+   "kind": "tap.inp",
+   "where": "home → tab-rank",
+   "value": 344,
+   "must": 200,
+   "plan": 100,
+   "score": 1.72
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → match-bubble",
+   "value": 336,
+   "must": 200,
+   "plan": 100,
+   "score": 1.68
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-world",
+   "value": 333,
+   "must": 200,
+   "plan": 100,
+   "score": 1.67
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/formula → formula-ring-neet-chemistry-11",
+   "value": 333,
+   "must": 200,
+   "plan": 100,
+   "score": 1.67
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/subject/chemistry → formula-ring-neet-chemistry-12",
+   "value": 334,
+   "must": 200,
+   "plan": 100,
+   "score": 1.67
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/subject/physics → formula-ring-neet-physics-12",
+   "value": 332,
+   "must": 200,
+   "plan": 100,
+   "score": 1.66
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-target",
+   "value": 319,
+   "must": 200,
+   "plan": 100,
+   "score": 1.59
+  },
+  {
+   "kind": "screen.cold",
+   "where": "/match → story-ring-neet-botany-11 (/stories/neet-botany-11)",
+   "value": 3159,
+   "must": 2000,
+   "plan": 1200,
+   "score": 1.58
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-cutoff",
+   "value": 315,
+   "must": 200,
+   "plan": 100,
+   "score": 1.57
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → home-tile-colleges",
+   "value": 306,
+   "must": 200,
+   "plan": 100,
+   "score": 1.53
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → tab-rank",
+   "value": 305,
+   "must": 200,
+   "plan": 100,
+   "score": 1.52
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/formula → formula-ring-neet-physics-12",
+   "value": 304,
+   "must": 200,
+   "plan": 100,
+   "score": 1.52
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → rank-card-target",
+   "value": 303,
+   "must": 200,
+   "plan": 100,
+   "score": 1.51
+  },
+  {
+   "kind": "screen.warm",
+   "where": "home → tab-quiz (/quiz)",
+   "value": 1495,
+   "must": 1000,
+   "plan": 500,
+   "score": 1.5
+  },
+  {
+   "kind": "start.cold",
+   "where": "JEE",
+   "value": 5899,
+   "must": 4000,
+   "plan": 3000,
+   "score": 1.47
+  },
+  {
+   "kind": "scroll.fps",
+   "where": "/colleges",
+   "value": 37.3,
+   "must": 55,
+   "plan": 60,
+   "higherIsBetter": true,
+   "score": 1.47
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/match → story-ring-neet-chemistry-11",
+   "value": 279,
+   "must": 200,
+   "plan": 100,
+   "score": 1.4
+  },
+  {
+   "kind": "start.cold",
+   "where": "NEET",
+   "value": 5540,
+   "must": 4000,
+   "plan": 3000,
+   "score": 1.39
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "home → tab-rank",
+   "value": 276,
+   "must": 200,
+   "plan": 100,
+   "score": 1.38
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/match → story-ring-neet-chemistry-12",
+   "value": 273,
+   "must": 200,
+   "plan": 100,
+   "score": 1.36
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/formula → formula-ring-neet-chemistry-12",
+   "value": 268,
+   "must": 200,
+   "plan": 100,
+   "score": 1.34
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/match → story-ring-neet-physics-12",
+   "value": 262,
+   "must": 200,
+   "plan": 100,
+   "score": 1.31
+  },
+  {
+   "kind": "screen.warm",
+   "where": "home → home-tile-physics (/subject/physics)",
+   "value": 1289,
+   "must": 1000,
+   "plan": 500,
+   "score": 1.29
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/formula → formula-ring-neet-botany-11",
+   "value": 257,
+   "must": 200,
+   "plan": 100,
+   "score": 1.28
+  },
+  {
+   "kind": "tap.longtask",
+   "where": "/match → story-ring-neet-botany-11",
+   "value": 255,
+   "must": 200,
+   "plan": 100,
+   "score": 1.27
+  }
+ ]
+}

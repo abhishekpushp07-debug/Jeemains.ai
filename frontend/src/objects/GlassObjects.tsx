@@ -1,6 +1,6 @@
 // Glass objects drawn in code (refs 2–3): story ring, Rapid Fire orb, Rank dial. No raster images.
 import { useEffect, useId } from "react";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import Svg, { Circle, Defs, Ellipse, G, Line, LinearGradient, Path, RadialGradient, Rect, Stop } from "react-native-svg";
 
@@ -61,16 +61,30 @@ export function GlassMedallion({ size, icon, iconSize, blush }: { size: number; 
   );
 }
 
+// Phase 105 (pocket 5): on the web these decorative loops are CSS keyframes (the compositor), not a JS clock writing a
+// transform every frame (the Home Rank dial alone was ~60 style writes a second). Same path, same timing; native keeps
+// Reanimated (UI thread). Still when decorative motion is off, as before.
+const WEB_LOOP = Platform.OS === "web";
+// web: a plain View carries the CSS keyframes (Reanimated's Animated.View takes animation* props for its own CSS system)
+const LoopView = (WEB_LOOP ? View : Animated.View) as typeof Animated.View;
+const loops = StyleSheet.create({
+  spin: { animationKeyframes: [{ "0%": { transform: "rotate(0deg)" }, "100%": { transform: "rotate(360deg)" } }], animationTimingFunction: "linear", animationIterationCount: "infinite" } as object,
+  // the needle's sway: 0 → 4 → −2, then the same sequence backwards (Reanimated's reversing repeat), 2.6 s in-out sine each
+  sway: { animationKeyframes: [{ "0%": { transform: "rotate(0deg)" }, "25%": { transform: "rotate(4deg)" }, "50%": { transform: "rotate(-2deg)" }, "75%": { transform: "rotate(4deg)" }, "100%": { transform: "rotate(0deg)" } }],
+    animationDuration: "10400ms", animationTimingFunction: "cubic-bezier(0.37, 0, 0.63, 1)", animationIterationCount: "infinite" } as object,
+});
+
 /** Slow continuous rotation for decorative sheens; stops (and rests) when decorative motion is off. */
 function useDrift(duration: number) {
   const { decor } = useMotion();
   const r = useSharedValue(0);
   useEffect(() => {
-    if (decor) r.value = withRepeat(withTiming(360, { duration, easing: Easing.linear }), -1, false);
+    if (decor && !WEB_LOOP) r.value = withRepeat(withTiming(360, { duration, easing: Easing.linear }), -1, false);
     else { cancelAnimation(r); r.value = 0; }
     return () => cancelAnimation(r);
   }, [decor, duration, r]);
-  return useAnimatedStyle(() => ({ transform: [{ rotate: `${r.value}deg` }] }));
+  const st = useAnimatedStyle(() => ({ transform: [{ rotate: `${r.value}deg` }] }));
+  return WEB_LOOP ? (decor ? [loops.spin, { animationDuration: `${duration}ms` }] : { transform: [{ rotate: "0deg" }] }) : st;
 }
 
 /** Glass orb (Rapid Fire). A soft sheen drifts round its rim (decorative). */
@@ -105,11 +119,11 @@ export function GlassOrb({ size }: { size: number }) {
         <Circle cx="50" cy="50" r="36" fill="none" stroke="#FFFFFF" strokeOpacity={d ? 0.35 : 0.9} strokeWidth="0.8" />
         <Path d="M50 41Q50.5 49.5 59 50Q50.5 50.5 50 59Q49.5 50.5 41 50Q49.5 49.5 50 41Z" fill={d ? "#FFFFFF" : colors.onSurface} opacity={d ? 0.72 : 0.55} />
       </Svg>
-      <Animated.View style={[StyleSheet.absoluteFill, drift]}>
+      <LoopView style={[StyleSheet.absoluteFill, drift]}>
         <Svg width={size} height={size} viewBox="0 0 100 100">
           <Path d="M24 38 A28 28 0 0 1 44 22" stroke="#FFFFFF" strokeOpacity={d ? 0.45 : 0.9} strokeWidth="1.6" strokeLinecap="round" fill="none" />
         </Svg>
-      </Animated.View>
+      </LoopView>
     </View>
   );
 }
@@ -143,11 +157,12 @@ export function GlassDial({ size }: { size: number }) {
   const d = scheme === "dark";
   const sway = useSharedValue(0);
   useEffect(() => {
-    if (decor) sway.value = withRepeat(withSequence(withTiming(4, { duration: 2600, easing: Easing.inOut(Easing.sin) }), withTiming(-2, { duration: 2600, easing: Easing.inOut(Easing.sin) })), -1, true);
+    if (decor && !WEB_LOOP) sway.value = withRepeat(withSequence(withTiming(4, { duration: 2600, easing: Easing.inOut(Easing.sin) }), withTiming(-2, { duration: 2600, easing: Easing.inOut(Easing.sin) })), -1, true);
     else { cancelAnimation(sway); sway.value = 0; }
     return () => cancelAnimation(sway);
   }, [decor, sway]);
-  const needle = useAnimatedStyle(() => ({ transform: [{ rotate: `${sway.value}deg` }] }));
+  const needleAnim = useAnimatedStyle(() => ({ transform: [{ rotate: `${sway.value}deg` }] }));
+  const needle = WEB_LOOP ? (decor ? loops.sway : { transform: [{ rotate: "0deg" }] }) : needleAnim;
   const end = START + SWEEP * VALUE;
   const [nx, ny] = polar(end, 22);
   return (
@@ -170,12 +185,12 @@ export function GlassDial({ size }: { size: number }) {
         <Circle cx="50" cy="50" r="30" fill={`url(#${id}d)`} stroke={d ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,1)"} strokeWidth="0.9" />
         <Ellipse cx="41" cy="35" rx="11" ry="5" fill="#FFFFFF" opacity={d ? 0.14 : 0.9} transform="rotate(-30 41 35)" />
       </Svg>
-      <Animated.View style={[StyleSheet.absoluteFill, needle]}>
+      <LoopView style={[StyleSheet.absoluteFill, needle]}>
         <Svg width={size} height={size} viewBox="0 0 100 100">
           <Line x1="50" y1="50" x2={nx} y2={ny} stroke={colors.onSurface} strokeOpacity={0.8} strokeWidth="1.5" strokeLinecap="round" />
           <Circle cx="50" cy="50" r="2.6" fill={colors.onSurface} fillOpacity={0.85} />
         </Svg>
-      </Animated.View>
+      </LoopView>
     </View>
   );
 }

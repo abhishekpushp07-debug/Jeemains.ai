@@ -2,7 +2,7 @@
 // - Reduce Motion (phone / browser setting): everything stays still, lenses jump instead of gliding.
 // - Smooth Mode: a short frame-rate probe after start. Slow → drop live blur (still glass). Still slow → stop decorative motion.
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { AccessibilityInfo, AppState } from "react-native";
+import { AccessibilityInfo, AppState, Platform } from "react-native";
 
 type Motion = {
   reduceMotion: boolean;
@@ -19,6 +19,12 @@ type Motion = {
 
 const MotionContext = createContext<Motion>({ reduceMotion: false, animate: true, blur: true, decor: true, smoothLevel: 0, appActive: true });
 export const useMotion = () => useContext(MotionContext);
+
+/** Phase 105 (REQ-10503): the automatic low-end tier. On the web the browser's own hints (≤ 2 GB memory or ≤ 4 cores) mean a
+ *  low-end phone from the first frame: Smooth Mode starts at level 2 (no live blur, static ring bands, no decorative
+ *  loops; layout and art unchanged). Everywhere else the measured frame budget below (the probe) is the tier. */
+const nav = typeof navigator !== "undefined" ? (navigator as Navigator & { deviceMemory?: number }) : undefined;
+export const LOW_END_HINT = Platform.OS === "web" && !!nav && ((nav.deviceMemory ?? 8) <= 2 || (nav.hardwareConcurrency ?? 8) <= 4);
 
 const PROBE_MS = 1200;
 const SLOW_FPS = 45;
@@ -43,7 +49,7 @@ function probeFps(ms: number): Promise<number | null> {
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const [reduceMotion, setReduceMotion] = useState(false);
-  const [smoothLevel, setSmoothLevel] = useState<0 | 1 | 2>(0);
+  const [smoothLevel, setSmoothLevel] = useState<0 | 1 | 2>(LOW_END_HINT ? 2 : 0);
   const [appActive, setAppActive] = useState(AppState.currentState !== "background");
 
   useEffect(() => {
@@ -60,6 +66,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let alive = true;
+    if (LOW_END_HINT) return; // already at the lowest level
     const run = async () => {
       await new Promise((r) => setTimeout(r, 1500)); // let the first screen settle
       const first = await probeFps(PROBE_MS);

@@ -1,8 +1,8 @@
 // Five places, in the old app's order (Revision 2): Home, Rank, the raised Phoenix "Quiz", Battles, Mission.
 // Wit Cards' own floating glass bar on every platform (iOS 26+ included), so the Phoenix always shows.
-import { Redirect, Tabs } from "expo-router";
+import { Redirect, Tabs, useIsFocused } from "expo-router";
 import { lazy, Suspense, useEffect, useState } from "react";
-
+import { Platform, View } from "react-native";
 import { LiquidTarget, LiquidTargetProvider } from "@/src/glass/liquid";
 import { Screen } from "@/src/layout/Screen";
 import { GlassTabBar } from "@/src/nav/GlassTabBar";
@@ -32,6 +32,18 @@ export function ErrorBoundary(props: { error: Error; retry: () => Promise<void> 
   return <RouteError {...props} />;
 }
 
+const TAB_OPTIONS = { headerShown: false, sceneStyle: { backgroundColor: "transparent" }, animation: "none", freezeOnBlur: true /* Phase 105 (pocket 4): a hidden tab never re-renders */ } as const;
+// Phase 105 part 2 (Q-10508): on the web a hidden tab was display: none, so coming back (Mission -> Home: a 469-488 ms task)
+// re-styled and re-laid-out the whole screen. A hidden tab now stays attached with content-visibility: hidden: not
+// painted, not hit-tested, not read aloud, and its layout is kept, so showing it again is cheap. Same frames.
+const WEB_KEEP = Platform.OS === "web";
+const HIDDEN_SCENE = { contentVisibility: "hidden" } as object;
+function TabScene({ children }: { children: React.ReactNode }) {
+  const focused = useIsFocused();
+  if (!WEB_KEEP) return <>{children}</>;
+  return <View style={[{ flex: 1 }, !focused && HIDDEN_SCENE]}>{children}</View>;
+}
+
 export default function TabsLayout() {
   const { ready, exam } = usePrefs();
   if (!ready) return <Screen />;
@@ -40,7 +52,7 @@ export default function TabsLayout() {
   return (
     <LiquidTargetProvider>
     {/* Phase 63a: on Android each tab screen is the blur target of the floating Liquid Glass bar (no-op elsewhere) */}
-    <Tabs tabBar={(p) => <GlassTabBar {...p} />} screenLayout={({ children }) => <LiquidTarget>{children}</LiquidTarget>} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: "transparent" }, animation: "none" }}>
+    <Tabs tabBar={(p) => <GlassTabBar {...p} />} screenLayout={({ children }) => <TabScene><LiquidTarget>{children}</LiquidTarget></TabScene>} detachInactiveScreens={!WEB_KEEP} screenOptions={TAB_OPTIONS}>
       <Tabs.Screen name="home" options={{ title: "Home" }} />
       <Tabs.Screen name="rank" options={{ title: "Rank" }} />
       <Tabs.Screen name="quiz" options={{ title: "Quiz" }} />

@@ -1,6 +1,10 @@
 # Phase 105 journeys: butter smooth everywhere
 
-superseded: none. This phase is invisible except for speed.
+superseded: none. This phase is invisible except for speed. Every journey is measured on a production web export (412×915, mobile emulation) and, where the harness allows, a native release-like build; the Phase 104 Home row (Formula, Dream, ∞ Match) and the Match tabs are included.
+
+- id: JRN-10510
+  steps: Open Match from the ∞ bubble, then switch between the subject tabs 10 times at 6× CPU.
+  expected: Each switch paints the tab's chapters in ≤ 200 ms (Plan ≤ 100 ms), and the ∞ spin on Home never causes a long frame over 50 ms.
 
 - id: JRN-10501
   steps: Cold-open the app (6× CPU, Fast 4G) and wait for Home. Close the app and reopen it (warm).

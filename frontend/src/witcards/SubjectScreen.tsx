@@ -3,7 +3,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { memo, useEffect, useMemo, useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Platform, Pressable, StyleSheet, View } from "react-native";
 import Animated, { cancelAnimation, Easing, interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -22,6 +22,8 @@ import { Chapter, loadCounts, loadSyllabus, subjectChapters, useMarks } from "@/
 import { Loading, Page } from "@/src/witcards/Page";
 import { SubjectArt } from "@/src/witcards/SubjectArt";
 import { GlassError } from "@/src/kit/WaterKit";
+import { FormulaRow } from "@/src/stories/FormulaRings";
+import type { StorySubject } from "@/src/home/homeConfig";
 
 type Cls = "Class 11" | "Class 12";
 export default function SubjectPage() {
@@ -99,6 +101,8 @@ export default function SubjectPage() {
         </View>
         <SheetButton testID="subject-favourites-button" icon="star" label="Favourites" onPress={() => router.push(`/favourites/${sid}`)} />
       </View>
+      {/* Phase 104 (REQ-10401..10405): the subject's formula story rings, after first paint; none for the Biology chooser */}
+      <FormulaRow exam={ex === "NEET" ? "NEET" : "JEE"} subject={choosing ? null : FORMULA_SUBJECT[artId ?? ""] ?? null} ink={ink} ready={syl !== undefined} />
       {/* Phase 59 (REQ-1244): the Important section: the cards saved with the balloon, opened in the same viewer */}
       <ImportantTab onPress={() => router.push(`/cards/important?subject=${sid}`)} />
       {choosing ? null : <WaterSwitch testID="subject-class-tabs" value={cls} onChange={pick} ids={["subject-tab-11", "subject-tab-12"]} />}
@@ -137,6 +141,7 @@ export default function SubjectPage() {
 }
 
 const FIRST_ROWS = 6;
+const FORMULA_SUBJECT: Record<string, StorySubject> = { physics: "Physics", chemistry: "Chemistry", mathematics: "Maths", botany: "Botany", zoology: "Zoology" };
 
 /** Pocket L2: the Botany / Zoology step: two big square logo tiles side by side (the whole glass tile, the L1 fit). The
  *  still placeholder (icon + name) shows until a logo is in, and stays offline. */
@@ -167,27 +172,49 @@ function GroupChooser({ onPick }: { onPick: (g: "botany" | "zoology") => void })
 // the rounded tab: 2.4 s each way, a short rest, eased, on the UI thread; still while Reduce Motion is on.
 const RAY_MS = 2400, RAY_REST = 600, RAY_H = 18;
 const RAY_FADE = ["rgba(255,255,255,0)", "rgba(255,255,255,0.08)", "rgba(255,255,255,0.34)", "rgba(255,255,255,0.08)", "rgba(255,255,255,0)"] as const;
+// Phase 105 (pocket 5): on the web the sweep is a CSS keyframe loop (the compositor) instead of a JS clock rewriting the
+// ray's transform every frame (it kept a 6x-throttled main thread busy on the subject screen and while leaving it). Same
+// path: 2.4 s in-out cubic each way with the 0.6 s rests, sampled into keyframes.
+const WEB_RAY = Platform.OS === "web";
+// web: a plain View carries the CSS keyframes (Reanimated's Animated.View takes animation* props for its own CSS system)
+const RayView = WEB_RAY ? View : Animated.View;
+const rayCache = new Map<string, object>();
+function rayKeyframes(tilt: number) {
+  const key = tilt.toFixed(2);
+  let v = rayCache.get(key);
+  if (!v) {
+    const cyc = 2 * (RAY_MS + RAY_REST), io = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+    const f: Record<string, object> = {};
+    const put = (ms: number, p: number) => { f[`${((ms / cyc) * 100).toFixed(3)}%`] = { transform: `rotate(${tilt + (-2 * tilt) * p}deg)` }; };
+    for (let j = 0; j <= 16; j++) { put((RAY_MS * j) / 16, io(j / 16)); put(RAY_MS + RAY_REST + (RAY_MS * j) / 16, 1 - io(j / 16)); }
+    put(cyc, 0);
+    v = StyleSheet.create({ k: { animationKeyframes: [f], animationDuration: `${cyc}ms`, animationTimingFunction: "linear", animationIterationCount: "infinite" } as object }).k;
+    rayCache.set(key, v);
+  }
+  return v;
+}
 function ImportantTab({ onPress }: { onPress: () => void }) {
   const still = useReducedMotion();
   const [box, setBox] = useState({ w: 0, h: 0 });
   const p = useSharedValue(0);
   const tilt = box.w ? (Math.atan2(box.h, box.w) * 180) / Math.PI : 0; // the diagonal's angle (length x breadth)
   useEffect(() => {
-    if (still) { cancelAnimation(p); p.set(0); return; }
+    if (still || WEB_RAY) { cancelAnimation(p); p.set(0); return; } // web: CSS keyframes (rayKeyframes)
     const e = { duration: RAY_MS, easing: Easing.inOut(Easing.cubic) };
     p.set(withRepeat(withSequence(withTiming(1, e), withTiming(1, { duration: RAY_REST }), withTiming(0, e), withTiming(0, { duration: RAY_REST })), -1));
     return () => cancelAnimation(p);
   }, [still, p]);
   const ray = useAnimatedStyle(() => ({ transform: [{ rotate: `${interpolate(p.get(), [0, 1], [tilt, -tilt])}deg` }] }), [tilt]);
+  const webRay = WEB_RAY && box.w ? (still ? { transform: [{ rotate: `${tilt}deg` }] } : rayKeyframes(tilt)) : null;
   const len = Math.hypot(box.w, box.h) + 24;
   return (
     <Pressable testID="subject-important-open" accessibilityRole="button" accessibilityLabel="Open Important cards" onPress={onPress}
       style={({ pressed }) => [styles.important, { opacity: pressed ? 0.88 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] }]}>
       <View style={styles.importantClip} onLayout={(e) => { const { width: w, height: h } = e.nativeEvent.layout; setBox((b) => (b.w === w && b.h === h ? b : { w, h })); }}>
         <BloodGloss />
-        {box.w ? <Animated.View testID="important-tab-ray" pointerEvents="none" style={[styles.ray, { width: len, left: (box.w - len) / 2, top: (box.h - RAY_H) / 2 }, ray]}>
+        {box.w ? <RayView testID="important-tab-ray" pointerEvents="none" style={[styles.ray, { width: len, left: (box.w - len) / 2, top: (box.h - RAY_H) / 2 }, webRay ?? ray]}>
           <LinearGradient colors={RAY_FADE} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
-        </Animated.View> : null}
+        </RayView> : null}
         {/* Phase 63b: red liquid glass: a bright specular arc along the top and a soft lower caustic */}
         {/* Phase 63e: a deep red gel: a bright white specular top highlight */}
         <LinearGradient pointerEvents="none" colors={["rgba(255,255,255,0.42)", "rgba(255,255,255,0.06)", "rgba(255,255,255,0)"]} locations={[0, 0.7, 1]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.importantGel} />

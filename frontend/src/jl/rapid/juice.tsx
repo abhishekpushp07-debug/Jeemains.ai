@@ -5,6 +5,7 @@ import Svg, { Path } from "react-native-svg";
 import { T, tap } from "@/src/jl/components/ui";
 import { arena, fx } from "@/src/jl/theme";
 import { useLowMotion, useStill } from "@/src/jl/motion";
+import { WEB_LOOP, ease, loop, sampled, track } from "@/src/jl/webLoop";
 
 // The playful layer of the arena: squashy presses, twinkles, confetti and counting numbers.
 // Everything here is transform/opacity only and goes still when Reduce Motion is on; confetti, counting and pop-ins
@@ -34,11 +35,13 @@ const STAR = "M12 0 C12.8 7 17 11.2 24 12 C17 12.8 12.8 17 12 24 C11.2 17 7 12.8
 function Twinkle({ x, y, size, i, color }: { x: number; y: number; size: number; i: number; color: string }) {
   const t = useSharedValue(0);
   useEffect(() => {
+    if (WEB_LOOP) return; // web: CSS keyframes below
     t.value = withDelay(i * 420, withRepeat(withSequence(withTiming(1, { duration: 520, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 620 }), withDelay(900 + (i % 3) * 500, withTiming(0, { duration: 0 }))), -1, false));
     return () => cancelAnimation(t);
   }, [t, i]);
   const a = useAnimatedStyle(() => ({ opacity: t.value, transform: [{ scale: 0.3 + 0.7 * t.value }, { rotate: `${t.value * 45}deg` }] }));
-  return <Animated.View style={[styles.abs, { left: `${x}%`, top: `${y}%`, width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2 }, a]}>
+  const web = WEB_LOOP ? twinkleWeb(i) : null;
+  return <Animated.View style={[styles.abs, { left: `${x}%`, top: `${y}%`, width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2 }, web ?? a]}>
     <Svg width={size} height={size} viewBox="0 0 24 24"><Path d={STAR} fill={color} /></Svg>
   </Animated.View>;
 }
@@ -87,11 +90,12 @@ export function Pop({ children, delay = 0, style }: { children: React.ReactNode;
 function Wave({ i, size }: { i: number; size: number }) {
   const t = useSharedValue(0);
   useEffect(() => {
+    if (WEB_LOOP) return; // web: CSS keyframes
     t.value = withDelay(i * 600, withRepeat(withTiming(1, { duration: 1800, easing: Easing.out(Easing.quad) }), -1, false));
     return () => cancelAnimation(t);
   }, [t, i]);
   const a = useAnimatedStyle(() => ({ opacity: 0.7 * (1 - t.value), transform: [{ scale: 0.35 + t.value * 0.75 }] }));
-  return <Animated.View style={[styles.abs, { width: size, height: size, borderRadius: size / 2, borderWidth: 3, borderColor: arena.tealHi }, a]} />;
+  return <Animated.View style={[styles.abs, { width: size, height: size, borderRadius: size / 2, borderWidth: 3, borderColor: arena.tealHi }, WEB_LOOP ? [{ opacity: 0.7, transform: [{ scale: 0.35 }] }, loop(sampled("wave", (u) => { const v = ease.outQuad(u); return { opacity: 0.7 * (1 - v), transform: [{ scale: 0.35 + v * 0.75 }] }; }), 1800, i * 600)] : a]} />;
 }
 /** Radar rings spreading out from whatever sits in the middle (searching for a rival). */
 export function Radar({ size = 240, children }: { size?: number; children: React.ReactNode }) {
@@ -107,16 +111,23 @@ export function LiveDot({ size = 10, color = fx.crimson }: { size?: number; colo
   const reduced = useStill();
   const t = useSharedValue(0);
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || WEB_LOOP) return; // web: CSS keyframes
     t.value = 0;
     t.value = withRepeat(withTiming(1, { duration: 1100, easing: Easing.out(Easing.quad) }), -1, false);
     return () => cancelAnimation(t);
   }, [t, reduced]);
   const ring = useAnimatedStyle(() => ({ opacity: 0.8 * (1 - t.value), transform: [{ scale: 1 + t.value * 1.4 }] }));
   return <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
-    {reduced ? null : <Animated.View style={[styles.abs, { width: size, height: size, borderRadius: size, backgroundColor: color }, ring]} />}
+    {reduced ? null : <Animated.View style={[styles.abs, { width: size, height: size, borderRadius: size, backgroundColor: color }, WEB_LOOP ? loop(sampled("livedot", (u) => { const v = ease.outQuad(u); return { opacity: 0.8 * (1 - v), transform: [{ scale: 1 + v * 1.4 }] }; }), 1100) : ring]} />}
     <View style={{ width: size, height: size, borderRadius: size, backgroundColor: color }} />
   </View>;
 }
 
 const styles = StyleSheet.create({ off: { opacity: 0.5 }, abs: { position: "absolute" }, top: { zIndex: 60 } });
+
+/** Web: the twinkle's cycle (rise 520 ms out-quad, fall 620 ms in-out-quad, rest 900-1900 ms), after its first delay. */
+function twinkleWeb(i: number) {
+  const [cycle, t] = track([[520, 0, 1, ease.outQuad], [620, 1, 0, ease.inOutQuad], [900 + (i % 3) * 500, 0, 0, ease.linear]]);
+  const kf = sampled(`twinkle${i % 3}`, (u) => { const v = t(u); return { opacity: v, transform: [{ scale: 0.3 + 0.7 * v }, { rotate: `${v * 45}deg` }] }; }, 64);
+  return [{ opacity: 0, transform: [{ scale: 0.3 }, { rotate: "0deg" }] }, loop(kf, cycle, i * 420)];
+}

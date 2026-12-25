@@ -2,7 +2,6 @@
 // height like the reference app's row. Labels: subject on line 1, class on line 2. Phase 34b: a ring with a story opens
 // it full screen (src/stories): turning boundary = slides still unread, grey and still = all read. A ring with no story
 // yet keeps "Soon" and its note.
-import { LinearGradient } from "expo-linear-gradient";
 import { router, useIsFocused } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 
@@ -16,9 +15,10 @@ import { useNote } from "@/src/note/Note";
 import { StoryRing } from "@/src/objects/StoryRing";
 import { radius, storyRing, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
-import { hasContent, ringsKnown, isDone, useStoriesHome, useStoriesTick } from "@/src/stories/api";
+import { hasContent, ringsKnown, ringsOf, isDone, useStoriesHome, useStoriesTick, warmStory } from "@/src/stories/api";
+import { FormulaStar, RingGloss } from "@/src/stories/FormulaRings";
 import { usePortal } from "@/src/match/state/portal";
-import { MatchPortals } from "@/src/match/ui/portal/PortalRings";
+import { MatchBubble } from "@/src/match/ui/portal/MatchBubble";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { BubbleFace, useAfterFirstPaint } from "@/src/witcards/SubjectArt";
 import type { BubbleId } from "@/src/witcards/subjectArt";
@@ -45,8 +45,11 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
   // so they mount just after Home's first paint (the shine's ring count includes them from the start).
   const after = useAfterFirstPaint();
   const later = jee ? LATER : [];
-  const subj = portals ? 3 : stories.length;
-  const n = subj + later.length + (dream ? 1 : 0), lead = dream ? 1 : 0; // the shine visits the rings in turn
+  // Phase 104: ⭐ Formula first, then Dream, then (JEE with the portal on / resting) ONE ∞ Match bubble in place of the
+  // three portals, else the story rings; the shine visits them in that order (slot i of n)
+  const subj = portals ? 1 : stories.length;
+  const lead = 1 + (dream ? 1 : 0);
+  const n = lead + subj + later.length;
   return (
     <ScrollView
       testID="home-stories-row"
@@ -55,8 +58,9 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
       style={[styles.row, { marginHorizontal: -bleed }]}
       contentContainerStyle={{ paddingHorizontal: bleed - 2, paddingTop: 7 }} /* phase 103: room for the corner Soon tag */
     >
-      {dream ? <DreamRing col={col} ring={ring} running={running} slot={{ i: 0, n }} /> : null}
-      {portals ? <MatchPortals portal={portal} col={col} ring={ring} running={running} lead={lead} n={n} /> : stories.map((s, k) => {
+      <FormulaBubble exam={jee ? "JEE" : "NEET"} col={col} ring={ring} running={running} slot={{ i: 0, n }} />
+      {dream ? <DreamRing col={col} ring={ring} running={running} slot={{ i: 1, n }} /> : null}
+      {portals ? <MatchBubble portal={portal} col={col} ring={ring} running={running} slot={{ i: lead, n }} /> : stories.map((s, k) => {
         const live = hasContent(s.id), done = live && isDone(s.id);
         return (
         <PressScale
@@ -64,6 +68,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
           testID={`story-ring-${s.id}`}
           accessibilityRole="button"
           accessibilityLabel={live ? `${s.subject}, Class ${s.cls}. Story${done ? "" : ", nayi"}` : `${s.subject}, Class ${s.cls}. ${STORIES_SOON_NOTE}`}
+          onPressIn={live ? () => warmStory(s.id, scheme === "dark" ? "navy" : "light") : undefined}
           onPress={() => { tapFeedback(); if (live) afterPaint(() => router.push(`/stories/${s.id}`)); else note(STORIES_SOON_NOTE); }}
           style={[styles.item, { width: col }]}
         >
@@ -95,6 +100,25 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
   );
 }
 
+/** Phase 104 (REQ-10406/10409): the ⭐ Formula bubble opens the Formula screen (every ring of the exam). The art is the
+ *  generated star bubble (`formula`); the icon-kit star, gold → pink, is its placeholder and offline face. Calm grey and
+ *  still once every ring of the exam has been read, the same rule as a story ring. */
+function FormulaBubble({ exam, col, ring, running, slot }: { exam: "JEE" | "NEET"; col: number; ring: number; running: boolean; slot: { i: number; n: number } }) {
+  const all = ringsOf(exam);
+  const seen = all.length > 0 && all.every((r) => isDone(r.id));
+  return (
+    <PressScale testID="story-ring-formula" accessibilityRole="button" accessibilityLabel={`Formula. ${exam} ke saare formula stories`}
+      onPress={() => { tapFeedback(); afterPaint(() => router.push("/formula")); }} style={[styles.item, { width: col }]}>
+      <View testID={`story-ring-formula-${seen ? "seen" : "new"}`}>
+        <StoryRing size={ring} running={running} seen={seen} pearl={storyRing.tint.Dream} slot={slot}>
+          <BubbleFace testID="story-ring-formula-bubble" id="formula" placeholder={<View style={styles.face}><FormulaStar size={24} /></View>} />
+        </StoryRing>
+      </View>
+      <T testID="story-label-formula" variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{"Formula\nClass 11 · 12"}</T>
+    </PressScale>
+  );
+}
+
 /** Phase 32 (REQ-823): the first ring is the student's Dream college: its photo, or "+ Dream" to pick one in Colleges. */
 function DreamRing({ col, ring, running, slot }: { col: number; ring: number; running: boolean; slot: { i: number; n: number } }) {
   const { dream } = useDream();
@@ -112,21 +136,10 @@ function DreamRing({ col, ring, running, slot }: { col: number; ring: number; ru
     >
       <StoryRing size={ring} running={running} pearl={storyRing.tint.Dream} slot={slot}>
         {c ? <Photo pic={c.hero} style={{ width: inner, height: inner, borderRadius: inner / 2 }} testID="story-ring-dream-photo" />
-          : <BubbleFace testID="story-ring-dream-bubble" id="college" placeholder={plus} />}
+          : <BubbleFace testID="story-ring-dream-bubble" id="dream" placeholder={plus} /* phase 104: the 3D arrow-in-target */ />}
       </StoryRing>
       <T testID="story-label-dream" variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{c ? `Mera Dream\n${c.short}` : "+ Dream\nCollege"}</T>
     </PressScale>
-  );
-}
-
-/** Phase 63a-WOW: the ring as a glass droplet: a specular cap over the top of the disc and a bright highlight dot. */
-function RingGloss({ size }: { size: number }) {
-  const d = size * 0.78, o = (size - d) / 2;
-  return (
-    <View pointerEvents="none" style={[styles.gloss, { left: o, top: o, width: d, height: d * 0.5, borderTopLeftRadius: d / 2, borderTopRightRadius: d / 2 }]}>
-      <LinearGradient colors={["rgba(255,255,255,0.38)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
-      <View style={[styles.glint, { left: d * 0.2, top: d * 0.1 }]} />
-    </View>
   );
 }
 
@@ -155,8 +168,6 @@ const styles = StyleSheet.create({
   row: { flexGrow: 0 },
   item: { alignItems: "center", gap: 10 },
   face: { alignItems: "center", gap: 1 },
-  gloss: { position: "absolute", overflow: "hidden" },
-  glint: { position: "absolute", width: 9, height: 5, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.9)", transform: [{ rotate: "-32deg" }] },
   cls: { fontSize: 13, lineHeight: 16 },
   label: { textAlign: "center", height: 32, lineHeight: 16 },
   // phase 103: the corner of the ring (top right), clear of the bubble's name pill at the bottom

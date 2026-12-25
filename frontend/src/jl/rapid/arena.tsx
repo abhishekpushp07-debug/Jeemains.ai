@@ -4,6 +4,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Circle, Defs, Ellipse, G, Path, RadialGradient, Rect, Stop, Text as SvgText } from "react-native-svg";
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { useStill } from "@/src/jl/motion";
+import { WEB_LOOP, ease, loop, sampled, track } from "@/src/jl/webLoop";
 import { Icon, IconName, T, tap } from "@/src/jl/components/ui";
 import { arena, fonts } from "@/src/jl/theme";
 import { GameIcon, GameIconName } from "./Art";
@@ -35,7 +36,7 @@ function Shine({ w, h }: { w: number; h: number }) {
   const reduced = useStill();
   const x = useSharedValue(0);
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || WEB_LOOP) return; // web: CSS keyframes
     x.value = withDelay(900, withRepeat(withSequence(withTiming(1, { duration: 2600, easing: Easing.inOut(Easing.quad) }), withDelay(5200, withTiming(0, { duration: 0 }))), -1, false));
     return () => cancelAnimation(x);
   }, [reduced, x]);
@@ -43,7 +44,12 @@ function Shine({ w, h }: { w: number; h: number }) {
   // The band is tilted, so it starts and ends well outside the screen.
   const a = useAnimatedStyle(() => ({ transform: [{ translateX: -(band + h * 0.5) + x.value * (w + band + h) }, { rotate: "18deg" }] }));
   if (reduced) return null;
-  return <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: -h * 0.2, width: band, height: h * 1.4 }, a]}>
+  const web = WEB_LOOP ? (() => {
+    const pose = (v: number) => ({ transform: [{ translateX: -(band + h * 0.5) + v * (w + band + h) }, { rotate: "18deg" }] });
+    const [cycle, t] = track([[2600, 0, 1, ease.inOutQuad], [5200, 1, 1, ease.linear]]);
+    return [pose(0), loop(sampled(`shine${Math.round(w)}x${Math.round(h)}`, (u) => pose(t(u)), 48), cycle, 900)];
+  })() : null;
+  return <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: -h * 0.2, width: band, height: h * 1.4 }, web ?? a]}>
     <LinearGradient colors={[arena.clear, arena.shine, arena.clear]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
   </Animated.View>;
 }
@@ -104,7 +110,7 @@ export function RaisedButton({ label, sub, icon, glyph, onPress, disabled, busy,
   const down = useSharedValue(0), x = useSharedValue(0);
   const off = disabled || busy;
   useEffect(() => {
-    if (!streak || reduced || off) return;
+    if (!streak || reduced || off || WEB_LOOP) return; // web: CSS keyframes
     x.value = withRepeat(withSequence(withTiming(1, { duration: 1300, easing: Easing.inOut(Easing.quad) }), withDelay(1900, withTiming(0, { duration: 0 }))), -1, false);
     return () => { cancelAnimation(x); x.value = 0; };
   }, [streak, reduced, off, x]);
@@ -117,7 +123,7 @@ export function RaisedButton({ label, sub, icon, glyph, onPress, disabled, busy,
     <Animated.View style={[{ height, borderRadius: radius, overflow: "hidden", borderWidth: 1.5, borderColor: c.line }, face]}>
       <LinearGradient colors={[c.hi, c.face]} style={StyleSheet.absoluteFill} />
       <View pointerEvents="none" style={[styles.gloss, { borderRadius: radius }]} />
-      {streak ? <Animated.View pointerEvents="none" style={[styles.streak, light]}><LinearGradient colors={[arena.clear, arena.sheen, arena.clear]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} /></Animated.View> : null}
+      {streak ? <Animated.View pointerEvents="none" style={[styles.streak, WEB_LOOP ? (!reduced && !off ? streakWeb() : STREAK_REST) : light]}><LinearGradient colors={[arena.clear, arena.sheen, arena.clear]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} /></Animated.View> : null}
       <View style={styles.buttonRow}>
         {busy ? <ActivityIndicator color={c.ink} /> : icon ? <GameIcon name={icon} size={big ? 44 : 30} /> : glyph ? <Icon name={glyph} size={big ? 24 : 20} color={c.ink} /> : null}
         {children || <View style={styles.buttonCopy}>
@@ -213,3 +219,11 @@ const styles = StyleSheet.create({
   ribbonWrapTeal: { backgroundColor: arena.tealDeep }, ribbonTeal: { borderColor: arena.tealOutline }, tealInk: { textShadowColor: arena.tealOutline },
   ribbonGloss: { position: "absolute", top: 2, left: 3, right: 3, height: "42%", borderRadius: 11, backgroundColor: arena.gloss },
 });
+
+// Web: the streak button's light sweep (1.3 s in-out-quad across, 1.9 s rest), sampled, as CSS keyframes.
+const streakPose = (v: number) => ({ transform: [{ translateX: -120 + v * 560 }, { rotate: "18deg" }] });
+const STREAK_REST = streakPose(0);
+function streakWeb() {
+  const [cycle, t] = track([[1300, 0, 1, ease.inOutQuad], [1900, 1, 1, ease.linear]]);
+  return [STREAK_REST, loop(sampled("streak", (u) => streakPose(t(u)), 48), cycle)];
+}

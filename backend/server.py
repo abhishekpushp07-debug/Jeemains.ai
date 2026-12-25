@@ -4,6 +4,7 @@ Wit Cards runs on its own server and database and makes no outbound calls to any
 """
 import asyncio
 import logging
+import logging.handlers
 import os
 from contextlib import asynccontextmanager
 
@@ -84,10 +85,80 @@ async def _content_release():
         pt.cancel()
 
 
+def _logs_off_the_loop() -> None:
+    """Phase 105 (pocket 7): the stall sampler's top frame under 100 students right after a start was logging's emit (a
+    blocking write to the supervisor pipe) on the loop thread. Every handler of the root and uvicorn loggers moves behind
+    one QueueHandler; a QueueListener thread writes them. Same records, same format, same files; idempotent."""
+    import logging.handlers
+    import queue
+    q: queue.SimpleQueue = queue.SimpleQueue()
+    moved = []
+    for name in ("", "uvicorn", "uvicorn.error", "uvicorn.access"):
+        lg = logging.getLogger(name)
+        hs = [h for h in lg.handlers if not isinstance(h, logging.handlers.QueueHandler)]
+        if not hs:
+            continue
+        for h in hs:
+            lg.removeHandler(h)
+        qh = _NamedQueueHandler(q, name)
+        lg.addHandler(qh)
+        moved.append((name, hs, qh))
+    if moved:
+        listener = logging.handlers.QueueListener(q, _Fanout({n: hs for n, hs, _ in moved}), respect_handler_level=False)
+        listener.start()
+        _log_listener.append((listener, moved))
+
+
+_log_listener: list = []  # at shutdown: flush the queue, then give each logger its own handlers back
+
+
+def _logs_back_on_the_loop() -> None:
+    while _log_listener:
+        listener, moved = _log_listener.pop()
+        listener.stop()  # writes the last queued records
+        for name, hs, qh in moved:
+            lg = logging.getLogger(name)
+            lg.removeHandler(qh)
+            for h in hs:
+                lg.addHandler(h)
+
+
+class _NamedQueueHandler(logging.handlers.QueueHandler):
+    def __init__(self, q, owner: str):
+        super().__init__(q)
+        self.owner = owner
+
+    def prepare(self, record):
+        # in-process only: hand the record over untouched (uvicorn's access formatter reads record.args)
+        record._wc_owner = self.owner
+        return record
+
+
+class _Fanout:
+    """the listener's single 'handler': each record goes to the handlers its own logger had, with their levels"""
+    def __init__(self, by_owner: dict):
+        self.by_owner = by_owner
+
+    def handle(self, record):
+        for h in self.by_owner.get(getattr(record, "_wc_owner", ""), ()):
+            if record.levelno >= h.level:
+                h.handle(record)
+
+
+async def _warm_routes() -> None:
+    """Phase 105 (pocket 7): FastAPI 0.141 builds the matching state of every route on the first request past /api/health
+    (~90 ms of CPU here; ~400 ms at 0.25 CPU). That one-off build was the 406-418 ms loop stall of the first seconds
+    after a restart. One in-process request to a path no route has (a 404) builds it before the server takes students."""
+    import httpx
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://warm") as cx:
+        await cx.get("/api/__warm_routes__")
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     # R1 hardening (CTO 22 Dec): no startup step may stop the app from serving. Each index build is tried on its own and logged;
     # the heavier one-off work (trophy backfill, colleges release, content load) runs in the background, off the event loop.
+    _logs_off_the_loop()  # Phase 105: uvicorn has configured its loggers by now
     async def guarded(name, coro):
         try:
             await coro
@@ -114,10 +185,15 @@ async def lifespan(_: FastAPI):
     # after the startup work and the first caches; each call is a cheap list move, never a scan.
     import gc
     loop = asyncio.get_running_loop()
+    # Phase 105 (pocket 7): also once right away, so the import-time objects never ride in the full collections of the
+    # first 20 s (with students arriving at once after a restart those were the 300-400 ms loop stalls)
+    gc.freeze()
     for after in (20, 60, 180):
         loop.call_later(after, gc.freeze)
+    await guarded("route_warm", _warm_routes())
     yield
     close_client()
+    _logs_back_on_the_loop()  # Phase 105: the last queued records are written before the process exits
 
 
 app = FastAPI(

@@ -23,6 +23,7 @@ import { ScreenMotion } from "@/src/jl/motion";
 import { PaletteContext, rapidColors } from "@/src/jl/theme";
 import { useAuth } from "@/src/jl/auth";
 import { Screen } from "@/src/layout/Screen";
+import { AfterPaint } from "@/src/kit/AfterPaint";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { useArenaTab } from "@/src/rapid/arenaTab";
 import { syncBank } from "@/src/rapid/bank";
@@ -77,7 +78,8 @@ function ArenaWorld({ tab, reduced }: { tab: string; reduced: boolean }) {
             <TopStrip />
             {/* Each tab comes in with one soft fade, once: its lists never pop in row by row. */}
             <Animated.View key={tab} entering={reduced ? undefined : FadeIn.duration(200)} style={styles.flex}>
-              {tab === "arena" ? <LobbyTab /> : tab === "trophy" ? <TrophyTab /> : tab === "gang" ? <GangTab /> : <StoreTab />}
+              {/* Phase 105 (Q-10508): the tab's lists mount after the arena's first frame (one long task became two short ones) */}
+              <AfterPaint>{tab === "arena" ? <LobbyTab /> : tab === "trophy" ? <TrophyTab /> : tab === "gang" ? <GangTab /> : <StoreTab />}</AfterPaint>
             </Animated.View>
           </View>
         </ArenaBg>

@@ -4,6 +4,7 @@
 // DREAM COLLEGE (Phase 29), ported from the reference. Other exams inside the tools say "Jald aa raha hai". NEET shows
 // its placeholder.
 // Home's Rank cards open /rank?tool=world|cutoff|target.
+import { AfterPaint } from "@/src/kit/AfterPaint";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
@@ -85,8 +86,9 @@ export default function RankTab() {
     if (link === "college" && (linkExam === "comedk" || linkExam === "bitsat" || linkExam === "adv" || linkExam === "wb")) setCollegeAsk({ exam: linkExam, at: Date.now() }); // that exam's pane in front
   }, [link, linkExam, linkAt]);
   const neet = exam === "NEET";
+  // Phase 105 (Q-10508): a tool mounts in the task after the tab's first frame (the header and tiles paint first)
   const pane = (t: Tool, node: React.ReactNode) => seen.includes(t) ? <View key={t} style={[styles.tool, tool !== t && styles.hidden]}>
-    <MotionWhile on={tool === t}><AccentContext.Provider value={ACCENTS[t]}>{node}</AccentContext.Provider></MotionWhile>
+    <AfterPaint><MotionWhile on={tool === t}><AccentContext.Provider value={ACCENTS[t]}>{node}</AccentContext.Provider></MotionWhile></AfterPaint>
   </View> : null;
 
   return (

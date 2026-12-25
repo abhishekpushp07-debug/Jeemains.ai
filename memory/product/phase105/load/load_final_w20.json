@@ -1,0 +1,103 @@
+{
+ "students": 100,
+ "seconds": 90,
+ "duty": 0.25,
+ "requests": 4328,
+ "rps": 48.1,
+ "p50": 39,
+ "p95": 90,
+ "max": 517,
+ "unexpected_errors": 0,
+ "errors_sample": [],
+ "health_max_ms": 296,
+ "loop_lag": {
+  "n": 919,
+  "max_ms": 88,
+  "p99_ms": 8,
+  "p50_ms": 1,
+  "since_s": 93,
+  "spikes": [],
+  "now": 366294
+ },
+ "peak_rss_mb": 150,
+ "routes": {
+  "app/home": {
+   "n": 372,
+   "p50": 32,
+   "p95": 80,
+   "max": 297
+  },
+  "art": {
+   "n": 132,
+   "p50": 39,
+   "p95": 80,
+   "max": 184
+  },
+  "colleges/index": {
+   "n": 610,
+   "p50": 35,
+   "p95": 80,
+   "max": 305
+  },
+  "colleges/index?exam": {
+   "n": 270,
+   "p50": 34,
+   "p95": 81,
+   "max": 258
+  },
+  "colleges/updates": {
+   "n": 186,
+   "p50": 39,
+   "p95": 80,
+   "max": 276
+  },
+  "colleges/{cid}": {
+   "n": 672,
+   "p50": 44,
+   "p95": 89,
+   "max": 505
+  },
+  "content/syllabus": {
+   "n": 442,
+   "p50": 32,
+   "p95": 80,
+   "max": 409
+  },
+  "health": {
+   "n": 326,
+   "p50": 35,
+   "p95": 81,
+   "max": 296
+  },
+  "match/v1/catalog": {
+   "n": 277,
+   "p50": 36,
+   "p95": 85,
+   "max": 490
+  },
+  "rank/meta": {
+   "n": 283,
+   "p50": 41,
+   "p95": 85,
+   "max": 405
+  },
+  "rf/catalog": {
+   "n": 234,
+   "p50": 42,
+   "p95": 83,
+   "max": 501
+  },
+  "rf/league/gangwar": {
+   "n": 150,
+   "p50": 156,
+   "p95": 268,
+   "max": 517
+  },
+  "stories/rings": {
+   "n": 374,
+   "p50": 37,
+   "p95": 82,
+   "max": 397
+  }
+ }
+}

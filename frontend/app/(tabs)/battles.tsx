@@ -1,6 +1,7 @@
 // Battles (pockets t–v, REQ-229–231): every finished sprint, newest first — score / total, "Solo Sprint · {chapter or
 // Mixed}" and the day — tap for its review. No sprints yet: the Revision 2 empty state stays.
 import { useFocusEffect, useRouter } from "expo-router";
+import { afterPaint } from "@/src/kit/afterPaint";
 import { useCallback, useState } from "react";
 import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -74,7 +75,7 @@ export default function Battles() {
   if (items !== null && !items.length && !offline) {
     // Phase 36c: the empty state on the Water Glass finish with its vector art; same words and action.
     return <SoonScreen id="battles" water title="Battles" note={BATTLES_EMPTY_NOTE} art={(size) => <EmptyArt kind="battles" size={size} testID="battles-empty-art" />}
-      action={{ label: "Quiz kholo", testID: "battles-open-quiz", onPress: () => router.navigate("/quiz") }} />;
+      action={{ label: "Quiz kholo", testID: "battles-open-quiz", onPress: () => afterPaint(() => router.navigate("/quiz")) }} />;
   }
   return (
     <Screen testID="battles-screen">

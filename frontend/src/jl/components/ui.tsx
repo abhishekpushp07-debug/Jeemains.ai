@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, PressableProps, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
+import { WEB_LOOP, ease, loop, sampled } from "@/src/jl/webLoop";
 import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons";
 import * as Haptics from "expo-haptics";
 import { fonts, foregroundOn, makeStyles, radius, space, useTheme } from "@/src/jl/theme";
@@ -167,10 +168,11 @@ export function Skeleton({ h = 80, style }: { h?: number; style?: StyleProp<View
   const { colors } = useTheme();
   const o = useSharedValue(0.5);
   useEffect(() => {
+    if (WEB_LOOP) return; // web: CSS keyframes
     o.value = withRepeat(withTiming(1, { duration: 700 }), -1, true);
   }, [o]);
   const a = useAnimatedStyle(() => ({ opacity: o.value }));
-  return <Animated.View style={[{ height: h, borderRadius: radius.lg, backgroundColor: colors.border }, a, style]} />;
+  return <Animated.View style={[{ height: h, borderRadius: radius.lg, backgroundColor: colors.border }, WEB_LOOP ? SKELETON_WEB : a, style]} />;
 }
 
 export function Header({ title, eyebrow, onBack, right, color, testID, backTestID }: { title: string; eyebrow?: string; onBack?: () => void; right?: React.ReactNode; color?: string; testID?: string; backTestID?: string }) {
@@ -214,3 +216,6 @@ export function Sheet({ visible, onClose, children, testID }: { visible: boolean
     </View>
   );
 }
+
+// Web: the skeleton's 0.5 <-> 1 opacity pulse (700 ms each way, in-out-quad), as CSS keyframes.
+const SKELETON_WEB = WEB_LOOP ? [{ opacity: 0.5 }, loop(sampled("skeleton", (u) => ({ opacity: 0.5 + 0.5 * ease.inOutQuad(u < 0.5 ? u * 2 : 2 - u * 2) }), 32), 1400)] : null;

@@ -10,6 +10,9 @@
 //   College WA0318 339,291,1259,1314 · Profile WA0319 340,291,1248,1316 · Zoology WA0320 340,291,1249,1321 ·
 //   Botany WA0321 339,292,1248,1316. Corner radius: ~95 px on a 905 px slab = 0.105 × width.
 const BASE = "https://customer-assets-lqy194kg.emergentagent.net/job_witcards-jee--7dwx0gi8/artifacts/";
+// the generated images' public hosts (Home backgrounds, the phase 104 Formula / Dream / Match bubbles)
+const IMG = "https://static.prod-images.emergentagent.com/jobs/85b19c14-2fc7-42c1-ba50-6c9a06467db9/images/";
+const GEN = "https://static.prod-images.emergentagent.com/jobs/e040b72a-f0e4-4d3b-bdb9-c67176298512/images/"; // phase 104 art
 
 /** the crop box in fractions of the (square) source image (x, y = top-left); r = the slab's corner radius / crop width */
 export type ArtCrop = { x: number; y: number; w: number; h: number; r: number };
@@ -42,7 +45,7 @@ export function artFor(id: string | undefined): (typeof SUBJECT_ART)[ArtId] | un
 // pill at the bottom of the bubble; Zoology's word sits below it). Each image was measured on its own (they differ): the
 // crop is a square centred on the bubble, just large enough that the whole bubble AND the whole label sit inside the round
 // ring face (the small script caption under a pill is not kept whole). One entry per circle: add English / LR the same way.
-export type BubbleId = "physics" | "chemistry" | "maths" | "college" | "botany" | "zoology" | "biology" | "english" | "lr";
+export type BubbleId = "physics" | "chemistry" | "maths" | "college" | "botany" | "zoology" | "biology" | "english" | "lr" | "formula" | "dream" | "match" | "matchBase";
 export type BubbleCrop = { x: number; y: number; s: number }; // fractions of the (square) source, a square
 export const BUBBLE_ART: Record<BubbleId, { uri: string; crop: BubbleCrop }> = {
   // phase 103 (owner v3, 1600×1600): the JEE set is complete. Each circle is the smallest one (plus a small margin) that
@@ -63,13 +66,26 @@ export const BUBBLE_ART: Record<BubbleId, { uri: string; crop: BubbleCrop }> = {
   biology: { uri: `${BASE}9b2370e068ac1f08_IMG-20261222-WA0450.webp`, crop: { x: 0.134, y: 0.164, s: 0.732 } },
   english: { uri: `${BASE}69cf0f59cc853be1_IMG-20261223-WA0247.webp`, crop: { x: 0.1056, y: 0.1231, s: 0.7688 } },
   lr: { uri: `${BASE}492e42230abe32f1_IMG-20261223-WA0248.webp`, crop: { x: 0.1219, y: 0.1625, s: 0.7563 } },
+  // Phase 104 (root-generated in the owner-bubble style, 1024×1024 jpeg; crop only). Measured on a 50-px grid overlay
+  // (centre x, y and radius of the circle that holds the whole sphere AND its whole pill, in source px):
+  // Formula star 512,515 r370 · Dream target 512,545 r400 · Match still / base 513,520 r380 (the two share one layout).
+  formula: { uri: `${GEN}71a44e0b59d3f11e8c3a91532c11a096bb383605da1dd809829859087d4fb811.jpeg`, crop: { x: 0.1387, y: 0.1416, s: 0.7227 } },
+  // the 3D arrow-in-target. One-line swap to the pink alternate (pill under the sphere, circle 512,560 r440):
+  //   { uri: `${IMG}2ea6bb79219903e08027613bd15396d8fdeb02544312d49123c28702854da469.jpeg`, crop: { x: 0.0703, y: 0.1172, s: 0.8594 } }
+  dream: { uri: `${IMG}3a1d35d9a6b8f94fc17d4d10eac415de7aea4bc83803342ca8bbc68cd89195c7.jpeg`, crop: { x: 0.1094, y: 0.1416, s: 0.7813 } },
+  // the ∞ Match bubble: the still full art (reduced motion, low-end, offline, not animating) and the empty sphere + MATCH
+  // pill that carries the turning infinity layer (assets/images/match_infinity.webp, see MATCH_SPIN)
+  match: { uri: `${GEN}72da3e87de47fb82db083f028c3d4d69311c70dd0d071e081c956514709a6e22.jpeg`, crop: { x: 0.1299, y: 0.1367, s: 0.7422 } },
+  matchBase: { uri: `${GEN}8cf875641ba3c548d921e483dd565f4633b5c4f44899f4928c42b84f6afbe25c.jpeg`, crop: { x: 0.1299, y: 0.1367, s: 0.7422 } },
 };
+/** Phase 104: where the transparent infinity layer sits on the Match base art (fractions of the 1024 source): centred on
+ *  the still art's infinity (511, 509.5), as wide as it (478 px of coloured tube = 491 px with the soft edge). */
+export const MATCH_SPIN = { cx: 511 / 1024, cy: 509.5 / 1024, w: 491 / 1024, aspect: 480 / 232 };
 
 // Pocket L2: the Home background, a still water-droplet world. Phase 103: lighter, droplets only at the side edges and
 // corners, the centre plain; a tall (848×1264) and a wide (1264×848) variant so the droplets stay at the sides at every
 // size. Phase 103b (owner: "far too many droplets"): regenerated in the same style and colour with ~0.1× the droplets
 // (measured ~13 / 12 / 18 / 17 against 196 / 153 / 141 / 165), a mostly clean glass.
-const IMG = "https://static.prod-images.emergentagent.com/jobs/85b19c14-2fc7-42c1-ba50-6c9a06467db9/images/";
 export const HOME_BG = {
   light: { tall: `${IMG}34295d754bdd06735f135b6428ec687c717a777534d6c26f2c1fee0ccb205f81.jpeg`, wide: `${IMG}21293628624f5af04595b69cb567d9c8067eb79ea32c9b4835b76f072c7cea04.jpeg` },
   dark: { tall: `${IMG}3303612db2ccaffe410feb147931b2453d7c597b30b9427d6f42ee3b2c87afed.jpeg`, wide: `${IMG}b6fd2d46ff39ce363d4217235434424d43ea8a160bd1f85b40be2cbffb54b59d.jpeg` },
@@ -84,12 +100,13 @@ export const bgShape = (w: number, h: number): "tall" | "wide" => (w / h > 1.1 ?
  *  Widths: 1024 for tiles, 384 for bubbles, 0 (native size, re-encoded only) for the backgrounds. */
 const ART_API = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api/art/v1`;
 export function small(uri: string, w: 0 | 384 | 1024): string {
-  const host = uri.startsWith(BASE) ? "ca" : uri.startsWith(IMG) ? "pi" : null;
+  const host = uri.startsWith(BASE) ? "ca" : uri.startsWith(IMG) ? "pi" : uri.startsWith(GEN) ? "pf" : null;
   return host ? `${ART_API}/${host}/${w}/${uri.slice(uri.lastIndexOf("/") + 1)}` : uri;
 }
 
 export function homeArt(exam: "JEE" | "NEET"): string[] {
   const tiles: ArtId[] = exam === "JEE" ? ["physics", "chemistry", "mathematics", "english", "lr", "colleges"] : ["botany", "zoology", "physics", "chemistry", "colleges", "profile"];
-  const rings: BubbleId[] = exam === "JEE" ? ["college", "physics", "chemistry", "maths", "english", "lr"] : ["college", "physics", "chemistry", "botany", "zoology"];
+  // phase 104: Formula and the Dream target lead both rows; JEE adds the ∞ Match bubble (still art; its spin layers load on use)
+  const rings: BubbleId[] = exam === "JEE" ? ["formula", "dream", "match", "english", "lr", "physics", "chemistry", "maths"] : ["formula", "dream", "physics", "chemistry", "botany", "zoology"];
   return [...tiles.map((t) => small(SUBJECT_ART[t].uri, 1024)), ...rings.map((b) => small(BUBBLE_ART[b].uri, 384))];
 }

@@ -30,6 +30,8 @@ const RF_FONTS = {
 // Phase 102 (web cold start): Home's route chunk is fetched alongside the fonts; with async routes the router would only
 // ask for it after them (measured: a 1.8 s serial step at 6× CPU, Fast 4G). Same chunk, so the router's own import is a hit.
 if (Platform.OS === "web") void import("./(tabs)/home").catch(() => undefined);
+// Phase 105 (pocket 6): the tabs layout chunk too, so the two route chunks arrive together instead of one after the other
+if (Platform.OS === "web") void import("./(tabs)/_layout").catch(() => undefined);
 installErrorHandlers(); // Phase 102 (REQ-10202): global JS errors and unhandled rejections are reported, capped
 
 // Phase 102 (REQ-10201): a screen that throws shows "Something went wrong · Retry" (expo-router route error boundary)
@@ -93,7 +95,7 @@ function ThemedRoot() {
           <Stack.Screen name="colleges/story/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="chapter-stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
-          {["chapter/[id]", "cards/[id]", "cards/important", "cards/credits/[id]", "favourites/[subject]", "entry", "recovery-code", "forgot-pin", "change-pin", "new-code", "delete-account", "privacy"].map((name) => (
+          {["chapter/[id]", "cards/[id]", "cards/important", "cards/credits/[id]", "favourites/[subject]", "entry", "recovery-code", "forgot-pin", "change-pin", "new-code", "delete-account", "privacy", "formula"].map((name) => (
             <Stack.Screen key={name} name={name} options={{ animation: "slide_from_right", gestureEnabled: name !== "recovery-code" }} />
           ))}
         </Stack>
