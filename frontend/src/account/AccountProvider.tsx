@@ -2,7 +2,7 @@
 // the signed-in account, and the exam kept in step with the account. A dead session falls back quietly to guest.
 import { PinNotice } from "@/src/account/PinNotice";
 import { turnOff as turnOffReminder } from "@/src/reminder/night";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { AccountInfo, call } from "@/src/account/api";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
@@ -86,7 +86,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         await storage.setItem(GUEST_KEY, gid);
       }
       if (!alive) return;
-      setGuestId(gid);
+      startTransition(() => setGuestId(gid)); // Phase 106 part 2: the start's follow-up renders run in time slices
       // Phase 71 (REQ-7102): past 5 new guests per network a day the server keeps the guest but never pays its offline rounds; a guest_id
       // in an ok reply (none today) would be adopted
       void call<{ guest_id?: string; reused?: boolean }>("POST", "/guest", { guest_id: gid, ...(exam ? { exam } : {}) }).then(async (r) => {
@@ -114,7 +114,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
           if (typeof name === "string" && name && typeof phone === "string" && phone) setAccount({ name, phone_masked: phone, exam: null, created_at: "" });
         }
       }
-      if (alive) setReady(true);
+      if (alive) startTransition(() => setReady(true));
     })();
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps

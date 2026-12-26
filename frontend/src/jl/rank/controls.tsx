@@ -1,7 +1,7 @@
 // Small text-only building blocks of the dark Rank tab: section panel, switch, colour tag, toggle chip, remove button and a list picker.
 import React, { useEffect, useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { Press, T } from "@/src/jl/components/ui";
 import { useStill } from "@/src/jl/motion";

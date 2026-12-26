@@ -2,7 +2,7 @@
 // UI thread; still under Reduce Motion and Smooth Mode (useMotion().animate); never louder than Home.
 // Pieces here: glossy primary CTA (press spring + highlight sweep) with the Continue → Done morph, skeleton shimmer,
 // star bounce, badge pop, step track, and the breath arc (CardClock urgency). The toast is src/note/Note.tsx.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { useEffect } from "react";
 import { ActivityIndicator, Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming } from "react-native-reanimated";

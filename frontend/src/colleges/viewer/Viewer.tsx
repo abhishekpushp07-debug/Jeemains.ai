@@ -10,7 +10,7 @@
 //   mounted under the one in front, so its photo is decoded and painted before the tap. Only 3 sections are mounted (the one in front and its
 //   neighbours, each showing just its current tab); the cube turn runs first and React updates after it lands.
 // - Reduce Motion or Smooth Mode: the sections cross-fade instead of the cube.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, StyleSheet, useWindowDimensions, View, type GestureResponderEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";

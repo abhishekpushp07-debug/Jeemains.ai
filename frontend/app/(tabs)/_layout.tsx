@@ -6,7 +6,7 @@ import { Platform, View } from "react-native";
 import { LiquidTarget, LiquidTargetProvider } from "@/src/glass/liquid";
 import { Screen } from "@/src/layout/Screen";
 import { GlassTabBar } from "@/src/nav/GlassTabBar";
-import { usePrefs } from "@/src/prefs/PrefsProvider";
+import { TabTheme, usePrefs } from "@/src/prefs/PrefsProvider";
 import { RouteError, SilentBoundary } from "@/src/boot/Stability";
 import { useAfterFirstPaint } from "@/src/witcards/SubjectArt";
 
@@ -52,7 +52,7 @@ export default function TabsLayout() {
   return (
     <LiquidTargetProvider>
     {/* Phase 63a: on Android each tab screen is the blur target of the floating Liquid Glass bar (no-op elsewhere) */}
-    <Tabs tabBar={(p) => <GlassTabBar {...p} />} screenLayout={({ children }) => <TabScene><LiquidTarget>{children}</LiquidTarget></TabScene>} detachInactiveScreens={!WEB_KEEP} screenOptions={TAB_OPTIONS}>
+    <Tabs tabBar={(p) => <GlassTabBar {...p} />} screenLayout={({ children, route }) => <TabScene><TabTheme tab={route.name}><LiquidTarget>{children}</LiquidTarget></TabTheme></TabScene>} detachInactiveScreens={!WEB_KEEP} screenOptions={TAB_OPTIONS}>
       <Tabs.Screen name="home" options={{ title: "Home" }} />
       <Tabs.Screen name="rank" options={{ title: "Rank" }} />
       <Tabs.Screen name="quiz" options={{ title: "Quiz" }} />

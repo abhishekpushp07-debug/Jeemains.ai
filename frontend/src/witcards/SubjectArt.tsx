@@ -9,7 +9,7 @@
 // - useAfterFirstPaint(): Home's art (tiles, ring bubbles, background) starts only once Home has painted and gone idle;
 //   prefetchHome(exam) then warms that exam's set into the memory-disk cache (L2: only what that exam shows).
 import { Image } from "expo-image";
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from "react-native";
 
 import { BUBBLE_ART, artFor, homeArt, small, type BubbleId } from "@/src/witcards/subjectArt";
@@ -31,7 +31,7 @@ export function useAfterFirstPaint(): boolean {
     painters.add(f);
     if (!waiting) {
       const idle = (globalThis as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-      const go = () => { painted = true; painters.forEach((p) => p()); painters.clear(); };
+      const go = () => { painted = true; startTransition(() => painters.forEach((p) => p())); painters.clear(); }; // Phase 106 part 2: in time slices
       waiting = setTimeout(() => (idle ? idle(go, { timeout: 2000 }) : go()), 300);
     }
     return () => { painters.delete(f); };

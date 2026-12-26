@@ -2,7 +2,7 @@
 // ahead on a stiff spring while the trailing edge follows on a softer one, so the droplet stretches in the travel
 // direction (capped), squashes slightly in height, overshoots a hair and settles. UI thread (Reanimated). Reduce Motion:
 // the lens moves at once and fades in (no stretch, no bounce).
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { memo, useEffect, useRef } from "react";
 import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { ReduceMotion, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";

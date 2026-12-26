@@ -2,7 +2,7 @@
 // One SVG circle pair + a text number, so it costs nothing in app size.
 import React, { useId } from "react";
 import { StyleSheet, View } from "react-native";
-import { LinearGradient as Fade } from "expo-linear-gradient";
+import { LinearGradient as Fade } from "@/src/kit/Gradient";
 import Svg, { Circle, Defs, LinearGradient, Stop } from "react-native-svg";
 import { T } from "@/src/jl/components/ui";
 import { rankColors as colors } from "@/src/jl/theme";

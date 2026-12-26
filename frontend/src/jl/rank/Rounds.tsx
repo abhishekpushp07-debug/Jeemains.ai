@@ -2,7 +2,7 @@
 // branches x rounds grid of the college sheet. Shared by JEE (JoSAA / CSAB / JAC) and COMEDK.
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { Press, T } from "@/src/jl/components/ui";
 import { Glyph } from "@/src/jl/components/Glyph";
 import { rankColors as colors, space } from "@/src/jl/theme";

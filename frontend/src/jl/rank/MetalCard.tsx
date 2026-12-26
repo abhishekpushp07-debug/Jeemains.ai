@@ -3,7 +3,7 @@
 // and blood-red hairlines. Gradients, SVG and text only, so it costs nothing in app size.
 import React, { useEffect, useState } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import Svg, { Path } from "react-native-svg";
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { Pill } from "@/src/jl/components/design";

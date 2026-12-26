@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { useAuth } from "@/src/jl/auth";
 import { shareCard } from "@/src/jl/shareCard";
 import { T } from "@/src/jl/components/ui";

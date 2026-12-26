@@ -1,7 +1,7 @@
 // Phase 32: the Colleges screens' small parts, in the Wit Cards premium-glass look (theme tokens only).
 import { GlossOverlay, LiquidMaterial } from "@/src/glass/liquid";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { getLinearGradientBackgroundImage } from "expo-linear-gradient/build/NativeLinearGradient.web";
 import { useEffect, useState } from "react";
 import { Linking, Platform, Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";

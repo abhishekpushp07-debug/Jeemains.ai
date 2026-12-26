@@ -17,7 +17,9 @@ const safe = (f: () => boolean) => { try { return f(); } catch { return false; }
 export const NATIVE_GLASS = Platform.OS === "ios" && safe(() => isLiquidGlassAvailable() && isGlassEffectAPIAvailable());
 /** The platform can draw a real backdrop blur (Android: 12+, the SDK 31 blur; web: backdrop-filter). */
 export const CAN_BLUR = Platform.OS === "ios" ? true
-  : Platform.OS === "android" ? Number(Platform.Version) >= 31
+  // Phase 106 (REQ-10607): Android draws the frosted tint + gloss, never a live BlurView (each live blur re-renders the whole
+  // tab screen behind the bar every frame; that was the scroll jank on mid phones). Was: Number(Platform.Version) >= 31.
+  : Platform.OS === "android" ? false
     : WEB && safe(() => typeof CSS !== "undefined" && (CSS.supports("backdrop-filter", "blur(2px)") || CSS.supports("-webkit-backdrop-filter", "blur(2px)")));
 
 function readDev(): DevGlass {

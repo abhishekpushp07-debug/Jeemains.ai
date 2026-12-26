@@ -7,7 +7,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Modal, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { useIsFocused } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { Easing, Extrapolation, SharedValue, cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSpring, withTiming } from "react-native-reanimated";

@@ -43,8 +43,9 @@ export default function Arena() {
   useFocusEffect(useCallback(() => {
     if (!guestId && !token) return;
     const who = { token, guestId };
-    void sendRounds(who);
-    void syncBank(exam, who);
+    // Phase 106 part 3: after the arena has painted (it used to run inside the reveal)
+    const t = setTimeout(() => { void sendRounds(who); void syncBank(exam, who); }, 1200);
+    return () => clearTimeout(t);
   }, [exam, token, guestId]));
   return (
     <Screen testID="arena-screen">

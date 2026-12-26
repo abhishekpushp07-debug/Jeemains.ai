@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import Animated, { SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import Svg, { Circle, ClipPath, Defs, G, Line, LinearGradient as Grad, Path, RadialGradient, Rect, Stop, Text as SvgText } from "react-native-svg";
 import { T } from "@/src/jl/components/ui";

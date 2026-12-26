@@ -1,7 +1,7 @@
 // Phase 90 (REQ-9019c, REQ-9030..9033): the Match board - tiles at their cells, a pan gesture that owns every swipe that
 // STARTS on the board (the page scroll is switched off while a finger is down on it), merge ghosts and 2D ripple splashes.
 import { memo, useEffect } from "react";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";

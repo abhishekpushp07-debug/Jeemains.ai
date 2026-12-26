@@ -1,6 +1,6 @@
 // Phase 94a (REQ-9403): the exam's subjects as glass chips, several at once. Each chip is a small Home tile: its liquid
 // orb (living while chosen, still and dimmed otherwise), the name and a check. No live blur (cards never blur).
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { memo } from "react";
 import { StyleSheet, View } from "react-native";
 

@@ -1,6 +1,6 @@
 // Phase 59 (REQ-1244, REQ-1245): the balloon buttons. A glossy round pill with a soft inner highlight, a gentle glow
 // when on, and a tiny pop when saved (Reduce Motion: no pop).
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { Platform, Pressable, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
 

@@ -2,12 +2,13 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { ActivityIndicator, Platform, Pressable, PressableProps, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import { WEB_LOOP, ease, loop, sampled } from "@/src/jl/webLoop";
-import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons";
+import type MaterialDesignIcons from "@react-native-vector-icons/material-design-icons";
+import { Mdi } from "./mdi";
 import * as Haptics from "expo-haptics";
 import { fonts, foregroundOn, makeStyles, radius, space, useTheme } from "@/src/jl/theme";
 import { Glyph } from "./Glyph";
 
-export const Icon = MaterialDesignIcons;
+export const Icon = Mdi; // Phase 106 part 2: lazy on the web (mdi.web.tsx)
 export type IconName = React.ComponentProps<typeof MaterialDesignIcons>["name"];
 
 type W = "regular" | "medium" | "semibold" | "bold" | "heavy" | "mono" | "monoRegular";

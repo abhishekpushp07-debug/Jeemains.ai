@@ -1,7 +1,7 @@
 // The 4:5 Rank World share card (Phase 22 REQ-550: wording, WhatsApp caption and "always an estimate" unchanged), drawn in
 // the reference app's Rank look (Phase 27): the black metal card in a dark sheet, branded Wit Cards.
 import * as Sharing from "expo-sharing";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import React, { useRef, useState } from "react";
 import { Linking, Platform, StyleSheet, View } from "react-native";
 import { captureRef } from "react-native-view-shot";

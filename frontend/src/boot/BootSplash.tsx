@@ -34,9 +34,10 @@ const NATIVE_W = Platform.OS === "android" ? 180 : WORD_W;
 const GLOW = WEB ? { uri: "/brand/splash-glow.webp" } : require("../../assets/images/brand/splash-glow.webp");
 const WORD = WEB ? { uri: "/brand/wordmark.png" } : require("../../assets/images/brand/wordmark.png");
 const CAPTION = WEB ? { uri: "/brand/splash-caption.png" } : require("../../assets/images/brand/splash-caption.png");
-// Budget (REQ-7508): gone ≤ 600 ms after the first screen's first render.
-const SETTLE = 460;
-const VEIL = 380;
+// Budget (REQ-7508): gone ≤ 600 ms after the first screen's first render. Phase 106 part 2 (CTO): the flight is
+// ≤ 250 ms on a cold start and skipped on a warm one (web: the app's code came from the browser cache).
+const SETTLE = 240;
+const VEIL = 200;
 const FADE = 400; // chooser / deep link
 const PLAIN = 300; // Reduce Motion
 const BLOOM = 240; // phones: the native splash (flat colour + word) blooms into the full glow art
@@ -44,6 +45,12 @@ const UNMOUNT_PAD = 20;
 let played = false; // once per launch
 const LANDMARK: Record<string, string[]> = { "/home": ["home-screen", "home-logo"], "/choose": ["chooser-screen"] };
 const inPage = (ids: string[]) => ids.every((id) => document.querySelector(`[data-testid="${id}"]`));
+const warmOnWeb = () => {
+  try {
+    const code = performance.getEntriesByType("resource").find((e) => /\/entry-[^/]*\.js/.test(e.name)) as PerformanceResourceTiming | undefined;
+    return !!code && code.transferSize === 0 && code.decodedBodySize > 0;
+  } catch { return false; }
+};
 const reducedOnWeb = () => WEB && typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 type Mode = "fly" | "fade" | "plain";
@@ -177,6 +184,7 @@ function WebLayer({ armed, landmark, mode, onDone }: { armed: boolean; landmark?
       started = true;
       mo?.disconnect();
       dropHtml();
+      if (warmOnWeb()) { showHeaderWordmark(); onDone(); return; } // warm start: Home is simply there
       const el = document.querySelector('[data-testid="home-logo"]');
       const r = el?.getBoundingClientRect();
       const p = planFor(mode, r && r.width > 0 ? { x: r.left, y: r.top, w: r.width, h: r.height } : null, window.innerWidth, window.innerHeight);

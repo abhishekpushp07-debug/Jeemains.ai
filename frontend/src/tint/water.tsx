@@ -1,7 +1,7 @@
 // Phase 34e Water Glass (the owner's pick, Design Lab D, moved here from the lab): the water-glass sheet (frosted
 // water, a refraction band, a luminous edge), its Class switch and progress bar, the pearl-aqua page wash and the
 // Wit Card's water-card skin. JEE: deep water-teal; NEET: light baby pink + light teal. Navy: luminous glass, white text.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import React, { createContext, useContext, useState } from "react";
 import Animated from "react-native-reanimated";
 import { Platform, StyleProp, StyleSheet, View, ViewStyle } from "react-native";

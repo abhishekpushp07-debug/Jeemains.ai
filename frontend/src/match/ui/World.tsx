@@ -1,7 +1,7 @@
 // Phase 94c (UI v5): the Match world screen - the exam's theme (NEET pink / JEE teal) as context, the app palette
 // re-inked for it, and a still background: a soft vertical gradient, faint flowing wave lines and translucent bubble
 // droplets with specular highlights (one SVG, drawn once - no per-frame work).
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { createContext, memo, useContext, useMemo } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Rect, Stop } from "react-native-svg";

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Modal, ScrollView, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { router } from "expo-router";
 import { rf } from "@/src/jl/api/client";
 import { useScrollCalm } from "@/src/jl/scrollCalm";

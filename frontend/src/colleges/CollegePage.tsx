@@ -1,7 +1,7 @@
 // Phase 32 (REQ-821/822) → Phase 39b (REQ-941..943): the College cover: full-bleed hero with its credit, name, place and
 // type, 3–4 quick facts, the story rings (12-story order, 36b StoryRing) and the actions exactly as before (Dream /
 // Compare / Cut off / Branch Dream). Tapping a ring opens the College Story viewer (Story.tsx).
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { router } from "expo-router";
 import { ActivityIndicator, PixelRatio, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

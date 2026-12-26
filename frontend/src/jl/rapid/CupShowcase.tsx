@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { T } from "@/src/jl/components/ui";
 import { arena } from "@/src/jl/theme";
 import { Alive, GameIcon } from "./Art";

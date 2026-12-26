@@ -36,6 +36,30 @@ type Prefs = {
   setLook: (l: Look) => void;
 };
 
+const T_LIGHT = { scheme: "light" as Scheme, colors: palettes.light };
+const T_NAVY = { scheme: "dark" as Scheme, colors: navy };
+const T_CLASSIC = { scheme: "dark" as Scheme, colors: palettes.dark };
+const HomeSchemeContext = createContext<Scheme>("dark");
+
+/** Phase 106 part 2: each tab screen gets its own fixed look, the one the global theme gives on that tab's path. Switching
+ *  tabs then changes no context inside the screens (Home → Quiz / Rank used to re-render every themed view of every
+ *  mounted screen, because the app chrome's palette changes). The chrome (tab bar, overlays) still follows the route. */
+export function TabTheme({ tab, children }: { tab: string; children: React.ReactNode }) {
+  const home = useContext(HomeSchemeContext);
+  const t = tab === "rank" ? T_CLASSIC : home === "light" ? T_LIGHT : tab === "quiz" ? T_CLASSIC : T_NAVY;
+  return <ThemeContext.Provider value={t}>{children}</ThemeContext.Provider>;
+}
+
+/** Phase 106 part 3: the same for the root stack's screens - each gets the look its own path gives, so a pre-built
+ *  (preloaded) or covered screen doesn't re-render when the route elsewhere switches the chrome's palette. The tabs
+ *  navigator itself keeps the route-following theme (its tab bar is chrome). */
+export function StackTheme({ name, children }: { name: string; children: React.ReactNode }) {
+  const home = useContext(HomeSchemeContext);
+  if (name === "(tabs)") return <>{children}</>;
+  const t = name.startsWith("rank") ? T_CLASSIC : home === "light" ? T_LIGHT : name.startsWith("rapid") ? T_CLASSIC : T_NAVY;
+  return <ThemeContext.Provider value={t}>{children}</ThemeContext.Provider>;
+}
+
 const PrefsContext = createContext<Prefs>({ ready: false, exam: null, look: "system", setExam: () => {}, setLook: () => {} });
 export const usePrefs = () => useContext(PrefsContext);
 
@@ -69,13 +93,15 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const scheme: Scheme = onRank ? "dark" : home;
   // Dark = Royal Navy (Phase 29b). The Rank tab and Rapid Fire's own screens keep the classic dark palette.
   const classic = onRank || path.startsWith("/rapid") || path === "/quiz";
-  const colors = scheme === "light" ? palettes.light : classic ? palettes.dark : navy;
-  const theme = useMemo(() => ({ scheme, colors }), [scheme, colors]);
+  // Phase 106 part 2: one fixed object per look, so a route change that lands on the same look is no context change
+  const theme = scheme === "light" ? T_LIGHT : classic ? T_CLASSIC : T_NAVY;
   const value = useMemo(() => ({ ready, exam, look, setExam, setLook }), [ready, exam, look, setExam, setLook]);
 
   return (
     <PrefsContext.Provider value={value}>
-      <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>
+      <HomeSchemeContext.Provider value={home}>
+        <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>
+      </HomeSchemeContext.Provider>
     </PrefsContext.Provider>
   );
 }

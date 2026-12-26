@@ -75,18 +75,22 @@ async function loadIndex(stream: Stream): Promise<IndexRow[]> {
 }
 
 /** The whole index: the phone's copy at once (if any), then the server's when it differs. */
+const refreshed: Partial<Record<Stream, boolean>> = {};
 export function useIndex(stream: Stream = "engineering") {
   const [got, setRows] = useState<{ s: Stream; rows: IndexRow[] | null }>({ s: stream, rows: indexes[stream] });
   const rows = got.s === stream ? got.rows : indexes[stream];
   const [error, setError] = useState<string | null>(null);
   const [tries, setTries] = useState(0);
   useEffect(() => {
+    // Phase 106 part 2: the index is refreshed once a session; opening Colleges again renders the copy it already has,
+    // with no second fetch and no second render of the whole list
+    if (tries === 0 && indexes[stream] && refreshed[stream]) return;
     let live = true;
     setError(null);
     const set = (r: IndexRow[]) => setRows({ s: stream, rows: r });
     const loading = (loadings[stream] ??= loadIndex(stream).finally(() => { loadings[stream] = null; }));
     if (!indexes[stream]) void storage.getItem(KEYS[stream], "").then((raw) => { if (live && raw && !indexes[stream]) { try { set(JSON.parse(String(raw)).rows); } catch { /* wait */ } } });
-    loading.then((r) => { if (live) set(r); }).catch(() => { if (live && !indexes[stream]) setError("Colleges load nahi hue. Internet check karke Retry dabao."); });
+    loading.then((r) => { refreshed[stream] = true; if (live) set(r); }).catch(() => { if (live && !indexes[stream]) setError("Colleges load nahi hue. Internet check karke Retry dabao."); });
     return () => { live = false; };
   }, [tries, stream]);
   return { rows, error, retry: () => setTries((t) => t + 1) };

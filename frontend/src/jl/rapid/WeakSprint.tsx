@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { rf, uuid } from "@/src/jl/api/client";
 import { useCached } from "@/src/jl/useCached";
 import { T } from "@/src/jl/components/ui";

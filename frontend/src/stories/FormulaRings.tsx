@@ -4,7 +4,7 @@
 // - FormulaList: the Home ⭐ Formula screen: every ring of the exam, grouped by subject, with the glass error card + Retry.
 // Ring ids are exactly what /api/stories/rings returns (ringsOf); the look is Home's ring: the gradient band, the pearl
 // droplet face, the subject's owner bubble and the glass gloss; seen = calm grey and still, the same rule as Home.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { router, useIsFocused } from "expo-router";
 import { memo, useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";

@@ -1,5 +1,5 @@
 // Phase 94c (UI v5): the composed HUD - the owner's two rows (see Hud5.tsx for the pieces).
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { StyleSheet, Text, View } from "react-native";
 import { useEffect } from "react";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";

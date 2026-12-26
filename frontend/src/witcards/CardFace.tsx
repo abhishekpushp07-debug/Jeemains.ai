@@ -3,7 +3,7 @@
 // The bottom half is the title (<= 2 lines) and the core (<= 4 lines). Nothing scrolls and nothing is cut: a core
 // longer than 4 lines shows its first whole sentences, the rest is in the Power sheet ("More").
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { memo, useEffect, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 

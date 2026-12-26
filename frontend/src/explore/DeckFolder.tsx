@@ -2,7 +2,7 @@
 // Dark: they peek out at rest. Light: hidden at rest (the approved light tile is unchanged) and seen
 // only while pressed. A press lifts and fans them (spring ≈ 250 ms, transform + opacity on the UI thread); release
 // settles them back. Reduce Motion / Smooth Mode: still, no fan.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { StyleSheet, View } from "react-native";
 import Animated, { interpolate, SharedValue, useAnimatedStyle } from "react-native-reanimated";
 

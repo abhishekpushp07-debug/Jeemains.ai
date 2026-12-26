@@ -8,7 +8,7 @@
 // Nothing here ever sets opacity on a GlassView or its parents.
 import { BlurTargetView, BlurView } from "expo-blur";
 import { GlassView } from "expo-glass-effect";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { useIsFocused } from "expo-router";
 import { type ComponentRef, createContext, memo, type ReactNode, type RefObject, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, StyleSheet, View, type ViewStyle } from "react-native";
@@ -36,7 +36,7 @@ export function LiquidTarget({ children }: { children: ReactNode }) {
   const focused = useIsFocused();
   const setTarget = ctx?.setTarget;
   useEffect(() => { if (focused && Platform.OS === "android") setTarget?.(ref); }, [focused, setTarget]);
-  if (Platform.OS !== "android") return <>{children}</>;
+  if (Platform.OS !== "android" || !CAN_BLUR) return <>{children}</>; // Phase 106: no live blur on Android, so no blur target either
   return <BlurTargetView ref={ref} style={styles.flex}>{children}</BlurTargetView>;
 }
 

@@ -1,6 +1,7 @@
 // Phase 34b: the Stories data on the phone. Which rings have content (tiny list), each ring's slides (kept on the phone
 // per version, so a ring opens at once and works offline) and the slides this student has read: on the account (a
 // guest's own until sign-up merges it once on the server), kept on the phone first and sent when the internet is there.
+import { whenCalm } from "@/src/motion/busy";
 import { Image } from "expo-image";
 import { useEffect, useSyncExternalStore } from "react";
 
@@ -217,7 +218,7 @@ export function warmStory(id: string, look: Look) {
 export function useStoriesHome(items: StoryItem[], look: Look) {
   const w = useWho();
   const exam = items[0]?.id.split("-")[0] ?? "";
-  if (exam) lastRow[exam] = items;
+  if (exam) lastRow[exam] = items; // eslint-disable-line react-hooks/immutability -- the viewer reads the row Home last showed
   useEffect(() => { if (w.token || w.guestId) void syncWho(w); }, [w.token, w.guestId]); // eslint-disable-line react-hooks/exhaustive-deps
   const ids = items.map((s) => s.id).join(",");
   useEffect(() => {
@@ -226,16 +227,17 @@ export function useStoriesHome(items: StoryItem[], look: Look) {
     // requests racing the Home art. Now: the ring list and slides (small JSON) at 600 ms, as before; the formulas of each
     // ring's first 3 slides only (~25 small requests, early, so nothing runs during a scroll). A ring still opens at once; the viewer warms the
     // rest of its own ring when it opens (StoryPage).
-    const t = setTimeout(() => {
+    const stop = whenCalm(() => { // Phase 106 part 3: and never mid-scroll
       warmViewerCode(); // Phase 105 part 2: the viewer's code, on idle
       void loadRows().then(async () => {
         for (const id of ids.split(",")) {
           if (!live) return;
           if (hasContent(id)) prefetchFormulas(await loadDoc(id), look, 3);
+          await new Promise((r) => setTimeout(r, 30)); // Phase 106 part 2: one ring per task, never one long task
         }
       });
-    }, 600);
-    return () => { live = false; clearTimeout(t); };
+    }, 2000); // Phase 106 part 2: after the start (was 600 ms, inside the cold start's settle)
+    return () => { live = false; stop(); };
   }, [ids, look]);
 }
 

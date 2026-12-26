@@ -174,3 +174,11 @@ Live strip; spectator duo/list/team layouts; circle-only watching (max 100); gan
 - **INP p95** went from 192 to 152 ms.
 - **Still missed:** cold start 4.8 s and warm start 3.7–3.9 s (strict meter), long tasks of 370–560 ms on first screen mounts, and the Colleges open after a Home return (2.7 s). The bundle stays 3.5 MB, because the shared `__common` chunk needs a `metro.config.js` change.
 - Independent test `e1_test_reports/iteration_129.json`: all passed.
+
+## Phase 106 (2026-12-25): Speed Score push
+- Speed meter: `src/perf/meter.ts` sends beacons to `POST /api/perf/v1/beacon` (perf_beacons, 30-day TTL); the `/perf-lab` dev page reads `GET /api/perf/v1/sessions` (404 in production).
+- The preview now serves production JS (`start` = `expo start --no-dev --minify`). Also: syllabus/card memory cache, PressScale no longer subscribes to route changes, Android has no live blur, native stack transitions take 220 ms.
+- Lab Speed Score: preview 30→54, export 61→64. The ≥80 must is NOT met. See `memory/product/phase106/perf.md`.
+- Backlog: native FlashList and loop pausing, a cheaper navigation mount, and the Quiz arena scroll.
+- Phase 106 part 2 (2026-12-26): splash ≤ 240 ms cold / skipped warm; fonts preloaded and registered via FontFace; start work deferred; web service worker for hashed bundles; lazy MDI on the web; tree-shaking flags on the export; per-tab fixed theme; layout-free gradients on the web; loops pause while scrolling. Export 64→75 and preview 54→57; the ≥ 80 must is NOT met (S7 jank, cold parse). See `phase106/perf.md`.
+- Phase 106 part 3 (2026-12-26): idle pre-mount of Home's next screens (web), StackTheme, loops pause by class, background loads wait for a calm page, Quiz sync after paint. Export 74→75 (best 78) and preview 56; the ≥ 80 must is NOT met. S7 and S4 are the blockers (perf.md part 3).

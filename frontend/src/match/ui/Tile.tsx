@@ -6,7 +6,7 @@
 // colour (anchors: a stronger glow and a crisp white ring), white bold text in a dark outline of the hue's shade. Gradients
 // and highlights only - no blur views. Motion on the UI thread: slide <= 240 ms, merge flow <= 220 ms, bump <= 150 ms,
 // re-tint <= 250 ms. Reduce Motion: instant + fades.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { memo, useEffect, useRef, type ReactNode } from "react";
 import { Platform, Pressable, StyleSheet, Text, View, type TextStyle } from "react-native";
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming } from "react-native-reanimated";

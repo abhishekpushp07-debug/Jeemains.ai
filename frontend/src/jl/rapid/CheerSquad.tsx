@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Modal, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import Animated, { Easing, SharedValue, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from "react-native-reanimated";
 import Svg, { Circle, Defs, Line, LinearGradient as Grad, Path, Stop } from "react-native-svg";
 import { T } from "@/src/jl/components/ui";

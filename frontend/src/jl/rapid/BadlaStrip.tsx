@@ -1,6 +1,6 @@
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { T } from "@/src/jl/components/ui";
 import { arena, fx } from "@/src/jl/theme";
 import { Alive, GameIcon } from "./Art";

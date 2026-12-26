@@ -2,7 +2,7 @@
 // soft water rim, grabber; closes by swipe down or a tap outside), the glass error panel, the glass shimmer skeletons
 // shaped like the content they stand for (still under Reduce Motion / Smooth Mode), and the small vector empty-state art.
 // Looks only: every caller keeps its own words, testIDs and actions. Colours come from the Water Glass tokens.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { useEffect, useRef } from "react";
 import { Animated as RNAnimated, Modal, PanResponder, Platform, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { cancelAnimation, Easing, SlideInDown, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";

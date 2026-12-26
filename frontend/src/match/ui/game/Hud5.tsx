@@ -2,7 +2,7 @@
 // round glossy TIME (purple ring, depleting continuously on the UI thread) and MOVES badges. Second row: the glossy
 // hint button, "n tiles left" over a gradient bar with 3 stars, undo and help as white glass circles. Under the board:
 // the status line (icon in a glass circle, small-caps title, one-line tip).
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { memo, useEffect, useRef } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, { cancelAnimation, Easing, useAnimatedProps, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from "react-native-reanimated";

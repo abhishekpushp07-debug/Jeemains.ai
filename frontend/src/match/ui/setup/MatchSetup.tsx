@@ -1,5 +1,6 @@
 // Phase 94a (REQ-9401..9413): Match setup: subject chips -> chapters by class -> level -> Play. Home's look (the opaque
 // luminous backdrop, glass tiles and cards), chapters from the app's cached syllabus, levels from src/match/state/levels.
+import { AfterPaint } from "@/src/kit/AfterPaint";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { SELECTED_KEY, usePortal } from "@/src/match/state/portal";
 import { RESTING_NOTE } from "@/src/match/ui/portal/PortalRings";
@@ -124,8 +125,11 @@ function Setup() {
         <T variant="callout" tone="secondary" style={styles.lead}>Join each formula with its facts. Pick your chapters, then a level.</T>
         {portal.state === "resting" ? <GlassCard radius={22} style={styles.empty}><T testID="match-resting" variant="callout" tone="secondary">{`${RESTING_NOTE}. Chapters saved on this phone still play offline (Practice · not scored).`}</T></GlassCard> : null}
         <SubjectTabs ids={ids} active={active} counts={counts} onPick={pickTab} width={inner} />
-        <DuelInbox title={names[chosen[0]] ?? "Match duel"} />{/* phase 96b: duel invites + friends playing now */}
-        <HistoryCard chosen={chosen} names={names} />{/* REQ-9506 */}
+        {/* Phase 106 part 2: the screen's heavy parts render in time slices after its first frame (AfterPaint) */}
+        <AfterPaint>
+          <DuelInbox title={names[chosen[0]] ?? "Match duel"} />{/* phase 96b: duel invites + friends playing now */}
+          <HistoryCard chosen={chosen} names={names} />{/* REQ-9506 */}
+        </AfterPaint>
         <View style={styles.bar}>
           <T testID="match-count" variant="label" style={{ flex: 1, color: colors.text }}>{`${chosen.length} of ${order.length} chapters`}</T>
           {/* phase 104: Select all / Clear act on the active tab only; the count line covers every tab */}
@@ -134,11 +138,11 @@ function Setup() {
         </View>
         {syl === undefined ? <Loading testID="match-loading" /> : syl === null ? (
           <GlassError textTestID="match-offline" text="Internet nahi mil raha. Net check karke dobara try karo." />
-        ) : seenTabs.map((id) => ( // only the active tab shows; opened tabs stay mounted underneath (display none), so a switch is cheap
+        ) : <AfterPaint>{seenTabs.map((id) => ( // only the active tab shows; opened tabs stay mounted underneath (display none), so a switch is cheap
           <View key={id} style={id === active ? null : styles.hidden}>
             <SubjectSection id={id} classes={bySubject[id]} picked={picked} levels={levelOf} soon={soon} onToggle={toggle} onAll={allOf} onClear={clearOf} head={false} />
           </View>
-        ))}
+        ))}</AfterPaint>}
       </ScrollView>
       <ResumePrompt where="setup" />
       <LevelDock level={level} onLevel={setLevel} count={chosen.length} onPlay={() => play()} onHeight={setDockH} extra={<><ReviseEntry chosen={chosen} onStart={() => play(true)} /><DuelDock chosen={chosen} level={level} title={names[chosen[0]] ?? "Match duel"} /><GroupDock chosen={chosen} level={level} title={names[chosen[0]] ?? "Match"} /></>}

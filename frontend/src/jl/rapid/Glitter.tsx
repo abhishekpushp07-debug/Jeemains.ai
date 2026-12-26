@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { LayoutChangeEvent, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import Animated, { css } from "react-native-reanimated";
 import { useStill } from "@/src/jl/motion";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import Svg, { Path } from "react-native-svg";
 import { arena, fx, glitterColors } from "@/src/jl/theme";
 

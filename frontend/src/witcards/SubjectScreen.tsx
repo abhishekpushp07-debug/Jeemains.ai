@@ -1,8 +1,8 @@
 // Subject page (Phase 4, pockets m–n): Class 11 / Class 12 tabs (remembers the last one), the chapter list with
 // subtopic and card counts or "Soon", Biology grouped Botany / Zoology, and a Favourites button.
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { memo, useEffect, useMemo, useState } from "react";
-import { LinearGradient } from "expo-linear-gradient";
+import { memo, startTransition, useEffect, useMemo, useState } from "react";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
 import Animated, { cancelAnimation, Easing, interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -18,7 +18,7 @@ import { SheetButton, useWater, useWaterHue, WaterBar, WaterSheet, WaterSwitch }
 import { T } from "@/src/type/Text";
 import { storage } from "@/src/utils/storage";
 import { BLOOD, BloodGloss } from "@/src/witcards/Balloon";
-import { Chapter, loadCounts, loadSyllabus, subjectChapters, useMarks } from "@/src/witcards/data";
+import { Chapter, loadCounts, loadSyllabus, peekCounts, peekSyllabus, subjectChapters, useMarks } from "@/src/witcards/data";
 import { Loading, Page } from "@/src/witcards/Page";
 import { SubjectArt } from "@/src/witcards/SubjectArt";
 import { GlassError } from "@/src/kit/WaterKit";
@@ -36,14 +36,15 @@ export default function SubjectPage() {
   const ex = sid === "biology" ? "NEET" : exam ?? "JEE";
   const name = SUBJECTS[sid].name;
   const [cls, setCls] = useState<Cls>("Class 11");
-  const [syl, setSyl] = useState<Awaited<ReturnType<typeof loadSyllabus>> | undefined>(undefined);
-  const [counts, setCounts] = useState<Record<string, number>>({});
+  // Phase 106 part 2: a subject opened again this session paints its chapters in the first frame (session copy)
+  const [syl, setSyl] = useState<Awaited<ReturnType<typeof loadSyllabus>> | undefined>(() => peekSyllabus(ex));
+  const [counts, setCounts] = useState<Record<string, number>>(() => peekCounts(ex) ?? {});
   const tabKey = `witcards.tab.${sid}`;
 
   useEffect(() => { void storage.getItem<string>(tabKey, "Class 11").then((v) => setCls(v === "Class 12" ? "Class 12" : "Class 11")); }, [tabKey]);
   useEffect(() => {
     let live = true;
-    setSyl(undefined);
+    setSyl(peekSyllabus(ex));
     void loadSyllabus(ex).then((v) => { if (live) setSyl(v); });
     void loadCounts(ex).then((c) => { if (live) setCounts(c ?? {}); });
     return () => { live = false; };
@@ -67,7 +68,7 @@ export default function SubjectPage() {
   // glide never shares one long frame with the whole new list. Rows are memoised, so marks/counts only touch their row.
   const [limit, setLimit] = useState(FIRST_ROWS);
   useEffect(() => {
-    const f = requestAnimationFrame(() => setLimit(Infinity));
+    const f = requestAnimationFrame(() => startTransition(() => setLimit(Infinity))); // Phase 106 part 2: in time slices
     return () => cancelAnimationFrame(f);
   }, [cls]);
   const pick = (v: Cls) => { if (v === cls) return; setLimit(FIRST_ROWS); setCls(v); void storage.setItem(tabKey, v); };

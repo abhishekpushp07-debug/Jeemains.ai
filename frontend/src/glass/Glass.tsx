@@ -2,9 +2,8 @@
 // round icon button and a press-scale wrapper. Cards never blur: cheap translucent fills, a top highlight,
 // a hairline rim and a soft shadow. Live blur is used only by GlassSurface (tab bar, note sheet).
 import * as Haptics from "expo-haptics";
-import { usePathname } from "expo-router";
-import { LinearGradient } from "expo-linear-gradient";
-import { memo, useEffect, useRef, useState } from "react";
+import { LinearGradient } from "@/src/kit/Gradient";
+import { createContext, memo, useContext, useEffect, useRef, useState } from "react";
 import { Platform, Pressable, PressableProps, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import Animated, { SharedValue, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import Svg, { Defs, LinearGradient as SvgGradient, Rect, Stop } from "react-native-svg";
@@ -15,6 +14,9 @@ import { type Hue, liquidOf, liquidRadius, pearl, radius as R, useTheme } from "
 import { DomeLens, DropletLens, LiquidMaterial, PressGlow, SpecArc, Specular, Sweep, useDroplet, useLiquidFlags, useLiquidPress } from "@/src/glass/liquid";
 import { T } from "@/src/type/Text";
 
+/** true inside the story viewers (/stories/*, /chapter-stories/*): their presses keep the old 0.98 settle, no glass glow */
+export const PressClassic = createContext(false);
+
 export const tapFeedback = () => { if (Platform.OS !== "web") void Haptics.selectionAsync().catch(() => {}); };
 
 /** Pressable with the Liquid Glass press response (Phase 63a): a gentle squish and, on rounded glass, a glow under the
@@ -22,8 +24,10 @@ export const tapFeedback = () => { if (Platform.OS !== "web") void Haptics.selec
 export function PressScale({ children, style, onPressIn, onPressOut, ...rest }: PressableProps & { style?: StyleProp<ViewStyle>; children: React.ReactNode }) {
   // Rank and Rapid Fire keep JEELIVE's fixed look (classic dark palette) and the story viewers stay as built (out of
   // 63a's scope): their old 0.98 settle, no glass glow
-  const path = usePathname();
-  const classic = useTheme().colors.name === "dark" || path.startsWith("/chapter-stories") || path.startsWith("/stories");
+  // Phase 106: the story viewers say so through PressClassic (was usePathname() here: every route change re-rendered all
+  // ~140 PressScales in every mounted screen, part of each navigation's long task)
+  const inViewer = useContext(PressClassic);
+  const classic = useTheme().colors.name === "dark" || inViewer;
   const fx = useLiquidPress(classic ? 0.98 : 0.97);
   const r = classic ? undefined : StyleSheet.flatten(style)?.borderRadius;
   return (

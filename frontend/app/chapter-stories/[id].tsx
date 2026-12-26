@@ -2,6 +2,7 @@
 // (else the first topic with unseen cards); `card` opens that card (else the topic's first unseen one). Closing goes
 // back to the chapter page, where the rail is still at the same spot.
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { PressClassic } from "@/src/glass/Glass";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ChapterViewer } from "@/src/chapterstories/ChapterViewer";
@@ -43,5 +44,5 @@ export default function ChapterStoriesScreen() {
   const exam = pack.chapter.id.startsWith("neet-") ? "NEET" : "JEE";
   const rapid = () => router.replace({ pathname: "/rapid/session", params: { exam, picks: encodePicks([{ subject: pack.chapter.subject, chapter: pack.chapter.id }]), n: "30", r: uuid() } });
   const next = () => { if (pack.next) router.replace({ pathname: "/chapter/[id]", params: { id: pack.next.id } }); };
-  return <ChapterViewer pack={pack} rings={rings} start={start} startCard={startCard} onClose={close} onRapid={rapid} onNext={next} />;
+  return <PressClassic.Provider value><ChapterViewer pack={pack} rings={rings} start={start} startCard={startCard} onClose={close} onRapid={rapid} onNext={next} /></PressClassic.Provider>;
 }

@@ -1,7 +1,7 @@
 // The 2×2 glass grid on Home (Revision 2, pocket r2-d). Pocket L1: each tile is the owner's logo (src/witcards/subjectArt.ts).
 // Phase 26: each tile is a deck folder (DeckFolder.tsx); size, spacing, text and tint unchanged.
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, SharedValue, useSharedValue, withSpring } from "react-native-reanimated";
 
@@ -134,7 +134,7 @@ function Tile({ t, compact, index, art, w, h }: { t: TileData; compact: boolean;
         style={{ borderRadius: r }}
         onPressIn={() => { if (moves) { if (!pressed) setPressed(true); lift.set(withSpring(1, spring)); } }}
         onPressOut={() => { if (moves) lift.set(withSpring(0, spring)); }}
-        onPress={() => (moves ? setTimeout(go, 160) : afterPaint(go))}>
+        onPress={() => (moves ? setTimeout(() => startTransition(go), 160) : afterPaint(go))}>
         <DeckSlot id={t.id} lift={lift} still={!moves} index={index} dark={scheme === "dark"} pressed={pressed} />
         <View testID={`home-tile-${t.id}-card`} style={[styles.card, { width: w, height: h, borderRadius: r, boxShadow: `0 10px 22px -12px ${colors.shadow}` }]}>
           {/* the owner's slab fills the card (it carries the name itself); a plain glass card with the name is its

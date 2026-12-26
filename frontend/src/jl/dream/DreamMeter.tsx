@@ -5,7 +5,7 @@
 // Used in the Rank tab's Dream panel (there with remove buttons). Wit Cards has no Home Dream card (REQ-735).
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { Press, T } from "@/src/jl/components/ui";
 import { Pill } from "@/src/jl/components/design";
 import { Glyph } from "@/src/jl/components/Glyph";

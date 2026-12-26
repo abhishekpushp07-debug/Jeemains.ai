@@ -3,7 +3,7 @@
 // gradient pill, white icon + label); the others are white glass. With several subjects chosen, tapping one makes the
 // next round deal only from that subject's chosen chapters; tapping it again goes back to all of them. A subject with
 // no chosen chapter is shown quietly and can't be tapped. One subject chosen: the tab only shows it.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 

@@ -11,7 +11,7 @@
 // Phase 39b: the same engine runs the College Story viewer through `mode` (its own pages, per-page timing, seen marks,
 // names and end card); without a mode it is exactly the Chapter Stories viewer.
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";

@@ -2,7 +2,7 @@
 // Phase 36c: on the pearl-aqua page, each exam is a water-glass card in its own tint (JEE pale teal water, NEET
 // baby-pink + light-teal water). Words and the pick are unchanged.
 import { useRouter } from "expo-router";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

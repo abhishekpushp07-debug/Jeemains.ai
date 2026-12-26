@@ -2,7 +2,7 @@
 // chapter selection screen and its Wit Card, on real chapters: A Deep Jewel Header, B Ink & Pearl, C Gem Grid,
 // D Water Glass; JEE Physics or NEET Biology; light or Royal Navy (a preview only: the app's own Look is untouched).
 // Open /design-lab, or /design-lab?v=B&exam=NEET&look=navy&cls=12.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";

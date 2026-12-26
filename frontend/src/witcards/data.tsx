@@ -1,6 +1,6 @@
 // Wit Cards data (pockets d–g, k, l): syllabus + counts + chapter cards with a device cache (offline), and the
 // student's marks (favourite cards / chapters, seen cards) kept on the phone and synced to the account.
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { call } from "@/src/account/api";
 import { useAccount } from "@/src/account/AccountProvider";
@@ -36,12 +36,22 @@ type Syllabus = { subjects: { name: string; classes?: { name: string; chapters: 
 // Phase 102 (JRN-10211): stale-while-revalidate. A copy on the phone answers at once while the network refreshes it in
 // the background, for the next open; with no copy yet, the network answers (8 s timeout, then the screen's retry card).
 const fresh = new Set<string>(); // refreshed in this session already
+// Phase 106 (S4): once refreshed in this session, a second open answered from the network again, and waited for it
+// (a whole round trip plus the 115 KB syllabus on every subject open, 0.5-1 s on 4G). Now the session's copy answers at
+// once, and a background refresh runs at most every 5 minutes, so new content still shows on a later open.
+const mem = new Map<string, { at: number; data: unknown }>();
+const REFRESH_MS = 5 * 60_000;
 async function cached<T>(key: string, path: string): Promise<T | null> {
+  const m = mem.get(key);
+  if (m) {
+    if (Date.now() - m.at > REFRESH_MS) { m.at = Date.now(); void call<T>("GET", path).then((r) => { if (r.ok) { mem.set(key, { at: Date.now(), data: r.data }); void storage.setItem(key, JSON.stringify(r.data)); } }); }
+    return m.data as T;
+  }
   const raw = await storage.getItem(key, "");
   let saved: T | null = null;
   try { saved = typeof raw === "string" && raw ? (JSON.parse(raw) as T) : null; } catch { saved = null; }
   const net = call<T>("GET", path).then((r) => {
-    if (r.ok) { fresh.add(key); void storage.setItem(key, JSON.stringify(r.data)); return r.data; }
+    if (r.ok) { fresh.add(key); mem.set(key, { at: Date.now(), data: r.data }); void storage.setItem(key, JSON.stringify(r.data)); return r.data; }
     return saved;
   });
   if (saved !== null && !fresh.has(key)) { void net; return saved; }
@@ -50,6 +60,9 @@ async function cached<T>(key: string, path: string): Promise<T | null> {
 
 export const loadSyllabus = (exam: Exam) => cached<Syllabus>(`witcards.syllabus.${exam}`, `/content/syllabus?exam=${exam}`);
 export const loadCounts = (exam: Exam) => cached<Record<string, number>>(`witcards.counts.${exam}`, `/witcards/counts?exam=${exam}`);
+/** Phase 106 part 2: this session's copy, if it already has one (a screen opened again renders it in its first frame) */
+export const peekSyllabus = (exam: Exam) => mem.get(`witcards.syllabus.${exam}`)?.data as Syllabus | undefined;
+export const peekCounts = (exam: Exam) => mem.get(`witcards.counts.${exam}`)?.data as Record<string, number> | undefined;
 export type ChapterCards = { chapter_id: string; cards: WitCard[]; glyphs?: Record<string, string> };
 const BACKEND = process.env.EXPO_PUBLIC_BACKEND_URL ?? "";
 /** Phase 60: the payload's figure URL is the app's own /api path; images need it absolute. */
@@ -121,9 +134,9 @@ export function MarksProvider({ children }: { children: React.ReactNode }) {
   const [marks, setMarks] = useState<Marks>(EMPTY);
   // The phone's saved marks join whatever was marked before they finished loading.
   useEffect(() => {
-    void readGuestMarks().then((saved) => setMarks((m) => ({
+    void readGuestMarks().then((saved) => startTransition(() => setMarks((m) => ({
       fav_cards: [...new Set([...saved.fav_cards, ...m.fav_cards])], fav_chapters: [...new Set([...saved.fav_chapters, ...m.fav_chapters])], seen: [...new Set([...saved.seen, ...m.seen])],
-    })));
+    }))));
   }, []);
   // Signed in: the phone's marks and the account's are joined (nothing starred on either side is lost, even when
   // this phone's guest id was already merged once); anything only on the phone is sent up.

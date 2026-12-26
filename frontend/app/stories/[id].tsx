@@ -2,6 +2,7 @@
 // a change meanwhile never reorders the stories under the student's thumb. A link to a ring that has no story yet (or
 // a mistyped one) goes to Home.
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { PressClassic } from "@/src/glass/Glass";
 import React, { useCallback, useEffect, useState } from "react";
 
 import { encodePicks, uuid } from "@/src/rapid/api";
@@ -30,5 +31,5 @@ export default function StoryScreen() {
     });
   }, [id, router]);
   if (start < 0) return null;
-  return <Viewer stories={stories} start={start} onClose={close} onRapid={rapid} />;
+  return <PressClassic.Provider value><Viewer stories={stories} start={start} onClose={close} onRapid={rapid} /></PressClassic.Provider>;
 }

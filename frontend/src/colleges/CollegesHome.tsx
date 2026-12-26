@@ -4,7 +4,7 @@
 // Phase 39b (REQ-952/953): it follows the app's exam: NEET lists the medical colleges (medical type filters, NIRF Medical
 // on the Top rail, no Exam filter); while that list is empty, the 36c empty art says they are on the way.
 import { loadMedical } from "./medical/lazy";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { router } from "expo-router";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { FlatList, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";

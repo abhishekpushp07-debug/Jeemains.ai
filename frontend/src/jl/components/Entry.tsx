@@ -3,7 +3,7 @@ import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
 import Animated, { Easing, Extrapolation, SharedValue, cancelAnimation, interpolate, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import Svg, { Circle, Defs, Path, RadialGradient, Stop } from "react-native-svg";
 import { Icon, T } from "@/src/jl/components/ui";
 import { AVATAR_IMAGES } from "@/src/jl/avatars";

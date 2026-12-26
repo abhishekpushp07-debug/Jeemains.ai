@@ -3,7 +3,7 @@
 // gloss, the glass glint and the running edge over it.
 import React from "react";
 import { StyleSheet } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { rankColors as colors, toolEdges } from "@/src/jl/theme";
 import { Diamond } from "./Diamond";
 

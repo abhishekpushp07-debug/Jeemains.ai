@@ -1,7 +1,7 @@
 // Phase 94b (REQ-9431/9432) + 94c (UI v5): end of round. Cleared: a bubble burst, the stars fill one by one, the
 // score with its time bonus, then "Next level" (primary) and "Replay". Failed: empty hearts, "Try again", and the learned
 // sets are still shown. Below: the server-replayed score check, sets learned (tap -> peek), unfinished sets, traps.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { memo, useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";

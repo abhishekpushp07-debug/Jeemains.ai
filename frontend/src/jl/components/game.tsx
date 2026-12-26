@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import { playSfx } from "@/src/jl/sfx";
 import Animated, { Easing, FadeInDown, useAnimatedStyle, useSharedValue, withDelay, withTiming, ZoomIn } from "react-native-reanimated";
 import { useLowMotion } from "@/src/jl/motion";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { rf } from "@/src/jl/api/client";
 import { useAuth } from "@/src/jl/auth";
 import { Alive, GameIcon } from "@/src/jl/rapid/Art";

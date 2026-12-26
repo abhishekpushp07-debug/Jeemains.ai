@@ -6,7 +6,7 @@
 // title, the text and the note as a glass row. Its face is Wit Cards' glass (light / navy), so the formula's look
 // matches it. Text is never cut: it wraps. Its room: 72 below the top inset to 144 above the bottom inset.
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import React, { useEffect, useMemo, useState } from "react";
 import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from "react-native";
 import Animated, { Keyframe } from "react-native-reanimated";

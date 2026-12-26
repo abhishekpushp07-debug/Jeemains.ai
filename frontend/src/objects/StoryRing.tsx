@@ -4,7 +4,7 @@
 // along the row. A seen ring is calm grey and still (no turn, no shine). Web: CSS keyframes on plain Views (Reanimated's
 // Animated.View drops them); native: the UI thread. Still under Reduce Motion / Smooth Mode and while the app is away.
 // The same language frames rounded shapes (RingFrame: the streak pill, the Dream card).
-import { LinearGradient as Wash } from "expo-linear-gradient";
+import { LinearGradient as Wash } from "@/src/kit/Gradient";
 import { useEffect, useState } from "react";
 import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from "react-native-reanimated";

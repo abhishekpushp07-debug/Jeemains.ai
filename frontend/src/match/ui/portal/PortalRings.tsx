@@ -3,7 +3,7 @@
 // JEE). The band is the subject's candy colours, the face Match's light-teal JEE world, the subject icon, and a level
 // badge (the lowest remembered level among that subject's chapters, or "New"). A subject with 0 sets is a calm grey
 // "Coming soon" ring (not tappable); API down with the switch cached on, or an empty catalog: "Resting".
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { router } from "expo-router";
 import { useEffect, useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";

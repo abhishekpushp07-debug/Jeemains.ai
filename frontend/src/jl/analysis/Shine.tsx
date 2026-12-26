@@ -8,7 +8,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { LayoutChangeEvent, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import Animated, { css } from "react-native-reanimated";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import Svg, { Path } from "react-native-svg";
 import { useStill } from "@/src/jl/motion";
 import { colors, shineColors } from "@/src/jl/theme";

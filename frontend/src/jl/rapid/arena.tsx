@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo } from "react";
 import { ActivityIndicator, Pressable, StyleProp, StyleSheet, View, ViewStyle, useWindowDimensions } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import Svg, { Circle, Defs, Ellipse, G, Path, RadialGradient, Rect, Stop, Text as SvgText } from "react-native-svg";
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { useStill } from "@/src/jl/motion";

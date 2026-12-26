@@ -4,7 +4,7 @@
 // - end: Dream / Compare / Cut off dekho / Agla college.
 // Links and buttons claim the touch themselves, so pressing one runs it and never changes the tab.
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { router } from "expo-router";
 import React, { memo, useEffect } from "react";
 import { Linking, PixelRatio, Pressable, StyleSheet, View } from "react-native";

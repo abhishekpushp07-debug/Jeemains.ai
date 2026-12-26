@@ -4,7 +4,7 @@
 // 7 seconds and a concept in 9; one bar per slide of the chapter in front, 20 at a time, with "Chapter · 37/200" under
 // the name; it opens at the ring's first unread slide; a slide counts as read once it has been in front for 2 seconds
 // (holding it is reading it).
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { cancelAnimation, Easing, ReduceMotion, runOnJS, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";

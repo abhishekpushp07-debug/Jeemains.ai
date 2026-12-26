@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { css } from "react-native-reanimated";
 import { useStill } from "@/src/jl/motion";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { Icon, T } from "@/src/jl/components/ui";
 import { allIndia, arena } from "@/src/jl/theme";
 import { GoldTitle } from "./arena";

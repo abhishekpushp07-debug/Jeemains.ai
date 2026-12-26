@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import { StyleProp, ViewStyle } from "react-native";
 import Svg, { Path } from "react-native-svg";
-import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons";
+import { Mdi } from "./mdi";
 import type { IconName } from "./ui";
 
 // Hairline outline icons (24px grid, round caps) drawn in code: calm, consistent and
@@ -97,7 +97,7 @@ export const Glyph = memo(function Glyph({ name, size = 24, color, stroke = 1.6,
   name: IconName; size?: number; color?: string; stroke?: number; style?: StyleProp<ViewStyle>;
 }) {
   const paths = LINES[name];
-  if (!paths) return <MaterialDesignIcons name={name} size={size} color={color} style={style as any} />;
+  if (!paths) return <Mdi name={name} size={size} color={color} style={style as any} />;
   return <Svg width={size} height={size} viewBox="0 0 24 24" style={style} pointerEvents="none">
     {paths.map((d, i) => <Path key={i} d={d} stroke={color} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
   </Svg>;

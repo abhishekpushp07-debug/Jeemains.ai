@@ -36,6 +36,7 @@ from features.health.router import router as health_router
 from features.home.router import router as home_router
 from features.home.service import seed_home_config
 from features.content import bootstrap as content_bootstrap
+from features.perf import router as perf_router
 
 
 _release_task: list = []
@@ -263,6 +264,7 @@ app.include_router(neet_router, prefix="/api")
 app.include_router(colleges_router, prefix="/api")
 app.include_router(art_router, prefix="/api")
 app.include_router(telemetry.router, prefix="/api")
+app.include_router(perf_router, prefix="/api")  # Phase 106: real-phone speed meter
 app.include_router(stories_router, prefix="/api")
 from features.legal.router import router as legal_router  # noqa: E402  Phase 71 (REQ-7106)
 app.include_router(legal_router, prefix="/api")

@@ -1,6 +1,6 @@
 // Phase 34d Design Lab A, Deep Jewel Header: a rich, darker jewel panel in the subject's hue holds the title, the Class
 // switch and the progress; the chapters below are luminous pearl glass cards. The card wears a jewel strip.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

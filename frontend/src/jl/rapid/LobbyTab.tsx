@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Image, RefreshControl, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { rf, uuid } from "@/src/jl/api/client";
 import { useAuth } from "@/src/jl/auth";
 import { useCached } from "@/src/jl/useCached";

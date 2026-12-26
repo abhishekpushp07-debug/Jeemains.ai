@@ -2,7 +2,7 @@
 // water droplet to drag (or tap anywhere on the groove), tick marks at the tier edges and the five tier names under
 // their own fifth of the groove (each tier is 20 levels). On the UI thread; the value reaches JS only when it changes.
 // Screen readers: an adjustable control ("Level, 65, Advanced"), swipe up / down for +1 / -1.
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "@/src/kit/Gradient";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
