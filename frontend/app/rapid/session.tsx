@@ -3,6 +3,8 @@
 // on Wit Cards' tested rules — the server deals (or, offline or slower than 4000 ms, the phone's own cards), a 20 s
 // ring per card, the formula that would give the answer away waits (REQ-280), kept rounds sync later, the celebrations
 // come one at a time (result → cheer squad → level-up → then, for a guest, maybe the gentle invitation, Phase 37b).
+import { useNote } from "@/src/note/Note";
+import { useRoundActive } from "@/src/trial/trial";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { type LayoutChangeEvent, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -40,7 +42,7 @@ import { verdictTitle } from "@/src/rapid/Result";
 const LIMIT = 20000;
 // The card clock's time base (the ported CardClock counts on the monotonic clock).
 const mono = () => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
-type P = { exam?: string; picks?: string; n?: string; ids?: string; review?: string; r?: string; mode?: string };
+type P = { exam?: string; picks?: string; n?: string; ids?: string; review?: string; r?: string; mode?: string; replay?: string }; // 120b: replay = a round id
 type PlayCard = RfCard & { diagram?: any };
 
 export default function SessionRoute() {
@@ -102,7 +104,7 @@ function Summary({ s, cards, historical, onRepeat, onAgain, onExit }: { s: Sprin
           </Card>
         );
       }) : null}
-      {missed.length && !s.rival ? <Button testID="rf-repeat-missed" icon="repeat" label="Repeat missed as a fresh session" onPress={() => onRepeat(missed.map((m) => m.card_id))} /> : null}
+      {missed.length && !s.rival ? <Button testID="rf-repeat-missed" icon="repeat" label="Galat wale dobara" onPress={() => onRepeat(missed.map((m) => m.card_id))} /> : null}
       <Button testID="rf-start-another" kind="secondary" icon="lightning-bolt" label="Start another session" onPress={onAgain} />
       <Button testID="rf-done" kind="ghost" label="Done" onPress={onExit} />
     </ScrollView>
@@ -127,6 +129,8 @@ function Round() {
   const [session, setSession] = useState<Sprint | null>(null);
   const [offline, setOffline] = useState(false);
   const [done, setDone] = useState<Sprint | null>(null);
+  const note = useNote();
+  useRoundActive(!p.review && !done && cards.length > 0); // 120b (REQ-12023): the trial gate waits for the results
   const [empty, setEmpty] = useState("");
   const [error, setError] = useState("");
   const [i, setI] = useState(0);
@@ -184,7 +188,7 @@ function Round() {
     if (!ready) return;
     let alive = true;
     const toPhone = async () => {
-      if (!alive || !picks || p.ids || (p.mode && p.mode !== "fresh")) return false; // weak, rival, revision need the server
+      if (!alive || !picks || p.ids || p.replay || (p.mode && p.mode !== "fresh")) return false; // weak, rival, revision need the server
       const own = await dealFromPhone(exam, picks, size);
       if (!own || !alive) return false;
       alive = false;
@@ -197,8 +201,8 @@ function Round() {
       return () => { alive = false; };
     }
     const slow = setTimeout(() => { void toPhone(); }, SLOW_MS);
-    (takeEarly<Sprint>(reqId) ?? rf<Sprint>("/sessions", who, { method: "POST", body: { exam, request_id: reqId, mode: p.mode || "fresh", ...(p.ids ? { card_ids: p.ids.split(",") } : { picks: picks ?? [], count: size }) } }))
-      .then((s) => { clearTimeout(slow); if (!alive) return; alive = false; setSession(s); setCards(s.cards ?? []); })
+    (takeEarly<Sprint>(reqId) ?? rf<Sprint>("/sessions", who, { method: "POST", body: p.replay ? { exam, request_id: reqId, replay_of: p.replay } : { exam, request_id: reqId, mode: p.mode || "fresh", ...(p.ids ? { card_ids: p.ids.split(",") } : { picks: picks ?? [], count: size }) } }))
+      .then((s) => { clearTimeout(slow); if (!alive) return; alive = false; setSession(s); setCards(s.cards ?? []); if ((s as Sprint & { replay_note?: string }).replay_note) note((s as Sprint & { replay_note?: string }).replay_note!); })
       .catch(async (e: RfError) => {
         clearTimeout(slow);
         if (!alive) return;

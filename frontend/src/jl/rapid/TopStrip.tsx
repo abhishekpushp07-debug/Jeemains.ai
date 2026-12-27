@@ -10,7 +10,7 @@ import { GameIcon, Gem } from "./Art";
 import { Jelly } from "./juice";
 import { Bar } from "./parts";
 import { go, setArenaTab } from "./social";
-import { SettingsButton } from "./SoundSettings";
+import { TopButtons } from "@/src/nav/TopButtons";
 
 /** Top of every arena tab: you (opens your profile), your diamonds (opens the Vault) and your coins (opens the Store).
  *  Narrower than 360 the gaps and pill padding are a little tighter and the name may set itself a little smaller, so a
@@ -33,7 +33,7 @@ export function TopStrip() {
         <Bar value={progress} color={arena.gold} />
       </View>
     </Jelly>
-    <SettingsButton />
+    <TopButtons id="quiz" size={36} />{/* 120b (REQ-12016): Settings (RF sounds live there now) + Profile, one gear */}
     <Jelly testID="arena-top-diamonds" accessibilityLabel={`${diamonds} diamonds. Open Diamond Vault`} onPress={() => router.push("/rapid/vault" as any)} style={pill}>
       <Gem color="red" size={26} /><T testID="arena-top-diamond-count" w="heavy" size={14} color={arena.text}>{diamonds}</T>
     </Jelly>

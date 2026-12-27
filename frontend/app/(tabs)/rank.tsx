@@ -4,6 +4,7 @@
 // DREAM COLLEGE (Phase 29), ported from the reference. Other exams inside the tools say "Jald aa raha hai". NEET shows
 // its placeholder.
 // Home's Rank cards open /rank?tool=world|cutoff|target.
+import { TopButtons } from "@/src/nav/TopButtons"; // 120b (REQ-12016)
 import { AfterPaint } from "@/src/kit/AfterPaint";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
@@ -100,7 +101,10 @@ export default function RankTab() {
         onScroll={e => { scrollY.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={64}
         contentContainerStyle={[styles.body, { paddingTop: insets.top + space.lg, paddingBottom: pad }]}>
         <View style={{ gap: 6 }}>
-          <RuleTitle>Wit Cards · Rank</RuleTitle>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+            <View style={{ flex: 1 }}><RuleTitle>Wit Cards · Rank</RuleTitle></View>
+            <TopButtons id="rank" size={38} />
+          </View>
           <T testID="rank-title" style={styles.title}>Rank & college world</T>
           <T size={12.5} color={colors.muted}>{neet ? "NEET UG 2025 · MCC ke har round ki closing AIR" : "JEE Main 2026 ka data · NTA ke 15,38,468 candidates"}</T>
         </View>

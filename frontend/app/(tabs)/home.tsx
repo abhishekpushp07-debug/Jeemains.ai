@@ -76,7 +76,7 @@ export default function Home() {
   const navRef = useNavigationContainerRef();
   useFocusEffect(useCallback(() => {
     premountNav(navRef as never);
-    premount(ex === "NEET" ? ["/subject/biology?group=botany", "/colleges", "/formula"] : ["/subject/physics", "/colleges", "/match", "/formula"]);
+    premount(ex === "NEET" ? ["/subject/biology?group=botany", "/colleges", "/formula", "/battles"] : ["/subject/physics", "/colleges", "/match", "/formula", "/battles"]); // 120b (Q-12002): Battles last
     return stopPremount;
   }, [ex, navRef]));
   const pad = useTabContentPad();

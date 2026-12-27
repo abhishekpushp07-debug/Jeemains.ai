@@ -74,7 +74,7 @@ export function Result({ s, cards, onRepeat, onAgain, onDone, fresh }: { fresh?:
       {missed.length ? (
         <PressScale testID="rf-repeat-missed" accessibilityRole="button" onPress={() => onRepeat(missed.map((m) => m.card_id))} style={[styles.solid, { backgroundColor: colors.ctaFill }]}>
           <Icon name="repeat" size={16} color={colors.ctaLabel} strokeWidth={1.7} />
-          <T variant="headline" style={{ color: colors.ctaLabel, flexShrink: 1, textAlign: "center" }}>Repeat missed as a fresh session</T>
+          <T variant="headline" style={{ color: colors.ctaLabel, flexShrink: 1, textAlign: "center" }}>Galat wale dobara</T>
         </PressScale>
       ) : null}
       <Ghost testID="rf-start-another" icon="bolt" label="Start another session" onPress={onAgain} />

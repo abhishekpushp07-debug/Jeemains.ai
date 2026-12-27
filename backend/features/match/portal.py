@@ -99,16 +99,43 @@ async def history(limit: int = Query(5, ge=1, le=50, description="last N finishe
     db = get_db()
     await _indexes(db)
     q = {"player_id": who["player_id"], "status": "finished", "config.rules_version": "2.0.0", **({"chapter_ids": chapter} if chapter else {})}
-    rows = await db[SESSIONS].find(q, {"_id": 0, "session_id": 1, "chapter_ids": 1, "config.level": 1, "verified": 1, "finished_at": 1}).sort("finished_at", -1).limit(limit).to_list(limit)
+    rows = await db[SESSIONS].find(q, {"_id": 0, "session_id": 1, "chapter_ids": 1, "config.level": 1, "verified": 1, "finished_at": 1, "replay_of": 1}).sort("finished_at", -1).limit(limit).to_list(limit)
     bq = {"player_id": who["player_id"], **({"chapter_key": {"$regex": f"(^|,){re.escape(chapter)}(,|$)"}} if chapter else {})}
     bests = await db[BEST].find(bq, {"_id": 0, "chapter_key": 1, "score": 1, "stars": 1, "level": 1, "at": 1}).sort("at", -1).limit(200).to_list(200)
     t = await _titles(db, {c for r in rows for c in r["chapter_ids"]} | {c for b in bests for c in b["chapter_key"].split(",")})
     iso = lambda d: (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).isoformat() if d else None  # noqa: E731
     return {"rounds": [{"session_id": r["session_id"], "chapter_ids": r["chapter_ids"], "chapter_titles": [t.get(c) for c in r["chapter_ids"]], "level": r["config"]["level"],
                         "score": r["verified"]["score"], "stars": r["verified"]["stars"], "cleared": r["verified"]["cleared"], "time_bonus": r["verified"].get("time_bonus", 0),
-                        "finished_at": iso(r.get("finished_at"))} for r in rows],
+                        "finished_at": iso(r.get("finished_at")), "replay": bool(r.get("replay_of"))} for r in rows],
             "best": [{"chapter_ids": b["chapter_key"].split(","), "chapter_titles": [t.get(c) for c in b["chapter_key"].split(",")], "score": b.get("score", 0),
                       "stars": b.get("stars", 0), "level": b.get("level", 0), "at": iso(b.get("at"))} for b in bests]}
+
+
+@router.get("/history/{session_id}", summary="One finished round of yours for Review: score, stars, time and its deck's sets (phase 120b, REQ-12004)",
+            responses={**E_AUTH, 404: {"content": {"application/json": {"example": ERR("not_found", "no such round of yours")}}}})
+async def round_review(session_id: str, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
+    from features.match.store import PACKS
+    who = await _who(authorization, x_guest_id)
+    if not who:
+        return err(401, "unauthorized", "sign in or open the app as a guest first")
+    db = get_db()
+    r = await db[SESSIONS].find_one({"session_id": session_id, "player_id": who["player_id"], "status": "finished", "config.rules_version": "2.0.0"},
+                                    {"_id": 0, "session_id": 1, "chapter_ids": 1, "config": 1, "verified": 1, "finished_at": 1, "content_hashes": 1, "replay_of": 1})
+    if not r:
+        return err(404, "not_found", "no such round of yours")
+    deck, done = r["config"]["deck_set_ids"], set(r["verified"].get("sets_completed") or [])
+    by = {}
+    for h in (r.get("content_hashes") or {}).values():  # the round's own (immutable) pack: what was played, even if since changed
+        p = await db[PACKS].find_one({"content_hash": h}, {"_id": 0, "sets": 1}) or {}
+        by.update({s["set_id"]: s for s in p.get("sets") or [] if s["set_id"] in deck})
+    t = await _titles(db, set(r["chapter_ids"]))
+    v = r["verified"]
+    fin = r.get("finished_at")
+    return {"session_id": r["session_id"], "chapter_ids": r["chapter_ids"], "chapter_titles": [t.get(c) for c in r["chapter_ids"]], "level": r["config"]["level"],
+            "score": v["score"], "stars": v["stars"], "cleared": v["cleared"], "time_bonus": v.get("time_bonus", 0), "elapsed_ms": v.get("elapsed_ms", 0),
+            "limit_ms": v.get("limit_ms"), "replay": bool(r.get("replay_of")), "finished_at": (fin if fin.tzinfo else fin.replace(tzinfo=timezone.utc)).isoformat() if fin else None,
+            "sets": [{"set_id": i, "done": i in done, "anchor": (by.get(i) or {}).get("anchor", {}).get("text"),
+                      "facts": [f["text"] for f in (by.get(i) or {}).get("fact_pool", [])][:6]} for i in deck]}
 
 
 # ---------------------------------------------------------------------------------------------------------------- events

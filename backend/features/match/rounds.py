@@ -64,7 +64,7 @@ def rotate(window_ids: list, cap: int, seen: dict, player: str, key: str, level:
     return sorted(out[:cap])
 
 
-async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, level: int, revise: bool = False):
+async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, level: int, revise: bool = False, replay: dict | None = None):
     from features.match import learning
     db = get_db()
     key = ",".join(ids)
@@ -86,9 +86,18 @@ async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, leve
     if spare:
         cmap = await conflict_map(window + head + spare, db)
     deck = sorted(head + rotate([w for w in window if w not in head], cap - len(head), seen, pid, key, level, round_no, cmap, head, spare)) if len(head) < cap else sorted(head)
+    seed, note = _h(pid, key, level, round_no), None
+    if replay:  # phase 120b (REQ-12003/12007): the same deck and seed (= the same board); a set no longer live -> this chapter's current round
+        old = replay["config"]
+        if set(old["deck_set_ids"]) <= {x["set_id"] for x in pool}:
+            deck, seed, round_no = sorted(old["deck_set_ids"]), old["seed"], old["round_no"]
+            if replay.get("content_hashes") != {ch["chapter_id"]: ch["content_hash"] for ch in chs}:
+                note = "Is chapter ka content update hua hai: wahi sets, naya version."
+        else:
+            note = "Is round ke kuch sets ab live nahi hain, isliye is chapter ka current round khel rahe ho."
     if not deck:
         return _err(404, "no_deck", "no dealable sets at this level")
-    cfg = make_round_config(_h(pid, key, level, round_no), level, ids[0], deck, round_no, content_hash=cfg1.get("content_hash"),
+    cfg = make_round_config(seed, level, ids[0], deck, round_no, content_hash=cfg1.get("content_hash"),
                             chapter_ids=cfg1.get("chapter_ids"), excluded_set_ids=cfg1.get("excluded_set_ids"))
     if revise:
         cfg["revise"] = True  # pinned: the finish compares the whole config (and duels' config_hash covers every key)
@@ -96,11 +105,13 @@ async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, leve
     sid = "mr_" + uuid.uuid4().hex
     await db[SESSIONS].insert_one({"session_id": sid, "player_id": pid, "player_kind": who["kind"], "chapter_id": ids[0], "chapter_ids": ids, "chapter_key": key,
                                    "content_hashes": {ch["chapter_id"]: ch["content_hash"] for ch in chs}, "config": cfg, "status": "open",
-                                   "created_at": now, "expires_at": now + SESSION_TTL, **({"revise": True} if revise else {})})
+                                   "created_at": now, "expires_at": now + SESSION_TTL, **({"revise": True} if revise else {}),
+                                   **({"replay_of": replay["session_id"]} if replay else {})})
     best = await db[BEST].find_one({"player_id": pid, "chapter_key": key}, {"_id": 0, "score": 1, "stars": 1, "level": 1})
     by = {x["set_id"]: x for x in content}
     return JSONResponse({"session_id": sid, "seed": cfg["seed"], "config": cfg, "rules_version": RULES_V2, "time_limit_s": cfg["time_limit_s"],
-                         "deck_set_ids": cfg["deck_set_ids"], "round_no": round_no, "best": best, "revise": revise, "revise_set_ids": sorted(head), "sets": [by[i] for i in cfg["deck_set_ids"]],
+                         "deck_set_ids": cfg["deck_set_ids"], "round_no": round_no, "best": best, "revise": revise, "revise_set_ids": sorted(head),
+                         **({"replay_of": replay["session_id"], "replay_note": note} if replay else {}), "sets": [by[i] for i in cfg["deck_set_ids"]],
                          "expires_at": (now + SESSION_TTL).isoformat()}, status_code=201)
 
 
@@ -190,14 +201,16 @@ async def finish(doc: dict, log: dict, who: dict):
     from features.match import learning
     await learning.record_safe(who, f"solo:{doc['session_id']}", log, content, db)  # phase 98a: outcomes + Leitner, verified rounds only
     best = await db[BEST].find_one({"player_id": pid, "chapter_key": key}, {"_id": 0})
-    if v["cleared"] and (not best or (v["score"], v["stars"]) > (best.get("score", 0), best.get("stars", 0)) or lvl > best.get("level", 0)):
+    replay = bool(doc.get("replay_of"))  # phase 120b (REQ-12008): a replay is practice - no new best, no phoenix diamonds
+    if not replay and v["cleared"] and (not best or (v["score"], v["stars"]) > (best.get("score", 0), best.get("stars", 0)) or lvl > best.get("level", 0)):
         nb = {"score": max(v["score"], (best or {}).get("score", 0)), "stars": max(v["stars"], (best or {}).get("stars", 0)), "level": max(lvl, (best or {}).get("level", 0))}
         await db[BEST].update_one({"player_id": pid, "chapter_key": key}, {"$set": {**nb, "at": datetime.now(timezone.utc)}}, upsert=True)
         best = nb
     best = {k: best[k] for k in ("score", "stars", "level")} if best else None
     from features.match.store import CHAPTERS
     exam = (await db[CHAPTERS].find_one({"chapter_id": doc.get("chapter_id") or next(iter(doc["content_hashes"]))}, {"_id": 0, "exam": 1}) or {}).get("exam")
-    reward = await rewards.award_match(db, who["uid"], f"match:solo:{doc['session_id']}", "solo", exam, v, level_key=f"{key}:L{lvl}")  # phase 97a: only this request finished it
+    reward = await rewards.award_match(db, who["uid"], f"match:solo:{doc['session_id']}", "solo", exam, v, level_key=f"{key}:L{lvl}",
+                                   **({"gems": {}} if replay else {}))  # phase 97a: only this request finished it
     return {"session_id": doc["session_id"], "status": "finished", "verified": True, "score": v["score"], "stars": v["stars"], "cleared": v["cleared"],
             "next_level": next_level, "best": best, "time_bonus": v["time_bonus"], "timeouts": v["timeouts"], "elapsed_ms": v["elapsed_ms"], "result": v,
             "reward": reward}

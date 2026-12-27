@@ -249,6 +249,7 @@ class SessionIn(BaseModel):
     card_ids: Optional[List[str]] = Field(default=None, max_length=MAX_ROUND)  # "Repeat missed" / a revision
     mode: Literal["fresh", "weak", "rival", "revision"] = "fresh"
     request_id: str = Field(min_length=8, max_length=64)
+    replay_of: Optional[str] = Field(default=None, max_length=64)  # phase 120b: one of your rounds again (same cards, order, mode) as practice
 
 
 class CardResult(BaseModel):
@@ -294,7 +295,25 @@ async def create(body: SessionIn, authorization: Optional[str] = Header(None), x
         return out(old, await cards_of(old["card_ids"], old.get("links") or {}, old["exam"]))
     chs = chapters_for(body.exam)
     groups = await pool(body.exam)
-    if body.card_ids:
+    replay, note = None, None
+    if body.replay_of:  # phase 120b (REQ-12003/12007/12008): same cards in the same order, same mode; pays as practice
+        replay = await db["rf_sessions"].find_one({"id": body.replay_of, "user_id": uid, "exam": body.exam, "status": "completed"}, {"_id": 0, "card_ids": 1, "mode": 1, "picks": 1, "label": 1})
+        if not replay:  # a finished RF duel / match room of yours: its cards, as a solo practice round
+            d = await db["rf_duels"].find_one({"id": body.replay_of, "players.uid": uid, "exam": body.exam, "status": "finished"}, {"_id": 0, "card_ids": 1, "label": 1})
+            replay = d and {"card_ids": d["card_ids"], "mode": "fresh", "picks": None, "label": d.get("label") or "Match replay"}
+        if not replay:
+            raise HTTPException(404, "No such round")
+        ids = replay["card_ids"]
+        docs = await db["content_cards"].find({"id": {"$in": ids}, "wc.served": True}, {"_id": 0, "id": 1, "wc.links": 1}).to_list(MAX_ROUND)
+        links = {d["id"]: next((x for x in d["wc"]["links"] if x in chs), None) for d in docs}
+        picked = [(i, links[i]) for i in ids if links.get(i)]
+        if len(picked) < len(ids):  # a card was taken off since: this chapter's current live cards fill its place
+            have = {i for i, _ in picked}
+            fill = choose(groups, replay["picks"], chs, len(ids) - len(picked), set(ids)) if replay.get("picks") else []
+            picked += [x for x in fill if x[0] not in have][:len(ids) - len(picked)]
+            note = "Kuch cards update hue the, unki jagah is chapter ke current cards hain."
+        picks, mode = replay.get("picks"), replay.get("mode") or "fresh"
+    elif body.card_ids:
         ids = list(dict.fromkeys(body.card_ids))
         docs = await db["content_cards"].find({"id": {"$in": ids}, "wc.served": True}, {"_id": 0, "id": 1, "wc.links": 1}).to_list(MAX_ROUND)
         links = {d["id"]: next((x for x in d["wc"]["links"] if x in chs), None) for d in docs}
@@ -320,7 +339,8 @@ async def create(body: SessionIn, authorization: Optional[str] = Header(None), x
         raise HTTPException(404, EMPTY_SCOPE)
     links = {i: ch for i, ch in picked}
     s = {"id": str(uuid.uuid4()), "user_id": uid, "request_id": body.request_id, "exam": body.exam, "mode": mode, "picks": picks,
-         "label": {"weak": "Weak Topic Sprint", "rival": "Practice rival", "revision": "Weak chapter revision"}.get(mode) or (label_of(picks, body.exam) if picks else "Missed cards"),
+         "label": (replay or {}).get("label") or {"weak": "Weak Topic Sprint", "rival": "Practice rival", "revision": "Weak chapter revision"}.get(mode) or (label_of(picks, body.exam) if picks else "Missed cards"),
+         **({"replay_of": body.replay_of, "replay_note": note} if replay else {}),
          **({"bot": make_bot()} if mode == "rival" else {}), "card_ids": [i for i, _ in picked], "links": links,
          "status": "active", "results": [], "summary": None, "created_at": now_iso(), "completed_at": None}
     try:
@@ -406,8 +426,9 @@ async def finish(s: dict, results: List[CardResult], forfeit: bool = False, riva
                 await db["rf_sessions"].update_one({"id": s["id"]}, {"$set": {"unpaid": why}})
             elif s.get("paid_day"):
                 done["paid_day"] = s["paid_day"]  # P116 triage (real bug): the first answer equals a replay's, which reads it back
-        reward = await award(db, s["user_id"], s["id"], "bot" if rival else "solo", outcomes, won=(rival or {}).get("verdict") == "win",
-                             diamonds_ok=s.get("mode") in ("fresh", "rival") and not forfeit and not s.get("offline"), exam=s.get("exam"))
+        practice = bool(s.get("replay_of"))  # phase 120b (REQ-12008): a replay pays as practice (solo, no diamonds)
+        reward = await award(db, s["user_id"], s["id"], "bot" if rival and not practice else "solo", outcomes, won=(rival or {}).get("verdict") == "win" and not practice,
+                             diamonds_ok=s.get("mode") in ("fresh", "rival") and not forfeit and not s.get("offline") and not practice, exam=s.get("exam"))
         await db["rf_sessions"].update_one({"id": s["id"]}, {"$set": {"reward": reward}})
         done["reward"] = reward
         return out(done)
@@ -486,7 +507,7 @@ async def offline(body: OfflineIn, request: Request, authorization: Optional[str
 async def history(exam: Literal["JEE", "NEET"], authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     uid = await player(authorization, x_guest_id)
     docs = await get_db()["rf_sessions"].find({"user_id": uid, "exam": exam, "status": "completed"},
-                                              {"_id": 0, "id": 1, "label": 1, "mode": 1, "summary": 1, "completed_at": 1, "exam": 1, "rival": 1}).sort("completed_at", -1).limit(50).to_list(50)
+                                              {"_id": 0, "id": 1, "label": 1, "mode": 1, "summary": 1, "completed_at": 1, "exam": 1, "rival": 1, "replay_of": 1}).sort("completed_at", -1).limit(50).to_list(50)
     return {"items": docs}
 
 

@@ -8,6 +8,7 @@ import { KeyboardProvider } from "react-native-keyboard-controller";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AccountProvider } from "@/src/account/AccountProvider";
+import { TrialGate } from "@/src/trial/trial";
 import { InviteHost } from "@/src/account/invite/Invite";
 import { Backdrop } from "@/src/background/Backdrop";
 import { BootSplash } from "@/src/boot/BootSplash";
@@ -122,12 +123,13 @@ function ThemedRoot() {
           <Stack.Screen name="colleges/story/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="chapter-stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
-          {["chapter/[id]", "cards/[id]", "cards/important", "cards/credits/[id]", "favourites/[subject]", "entry", "recovery-code", "forgot-pin", "change-pin", "new-code", "delete-account", "privacy", "formula"].map((name) => (
+          {["chapter/[id]", "cards/[id]", "cards/important", "cards/credits/[id]", "favourites/[subject]", "entry", "recovery-code", "forgot-pin", "change-pin", "new-code", "delete-account", "privacy", "formula", "settings"].map((name) => (
             <Stack.Screen key={name} name={name} options={{ animation: "slide_from_right", gestureEnabled: name !== "recovery-code" }} />
           ))}
         </Stack>
         <InviteHost />
         <OfflineBanner />
+        <TrialGate />
       </NoteProvider>
       </ThemeProvider>
       {/* Phase 73a: the splash hand-off, on top of everything; it takes no touches */}

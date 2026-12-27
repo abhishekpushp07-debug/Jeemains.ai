@@ -11,7 +11,7 @@ export const EXAM_OPTIONS: { value: Exam; label: string; testID: string }[] = [
   { value: "NEET", label: "NEET", testID: "me-exam-neet" },
 ];
 
-export const BATTLES_EMPTY_NOTE = "Tumhari sab Rapid Fire battles yahan dikhengi";
+export const BATTLES_EMPTY_NOTE = "Tumhare sab Rapid Fire aur Match rounds yahan dikhenge";
 
 export const SOON_NOTE = "Jald aa raha hai";
 export const STORIES_SOON_NOTE = "Stories jald aa rahi hain";

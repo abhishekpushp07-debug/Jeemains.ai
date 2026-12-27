@@ -1,6 +1,7 @@
 // Phase 94b: the Match play screen (setup -> play -> results), behind the 94a gate; the page scroll is switched off while
 // a finger is down on the board (REQ-9434). 94c (UI v5): the exam's world (NEET pink / JEE teal), the owner's HUD, the
 // frosted board, the status line, the timed round (pauses on pause / help / coach / background) and a 1-ahead swipe queue.
+import { useRoundActive } from "@/src/trial/trial";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Platform, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
@@ -50,7 +51,7 @@ export function PlayScreen() {
 const GAP = 150; // ms between applied swipes; a faster swipe waits (at most 1 queued, a newer one replaces it)
 
 function Play() {
-  const p = useLocalSearchParams<{ chapter_ids?: string; level?: string; names?: string; forceTrap?: string; resume?: string; revise?: string }>();
+  const p = useLocalSearchParams<{ chapter_ids?: string; level?: string; names?: string; forceTrap?: string; resume?: string; revise?: string; replay?: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -62,7 +63,8 @@ function Play() {
   const [paused, setPaused] = useState(false);
   const [help, setHelp] = useState(false);
   const [coach, setCoach] = useState(false);
-  const m = useMatchGame(ids, level, paused || coach || help, p.resume === "1", undefined, p.revise === "1");
+  const m = useMatchGame(ids, level, paused || coach || help, p.resume === "1", undefined, p.revise === "1", p.replay || undefined);
+  useRoundActive(m.phase === "playing" || m.phase === "finishing"); // 120b (REQ-12023): the trial gate waits for the results
   const [scroll, setScroll] = useState(true);
   const [peek, setPeek] = useState<number | null>(null);
   const [hold, setHold] = useState<HoldT | null>(null);

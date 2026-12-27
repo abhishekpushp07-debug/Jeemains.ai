@@ -57,7 +57,8 @@ const engineEvents = (ev: RoundEvent[]) => ev.filter((e) => e.t !== "timeout" &&
  *  end) instead of the solo session. `restore` rebuilds a reloaded duel board with replayRound. Absent = solo, unchanged. */
 export type DuelMode = { config: RoundConfig; chapters: string[]; restore: RoundLog | null; onEntry: (log: RoundLog, r: Round, merged: boolean) => void; onEnd: (log: RoundLog, r: Round, quit: boolean) => void };
 
-export function useMatchGame(chapterIds: string[], level: number, hold = false, resume = false, duel?: DuelMode, revise = false) {
+export function useMatchGame(chapterIds: string[], level: number, hold = false, resume = false, duel?: DuelMode, revise = false, replayOf?: string) {
+  const replayRef = useRef(replayOf); // 120b (REQ-12003): the first begin replays that round; Replay / Next level after it are normal rounds
   const reviseRef = useRef(revise); // 98 (REQ-9807): the first begin is the Revise round; Replay / Next level are normal rounds
   const [revised, setRevised] = useState(false);
   const revisedRef = useRef(false); revisedRef.current = revised;
@@ -157,9 +158,11 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
     let config: RoundConfig, sid: string | null = null, content: SetDef[] = [], b: Best = null;
     try {
       const rv = reviseRef.current; reviseRef.current = false;
-      const st = await startRound2(whoRef.current, play, lv, many, rv);
+      const rp = replayRef.current; replayRef.current = undefined;
+      const st = await startRound2(whoRef.current, play, lv, many, rv, rp);
       if (stale()) return;
       config = st.config; sid = st.session_id; content = st.sets; b = st.best; setRevised(!!st.revise);
+      if (st.replay_note) show({ key: Date.now(), kind: "rescue", title: "Replay", lines: [st.replay_note] }); // REQ-12007
     } catch (e) {
       if (stale()) return;
       const status = (e as ApiError).status;

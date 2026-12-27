@@ -21,10 +21,10 @@ import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 
 // Phase 109 (REQ-10908): the real app version (and native build number) plus the support contact
-const SUPPORT = "support@witcards.app";
-const VERSION = `${Constants.expoConfig?.version ?? "1.0.0"}${Constants.nativeBuildVersion ? ` (${Constants.nativeBuildVersion})` : ""}`;
+export const SUPPORT = "support@witcards.app";
+export const VERSION = `${Constants.expoConfig?.version ?? "1.0.0"}${Constants.nativeBuildVersion ? ` (${Constants.nativeBuildVersion})` : ""}`;
 
-const LOOKS: { value: Look; label: string; icon: "system" | "moon" | "sun"; testID: string }[] = [
+export const LOOKS: { value: Look; label: string; icon: "system" | "moon" | "sun"; testID: string }[] = [
   { value: "system", label: "System", icon: "system", testID: "look-system" },
   { value: "light", label: "Light", icon: "sun", testID: "look-light" },
   { value: "dark", label: "Dark", icon: "moon", testID: "look-dark" },
@@ -89,30 +89,36 @@ export default function Me() {
 
         {account ? <NightReminder accent={wHue.stroke} /> : null}
 
-        <PressScale testID="me-privacy-link" accessibilityRole="link" accessibilityLabel="Privacy policy & account deletion" onPress={() => router.push("/privacy")} style={styles.privacy}>
-          <T variant="callout" tone="secondary">Privacy policy & account deletion</T>
-        </PressScale>
-        <PressScale testID="me-terms-link" accessibilityRole="link" accessibilityLabel="Terms of use" onPress={() => router.push("/terms")} style={styles.terms}>
-          <T variant="callout" tone="secondary">Terms of use</T>
-        </PressScale>
-
-        <PressScale testID="me-delete-steps-link" accessibilityRole="link" accessibilityLabel="Account deletion steps (web page)" onPress={() => void Linking.openURL(`${process.env.EXPO_PUBLIC_BACKEND_URL}/api/legal/delete-account.html`)} style={styles.terms}>
-          <T variant="callout" tone="secondary">Account deletion steps</T>
-        </PressScale>
-        <PressScale testID="me-support-link" accessibilityRole="link" accessibilityLabel={`Support: ${SUPPORT}`} onPress={() => void Linking.openURL(`mailto:${SUPPORT}?subject=${encodeURIComponent(`Wit Cards ${VERSION}`)}`)} style={styles.terms}>
-          <T variant="callout" tone="secondary">Help & support · {SUPPORT}</T>
-        </PressScale>
-
-        <View style={styles.footer}>
-          <LogoMark size={20} />
-          <T testID="me-version" variant="caption" tone="tertiary">Wit Cards · {VERSION}</T>
-        </View>
+        <LegalLinks id="me" />
       </ScrollView>
     </Screen>
   );
 }
 
-function Row({ testID, icon, label, onPress, last }: { testID: string; icon: IconName; label: string; onPress: () => void; last?: boolean }) {
+/** Privacy, Terms, deletion steps, Help & support and the version: on Me and on Settings (phase 120b, one copy). */
+export function LegalLinks({ id }: { id: string }) {
+  const router = useRouter();
+  return <>
+    <PressScale testID={`${id}-privacy-link`} accessibilityRole="link" accessibilityLabel="Privacy policy & account deletion" onPress={() => router.push("/privacy")} style={styles.privacy}>
+      <T variant="callout" tone="secondary">Privacy policy & account deletion</T>
+    </PressScale>
+    <PressScale testID={`${id}-terms-link`} accessibilityRole="link" accessibilityLabel="Terms of use" onPress={() => router.push("/terms")} style={styles.terms}>
+      <T variant="callout" tone="secondary">Terms of use</T>
+    </PressScale>
+    <PressScale testID={`${id}-delete-steps-link`} accessibilityRole="link" accessibilityLabel="Account deletion steps (web page)" onPress={() => void Linking.openURL(`${process.env.EXPO_PUBLIC_BACKEND_URL}/api/legal/delete-account.html`)} style={styles.terms}>
+      <T variant="callout" tone="secondary">Account deletion steps</T>
+    </PressScale>
+    <PressScale testID={`${id}-support-link`} accessibilityRole="link" accessibilityLabel={`Support: ${SUPPORT}`} onPress={() => void Linking.openURL(`mailto:${SUPPORT}?subject=${encodeURIComponent(`Wit Cards ${VERSION}`)}`)} style={styles.terms}>
+      <T variant="callout" tone="secondary">Help & support · {SUPPORT}</T>
+    </PressScale>
+    <View style={styles.footer}>
+      <LogoMark size={20} />
+      <T testID={`${id}-version`} variant="caption" tone="tertiary">Wit Cards · {VERSION}</T>
+    </View>
+  </>;
+}
+
+export function Row({ testID, icon, label, onPress, last }: { testID: string; icon: IconName; label: string; onPress: () => void; last?: boolean }) {
   const { colors } = useTheme();
   return (
     <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
@@ -125,7 +131,7 @@ function Row({ testID, icon, label, onPress, last }: { testID: string; icon: Ico
 }
 
 // Phase 71 (REQ-7107): opt-in night reminder - a local notification (default 9:30 pm) on this phone (nothing is sent to the server)
-function NightReminder({ accent }: { accent: string }) {
+export function NightReminder({ accent }: { accent: string }) {
   const [on, setOn] = useState<"off" | "on">("off");
   const [perm, setPerm] = useState<N.Perm | null>(null);
   const [at, setAt] = useState<N.Time>("21:30");
@@ -159,7 +165,7 @@ function NightReminder({ accent }: { accent: string }) {
 const TIME_OPTIONS = N.TIMES.map((t) => ({ value: t, label: `${Number(t.slice(0, 2)) - 12}:${t.slice(3)} pm`, testID: `me-night-reminder-${t.replace(":", "")}` }));
 const REMINDER_OPTIONS = [{ value: "off" as const, label: "Off", testID: "me-night-reminder-off" }, { value: "on" as const, label: "On", testID: "me-night-reminder-on" }];
 
-function Section({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) {
+export function Section({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) {
   return (
     <View style={styles.section}>
       <View style={styles.sectionHead}>

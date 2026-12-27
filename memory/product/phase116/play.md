@@ -61,9 +61,9 @@ Version: 27 Dec 2026. Package **`com.witcards.app`** (never change it). Version 
 
 ## 4 · App access: reviewer notes (paste into "App access")
 
-> All features are available without login. Open the app, pick JEE or NEET, and you are in guest mode: Wit Cards, Rapid Fire, Match, Rank and Colleges all work. An account (name, mobile number, 4-digit PIN) is optional; it only syncs progress across phones. No OTP or SMS is sent. To test account deletion: Me → Create account (any 10-digit number, any PIN), then Me → Delete account → enter the PIN → type DELETE. The public deletion page is `<PROD>/api/legal/delete-account.html`. Not affiliated with NTA, MCC, JoSAA or any counselling body.
+> Phase 120b (28 Dec): every feature works without login for the first 10 minutes of active use (guest trial). After that the app asks for a free account; creating one takes about 30 seconds: Me or the "Free account banao" screen → Create account → any name, any 10-digit mobile number and any 4-digit PIN. No OTP or SMS is sent and nothing is paid; all guest progress is kept. Then everything works again with no limit: Wit Cards, Rapid Fire, Match, Rank and Colleges. Privacy, Terms and Forgot PIN stay open on that screen. To test account deletion: Me (or Settings) → Delete account → enter the PIN → type DELETE. The public deletion page is `<PROD>/api/legal/delete-account.html`. Not affiliated with NTA, MCC, JoSAA or any counselling body.
 
-Choose **"All or some functionality is restricted" = No** (everything works as guest).
+Choose **"All or some functionality is restricted" = Yes** after the 10-minute guest trial, and paste the note above (any number + PIN, no OTP). If root sets `GUEST_TRIAL_MINUTES=0` on the server, the limit is off and "No" applies again.
 
 ## 5 · Store texts
 
@@ -95,7 +95,7 @@ RANK AND COLLEGES
 Estimate your rank from your score with past-year data, explore colleges, and compare cut-offs from published counselling data. These are estimates to help you plan, not results.
 
 BUILT FOR STUDENTS
-• Works as a guest, no sign-up needed
+• Try it as a guest first, then a free account in 30 seconds (no OTP)
 • Light on data, with low-end phone mode
 • Dark and light themes
 • Optional night reminder to keep your streak

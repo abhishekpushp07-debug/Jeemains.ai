@@ -165,6 +165,8 @@ class StartIn(BaseModel):
     level: int = Field(ge=1, le=100)
     rules_version: Optional[str] = Field(None, description='"2.0.0" = a timed round (deck, clock, undo / hint, stars); default the 1.0.x session')
     revise: Optional[bool] = Field(None, description='phase 98a, 2.0.0 only: a Revise round - due sets first (oldest due first), topped up from the normal window; pinned as config.revise')
+    replay_of: Optional[str] = Field(None, pattern=r"^mr_[0-9a-f]{32}$", description="phase 120b, 2.0.0 only: play this finished round of yours again (same chapters, "
+                                     "level, deck and seed) as fresh practice; chapter_id(s) and level are taken from it")
 
 
 class ClientSummary(BaseModel):
@@ -202,6 +204,12 @@ async def start_session(body: StartIn, authorization: Optional[str] = Header(Non
     who = await _who(authorization, x_guest_id)
     if not who:
         return err(401, "unauthorized", "sign in or open the app as a guest first")
+    replay = None
+    if body.replay_of:  # phase 120b (REQ-12003): the same round again, as practice
+        replay = await get_db()[SESSIONS].find_one({"session_id": body.replay_of, "player_id": who["player_id"], "config.rules_version": "2.0.0", "status": "finished"}, {"_id": 0})
+        if not replay:
+            return err(404, "not_found", "no such round of yours")
+        body.chapter_id, body.chapter_ids, body.level, body.rules_version, body.revise = None, replay["chapter_ids"], replay["config"]["level"], "2.0.0", None
     if (body.chapter_id is None) == (body.chapter_ids is None):
         return err(422, "chapter_required", "pass exactly one of chapter_id or chapter_ids (1-5)")
     ids = sorted(set(body.chapter_ids or [body.chapter_id]))
@@ -221,7 +229,7 @@ async def start_session(body: StartIn, authorization: Optional[str] = Header(Non
         cfg = make_config(secrets.randbits(32), level, ids[0], content_hash=multi.combined_hash(packs, excluded), chapter_ids=ids, excluded_set_ids=excluded)
         content = multi.merged(packs, excluded)
     if body.rules_version == "2.0.0":
-        return await rounds.start(who, ids, chs, cfg, content, level, revise=bool(body.revise))
+        return await rounds.start(who, ids, chs, cfg, content, level, revise=bool(body.revise), replay=replay)
     if body.revise:
         return err(422, "revise_needs_v2", 'revise rounds are rules 2.0.0 timed rounds (rules_version "2.0.0")')
     if body.rules_version not in (None, RULES_VERSION):

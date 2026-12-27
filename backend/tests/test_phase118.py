@@ -139,7 +139,11 @@ def test_real_server_with_mongo_unreachable_answers_503_quickly():
         assert r.status_code == 503 and r.headers.get("retry-after") and time.time() - t < 6, (r.status_code, r.text[:200])
     finally:
         p.terminate()
-        p.wait(10)
+        try:  # a slow shutdown under a loaded suite is not the behaviour under test
+            p.wait(30)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait(10)
 
 
 def test_mongo_down_serves_the_last_cached_reads(monkeypatch):

@@ -73,6 +73,7 @@ export async function acceptsChapterIds(): Promise<boolean> {
   if (multi !== null) return multi;
   try {
     const r = await call(`${ROOT}/openapi.json`, {}, 6000);
+    if (r.status === 404) return (multi = true); // 120b: production hides the schema (P117 lockdown); its server takes chapter_ids (phase 94+)
     const j = await r.json() as { components?: { schemas?: Record<string, { properties?: Record<string, unknown> }> } };
     multi = !!j.components?.schemas?.StartIn?.properties?.chapter_ids;
   } catch { return false; }
@@ -90,10 +91,20 @@ export const startSession = (w: Who, chapterIds: string[], level: number, many: 
   post<Started>("/sessions", w, many && chapterIds.length > 1 ? { chapter_ids: chapterIds, level } : { chapter_id: chapterIds[0], level });
 // Phase 94c: rules 2.0.0 timed rounds (the server picks the deck by rotation and returns its sets as the round content)
 export type Best = { score: number; stars: number; level: number } | null;
-export type Started2 = { session_id: string; config: RoundConfig; time_limit_s: number; deck_set_ids: string[]; round_no: number; best: Best; sets: SetDef[]; revise?: boolean; revise_set_ids?: string[] }; // 98: revise
+export type Started2 = { session_id: string; config: RoundConfig; time_limit_s: number; deck_set_ids: string[]; round_no: number; best: Best; sets: SetDef[]; revise?: boolean; revise_set_ids?: string[]; replay_of?: string; replay_note?: string | null }; // 98: revise; 120b: replay
 export type Finished2 = { verified: boolean; score: number; stars: number; cleared: boolean; next_level: number; best: Best; time_bonus: number; timeouts: number[]; elapsed_ms: number; reward?: Reward };
-export const startRound2 = (w: Who, chapterIds: string[], level: number, many: boolean, revise = false) => // 98 (REQ-9807): revise -> due sets first; 409 nothing_due
-  post<Started2>("/sessions", w, { ...(many && chapterIds.length > 1 ? { chapter_ids: chapterIds } : { chapter_id: chapterIds[0] }), level, rules_version: RULES_V2, ...(revise ? { revise: true } : {}) });
+export const startRound2 = (w: Who, chapterIds: string[], level: number, many: boolean, revise = false, replayOf?: string) => // 98 (REQ-9807): revise -> due sets first; 409 nothing_due
+  post<Started2>("/sessions", w, replayOf ? { replay_of: replayOf, level, rules_version: RULES_V2 } // 120b (REQ-12003): the server takes chapters, level, deck and seed from that round
+    : { ...(many && chapterIds.length > 1 ? { chapter_ids: chapterIds } : { chapter_id: chapterIds[0] }), level, rules_version: RULES_V2, ...(revise ? { revise: true } : {}) });
+// 120b (REQ-12004): one finished round for Review (score, stars, time, its deck's sets)
+export type RoundReview = { session_id: string; chapter_ids: string[]; chapter_titles: (string | null)[]; level: number; score: number; stars: number; cleared: boolean; time_bonus: number;
+  elapsed_ms: number; limit_ms: number | null; replay: boolean; finished_at: string | null; sets: { set_id: string; done: boolean; anchor: string | null; facts: string[] }[] };
+export async function roundReview(w: Who, id: string): Promise<RoundReview> {
+  const r = await call(`${V1}/history/${encodeURIComponent(id)}`, { headers: { Accept: "application/json", ...who2h(w) } });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new ApiError(r.status, j?.error?.code ?? "error", j);
+  return j as RoundReview;
+}
 export const finishRound2 = (w: Who, id: string, log: RoundLog) => post<Finished2>(`/sessions/${id}/finish`, w, { log });
 export const finishSession = (w: Who, id: string, log: MoveLog, summary: { score: number; moves: number; sets_completed: string[]; traps: number; lives_used: number }) =>
   post<{ status: string; flags: string[]; verified: Verified }>(`/sessions/${id}/finish`, w, { log, summary });

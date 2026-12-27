@@ -283,3 +283,5 @@ from features.legal.router import router as legal_router  # noqa: E402  Phase 71
 app.include_router(legal_router, prefix="/api")
 from features.seo.router import router as seo_router  # noqa: E402  P116 (REQ-11609)
 app.include_router(seo_router, prefix="/api")
+from features.trial.router import router as trial_router  # noqa: E402  Phase 120b: guest trial + app config
+app.include_router(trial_router, prefix="/api")

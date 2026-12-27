@@ -19,8 +19,8 @@ import { useWaterHue, WaterWash } from "@/src/tint/water";
 type Action = { label: string; testID: string; onPress: () => void };
 
 /** `water` (Phase 36c): the Water Glass finish (pearl-aqua page, the card in the exam's water hue). */
-export function SoonScreen({ id, title, subtitle, art, mode = "tab", note = SOON_NOTE, action, eyebrow, water }: {
-  id: string; title: string; subtitle?: string; eyebrow?: string; art: (size: number) => React.ReactNode; mode?: "tab" | "page"; note?: string; action?: Action; water?: boolean;
+export function SoonScreen({ id, title, subtitle, art, mode = "tab", note = SOON_NOTE, action, action2, eyebrow, water }: {
+  id: string; title: string; subtitle?: string; eyebrow?: string; art: (size: number) => React.ReactNode; mode?: "tab" | "page"; note?: string; action?: Action; action2?: Action; water?: boolean; // 120b: a second action
 }) {
   const hue = useWaterHue();
   const insets = useSafeAreaInsets();
@@ -54,6 +54,11 @@ export function SoonScreen({ id, title, subtitle, art, mode = "tab", note = SOON
             {action ? (
               <PressScale testID={action.testID} accessibilityRole="button" accessibilityLabel={action.label} onPress={action.onPress} style={[styles.cta, { backgroundColor: colors.ctaBg, borderColor: colors.hairline }]}>
                 <T variant="label" style={{ color: colors.ctaText }}>{action.label}</T>
+              </PressScale>
+            ) : null}
+            {action2 ? (
+              <PressScale testID={action2.testID} accessibilityRole="button" accessibilityLabel={action2.label} onPress={action2.onPress} style={[styles.cta, { backgroundColor: colors.ctaBg, borderColor: colors.hairline }]}>
+                <T variant="label" style={{ color: colors.ctaText }}>{action2.label}</T>
               </PressScale>
             ) : null}
           </GlassCard>
