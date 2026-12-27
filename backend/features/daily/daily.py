@@ -96,7 +96,7 @@ async def deal(exam: str, day: str) -> list:
     for subject in SUBJECTS[exam]:
         by_chapter = {}
         for ch in sorted(k for k, v in chs.items() if v["subject"] == subject):
-            rows = sorted((cid, fp) for cid, fp in groups.get(ch, []) if cid not in used and cid not in diagrams)
+            rows = sorted((cid, fp) for cid, fp, *_ in groups.get(ch, []) if cid not in used and cid not in diagrams)
             rng.shuffle(rows)
             if rows:
                 by_chapter[ch] = rows
