@@ -1,5 +1,6 @@
 // Me (pockets n + v, Revision 2: a screen opened from Home's profile button, not a tab): Guest, Look, Exam, back.
 // Phase 3 (pockets r, s): a guest sees "Sign in / Create account"; signed in, the name, the masked number and the account rows.
+import Constants from "expo-constants";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Linking, Platform, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
@@ -18,6 +19,10 @@ import { Look, usePrefs } from "@/src/prefs/PrefsProvider";
 import * as N from "@/src/reminder/night";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+
+// Phase 109 (REQ-10908): the real app version (and native build number) plus the support contact
+const SUPPORT = "support@witcards.app";
+const VERSION = `${Constants.expoConfig?.version ?? "1.0.0"}${Constants.nativeBuildVersion ? ` (${Constants.nativeBuildVersion})` : ""}`;
 
 const LOOKS: { value: Look; label: string; icon: "system" | "moon" | "sun"; testID: string }[] = [
   { value: "system", label: "System", icon: "system", testID: "look-system" },
@@ -91,9 +96,16 @@ export default function Me() {
           <T variant="callout" tone="secondary">Terms of use</T>
         </PressScale>
 
+        <PressScale testID="me-delete-steps-link" accessibilityRole="link" accessibilityLabel="Account deletion steps (web page)" onPress={() => void Linking.openURL(`${process.env.EXPO_PUBLIC_BACKEND_URL}/api/legal/delete-account.html`)} style={styles.terms}>
+          <T variant="callout" tone="secondary">Account deletion steps</T>
+        </PressScale>
+        <PressScale testID="me-support-link" accessibilityRole="link" accessibilityLabel={`Support: ${SUPPORT}`} onPress={() => void Linking.openURL(`mailto:${SUPPORT}?subject=${encodeURIComponent(`Wit Cards ${VERSION}`)}`)} style={styles.terms}>
+          <T variant="callout" tone="secondary">Help & support · {SUPPORT}</T>
+        </PressScale>
+
         <View style={styles.footer}>
           <LogoMark size={20} />
-          <T variant="caption" tone="tertiary">Wit Cards · 1.0.0</T>
+          <T testID="me-version" variant="caption" tone="tertiary">Wit Cards · {VERSION}</T>
         </View>
       </ScrollView>
     </Screen>

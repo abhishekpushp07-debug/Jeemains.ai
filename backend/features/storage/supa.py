@@ -130,8 +130,8 @@ def put_verified(bucket: str, path: str, data: bytes, ctype: str = "application/
     return None
 
 
-def listing(bucket: str, prefix: str, limit: int = 1000) -> list:
-    """Objects directly under prefix (folders come back as entries without an id)."""
+def listing(bucket: str, prefix: str, limit: int = 1000, max_items: int | None = None) -> list:
+    """Objects directly under prefix (folders come back as entries without an id). max_items: stop after that many (P116)."""
     c, out, off = _c(), [], 0
     if not c:
         return out
@@ -142,7 +142,7 @@ def listing(bucket: str, prefix: str, limit: int = 1000) -> list:
             return out
         page = r.json()
         out += page
-        if len(page) < limit:
+        if len(page) < limit or (max_items and len(out) >= max_items):
             return out
         off += limit
 

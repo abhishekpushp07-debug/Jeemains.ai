@@ -97,7 +97,7 @@ export function NumberField({ label, value, onChange, placeholder, testID, max, 
   const clean = (v: string) => v.replace(decimal ? /[^0-9.]/g : signed ? /[^0-9-]/g : /[^0-9]/g, "").slice(0, max);
   return <View style={styles.field}>
     <T w="semibold" size={12} color={colors.muted} numberOfLines={1}>{label}</T>
-    <TextInput testID={testID} value={value} onChangeText={v => onChange(clean(v))} keyboardType={decimal ? "decimal-pad" : signed ? "numbers-and-punctuation" : "number-pad"}
+    <TextInput allowFontScaling={false} testID={testID} value={value} onChangeText={v => onChange(clean(v))} keyboardType={decimal ? "decimal-pad" : signed ? "numbers-and-punctuation" : "number-pad"}
       placeholder={placeholder} placeholderTextColor={colors.custom_dim} style={[styles.input, field.style]} keyboardAppearance="dark" selectionColor={field.selectionColor}
       returnKeyType="done" maxLength={max} accessibilityLabel={label} onSubmitEditing={onSubmit} />
   </View>;

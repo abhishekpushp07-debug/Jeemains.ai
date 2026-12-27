@@ -152,7 +152,7 @@ export function ReportSheet({ tile, who, onClose }: { tile: ReportTile; who: Who
                   <View style={[styles.radio, { borderColor: w.deep }]}>{reason === r.id ? <View style={[styles.dot, { backgroundColor: w.deep }]} /> : null}</View>
                   <T variant="label" style={{ color: colors.text }}>{r.label}</T>
                 </Pressable>))}
-              <TextInput testID="match-report-note" value={note} onChangeText={(t) => setNote(t.slice(0, REPORT_NOTE_MAX))} maxLength={REPORT_NOTE_MAX} multiline placeholder="Add a note (optional)" placeholderTextColor={colors.textTertiary}
+              <TextInput allowFontScaling={false} testID="match-report-note" value={note} onChangeText={(t) => setNote(t.slice(0, REPORT_NOTE_MAX))} maxLength={REPORT_NOTE_MAX} multiline placeholder="Add a note (optional)" placeholderTextColor={colors.textTertiary}
                 style={[styles.note, { borderColor: colors.hairline, color: colors.text }]} />
               <T testID="match-report-count" variant="caption" tone="tertiary" style={{ alignSelf: "flex-end" }}>{`${note.length} / ${REPORT_NOTE_MAX}`}</T>
               <GlossyCTA testID="match-report-send" label="Send report" busy={busy} disabled={!reason || busy} onPress={() => void send()} />

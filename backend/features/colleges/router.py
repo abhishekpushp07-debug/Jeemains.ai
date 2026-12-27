@@ -206,8 +206,11 @@ _INDEX_LOCK: dict = {}
 INDEX_TTL = 60.0
 
 
-async def _index_body(stream: str) -> tuple:
-    stream_key = (get_db().name, stream)
+HERO_FIELDS = ("hero", "hero_thumb", "preview")  # Phase 108 (REQ-10806): v=2 builds show names only and skip these
+
+
+async def _index_body(stream: str, v: int = 1) -> tuple:
+    stream_key = (get_db().name, stream, v)
     hit = _INDEX.get(stream_key)
     if hit and time.monotonic() - hit[2] < INDEX_TTL:
         return hit[0], hit[1]
@@ -218,13 +221,21 @@ async def _index_body(stream: str) -> tuple:
         hit = _INDEX.get(stream_key)
         if hit and time.monotonic() - hit[2] < INDEX_TTL:
             return hit[0], hit[1]
-        rows = await build_index(get_db(), stream)
+        from core.overload import DB_DOWN
+        try:
+            rows = await build_index(get_db(), stream)
+        except DB_DOWN:  # P118 REQ-11804: Mongo unreachable -> keep serving the previous list
+            if hit:
+                return hit[0], hit[1]
+            raise
         if stream == "medical":  # Phase 51: "King George`s" -> "King George’s" (medical only; engineering frozen)
             rows = [medical_present.fix_names(r) for r in rows]
         if mode.production():  # Phase 43c (REQ-1084): no test-marked row reaches students
             rows = [r for r in rows if not mode.is_test(r["id"])]
+        if v >= 2:  # Phase 108: names-only builds; v=1 (installed older builds) keep the photo fields
+            rows = [{k: x for k, x in r.items() if k not in HERO_FIELDS} for r in rows]
         def pack():  # off the event loop: ~115 KB of JSON, its hash and its gzip (loop-lag probe, 0.25 CPU)
-            b = json.dumps({"v": 1, "count": len(rows), "colleges": rows}, ensure_ascii=False, separators=(",", ":")).encode()
+            b = json.dumps({"v": v, "count": len(rows), "colleges": rows}, ensure_ascii=False, separators=(",", ":")).encode()
             t = '"' + hashlib.sha1(b).hexdigest()[:20] + '"'
             gz(t, b)
             return b, t
@@ -234,8 +245,8 @@ async def _index_body(stream: str) -> tuple:
 
 
 @router.get("/index")
-async def index(request: Request, stream: str = Query("engineering", pattern="^(engineering|medical)$")):
-    body, tag = await _index_body(stream)
+async def index(request: Request, stream: str = Query("engineering", pattern="^(engineering|medical)$"), v: int = Query(1, ge=1, le=2)):
+    body, tag = await _index_body(stream, v)
     head = {"ETag": tag, "Cache-Control": "public, max-age=300"}
     inm = request.headers.get("if-none-match") or ""
     if tag in [t.strip().removeprefix("W/") for t in inm.split(",")]:  # Phase 102: weak tags and tag lists match too

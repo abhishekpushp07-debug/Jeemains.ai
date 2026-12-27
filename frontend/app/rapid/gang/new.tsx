@@ -40,7 +40,7 @@ function GangForm() {
       <Emblem id={emblem} size={96} testID="gang-form-preview" />
       <T w="heavy" size={20} color={arena.gold} numberOfLines={1}>{name.trim() || "Your gang"}</T>
     </View>
-    <TextInput testID="gang-form-name" accessibilityLabel="Gang name" value={name} onChangeText={setName} maxLength={20} placeholder="Gang name (up to 20 letters)" placeholderTextColor={arena.faint} autoCorrect={false} style={arenaInput} />
+    <TextInput allowFontScaling={false} testID="gang-form-name" accessibilityLabel="Gang name" value={name} onChangeText={setName} maxLength={20} placeholder="Gang name (up to 20 letters)" placeholderTextColor={arena.faint} autoCorrect={false} style={arenaInput} />
     {edit.gid ? null : <>
       <Segment prefix="gang-form-kind" value={kind} onChange={setKind} items={[["gang", "Gang · friends"], ["batch", "Batch · class"]]} />
       <T testID="gang-form-kind-note" size={12} color={arena.muted} style={styles.center}>{kind === "batch" ? "Up to 200 classmates. Anyone with the batch link can join." : "A circle of friends. The link works for friends of a member."}</T>

@@ -38,7 +38,8 @@ def test_webp_at_most_80kb_and_1080px():
 
 def test_spend_cap_stops_before_the_call():
     r = Run("test-cap-chapter", 0.0)
-    with pytest.raises(CapReached, match="Spend cap reached"):
+    # P116 triage (stale): since P113 the preview paid-call guard (WC_CONTENT_LANES_PREVIEW) refuses even earlier - also before any call
+    with pytest.raises((CapReached, SystemExit)):
         r.ai("text", "anthropic", "claude-haiku-5-5", "sys", "a prompt that is never sent", est=0.01)
     assert r.image("never drawn") is None  # owner (17 Dec): AI images are off unless every web source failed
 

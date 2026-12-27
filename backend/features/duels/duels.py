@@ -63,6 +63,21 @@ def scope_key(picks: list) -> str:
     return json.dumps(sorted([p["subject"], p.get("chapter") or ""] for p in picks))
 
 
+_BAD_DUELS: set = set()
+
+
+def _bad(did, e: Exception) -> bool:
+    """P118: True (once) when a duel row is malformed: a data error (missing key, wrong type), never a passing Mongo or
+    network problem. Malformed rows are skipped by this process from then on; anything else is retried next tick."""
+    from pymongo.errors import PyMongoError
+    if isinstance(e, PyMongoError) or not isinstance(e, (KeyError, TypeError, ValueError, AttributeError, IndexError)):
+        return False
+    if did in _BAD_DUELS:
+        return False
+    _BAD_DUELS.add(did)
+    return True
+
+
 async def seat(uid: str) -> dict:
     p = await profile(uid)
     now = time.time()
@@ -332,16 +347,29 @@ async def heartbeat() -> None:
         tick += 1
         try:
             for did in [k for k, v in sockets.items() if v]:
-                d = await db["rf_duels"].find_one({"id": did}, {"_id": 0})
-                if d:
-                    if d["status"] == "waiting":  # a host waiting on a live socket stays visible to Quick Match
-                        for meta in list(sockets.get(did, {}).values()):
-                            await presence(d, meta["uid"])
-                    await changed(await settle(d))
+                try:  # P118: one malformed duel must not stall every other live duel's tick
+                    d = await db["rf_duels"].find_one({"id": did}, {"_id": 0})
+                    if d:
+                        if d["status"] == "waiting":  # a host waiting on a live socket stays visible to Quick Match
+                            for meta in list(sockets.get(did, {}).values()):
+                                await presence(d, meta["uid"])
+                        await changed(await settle(d))
+                except Exception as e:  # noqa: BLE001
+                    if _bad(did, e) or did not in _BAD_DUELS:  # malformed: once; a passing Mongo problem: every time
+                        log.warning("duel heartbeat %s: %r", did, e)
             if tick % 10 == 0:  # every 5 s: matches whose time is up (players gone) are closed and paid
-                async for d in db["rf_duels"].find({"$or": [{"status": "ready", "ends_at": {"$lt": time.time()}}, {"status": "finished", "paid": {"$ne": True}},
-                                                            {"status": "waiting", "created_ts": {"$lt": time.time() - WAIT_QUICK}, "mode": "random"}]}, {"_id": 0}).limit(200):
-                    await settle(d)
+                due = {"$or": [{"status": "ready", "ends_at": {"$lt": time.time()}}, {"status": "finished", "paid": {"$ne": True}},
+                               {"status": "waiting", "created_ts": {"$lt": time.time() - WAIT_QUICK}, "mode": "random"}]}
+                if _BAD_DUELS:  # malformed rows are left out of the query itself, so they can never fill the 200
+                    due = {"$and": [due, {"id": {"$nin": list(_BAD_DUELS)}}]}
+                async for d in db["rf_duels"].find(due, {"_id": 0}).limit(200):
+                    try:
+                        await settle(d)
+                    except Exception as e:  # noqa: BLE001
+                        if _bad(d.get("id"), e):
+                            log.warning("duel settle %s: %r (malformed: skipped from now on in this process)", d.get("id"), e)
+                        else:
+                            log.warning("duel settle %s: %r (will retry)", d.get("id"), e)
         except Exception as e:  # noqa: BLE001
             log.warning("duel heartbeat: %s", e)
 

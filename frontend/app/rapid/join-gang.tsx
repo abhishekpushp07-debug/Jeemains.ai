@@ -1,4 +1,5 @@
 // A gang invite link (REQ-355–357): a Wit Cards preview with one Join button.
+import { GlassError } from "@/src/kit/WaterKit";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -24,11 +25,12 @@ export default function JoinGang() {
   const [p, setP] = useState<GangPreview | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [tick, setTick] = useState(0); // Phase 109 (REQ-10902): Retry
   useEffect(() => {
     if (!ready) return; // Phase 37a: a guest joins gangs too
     void rf<GangPreview | { member: true }>(`/gangs/${gid}?code=${encodeURIComponent(code || "")}`, who)
       .then((v) => (v.member ? router.replace({ pathname: "/rapid/gang/[gid]", params: { gid } }) : setP(v as GangPreview))).catch((e) => setErr(e.message));
-  }, [ready, account?.name]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, account?.name, tick]); // eslint-disable-line react-hooks/exhaustive-deps
   const join = async () => {
     setBusy(true); setErr("");
     try { await rf(`/gangs/${gid}/join`, who, { method: "POST", body: { code: (code || "").toUpperCase() } }); router.replace({ pathname: "/rapid/gang/[gid]", params: { gid } }); }
@@ -41,7 +43,10 @@ export default function JoinGang() {
         <T variant="headline">Wit Cards gang invite</T>
       </View>
       <View style={styles.body}>
-        {!p && !err ? <Skeleton rows={2} height={90} testID="join-gang-loading" /> : (
+        {!p && !err ? <Skeleton rows={2} height={90} testID="join-gang-loading" /> : !p ? (
+          <GlassError testID="join-gang-error-card" textTestID="join-gang-error" text={err === "No line" ? "Internet nahi mil raha. Net check karke Retry dabao." : err}
+            retry={{ label: "Retry", testID: "join-gang-retry", onPress: () => { setErr(""); setTick((t) => t + 1); } }} />
+        ) : (
           <GlassCard style={styles.card}>
             {p ? (
               <>

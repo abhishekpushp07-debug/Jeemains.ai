@@ -29,8 +29,8 @@ export const catLabel = (c: string) => (c.endsWith("-PwD") ? `${CAT_LABEL[c.slic
 export const fmtRank = (n: number) => n.toLocaleString("en-IN");
 
 // ---- the saved NEET rank ----
-export type NeetProfile = { rank: string; category: string; pwd: boolean; course: string };
-const BLANK: NeetProfile = { rank: "", category: "Open", pwd: false, course: "MBBS" };
+export type NeetProfile = { rank: string; category: string; pwd: boolean; course: string; state?: string }; // Phase 112: state = the State quota picker
+const BLANK: NeetProfile = { rank: "", category: "Open", pwd: false, course: "MBBS", state: "" };
 const KEY = "rank.neet.v1";
 let store: NeetProfile = BLANK;
 let loading: Promise<void> | null = null;

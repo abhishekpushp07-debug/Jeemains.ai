@@ -1,0 +1,45 @@
+{
+ "bucket": "launch-match-w12",
+ "cap": 13.0,
+ "spent_usd": 12.5,
+ "model": "gemini-3.1-pro-preview, W10 setting (batch 24, per-tile verdicts)",
+ "calibration": {
+  "flash_150_pilot_sets": "caught 8 of 49 Pro fails: rejected",
+  "pro_batch48_failing_only_96_sets": "caught 2 of 31: rejected"
+ },
+ "w12_audited": 2426,
+ "w12_fail": 535,
+ "unaudited_live_sets": 0,
+ "unaudited_by_level": {
+  "L31-60": 560,
+  "L61+": 114
+ },
+ "jee_sets_with_verdict": 3597,
+ "jee_sets_live_or_quarantined": 4271,
+ "coverage_pct": 100.0,
+ "changes": {
+  "rewrite": 6,
+  "drop": 94,
+  "quarantine": 153,
+  "rename_fact_id": 5
+ },
+ "quarantine_reasons": {
+  "too few sound facts": 131,
+  "anchor": 22
+ },
+ "status_now": {
+  "published": 4088,
+  "retired": 171,
+  "quarantined": 183
+ },
+ "smallest_chapter_published": 14,
+ "playable_minimum": 9,
+ "coming_soon": 0,
+ "reserve_pass": {
+  "bucket": "launch-reserve",
+  "approved": 4.8,
+  "spent": 4.32,
+  "fresh_verdicts": 674,
+  "accidental_reaudit": "864 sets already audited were sent again after /tmp/w12 was wiped mid-run; identical prompts come back from the response cache, so the answers matched and add nothing"
+ }
+}

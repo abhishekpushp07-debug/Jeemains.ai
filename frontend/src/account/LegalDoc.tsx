@@ -23,7 +23,7 @@ export function LegalDoc({ doc, testID }: { doc: "terms" | "privacy" | "delete-a
   if (!d) return <View testID={`${testID}-loading`} style={{ paddingVertical: 24 }}><ActivityIndicator color={colors.brand} /></View>;
   return (
     <View testID={testID} style={{ gap: 12 }}>
-      <T testID={`${testID}-draft`} variant="caption" tone="tertiary">{d.draft} · Updated {d.updated}</T>
+      <T testID={`${testID}-draft`} variant="caption" tone="tertiary">{d.draft ? `${d.draft} · ` : ""}Updated {d.updated}</T>
       {d.sections.map((s, i) => (
         <Card key={s.h} testID={`${testID}-section-${i}`}>
           <T variant="headline">{s.h}</T>

@@ -17,11 +17,12 @@ import { StoryRing } from "@/src/objects/StoryRing";
 import { RING } from "@/src/chapterstories/Rail";
 import { College, collegeFromIndex, EXAM_LABEL, NA, pageSize, rankLink, shownStories, Story, useCollege, useDream, useSeenStories, useStoryCompare } from "./api";
 import { place } from "./CollegesHome";
-import { Cover, CreditLine, Photo, Rise, Tag } from "./parts";
+import { COLLEGE_PHOTOS, Cover, CreditLine, Photo, Rise, Tag } from "./parts";
 import { inviteMoment } from "@/src/account/invite/Invite";
 import { useCoverBackdrop } from "@/src/background/Backdrop";
 import React, { useEffect, useRef, useState } from "react";
 import { ChanceCard, HeroChips, InPlaceSections, loadMedical } from "./medical/lazy";
+import { StateQuotaRows } from "./medical/StateRows";
 import type { Medical } from "./medical/MedicalTop";
 
 const NOT_RANKED = "Not ranked";
@@ -60,21 +61,23 @@ export function CollegePage({ id }: { id: string }) {
     <ScrollView ref={scroll} testID="college-scroll" contentContainerStyle={{ paddingBottom: insets.bottom + space.xl }}
       onScroll={inplace ? (e) => { y.current = e.nativeEvent.contentOffset.y; } : undefined} scrollEventThrottle={inplace ? 16 : undefined}
       onMomentumScrollEnd={inplace ? (e) => { y.current = e.nativeEvent.contentOffset.y; } : undefined}>
-      <View style={[styles.hero, tall && styles.heroTall]}>
-        <Cover c={{ ...c, hero }} size={pageSize(width, PixelRatio.get())} mono={c.stream === "medical" || c.eng ? 48 : 64} style={StyleSheet.absoluteFill} testID="college-hero"
-          monoTop={tall ? insets.top + 64 : undefined} />
-        <LinearGradient colors={["rgba(6,10,28,0.15)", "rgba(6,10,28,0)", "rgba(6,10,28,0.8)"]} style={StyleSheet.absoluteFill} />
+      <View testID="college-hero-type" style={COLLEGE_PHOTOS ? [styles.hero, tall && styles.heroTall] : styles.heroType}>
+        {COLLEGE_PHOTOS ? <>
+          <Cover c={{ ...c, hero }} size={pageSize(width, PixelRatio.get())} mono={c.stream === "medical" || c.eng ? 48 : 64} style={StyleSheet.absoluteFill} testID="college-hero"
+            monoTop={tall ? insets.top + 64 : undefined} />
+          <LinearGradient colors={["rgba(6,10,28,0.15)", "rgba(6,10,28,0)", "rgba(6,10,28,0.8)"]} style={StyleSheet.absoluteFill} />
+        </> : null}
         {/* Phase 40 (REQ-975): the photo itself reopens the stories where the student left off */}
         {stories.length ? <Pressable testID="college-hero-open" accessibilityRole="button" accessibilityLabel="Stories dekho" style={StyleSheet.absoluteFill}
           onPress={() => { tapFeedback(); router.push({ pathname: "/colleges/story/[id]", params: { id: c.id } }); }} /> : null}
         <View style={[styles.heroTop, { paddingTop: insets.top + space.sm }]}>
           <RoundButton icon="chevronLeft" testID="college-back" accessibilityLabel="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/colleges"))} />
         </View>
-        {tall ? <View style={styles.monoGap} /> : null}
+        {tall && COLLEGE_PHOTOS ? <View style={styles.monoGap} /> : null}
         <View testID="college-hero-text" style={styles.heroText}>
-          <Rise i={0}><T variant="eyebrow" style={styles.whiteSoft} testID="college-type">{c.type.toUpperCase()} · {(c.stream === "medical" ? medPlace(c) : place(c)).toUpperCase()}</T></Rise>
-          <Rise i={1}><T style={[styles.name, styles.white]} testID="college-short">{c.short}</T></Rise>
-          {c.name !== c.short ? <Rise i={2}><T variant="callout" style={styles.whiteSoft} testID="college-name">{c.name}</T></Rise> : null}
+          <Rise i={0}><T variant="eyebrow" style={COLLEGE_PHOTOS ? styles.whiteSoft : { color: colors.brandPrimary }} testID="college-type">{c.type.toUpperCase()} · {(c.stream === "medical" ? medPlace(c) : place(c)).toUpperCase()}</T></Rise>
+          <Rise i={1}><T style={[styles.name, COLLEGE_PHOTOS ? styles.white : { color: colors.text }]} testID="college-short">{c.short}</T></Rise>
+          {c.name !== c.short ? <Rise i={2}><T variant="callout" style={COLLEGE_PHOTOS ? styles.whiteSoft : { color: colors.textSecondary }} testID="college-name">{c.name}</T></Rise> : null}
           {med ? <Rise i={2}><HeroChips m={med} /></Rise> : eng ? <Rise i={2}><HeroChips m={{ hero: eng } as unknown as Medical} /></Rise>
             : !loaded && c.stream === "medical" && (c as College & { has_content?: boolean }).has_content ? <Rise i={2}><View style={styles.chipsHold} /></Rise> : null}
           <CreditLine pic={hero} testID="college-hero-credit" onPhoto />
@@ -85,6 +88,7 @@ export function CollegePage({ id }: { id: string }) {
         {c.exams.length ? <Rise i={2} style={styles.tags}>{c.exams.map((e) => <Tag key={e} label={EXAM_LABEL[e] ?? e.toUpperCase()} testID={`college-exam-${e}`} />)}</Rise> : null}
         {inplace ? <>
           {med?.admission ? <Rise i={3}><ChanceCard c={c} m={med} /></Rise> : null}
+          {c.stream === "medical" ? <StateQuotaRows id={c.id} /> : null}
           {stories.length ? <Rise i={3}><StoriesButton c={c} label={(med ?? eng)!.micro.stories} /></Rise> : null}
           {stories.length ? <View onLayout={(e) => { listTop.current = e.nativeEvent.layout.y; }}><Rise i={3}>
             <InPlaceSections c={c} getY={() => y.current} getTop={() => bodyTop.current + listTop.current} scrollTo={(to) => scroll.current?.scrollTo({ y: to, animated: false })}
@@ -153,7 +157,7 @@ function Rings({ c, stories }: { c: College; stories: Story[] }) {
         onPress={() => { tapFeedback(); router.push({ pathname: "/colleges/story/[id]", params: { id: c.id, s: s.key } }); }} style={styles.cell}>
         <View testID={`college-ring-${s.key}-${was ? "seen" : "new"}`} style={styles.ringBox}>
           <StoryRing size={RING} seen={was} slot={{ i: k, n: stories.length }} face={[colors.surface, colors.surface]}>
-            {pic ? <Photo pic={pic} size="thumb" style={styles.thumb} /> : <View style={[styles.thumb, styles.icon]}><Icon name={STORY_ICON[s.key] ?? "info"} size={24} color={colors.text} /></View>}
+            {pic && COLLEGE_PHOTOS ? <Photo pic={pic} size="thumb" style={styles.thumb} /> : <View style={[styles.thumb, styles.icon]}><Icon name={STORY_ICON[s.key] ?? "info"} size={24} color={colors.text} /></View>}
           </StoryRing>
         </View>
         <T testID={`college-ring-${s.key}-name`} variant="caption" numberOfLines={2} style={[styles.ringName, { color: colors.textSecondary }]}>{s.title}</T>
@@ -233,6 +237,7 @@ const styles = StyleSheet.create({
   chipsHold: { height: 34 }, // Phase 51 (iteration_69): the medical chips row's height, held from the first paint off the index row
   state: { paddingHorizontal: space.lg, gap: space.md },
   hero: { height: 400, justifyContent: "space-between" },
+  heroType: { justifyContent: "flex-start" }, // Phase 108: the name-first hero - back button, then the type, the name and the chips
   // Phase 51: a medical hero without a photo: monogram up top, then a spacer that keeps the long name + chips clear of it;
   // the hero grows when a name needs more lines (iteration_65: PGIMER, IPGMER, VMMC, Saveetha, Sri Ramachandra).
   heroTall: { height: "auto", minHeight: 440 },

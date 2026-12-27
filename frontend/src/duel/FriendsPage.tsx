@@ -120,7 +120,7 @@ function Signed() {
       <GlassCard testID="friend-add" style={styles.card}>
         <T variant="headline">Add a friend</T>
         <View style={styles.row}>
-          <TextInput testID="friend-add-input" value={entry} onChangeText={(v) => { setEntry(v.toUpperCase()); setPreview(null); setAddErr(""); }} placeholder="XXXX XXXX" autoCapitalize="characters"
+          <TextInput allowFontScaling={false} testID="friend-add-input" value={entry} onChangeText={(v) => { setEntry(v.toUpperCase()); setPreview(null); setAddErr(""); }} placeholder="XXXX XXXX" autoCapitalize="characters"
             autoCorrect={false} maxLength={9} placeholderTextColor={colors.textTertiary} onSubmitEditing={() => void find()}
             style={[styles.input, { color: colors.inputText, borderColor: colors.hairline, backgroundColor: colors.glassTop }]} />
           <PressScale testID="friend-add-find" accessibilityRole="button" onPress={() => void find()} style={[styles.btn, { backgroundColor: colors.ctaFill, borderColor: colors.ctaRim }]}><T variant="label" style={{ color: colors.ctaLabel }}>Find</T></PressScale>
@@ -140,7 +140,7 @@ function Signed() {
         <T variant="headline">Duel by code</T>
         <GlossyCTA testID="friend-duel-create" label="Create a duel code" icon="bolt" onPress={() => void createDuel()} />
         <View style={styles.row}>
-          <TextInput testID="friend-duel-input" value={duelCode} onChangeText={(v) => setDuelCode(v.toUpperCase())} placeholder="6-letter code" autoCapitalize="characters" autoCorrect={false} maxLength={6}
+          <TextInput allowFontScaling={false} testID="friend-duel-input" value={duelCode} onChangeText={(v) => setDuelCode(v.toUpperCase())} placeholder="6-letter code" autoCapitalize="characters" autoCorrect={false} maxLength={6}
             placeholderTextColor={colors.textTertiary} onSubmitEditing={joinDuel} style={[styles.input, { color: colors.inputText, borderColor: colors.hairline, backgroundColor: colors.glassTop }]} />
           <PressScale testID="friend-duel-join" accessibilityRole="button" onPress={joinDuel} style={[styles.btn, { backgroundColor: colors.ctaFill, borderColor: colors.ctaRim }]}><T variant="label" style={{ color: colors.ctaLabel }}>Join</T></PressScale>
         </View>

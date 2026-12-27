@@ -1,5 +1,6 @@
 """Pockets a–k: accounts API. Phone + 4-digit PIN, recovery code (no SMS), opaque bearer sessions.
 Errors are {"detail": "..."} with the exact words of the spec; 429 carries Retry-After."""
+import logging
 import ipaddress
 from datetime import datetime, timedelta, timezone
 from typing import Literal, Optional
@@ -15,6 +16,9 @@ from features.accounts.merge import merge_guest
 from features.accounts.security import (PHONE, PIN, check_secret, clean_phone, hash_secret, mask_phone, new_code, new_token,
                                         norm_code, token_hash, valid_name)
 
+log = logging.getLogger("accounts")
+# Phase 109: other modules register uid -> their own id mappers (Match player ids) so the account purge never imports them
+PURGE_ID_HOOKS: list = []
 router = APIRouter(tags=["accounts"])
 
 WRONG = "Wrong mobile number or PIN"
@@ -30,6 +34,7 @@ class Account(BaseModel):
     phone_masked: str
     exam: Optional[Literal["JEE", "NEET"]] = None
     created_at: str
+    pin_reset_notice: bool = False  # P118 REQ-11808: this device was signed in before someone reset the PIN by number
 
 
 class SessionOut(BaseModel):
@@ -82,7 +87,7 @@ class ForgotIn(BaseModel):
 
 
 class ChangeIn(BaseModel):
-    current_pin: str
+    current_pin: str = ""  # P118: not needed on a device that was signed in before a PIN reset (pin_reset_notice)
     pin: str
     pin2: str
 
@@ -140,10 +145,10 @@ def client_ip(request: Request) -> str:
     """REQ-203 / Phase 71: the real student address. A client can put anything at the LEFT of X-Forwarded-For, so read from the
     right: the Google load balancer appends its own address last, then skip our edge (Cloudflare) and private hops; the first
     other address is the one the edge actually saw. (A single hop - local calls and tests - is taken as is.)"""
-    real = (request.headers.get("x-real-ip") or "").strip()
-    if real:
-        return real
     hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+    real = (request.headers.get("x-real-ip") or "").strip()
+    if real and len(hops) <= 1:  # P117: X-Real-IP only off the public path (local calls, tests); through the edge it could be forged
+        return real
     if len(hops) <= 1:
         return hops[0] if hops else (request.client.host if request.client else "unknown")
     rest = hops[:-1]  # the last hop is the load balancer itself
@@ -188,6 +193,22 @@ async def current(db, authorization: Optional[str]):
     return (acc, th) if acc else (None, None)
 
 
+DELETE_PAUSE_DAYS = 7  # P118 REQ-11808: no account deletion for 7 days after a reset by number
+
+
+def _before_reset(acc: dict, sess: Optional[dict]) -> bool:
+    r = acc.get("pin_reset_at")
+    if not r or not sess or sess.get("reset_ack") == r:
+        return False
+    c = sess.get("created_at")
+    if r.tzinfo is None:
+        r = r.replace(tzinfo=timezone.utc)
+    if c is not None and c.tzinfo is None:
+        c = c.replace(tzinfo=timezone.utc)
+    return c is not None and c < r
+
+
+RESET_DONE = "If this number has an account, its new PIN is set. Leaderboard and battle rewards are on hold for 24 h."
 NO_SESSION = {"detail": "Session ended"}
 PIN_CHANGED = {"detail": "Your PIN was changed, so this phone was signed out. Sign in with the new PIN. If you didn't change it, reset it again now."}
 
@@ -204,6 +225,9 @@ async def create(body: CreateIn, request: Request):
     problem = pin_problem(body.pin, body.pin2)
     if problem:
         return fail(400, problem)
+    wait = await limits.reserve(db, "create_ip", client_ip(request))  # P117 REQ-11701: caps number probing through sign-up
+    if wait:
+        return fail(429, "Too many new accounts from this network today. Please try again tomorrow.", wait)
     if await db["accounts"].find_one({"phone": phone, "deleted_at": None}, {"_id": 1}):
         return fail(409, "This number already has an account. Sign in instead.")
     code = new_code() if RECOVERY_CODE_ENABLED else None
@@ -257,14 +281,17 @@ async def forgot_pin(body: ForgotIn, request: Request):
             if wait:
                 return fail(429, "Too many PIN resets today. Please try again tomorrow.", wait)
         acc = await db["accounts"].find_one({"phone": phone, "deleted_at": None})
+        new_hash = hash_secret(body.pin)  # P117 REQ-11701: the same work, the same answer, whether or not the number has an account
         if not acc:
-            return fail(404, "No account with this number. Create one instead.")
+            return {"ok": True, "message": RESET_DONE}
         now = datetime.now(timezone.utc)
-        await db["accounts"].update_one({"_id": acc["_id"]}, {"$set": {"pin_hash": hash_secret(body.pin), "pin_changed_at": now,
-                                                                        "rewards_hold_until": now + timedelta(hours=24)}})
+        await db["accounts"].update_one({"_id": acc["_id"]}, {"$set": {"pin_hash": new_hash, "pin_changed_at": now, "pin_reset_at": now,
+                                                                        "rewards_hold_until": now + timedelta(hours=24),
+                                                                        "delete_blocked_until": now + timedelta(days=DELETE_PAUSE_DAYS)}})
         await limits.clear(db, "pin", phone)
-        await end_sessions(db, acc["_id"], reason="pin_reset")  # every device is signed out; each shows "Your PIN was changed"
-        return {"ok": True, "message": "Your new PIN is set. Leaderboard and battle rewards are on hold for 24 h."}
+        # P118 REQ-11808 (root): devices already signed in STAY signed in and say "Your PIN was changed", with a PIN change that
+        # needs no old PIN, so the real student can take the account back at once. (Before P118 every device was signed out.)
+        return {"ok": True, "message": RESET_DONE}
     for kind, subject in (("ip", ip), ("code", phone)):
         wait = await limits.reserve(db, kind, subject)
         if wait:
@@ -292,8 +319,8 @@ async def me(authorization: Optional[str] = Header(None)):
             if (old or {}).get("revoked_reason") == "pin_reset":
                 return JSONResponse(status_code=401, content=PIN_CHANGED)
         return JSONResponse(status_code=401, content=NO_SESSION)
-    await db["sessions"].update_one({"token_hash": th}, {"$set": {"last_seen": datetime.now(timezone.utc)}})
-    return public(acc)
+    sess = await db["sessions"].find_one_and_update({"token_hash": th}, {"$set": {"last_seen": datetime.now(timezone.utc)}})
+    return {**public(acc), "pin_reset_notice": _before_reset(acc, sess)}
 
 
 async def _check_pin(db, acc: dict, pin: str, wrong_text: str):
@@ -316,10 +343,14 @@ async def change_pin(body: ChangeIn, authorization: Optional[str] = Header(None)
     problem = pin_problem(body.pin, body.pin2)
     if problem:
         return fail(400, problem)
-    bad = await _check_pin(db, acc, body.current_pin, "Current PIN is wrong")
-    if bad:
-        return bad
+    sess = await db["sessions"].find_one({"token_hash": th})
+    if not _before_reset(acc, sess):  # a device signed in before a reset by number may set a new PIN without the old one
+        bad = await _check_pin(db, acc, body.current_pin, "Current PIN is wrong")
+        if bad:
+            return bad
     await db["accounts"].update_one({"_id": acc["_id"]}, {"$set": {"pin_hash": hash_secret(body.pin)}})
+    if acc.get("pin_reset_at"):
+        await db["sessions"].update_one({"token_hash": th}, {"$set": {"reset_ack": acc["pin_reset_at"]}})
     await end_sessions(db, acc["_id"], keep_hash=th)
     return {"ok": True, "message": "PIN changed"}
 
@@ -358,12 +389,22 @@ async def delete_account(body: DeleteIn, authorization: Optional[str] = Header(N
         return JSONResponse(status_code=401, content=NO_SESSION)
     if (body.confirm or "").strip() != "DELETE":
         return fail(400, 'Type "DELETE" to confirm')
+    until = acc.get("delete_blocked_until")
+    if until and (until if until.tzinfo else until.replace(tzinfo=timezone.utc)) > datetime.now(timezone.utc):
+        # P118 REQ-11808: after a PIN reset by number, deletion waits 7 days, so whoever reset it can't erase the student
+        return fail(403, f"Your PIN was reset recently. To keep your account safe, deleting it is paused until {until.strftime('%d %b %Y')}.")
     bad = await _check_pin(db, acc, body.pin, "Wrong PIN")
     if bad:
         return bad
     await db["accounts"].update_one({"_id": acc["_id"]}, {"$set": {"deleted_at": datetime.now(timezone.utc)},
                                                           "$unset": {"name": "", "phone": "", "pin_hash": "", "code_hash": ""}})
     await end_sessions(db, acc["_id"])
+    from features.accounts.purge import purge_personal  # Phase 109 (REQ-10906): the rest of their personal data
+    try:
+        removed = await purge_personal(db, acc["_id"])
+        log.info("account purge %s", removed)
+    except Exception:  # the account itself is already erased; a purge hiccup must not undo that
+        log.exception("account purge failed")
     return {"ok": True, "message": "Your account is deleted"}
 
 

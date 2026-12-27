@@ -9,7 +9,7 @@ import { markHomeReady } from "@/src/perf/meter";
 import { premount, premountNav, stopPremount } from "@/src/nav/premount";
 import { useFocusEffect, useNavigationContainerRef } from "expo-router";
 import { useRouter } from "expo-router";
-import { useWindowDimensions, View } from "react-native";
+import { BackHandler, Platform, ToastAndroid, useWindowDimensions, View } from "react-native";
 import Animated, { FadeInDown, useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -38,7 +38,27 @@ const ART: Record<RankToolId, (size: number) => React.ReactNode> = {
 };
 
 
+// Phase 109 (REQ-10909): on Android, Back on Home exits only on a second press within 2 s (open sheets close first: every
+// Modal has onRequestClose; other tabs go back to Home through the tab navigator's firstRoute behaviour).
+function useDoubleBackToExit() {
+  const router = useRouter();
+  useFocusEffect(useCallback(() => {
+    if (Platform.OS !== "android") return;
+    let last = 0;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (router.canGoBack()) return false;
+      const now = Date.now();
+      if (now - last < 2000) return false;
+      last = now;
+      ToastAndroid.show("Exit karne ke liye phir se Back dabao", ToastAndroid.SHORT);
+      return true;
+    });
+    return () => sub.remove();
+  }, [router]));
+}
+
 export default function Home() {
+  useDoubleBackToExit();
   useEffect(() => afterPaint(markHomeReady), []);
 // Phase 106: the speed meter's start sample (S1 / S2)
   const insets = useSafeAreaInsets();

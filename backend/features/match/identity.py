@@ -18,6 +18,15 @@ def _mp(app_id: str) -> str:
     return "mp_" + hashlib.sha256(f"witcards:{app_id}".encode()).hexdigest()[:24]
 
 
+def _register_purge() -> None:  # Phase 109 (REQ-10906): Delete account also erases this player's Match records
+    from features.accounts.router import PURGE_ID_HOOKS
+    if _mp not in PURGE_ID_HOOKS:
+        PURGE_ID_HOOKS.append(_mp)
+
+
+_register_purge()
+
+
 async def player(authorization: Optional[str], guest: Optional[str]) -> dict:
     """{"player_id": "mp_…", "kind": "account" | "guest"}; NoPlayer when neither a live session nor a valid guest id."""
     if authorization:

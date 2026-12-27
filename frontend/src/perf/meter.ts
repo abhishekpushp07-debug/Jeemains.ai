@@ -50,6 +50,17 @@ export function markScreenOpen() {
   sampleFrames(700);
 }
 
+// Phase 107 (REQ-10710): anonymous crash counts ride the next batch - error name + screen only, never a message or stack
+const crashes: { name: string; screen: string; surface: string; build: string }[] = [];
+let lastScreen = "?";
+export function setPerfScreen(p: string) { lastScreen = p.slice(0, 60); }
+export function recordCrash(e: unknown) {
+  if (crashes.length >= 10) return;
+  const name = (e instanceof Error ? e.name : typeof e === "string" ? "Error" : "Unknown").slice(0, 80);
+  crashes.push({ name, screen: WEB && typeof location !== "undefined" ? location.pathname.slice(0, 60) : lastScreen, surface: WEB ? "web" : "native", build: String(Constants.expoConfig?.version ?? "") });
+  dirty = true;
+}
+
 function send() {
   if (!BASE || !dirty) return;
   const body = {
@@ -57,7 +68,7 @@ function send() {
     build: String(Constants.expoConfig?.version ?? "") + (Constants.nativeBuildVersion ? `+${Constants.nativeBuildVersion}` : ""),
     device: WEB ? { model: (navigator.userAgent.match(/\(([^;)]+;[^;)]+)/)?.[1] ?? "").slice(0, 60), os: "web", memory_gb: (navigator as Navigator & { deviceMemory?: number }).deviceMemory, cores: navigator.hardwareConcurrency, width: window.innerWidth }
       : { model: String((Platform.constants as { Model?: string }).Model ?? Platform.OS), os: `${Platform.OS} ${Platform.Version}` },
-    start: S.start, taps: S.taps.splice(0), opens: S.opens.splice(0), frames: { total: S.total, janky: S.janky, scroll_fps: S.fps.splice(0) }, longest: S.longest, api: S.api.splice(0),
+    start: S.start, taps: S.taps.splice(0), opens: S.opens.splice(0), frames: { total: S.total, janky: S.janky, scroll_fps: S.fps.splice(0) }, longest: S.longest, api: S.api.splice(0), crashes: crashes.splice(0),
   };
   S.total = 0; S.janky = 0; S.longest = 0; dirty = false; lastSent = Date.now();
   try {

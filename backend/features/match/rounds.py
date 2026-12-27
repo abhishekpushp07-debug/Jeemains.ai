@@ -112,6 +112,41 @@ def _verify(log: dict, content: list) -> dict:
             "state_sha256": hashlib.sha256(__import__("json").dumps(r, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()}
 
 
+def range_problem(v: dict, cfg: dict) -> str | None:
+    """Phase 113 (REQ-11310): the replayed result must sit inside what this round could produce - a second check on top of
+    the server replay (an engine or pack fault never books a result that no real round can have)."""
+    deck = set(cfg.get("deck_set_ids") or [])
+    if not isinstance(v.get("score"), int) or v["score"] < 0:
+        return "score below 0"
+    if v.get("stars") not in (0, 1, 2, 3):
+        return "stars outside 0-3"
+    if not set(v.get("sets_completed") or []) <= deck:
+        return "a completed set is not in this round's deck"
+    if v.get("elapsed_ms", 0) < 0 or v.get("time_bonus", 0) < 0:
+        return "negative time"
+    if v.get("cleared") and v.get("over") != "cleared":
+        return "cleared without a cleared board"
+    if not 0 <= v.get("lives_left", 0) <= cfg.get("lives", 5):
+        return "lives outside the round's range"
+    return None
+
+
+async def duplicate(doc: dict, log: dict, who: dict):
+    """REQ-11310: the same log sent again (a retry after a lost reply, a double tap) gets the first answer back - no second
+    booking, no error. A different log for a finished session stays 409 already_finished."""
+    db = get_db()
+    doc = await db[SESSIONS].find_one({"session_id": doc["session_id"]}, {"_id": 0}) or doc
+    old = doc.get("log") or {}
+    if doc.get("status") != "finished" or old.get("moves") != log.get("moves") or old.get("ms") != log.get("ms") or old.get("tail_ms") != log.get("tail_ms"):
+        return _err(409, "already_finished", "this session was already finished")
+    v = doc["verified"]
+    best = await db[BEST].find_one({"player_id": doc["player_id"], "chapter_key": doc["chapter_key"]}, {"_id": 0, "score": 1, "stars": 1, "level": 1})
+    prev = await db["rf_awards"].find_one({"uid": who["uid"], "ref": f"match:solo:{doc['session_id']}"}, {"_id": 0, "reward": 1})
+    return {"session_id": doc["session_id"], "status": "finished", "verified": True, "score": v["score"], "stars": v["stars"], "cleared": v["cleared"],
+            "next_level": doc.get("next_level"), "best": best, "time_bonus": v["time_bonus"], "timeouts": v["timeouts"], "elapsed_ms": v["elapsed_ms"], "result": v,
+            "reward": (prev or {}).get("reward") or rewards.zero("already counted"), "duplicate": True}
+
+
 async def finish(doc: dict, log: dict, who: dict):
     from features.match import multi
     from features.match.store import PACKS
@@ -139,13 +174,16 @@ async def finish(doc: dict, log: dict, who: dict):
         return JSONResponse({"error": {"code": e.code, "message": str(e)}, "reward": rewards.zero("not verified")},
                             status_code=409 if e.code == "rules_version_mismatch" else 422)
     cfg, key, pid = doc["config"], doc["chapter_key"], doc["player_id"]
+    bad = range_problem(v, cfg)
+    if bad:
+        return JSONResponse({"error": {"code": "out_of_range", "message": bad}, "reward": rewards.zero("not verified")}, status_code=422)
     lvl = cfg["level"]
     next_level = min(100, lvl + 1) if v["cleared"] else lvl
     res = await db[SESSIONS].update_one({"session_id": doc["session_id"], "status": "open"}, {"$set": {
         "status": "finished", "finished_at": datetime.now(timezone.utc), "verified": v, "next_level": next_level,
         "log": {"moves": log["moves"], "ms": ms, "tail_ms": tail, "timeouts": log.get("timeouts")}}})
     if not res.modified_count:
-        return _err(409, "already_finished", "this session was already finished")
+        return await duplicate(doc, log, who)  # a concurrent identical submit gets the first answer
     for sid in cfg["deck_set_ids"]:  # the rotation's history
         await db[SEEN].update_one({"player_id": pid, "chapter_key": key, "set_id": sid},
                                   {"$set": {"last_round": cfg["round_no"], "failed_round": None if v["cleared"] else cfg["round_no"]}, "$inc": {"seen": 1}}, upsert=True)

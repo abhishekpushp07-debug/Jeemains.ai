@@ -89,6 +89,24 @@ BUCKETS.update({"match-pilot": 1.50})
 # root (20 Dec): the WHOLE Match programme (30 phases) - parent cap $100 inside the $500 global; every match-* bucket counts toward it
 BUCKETS.update({"match": 190.0})  # owner 21 Dec (overview.md): per-subject caps replace the $100 total - parent = their sum
 # Physics 25, Chemistry 40, Maths 25, Biology 50 (Botany 25 + Zoology 25), English 25, LR 25 = 190; unspent carries to the next subject
+# owner (26 Dec, launch track P107-P136): "AI budget capped at $100 in total" - six ring-fenced launch-* buckets with their own
+# parent cap, counted from 26 Dec only (the $452.80 spent before that belongs to the old programme). The reserve needs root's OK
+# per use: an approval row in wc_spend {kind: "approval", bucket: "launch-reserve", usd: <amount>} raises its usable cap.
+LAUNCH_BUCKETS = {"launch-match-w12": 13.0, "launch-rf-jee": 30.0, "launch-rf-neet": 30.0, "launch-bitsat": 10.0, "launch-copy": 7.0, "launch-reserve": 10.0}
+LAUNCH_CAP = 100.0
+BUCKETS.update(LAUNCH_BUCKETS)
+assert abs(sum(LAUNCH_BUCKETS.values()) - LAUNCH_CAP) < 1e-9
+
+
+def launch_spent() -> float:
+    """Every launch-* dollar incl. live reservations (a reservation is inserted before the check, like the bucket guard)."""
+    return sum(x.get("usd") or 0 for x in db()["wc_spend"].find({"bucket": {"$regex": "^launch-"}, "kind": {"$nin": ["approval", "owner-reservation"]}}, {"usd": 1}))
+
+
+def launch_reserve_approved() -> float:
+    return sum(x.get("usd") or 0 for x in db()["wc_spend"].find({"bucket": "launch-reserve", "kind": "approval"}, {"usd": 1}))
+
+
 MATCH_SUBJECT_CAPS = {"physics": 25.0, "chemistry": 40.0, "maths": 25.0, "biology": 50.0, "english": 25.0, "lr": 25.0}
 BUCKETS.update({"match-pilot2": 1.50})
 BUCKETS.update({"match-pilot3": 1.50})
@@ -313,7 +331,7 @@ class Run:
     @staticmethod
     def spent_bucket(bucket: str) -> float:
         q = {"bucket": bucket} if bucket != "pilot" else {"$or": [{"bucket": "pilot"}, {"bucket": {"$exists": False}}]}
-        return sum(d["usd"] for d in db()["wc_spend"].find(q, {"usd": 1}))
+        return sum(d["usd"] for d in db()["wc_spend"].find({**q, "kind": {"$ne": "approval"}}, {"usd": 1}))  # Phase 110: approvals are not spend
 
     @staticmethod
     def spent_total() -> float:
@@ -330,13 +348,20 @@ class Run:
             self._resv = db()["wc_spend"].insert_one({"chapter": self.chapter, "bucket": self.bucket, "kind": "reservation", "usd": round(est, 6),
                                                       "tag": "reservation", "at": datetime.now(timezone.utc).isoformat()}).inserted_id
             b = self.spent_bucket(self.bucket)
+            if self.bucket.startswith("launch-"):  # Phase 110 (REQ-11010): the launch parent cap, and the reserve only as far as root approved
+                if launch_spent() > LAUNCH_CAP:
+                    self._release()
+                    raise CapReached(f"Spend cap reached: ${launch_spent() - est:.4f} spent of the ${LAUNCH_CAP:.0f} launch budget")
+                if self.bucket == "launch-reserve" and b > launch_reserve_approved():
+                    self._release()
+                    raise CapReached(f"Spend cap reached: launch-reserve needs root's approval (approved ${launch_reserve_approved():.2f})")
             if b > BUCKETS[self.bucket]:
                 self._release()
                 raise CapReached(f"Spend cap reached: ${b - est:.4f} spent of the ${BUCKETS[self.bucket]:.2f} {self.bucket} bucket")
             if (self.bucket == "match" or self.bucket.startswith("match-")) and match_spent() + est > MATCH_PARENT_CAP:  # the whole-programme parent cap
                 self._release()
                 raise CapReached(f"Spend cap reached: ${match_spent():.4f} spent of the ${MATCH_PARENT_CAP:.0f} Match programme cap")
-            if self.spent_total() > GLOBAL_CAP:  # (includes this call's reservation)
+            if not self.bucket.startswith("launch-") and self.spent_total() > GLOBAL_CAP:  # (includes this call's reservation); launch-* has its own $100
                 self._release()
                 raise CapReached(f"Spend cap reached: the global ${GLOBAL_CAP:.0f} Wit Cards cap")
         if self.spent() + (0 if getattr(self, "_resv", None) is not None else est) > self.cap:

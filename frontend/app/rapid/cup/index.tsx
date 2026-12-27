@@ -131,7 +131,7 @@ function CupHub() {
     <Panel flat style={styles.watch}>
       {watchError ? <ErrorBox testID="cup-watch-error" error={watchError} /> : <T size={12} color={arena.muted}>Got a cup’s 6-letter watch code? Follow its bracket and every live match. Up to 100 people can watch.</T>}
       <View style={styles.row}>
-        <TextInput testID="cup-watch-input" accessibilityLabel="Cup watch code" value={code} onChangeText={(v) => { setCode(cleanCode(v)); setWatchError(""); }} placeholder="CODE" placeholderTextColor={arena.faint}
+        <TextInput allowFontScaling={false} testID="cup-watch-input" accessibilityLabel="Cup watch code" value={code} onChangeText={(v) => { setCode(cleanCode(v)); setWatchError(""); }} placeholder="CODE" placeholderTextColor={arena.faint}
           autoCapitalize="characters" autoCorrect={false} maxLength={6} style={[arenaInput, styles.flex, styles.codeInput]} />
         <RaisedButton testID="cup-watch-go" glyph="eye" label="Watch" busy={busy === "watch"} disabled={code.length !== 6 || !!busy} onPress={() => run("watch", () => rf("/cups/watch", uid, { method: "POST", body: { code } }))} style={styles.watchBtn} />
       </View>

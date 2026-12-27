@@ -249,14 +249,14 @@ class TestLegal:
         r = requests.get(f"{PUB}/legal/{doc}", timeout=30)
         assert r.status_code == 200
         d = r.json()
-        assert d["doc"] == doc and d["sections"] and d["title"] and "Draft" in d["draft"]
+        assert d["doc"] == doc and d["sections"] and d["title"] and not d.get("draft")  # P116 triage: P109 made the texts final (no "Draft" banner)
         assert d["url"] == f"/api/legal/{doc}.html"
 
     @pytest.mark.parametrize("doc", ["terms", "privacy", "delete-account"])
     def test_html(self, doc):
         r = requests.get(f"{PUB}/legal/{doc}.html", timeout=30)
         assert r.status_code == 200 and "text/html" in r.headers["content-type"]
-        assert "Draft" in r.text and "review before launch" in r.text and "<h2>" in r.text
+        assert "Draft" not in r.text and "Updated " in r.text and "<h2>" in r.text  # P116 triage: final since P109
 
     def test_unknown_404(self):
         assert requests.get(f"{PUB}/legal/nope", timeout=30).status_code == 404

@@ -1,0 +1,132 @@
+"""P118 content-integrity check after the 12:52 UTC accidental production-mode start (root, 27 Dec).
+
+Expected vs actual for every content release in the preview DB. Read-only by default; --restore puts back any drifted
+release value from the release file itself (the immutable record of what the release set). Never deletes.
+    cd /app/backend && python3 /app/memory/product/phase118/integrity118.py [--restore]
+"""
+import gzip
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, "/app/backend")
+from pymongo import MongoClient  # noqa: E402
+
+from features.match.store import content_hash  # noqa: E402
+
+import os  # noqa: E402
+# INTEGRITY_MONGO / INTEGRITY_DB: run the same checks on another database (P118: a scratch mongod loaded from the Deploy bundles)
+db = MongoClient(os.environ.get("INTEGRITY_MONGO", "mongodb://localhost:27017/"))[os.environ.get("INTEGRITY_DB", "test_database")]
+REL = Path("/app/memory/product/phase110/releases")
+RESTORE = "--restore" in sys.argv
+CUT = "2026-12-27T12:50:00"
+out: dict = {}
+
+
+def get(d, path):
+    for p in path.split("."):
+        if isinstance(d, list):
+            d = d[int(p)] if p.isdigit() and int(p) < len(d) else None
+        elif isinstance(d, dict):
+            d = d.get(p)
+        else:
+            return None
+    return d
+
+
+def key(col):
+    return "id"
+
+
+# 1. the four content releases: every fix value and every quarantine still in place
+for name in ("r110-1", "p114-rf-jee", "p114-rf-jee-pic", "p115-rf-neet"):
+    r = json.loads((REL / f"{name}.json").read_text())
+    ok = bad = skipped = 0
+    drift = []
+    for f in r["fixes"]:
+        if "after" not in f or "+" in f["field"]:  # compound re-renders (formula_svg+glyphs+hash): checked through tex tests
+            skipped += 1
+            continue
+        doc = db[f["col"]].find_one({key(f["col"]): f["id"]}, {"_id": 0, f["field"].split(".")[0]: 1})
+        if doc is not None and get(doc, f["field"]) == f["after"]:
+            ok += 1
+        else:
+            bad += 1
+            drift.append(f)
+    qok = qbad = 0
+    qdrift = []
+    for q in r["quarantine"]:
+        d = db[q["col"]].find_one({"id": q["id"]}, {"_id": 0, "hidden": 1, "hidden_reason": 1, "wc": 1})
+        if q["col"] == "witcards":
+            good = bool(d and d.get("hidden") and str(d.get("hidden_reason", "")).startswith("p11"))
+        else:
+            wc = (d or {}).get("wc") or {}
+            good = bool(d) and wc.get("served") is False and bool(re.match(r"p11\d\S* quarantine", str((wc.get("removed") or {}).get("reason") or "")))
+        qok += good
+        qbad += not good
+        if not good:
+            qdrift.append(q["id"])
+    if RESTORE:
+        for f in drift:
+            db[f["col"]].update_one({"id": f["id"]}, {"$set": {f["field"]: f["after"]}})
+    out[name] = {"fixes_expected": len(r["fixes"]) - skipped, "fixes_in_place": ok, "fixes_drifted": bad,
+                 "compound_fixes_checked_by_tex_tests": skipped, "quarantine_expected": len(r["quarantine"]),
+                 "quarantine_in_place": qok, "quarantine_drifted": qdrift, "held_not_applied": len(r["held"]),
+                 "restored": len(drift) if RESTORE else 0}
+
+# 2. the 478 added (437 visible) and 116 changed Wit Cards of r110-1
+dv = json.loads((REL / "r110-1.diff_vs_published.json").read_text())["witcards"]
+added, changed = dv["added"], dv["changed"]
+vis = {d["id"] for d in db.witcards.find({"id": {"$in": added + changed}, "hidden": {"$ne": True}}, {"id": 1})}
+have = {d["id"] for d in db.witcards.find({"id": {"$in": added + changed}}, {"id": 1})}
+out["witcards_r110_diff"] = {"added_expected": len(added), "added_present": len(set(added) & have), "added_visible_expected": 437,
+                             "added_visible": len(set(added) & vis), "changed_expected": len(changed), "changed_present_visible": len(set(changed) & vis)}
+
+# 3. the 11 P116 typesetting fixes (8 tex116 + 3 _{in}) and the 6 r110-1 rendered formulas
+from features.witcards.engine.tex116 import EDITS, RESTORE118  # noqa: E402
+final = {i: b for i, (a, b) in {**EDITS, **RESTORE118}.items()}
+ins = ["wc-phy12-mcam-v3-153", "wc-phy11-mpof-v3-176", "wc-phy11-mpof-v3-184"]
+tex_ok = sum(1 for i, b in final.items() if b in (db.witcards.find_one({"id": i}, {"formula": 1}) or {}).get("formula", ""))
+in_ok = sum(1 for i in ins if r"_{\mathrm{in}}" in (db.witcards.find_one({"id": i}, {"formula": 1}) or {}).get("formula", ""))
+r1 = json.loads((REL / "r110-1.json").read_text())
+six = [f["id"] for f in r1["fixes"] if f["field"] == "formula_svg+glyphs+hash"]
+six_ok = sum(1 for i in six if (db.witcards.find_one({"id": i}, {"formula_svg": 1}) or {}).get("formula_svg"))
+out["typesetting"] = {"tex116_expected": len(final), "tex116_in_place": tex_ok, "in_subscripts_expected": 3, "in_subscripts_in_place": in_ok,
+                      "r110_rendered_formulas_expected": len(six), "r110_rendered_formulas_with_svg": six_ok,
+                      "live_raw_in_subscripts": db.witcards.count_documents({"hidden": {"$ne": True}, "formula": {"$regex": r"_\{in\}"}})}
+
+# 4. Match P113 + reserve pass
+st = Counter(x["status"] for x in db.match_v1_sets.find({}, {"status": 1}))
+eq = neq = 0
+neq_ids = []
+for c in db.match_v1_chapters.find({}, {"_id": 0, "chapter_id": 1, "content_hash": 1}):
+    p = db.match_v1_packs.find_one({"chapter_id": c["chapter_id"], "created_at": {"$lt": CUT}}, {"_id": 0, "content_hash": 1}, sort=[("created_at", -1)])
+    if p and p["content_hash"] == c["content_hash"]:
+        eq += 1
+    else:
+        neq += 1
+        neq_ids.append(c["chapter_id"])
+live_hash_ok = sum(1 for c in db.match_v1_chapters.find({}, {"_id": 0, "chapter_id": 1, "content_hash": 1})
+                   if content_hash(list(db.match_v1_sets.find({"chapter_id": c["chapter_id"], "status": "published"}, {"_id": 0}))) == c["content_hash"])
+rx = re.compile(r"^(md|m3|mq|mf)-[A-Za-z0-9-]+\.[A-Za-z0-9]+$")
+malformed = sum(1 for x in db.match_v1_sets.find({"status": "published"}, {"_id": 0, "fact_pool.fact_id": 1}) for f in x["fact_pool"] if not rx.match(f["fact_id"]))
+out["match"] = {"published_expected": 4088, "published": st.get("published", 0), "quarantined_expected": 183, "quarantined": st.get("quarantined", 0),
+                "retired_expected": 171, "retired": st.get("retired", 0), "chapters": eq + neq, "chapter_hash_equals_last_pre_12_50_pack": eq,
+                "chapters_not_equal": neq_ids, "chapter_hash_equals_its_live_sets": live_hash_ok, "malformed_fact_ids": malformed}
+
+# 5. NEET state data (files, never in the DB) and the stories
+ns = Path("/app/backend/data/rank/neet_state")
+idx = json.loads((ns / "index.json").read_text())
+on = sorted(s.get("code") for s in (idx.get("states") or []) if s.get("published") or s.get("on"))
+out["neet_state"] = {"files": sorted(p.name for p in ns.iterdir()), "sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()[:16] for p in sorted(ns.iterdir())},
+                     "states_on": on, "touched_by_the_incident": "no (files on disk; the incident wrote only the DB)"}
+latest = {}
+for d in db.story_rings.find({}, {"_id": 0, "id": 1, "version": 1, "slides": 1}):
+    if d["id"] not in latest or d["version"] > latest[d["id"]]["version"]:
+        latest[d["id"]] = d
+slides = sum(len(d["slides"]) for d in latest.values())
+out["stories"] = {"rings": len(latest), "slides_served": slides}
+print(json.dumps(out, indent=1, default=str))

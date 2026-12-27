@@ -77,7 +77,10 @@ export function ScopeSheet({ visible, onClose, subjects, value, onDone, onPlay, 
   const all = shown.length > 0 && shown.every((s) => allTicked(draft, s)), any = shown.some((s) => tickedOf(draft, s).length > 0);
   const done = () => { setCardCount(count); onDone(out); onClose(); return out; };
   const toggle = useCallback((subject: string, name: string) => { const s = subjects.find((x) => x.name === subject); if (s) setDraft((d) => tickChapter(d, s, name)); }, [subjects, setDraft]);
-  const open = (t: string) => { tap(); setTab(t); list.current?.scrollToOffset({ offset: 0, animated: false }); };
+  // P116 REQ-11603: at 320–412 px the subject tabs scroll; the active one is always brought fully into view.
+  const tabRow = useRef<React.ComponentRef<typeof ScrollView>>(null), tabW = useRef(0), tabX = useRef<Record<string, [number, number]>>({});
+  const inView = (t: string) => { const at = tabX.current[t]; if (at && tabW.current) tabRow.current?.scrollTo({ x: Math.max(0, at[0] + at[1] / 2 - tabW.current / 2), animated: !reduced }); };
+  const open = (t: string) => { tap(); setTab(t); inView(t); list.current?.scrollToOffset({ offset: 0, animated: false }); };
   // On the PCM tab the three subjects' chapters stand together under each class, so every row says its subject.
   const tagged = !!query || tab === ALL_PCM;
   const line = useCallback(({ item }: { item: Line }) => (item.name === undefined
@@ -118,15 +121,16 @@ export function ScopeSheet({ visible, onClose, subjects, value, onDone, onPlay, 
         </View>
         <View style={[styles.search, q ? styles.searchOn : null]}>
           <Icon name="magnify" size={20} color={q ? arena.aqua : arena.muted} />
-          <TextInput testID="rf-scope-search" value={q} onChangeText={setQ} placeholder="Search chapters…" placeholderTextColor={arena.faint} style={styles.input} />
+          <TextInput allowFontScaling={false} testID="rf-scope-search" value={q} onChangeText={setQ} placeholder="Search chapters…" placeholderTextColor={arena.faint} style={styles.input} />
           {q ? <Pressable testID="rf-scope-clear" onPress={() => setQ("")} accessibilityLabel="Clear search" style={styles.close}><Icon name="close-circle" size={18} color={arena.muted} /></Pressable> : null}
         </View>
 
-        {query ? null : <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabBar} contentContainerStyle={styles.tabs} testID="rf-scope-tabs">
+        {query ? null : <ScrollView ref={tabRow} horizontal showsHorizontalScrollIndicator={false} style={styles.tabBar} contentContainerStyle={styles.tabs} testID="rf-scope-tabs"
+          onLayout={(e) => { tabW.current = e.nativeEvent.layout.width; }}>
           {TABS.map((t) => {
             const on = tab === t, tint = t === ALL_PCM ? arena.gold : subjectColor(t);
             const n = subjects.reduce((k, s) => k + ((t === ALL_PCM ? PCM_NAMES.includes(s.name) : s.name === t) ? tickedOf(draft, s).length : 0), 0);
-            return <Pressable key={t} testID={`rf-scope-tab-${slug(t)}`} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} onPress={() => open(t)} style={[styles.tab, on && { backgroundColor: tint }]}>
+            return <Pressable key={t} onLayout={(e) => { const { x, width } = e.nativeEvent.layout; tabX.current[t] = [x, width]; if (on) inView(t); }} testID={`rf-scope-tab-${slug(t)}`} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} onPress={() => open(t)} style={[styles.tab, on && { backgroundColor: tint }]}>
               <Icon name={t === ALL_PCM ? "shuffle-variant" : ICON[t]} size={15} color={on ? arena.badgeInk : arena.muted} />
               <T w="heavy" size={12} color={on ? arena.badgeInk : arena.muted}>{t === ALL_PCM ? trioName() : SHORT[t] || t}</T>
               {n ? <View style={[styles.count, { backgroundColor: on ? arena.badgeInk : tint }]}><T w="heavy" size={10} color={on ? arena.text : arena.badgeInk}>{n}</T></View> : null}

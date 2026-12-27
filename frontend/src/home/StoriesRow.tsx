@@ -6,7 +6,7 @@ import { router, useIsFocused } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 import { useDream } from "@/src/colleges/api";
-import { Photo } from "@/src/colleges/parts";
+import { COLLEGE_PHOTOS, Photo } from "@/src/colleges/parts";
 import { STORIES_SOON_NOTE } from "@/src/exam/examCopy";
 import { PressScale, tapFeedback } from "@/src/glass/Glass";
 import { StoryItem, StorySubject } from "@/src/home/homeConfig";
@@ -26,7 +26,9 @@ import { afterPaint } from "@/src/kit/afterPaint";
 
 const ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flask", Maths: "pi", Botany: "leaf", Zoology: "paw" };
 // Pocket L2: the subject rings (both exams) wear the owner's water-bubble faces
-const LATER: { id: BubbleId; name: string; icon: IconName }[] = [{ id: "english", name: "English", icon: "book" }, { id: "lr", name: "LR", icon: "concept" }];
+const LATER: { id: BubbleId; name: string; icon: IconName; note?: string }[] = [{ id: "english", name: "English", icon: "book" }, { id: "lr", name: "LR", icon: "concept" }];
+// Phase 109 (REQ-10905): NEET shows Match as "Soon" too (same ring, same tag, a friendly note), never a missing or broken entry
+const NEET_LATER: typeof LATER = [{ id: "match", name: "Match", icon: "concept", note: "NEET Match jald aa raha hai. Tab tak Rapid Fire khelo!" }];
 const BUBBLE: Record<StorySubject, BubbleId> = { Physics: "physics", Chemistry: "chemistry", Maths: "maths", Botany: "botany", Zoology: "zoology" };
 
 /** `bleed` is the screen's side padding: the row scrolls edge to edge while its first ring lines up with the page. */
@@ -44,7 +46,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
   // L2: JEE's English and LR rings close the row ("Soon" until they have stories). They sit off screen at the row's end,
   // so they mount just after Home's first paint (the shine's ring count includes them from the start).
   const after = useAfterFirstPaint();
-  const later = jee ? LATER : [];
+  const later = jee ? LATER : NEET_LATER;
   // Phase 104: ⭐ Formula first, then Dream, then (JEE with the portal on / resting) ONE ∞ Match bubble in place of the
   // three portals, else the story rings; the shine visits them in that order (slot i of n)
   const subj = portals ? 1 : stories.length;
@@ -84,8 +86,8 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
         );
       })}
       {after && later.map((l, j) => (
-        <PressScale key={l.id} testID={`story-ring-${l.id}`} accessibilityRole="button" accessibilityLabel={`${l.name}. ${STORIES_SOON_NOTE}`}
-          onPress={() => { tapFeedback(); note(STORIES_SOON_NOTE); }} style={[styles.item, { width: col }]}>
+        <PressScale key={l.id} testID={`story-ring-${l.id}`} accessibilityRole="button" accessibilityLabel={`${l.name}. ${l.note ?? STORIES_SOON_NOTE}`}
+          onPress={() => { tapFeedback(); note(l.note ?? STORIES_SOON_NOTE); }} style={[styles.item, { width: col }]}>
           <View>
             <StoryRing size={ring} running={running} pearl={storyRing.tint.Dream} slot={{ i: lead + subj + j, n }}>
               <BubbleFace testID={`story-ring-${l.id}-bubble`} id={l.id} placeholder={<View style={styles.face}><Icon name={l.icon} size={19} strokeWidth={2.2} color={scheme === "light" ? storyRing.iconLight.Dream : storyRing.icon.Dream} /></View>} />
@@ -124,6 +126,7 @@ function DreamRing({ col, ring, running, slot }: { col: number; ring: number; ru
   const { dream } = useDream();
   const light = useTheme().scheme === "light";
   const c = dream.college;
+  const tag = c ? bubbleName(c.short, (c as { city?: string }).city) : "";
   const inner = ring - 6;
   const plus = <View style={styles.face}><Icon name="plus" size={20} strokeWidth={2.2} color={light ? storyRing.iconLight.Dream : storyRing.icon.Dream} /></View>;
   return (
@@ -135,10 +138,10 @@ function DreamRing({ col, ring, running, slot }: { col: number; ring: number; ru
       style={[styles.item, { width: col }]}
     >
       <StoryRing size={ring} running={running} pearl={storyRing.tint.Dream} slot={slot}>
-        {c ? <Photo pic={c.hero} style={{ width: inner, height: inner, borderRadius: inner / 2 }} testID="story-ring-dream-photo" />
-          : <BubbleFace testID="story-ring-dream-bubble" id="dream" placeholder={plus} /* phase 104: the 3D arrow-in-target */ />}
+        {c && COLLEGE_PHOTOS ? <Photo pic={c.hero} style={{ width: inner, height: inner, borderRadius: inner / 2 }} testID="story-ring-dream-photo" />
+          : <BubbleFace testID="story-ring-dream-bubble" id="dream" placeholder={plus} /* phase 104: the 3D arrow-in-target; phase 108: also once a college is chosen (its short name is the label) */ />}
       </StoryRing>
-      <T testID="story-label-dream" variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{c ? `Mera Dream\n${c.short}` : "+ Dream\nCollege"}</T>
+      <T testID="story-label-dream" variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{c ? `Mera Dream\n${tag}` : "+ Dream\nCollege"}</T>
     </PressScale>
   );
 }
@@ -175,3 +178,10 @@ const styles = StyleSheet.create({
   tag: { height: 17, paddingHorizontal: 7, borderRadius: radius.pill, borderWidth: 1, justifyContent: "center" },
   tagText: { fontSize: 10, lineHeight: 12, letterSpacing: 0.4 },
 });
+
+/** Phase 109 (REQ-10911): a long short name fits the bubble's one label line ("IIT (BHU) Varanasi" → "IIT BHU"). */
+export function bubbleName(short: string, city?: string): string {
+  let t = short.replace(/[()]/g, "").replace(/\s+/g, " ").trim();
+  if (t.length > 11 && city && t.toLowerCase().endsWith(city.toLowerCase()) && t.length > city.length + 2) t = t.slice(0, t.length - city.length).trim();
+  return t;
+}

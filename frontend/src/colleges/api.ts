@@ -1,6 +1,7 @@
 // Phase 32: the Colleges data on the phone. The index is fetched once, kept on the phone with its ETag (works offline
 // after the first load) and refreshed quietly; a college page is fetched on open and kept for the run. The one primary
 // Dream college lives on the account (a guest's on this phone, merged once on sign-up by the server).
+import { COLLEGE_PHOTOS } from "./parts"; // Phase 108: names-only builds ask for the index without photo fields (v=2)
 import { useEffect, useState } from "react";
 
 import { useWho } from "@/src/duel/api";
@@ -59,7 +60,7 @@ async function loadIndex(stream: Stream): Promise<IndexRow[]> {
   try { const raw = await storage.getItem(KEY, ""); if (raw) saved = JSON.parse(String(raw)); } catch { /* fresh */ }
   if (saved && !indexes[stream]) indexes[stream] = saved.rows;
   try {
-    const res = await fetch(`${BASE}/api/colleges/index${stream === "medical" ? "?stream=medical" : ""}`, { headers: saved ? { "If-None-Match": saved.etag } : {} });
+    const res = await fetch(`${BASE}/api/colleges/index?v=${COLLEGE_PHOTOS ? 1 : 2}${stream === "medical" ? "&stream=medical" : ""}`, { headers: saved ? { "If-None-Match": saved.etag } : {} });
     if (res.status === 304 && saved) return saved.rows;
     if (!res.ok) throw new Error(String(res.status));
     const body = await res.json();

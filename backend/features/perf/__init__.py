@@ -102,8 +102,12 @@ async def beacon(request: Request) -> Response:
         if len(raw) > MAX_BODY:
             return Response(status_code=204)
         import json
-        doc = clean(json.loads(raw or b"{}"))
+        body = json.loads(raw or b"{}")
+        doc = clean(body)
+        if doc and not _allow(doc["session"]):  # Phase 107 (REQ-10707): a runaway client can't flood the store
+            return Response(status_code=204)
         if doc:
+            await _crashes(body.get("crashes"))
             db = get_db()
             await _ensure_index(db)
             doc["at"] = datetime.now(timezone.utc)
@@ -111,6 +115,53 @@ async def beacon(request: Request) -> Response:
     except Exception:  # REQ-10604: a meter problem is never the student's problem
         log.debug("perf beacon dropped", exc_info=True)
     return Response(status_code=204)
+
+
+# Phase 107 (REQ-10707): at most 20 batches per session per 10 minutes, and 3000 per 10 minutes in total (per process)
+_RL: dict = {}
+_RL_ALL: list = []
+
+
+def _allow(session: str) -> bool:
+    now = time.monotonic()
+    while _RL_ALL and now - _RL_ALL[0] > 600:
+        _RL_ALL.pop(0)
+    xs = [t for t in _RL.get(session, []) if now - t < 600]
+    if len(xs) >= 20 or len(_RL_ALL) >= 3000:
+        _RL[session] = xs
+        return False
+    xs.append(now)
+    _RL[session] = xs
+    _RL_ALL.append(now)
+    if len(_RL) > 5000:
+        _RL.clear()
+    return True
+
+
+CRASH = "perf_crashes"  # Phase 107 (REQ-10710): anonymous crash counts - error name + screen + surface + build + day
+
+
+async def _crashes(xs) -> None:
+    if not isinstance(xs, list) or not xs:
+        return
+    db = get_db()
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    for x in xs[:10]:
+        if not isinstance(x, dict):
+            continue
+        key = {"day": day, "name": _txt(x.get("name"), 80) or "Error", "screen": _txt(x.get("screen"), 60) or "?",
+               "surface": _txt(x.get("surface"), 10) or "?", "build": _txt(x.get("build"), 40) or "?"}
+        await db[CRASH].update_one(key, {"$inc": {"count": 1}, "$set": {"at": datetime.now(timezone.utc)}}, upsert=True)
+
+
+def _owner_ok(request: Request) -> bool:
+    """Phase 107 (REQ-10704/10705): the owner reads production speed and errors with OWNER_ADMIN_TOKEN (header
+    X-Owner-Token). Anything else gets a plain 404."""
+    import hmac
+    import os
+    want = os.environ.get("OWNER_ADMIN_TOKEN") or ""
+    got = request.headers.get("x-owner-token") or ""
+    return bool(want) and len(got) >= 8 and hmac.compare_digest(want, got)
 
 
 def _p95(xs):
@@ -151,3 +202,72 @@ async def sessions(hours: int = 72):
         rows.append({"session": sid, "surface": first["surface"], "channel": first["channel"], "build": first.get("build"),
                      "device": first.get("device"), "last": ds[0]["at"].replace(tzinfo=timezone.utc).isoformat(), "batches": len(ds), **summarise(ds)})
     return {"sessions": rows, "count": len(rows), "ms": round((time.monotonic() - t0) * 1000)}
+
+
+async def _session_rows(hours: int) -> list:
+    since = datetime.now(timezone.utc) - timedelta(hours=max(1, min(hours, 24 * TTL_DAYS)))
+    docs = await get_db()[COL].find({"at": {"$gte": since}}, {"_id": 0}).sort("at", -1).to_list(5000)
+    by: dict = {}
+    for d in docs:
+        by.setdefault(d["session"], []).append(d)
+    rows = []
+    for sid, ds in list(by.items())[:MAX_LIST]:
+        first = ds[-1]
+        dev = first.get("device") or {}
+        rows.append({"surface": first["surface"], "channel": first["channel"], "build": first.get("build"),
+                     "device": {k: dev.get(k) for k in ("model", "os", "memory_gb", "cores", "width") if k in dev},
+                     "last": ds[0]["at"].replace(tzinfo=timezone.utc).isoformat(), "batches": len(ds), **summarise(ds)})
+    return rows
+
+
+@router.get("/owner/sessions")
+async def owner_sessions(request: Request, hours: int = 72):
+    """Phase 107 (REQ-10704/10705): the owner speed page - recent sessions (no session ids, no personal data) and one
+    Speed Score per surface (web / native)."""
+    if not _owner_ok(request):
+        return Response(status_code=404)
+    rows = await _session_rows(hours)
+    since = datetime.now(timezone.utc) - timedelta(hours=max(1, min(hours, 24 * TTL_DAYS)))
+    totals = {x["_id"]: x["n"] for x in await get_db()[COL].aggregate([{"$match": {"at": {"$gte": since}}}, {"$group": {"_id": {"s": "$session", "f": "$surface"}}},
+                                                                     {"$group": {"_id": "$_id.f", "n": {"$sum": 1}}}]).to_list(10)}
+    by_surface = {}
+    for surf in ("web", "native"):
+        ss = [r["speed_score"] for r in rows if r["surface"] == surf and r["speed_score"] is not None]
+        by_surface[surf] = {"sessions": totals.get(surf, 0), "listed": len([r for r in rows if r["surface"] == surf]), "median_speed_score": sorted(ss)[len(ss) // 2] if ss else None}
+    return {"sessions": rows, "count": len(rows), "by_surface": by_surface}
+
+
+@router.get("/owner/errors")
+async def owner_errors(request: Request, days: int = 7):
+    """Phase 107 (REQ-10710/10711): the error digest - crash counts by day, error, screen and build."""
+    if not _owner_ok(request):
+        return Response(status_code=404)
+    since = (datetime.now(timezone.utc) - timedelta(days=max(1, min(days, 30)))).strftime("%Y-%m-%d")
+    rows = await get_db()[CRASH].find({"day": {"$gte": since}}, {"_id": 0, "at": 0}).sort([("day", -1), ("count", -1)]).to_list(500)
+    return {"errors": rows, "total": sum(r.get("count", 0) for r in rows)}
+
+
+health = APIRouter(prefix="/health", tags=["health"])
+
+
+@health.get("/deep")
+async def deep():
+    """Phase 107 (REQ-10708): database round trip plus the collections the first screens need, with timings. No data."""
+    t0 = time.monotonic()
+    out: dict = {"ok": True, "checks": {}}
+    db = get_db()
+    try:
+        await db.command("ping")
+        out["checks"]["db"] = {"ok": True, "ms": round((time.monotonic() - t0) * 1000, 1)}
+        for c in ("colleges", "content_cards", "college_stories", "perf_beacons"):
+            t1 = time.monotonic()
+            n = await db[c].estimated_document_count()
+            out["checks"][c] = {"ok": True, "count": n, "ms": round((time.monotonic() - t1) * 1000, 1)}
+    except Exception as e:  # noqa: BLE001
+        out["ok"] = False
+        out["checks"]["error"] = type(e).__name__
+    out["mode"] = "production" if mode.production() else "preview"
+    out["ms"] = round((time.monotonic() - t0) * 1000, 1)
+    from core.overload import error_rate
+    out["errors_15m"] = error_rate()  # P118 REQ-11805: this worker's 5xx rate for the owner's uptime alert
+    return out

@@ -42,13 +42,14 @@ export default function SubjectPage() {
   const tabKey = `witcards.tab.${sid}`;
 
   useEffect(() => { void storage.getItem<string>(tabKey, "Class 11").then((v) => setCls(v === "Class 12" ? "Class 12" : "Class 11")); }, [tabKey]);
+  const [tick, setTick] = useState(0); // Phase 109 (REQ-10902): Retry on the error card
   useEffect(() => {
     let live = true;
     setSyl(peekSyllabus(ex));
     void loadSyllabus(ex).then((v) => { if (live) setSyl(v); });
     void loadCounts(ex).then((c) => { if (live) setCounts(c ?? {}); });
     return () => { live = false; };
-  }, [ex]);
+  }, [ex, tick]);
   // Pocket L1: Home's Botany / Zoology tiles open Biology focused on that group (?group=botany|zoology). Anything else,
   // or no group, keeps the whole subject exactly as before.
   const focus = sid === "biology" && (group === "botany" || group === "zoology") ? group : undefined;
@@ -119,7 +120,7 @@ export default function SubjectPage() {
   return (
     <Page testID={`subject-${sid}`} title={title} head={sheet}>
       {choosing ? <GroupChooser onPick={(g) => router.push(`/subject/biology?group=${g}`)} /> : syl === undefined ? <Loading testID="subject-loading" /> : syl === null ? (
-        <GlassError textTestID="subject-offline" text="Internet nahi mil raha. Net check karke dobara try karo." />
+        <GlassError textTestID="subject-offline" text="Internet nahi mil raha. Net check karke Retry dabao." retry={{ label: "Retry", testID: "subject-retry", onPress: () => setTick((t) => t + 1) }} />
       ) : blocks.map((b) => {
         const rows = b.chapters.slice(0, Math.max(0, left));
         const first = num;

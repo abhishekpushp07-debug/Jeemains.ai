@@ -1,0 +1,42 @@
+# P118 REQ-11805: free uptime + error-rate alert for Wit Cards. OFF until the owner switches it on.
+# How to switch on (5 min, free):
+#   1. "Save to GitHub" in Emergent, then open the repo on github.com.
+#   2. Settings -> Secrets and variables -> Actions -> Variables -> New variable:
+#        WC_PROD_URL = https://<your production host>   (from Publish -> deployment panel; no trailing slash)
+#   3. Actions tab -> "Wit Cards uptime" -> Enable workflow.
+# GitHub then checks every 10 minutes and e-mails you (the repo owner) when a run fails:
+#   - /api/health/deep is not 200 or says ok=false (server or database down), or takes over 5 s;
+#   - the 5xx error rate over the last 15 minutes is above 2 % (with at least 50 requests).
+# Turn it off again: Actions -> "Wit Cards uptime" -> ... -> Disable workflow.
+name: Wit Cards uptime
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+jobs:
+  check:
+    if: ${{ vars.WC_PROD_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Health and error rate
+        env:
+          URL: ${{ vars.WC_PROD_URL }}
+        run: |
+          set -e
+          for i in 1 2 3; do
+            body=$(curl -s -m 5 -w '\n%{http_code}' "$URL/api/health/deep") && code=$(echo "$body" | tail -1) && [ "$code" = "200" ] && break
+            sleep 20
+          done
+          echo "$body" | head -1 > deep.json
+          [ "$code" = "200" ] || { echo "::error::health/deep answered $code"; exit 1; }
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("deep.json"))
+          if not d.get("ok"):
+              print("::error::health/deep ok=false:", d.get("checks")); sys.exit(1)
+          e = d.get("errors_15m") or {}
+          if e.get("requests", 0) >= 50 and e.get("rate_pct", 0) > 2:
+              print("::error::5xx rate", e); sys.exit(1)
+          print("healthy", d.get("ms"), "ms", e)
+          PY

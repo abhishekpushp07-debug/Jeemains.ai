@@ -1,5 +1,6 @@
 """Iteration 19: Weak Topic Sprint / Revision label / Practice rival backend checks (public URL). Throwaway guests rf-test-*."""
 import os
+import time
 import uuid
 
 import requests
@@ -53,6 +54,7 @@ def test_weak_and_revision_labels():
     h = guest()
     s = new(h).json()
     res = [{"card_id": c["id"], "outcome": "incorrect", "choice": (c["answer"] + 1) % 4, "ms": 900} for c in s["cards"]]
+    time.sleep(15)  # P116 triage (stale): Phase 71's wall-clock check needs >= 0.5 s a counted answer (30 misses -> 15 s)
     complete(h, s, res)
     topics = requests.get(f"{BASE}/weak?exam=JEE", headers=h, timeout=20).json()["topics"]
     assert len(topics) >= 1 and all("weak" in t and "topic" in t for t in topics)

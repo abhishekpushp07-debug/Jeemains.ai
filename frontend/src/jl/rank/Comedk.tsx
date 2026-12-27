@@ -108,13 +108,13 @@ export function ComedkPanel({ groups, onShortlist, seed, onSeedUsed }: {
       <View style={styles.inputs}>
         <View style={{ flex: 1, gap: 4 }}>
           <T w="semibold" size={12} color={colors.muted}>Marks (out of 180)</T>
-          <TextInput testID="comedk-marks-input" value={marks} onChangeText={v => setMarks(v.replace(/[^0-9]/g, "").slice(0, 3))} keyboardType="number-pad"
+          <TextInput allowFontScaling={false} testID="comedk-marks-input" value={marks} onChangeText={v => setMarks(v.replace(/[^0-9]/g, "").slice(0, 3))} keyboardType="number-pad"
             placeholder="e.g. 110" placeholderTextColor={colors.custom_dim} style={[styles.input, field.style]} keyboardAppearance="dark" selectionColor={field.selectionColor}
             returnKeyType="done" maxLength={3} accessibilityLabel="COMEDK marks out of 180" />
         </View>
         <View style={{ flex: 1, gap: 4 }}>
           <T w="semibold" size={12} color={colors.muted}>Rank (rank card se)</T>
-          <TextInput testID="comedk-rank-input" value={rank} onChangeText={v => setRank(v.replace(/[^0-9]/g, "").slice(0, 6))} keyboardType="number-pad"
+          <TextInput allowFontScaling={false} testID="comedk-rank-input" value={rank} onChangeText={v => setRank(v.replace(/[^0-9]/g, "").slice(0, 6))} keyboardType="number-pad"
             placeholder="e.g. 4500" placeholderTextColor={colors.custom_dim} style={[styles.input, field.style]} keyboardAppearance="dark" selectionColor={field.selectionColor}
             returnKeyType="done" maxLength={6} accessibilityLabel="COMEDK rank" />
         </View>

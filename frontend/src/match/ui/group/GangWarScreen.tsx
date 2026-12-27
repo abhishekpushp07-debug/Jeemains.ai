@@ -74,7 +74,7 @@ export function GangWarScreen() {
           <T variant="eyebrow" style={{ color: w.accentText, letterSpacing: 1.4 }}>CHALLENGE A GANG</T>
           {!chosen.length ? <T variant="caption" tone="secondary">Pick chapters in Match first: the war plays them.</T> : null}
           <View style={styles.row2}>
-            <TextInput testID="match-gangwar-search-input" value={q} onChangeText={setQ} placeholder="Gang name or code" placeholderTextColor={colors.textTertiary} autoCorrect={false} onSubmitEditing={() => { if (q.trim().length >= 2) void search(); }}
+            <TextInput allowFontScaling={false} testID="match-gangwar-search-input" value={q} onChangeText={setQ} placeholder="Gang name or code" placeholderTextColor={colors.textTertiary} autoCorrect={false} onSubmitEditing={() => { if (q.trim().length >= 2) void search(); }}
               style={[styles.input, { borderColor: colors.hairline, color: colors.text }]} />
             <GlossyCTA testID="match-gangwar-search" label="Find" busy={busy === "search"} disabled={q.trim().length < 2 || !!busy} onPress={() => void search()} />
           </View>

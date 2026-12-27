@@ -20,6 +20,7 @@ import hashlib
 import io
 import json
 import logging
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -115,6 +116,26 @@ def _bulk(col, ops: list, size: int) -> int:
     return n
 
 
+def older_than_db(db, man: dict, led: dict) -> str:
+    """P118 (27 Dec incident: a start that wrongly thought it was production re-published the 22 Dec release over the P113
+    fixes). A reason string when this release is older than what the database already holds, else "":
+    - the last applied release (ledger) was exported after this one: an older release;
+    - no export time in the ledger yet, and the database has a Match pack made after this release was exported: the
+      database holds newer content than this release (in production every pack comes from a release, so packs are never
+      newer than the release that brought them).
+    WC_RELEASE_FORCE=1 overrides (owner decision, logged)."""
+    if os.environ.get("WC_RELEASE_FORCE") == "1":
+        return ""
+    exp = man.get("exported_at") or ""
+    if led.get("exported_at") and str(led["exported_at"]) > exp:
+        return f"the database already has release {led.get('release')} exported {led['exported_at']}, newer than {man['release']} ({exp})"
+    if not led.get("exported_at"):
+        p = db[PACKS].find_one({"created_at": {"$gt": exp}}, {"_id": 0, "chapter_id": 1, "created_at": 1}, sort=[("created_at", -1)])
+        if p:
+            return f"the database has Match content newer than this release ({p['chapter_id']} pack {p['created_at']} > exported {exp})"
+    return ""
+
+
 def load(db) -> dict:
     """apply the release files to this database (production start; sync pymongo, run in a worker thread). Idempotent and
     resumable (packs insert-only; sets / chapters replace-on-differ); never deletes; player data untouched."""
@@ -123,6 +144,10 @@ def load(db) -> dict:
     led = db[LEDGER].find_one({"_id": "state"}) or {}
     shas = {k: dict(v) for k, v in (led.get("shas") or {}).items()}
     out = {"release": man["release"]}
+    why = older_than_db(db, man, led)
+    if why:  # P118 guard: never re-publish an older release over newer Match content
+        log.warning("match release %s refused: %s", man["release"], why)
+        return {**out, "refused": why}
     db[PACKS].create_index("content_hash", unique=True)
     db[SETS].create_index("set_id", unique=True)
     db[SETS].create_index([("chapter_id", 1), ("status", 1), ("level", 1), ("set_id", 1)])
@@ -159,7 +184,8 @@ def load(db) -> dict:
         out[f"{name}_replaced"] = done + len(ops)
         shas[name] = {**led_c, **new}
     out["portal"] = apply_portal(db, man["release"])
-    db[LEDGER].update_one({"_id": "state"}, {"$set": {"release": man["release"], "shas": shas, "applied_at": datetime.now(timezone.utc)}}, upsert=True)
+    db[LEDGER].update_one({"_id": "state"}, {"$set": {"release": man["release"], "exported_at": man["exported_at"], "shas": shas,
+                                                      "applied_at": datetime.now(timezone.utc)}}, upsert=True)
     out["seconds"] = round(time.monotonic() - t0, 2)
     return out
 
@@ -189,7 +215,8 @@ async def run(db=None) -> dict:
         if db is None:
             from features.match.store import sync_db
             db = sync_db()
-        state.update(await asyncio.to_thread(load, db), status="ok", progress=None, finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        res = await asyncio.to_thread(load, db)
+        state.update(res, status="refused" if res.get("refused") else "ok", progress=None, finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
         log.warning("match release: %s", {k: v for k, v in state.items() if k != "status"})
     except Exception as e:  # noqa: BLE001
         state.update(status=f"error: {type(e).__name__}: {e}")

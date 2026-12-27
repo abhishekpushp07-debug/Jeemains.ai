@@ -14,6 +14,7 @@ import { useAccount } from "@/src/account/AccountProvider";
 import { capFor, deckContent, type Dir, type Entry, type Event, finishRound, makeRoundConfig, MIN_DELTA_MS, replayRound, type Round, type RoundConfig, type RoundEvent, type RoundLog, type Session, type SetDef, startRound, step, summary, type Summary, tick } from "@/src/match/engine";
 import { clearResumeIf, loadResume, roundLogOf, saveHead, saveLog, sendEnded } from "@/src/match/state/resume";
 import { roundEnd, sendRoundEnd } from "@/src/match/state/events";
+import { feel } from "@/src/match/state/feel";
 import type { Reward } from "@/src/match/api/group";
 import { finishRound2, loadCatalog, loadPack, startRound2, acceptsChapterIds, ApiError, type Best } from "@/src/match/state/api";
 import { getLevel, setLevel } from "@/src/match/state/levels";
@@ -22,7 +23,8 @@ import { localDeck, type RoundOutcome, type Status, type StatusKind, statusOf, u
 
 export type Toast = { key: number; kind: "trap" | "rescue"; title: string; lines: string[] };
 export type Learned = { set: string; anchor: string; facts: string[]; why: string; cards: string[] };
-export type Result = { summary: Summary; practice: boolean; error?: string; levels: { chapter: string; from: number; to: number }[]; round: RoundOutcome; reward?: Reward | null;
+// P113: `checking` = shown at once from the phone's own replay while the server verifies
+export type Result = { summary: Summary; practice: boolean; error?: string; checking?: boolean; levels: { chapter: string; from: number; to: number }[]; round: RoundOutcome; reward?: Reward | null;
   traps: { set: string; factId: string; trapSet: string }[]; revise: boolean }; // 98: traps in summary order (set = the set the fact belongs to); revise round // reward: the server's, never computed here
 export type Fx = { events: Event[]; prev: Session; seq: number };
 type Phase = "loading" | "playing" | "finishing" | "results" | "error";
@@ -193,6 +195,7 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
     let fin = r0;
     if (!r0.over) { const f = finishRound(r0, Math.max(0, clock.now() - r0.elapsedMs)); fin = f.round; f.events.forEach((e) => { if (e.t === "timeout") cur.timeouts.push(cur.moves.length); }); }
     put(fin, true);
+    if (typeof performance !== "undefined" && performance.mark) performance.mark("m113-over"); // REQ-11309: the results-open harness reads these marks (one mark each, no cost)
     setPhase("finishing");
     const log = logOf(cur, fin.elapsedMs); // the same log the resume record holds
     if (duelRef.current) { duelRef.current.onEnd(log, fin, quit); return; } // phase 96: the duel posts it; the server settles
@@ -205,6 +208,12 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
     let out: RoundOutcome = { outcome: fin.over === "cleared" ? "cleared" : "failed", stars: fin.stars, score: fin.score, timeBonus: fin.timeBonus, best: Math.max(best?.score ?? 0, fin.score), nextLevel: cur.config.level, livesLost: lost, leftS, verified: false, client };
     const levels: Result["levels"] = [];
     let reward: Reward | null = null; // phase 97 (REQ-9709)
+    const base = { summary: sum, practice: !cur.sid, traps: fin.session.traps.map((t) => ({ set: t.set, factId: t.factId, trapSet: t.trapSet })), revise: revisedRef.current };
+    if (cur.sid && !quit) { // REQ-11309: the results screen opens at once with the phone's own replay ("Checking…"), the server's answer replaces it
+      if (typeof performance !== "undefined" && performance.mark) performance.mark("m113-ready");
+      setResult({ ...base, levels: [], round: out, reward: null, checking: true });
+      setPhase("results");
+    }
     if (cur.sid) {
       try {
         const v = await finishRound2(whoRef.current, cur.sid, log);
@@ -220,7 +229,9 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
     if (!quit) sendRoundEnd(whoRef.current, roundEnd({ sid: cur.sid, chapters: cur.played, level: cur.config.level, cleared: out.outcome === "cleared", stars: out.stars ?? 0, // REQ-9511: fire-and-forget, server or offline practice
       timeUsedMs: Math.min(fin.elapsedMs, fin.limitMs), traps: sum.traps.length, completed: sum.completed.map((c) => c.set), unfinished: sum.unfinished.map((u) => u.set) }));
     if (quit) return;
-    setResult({ summary: sum, practice: !cur.sid, error: out.error, levels, round: out, reward, traps: fin.session.traps.map((t) => ({ set: t.set, factId: t.factId, trapSet: t.trapSet })), revise: revisedRef.current });
+    feel("end");
+    if (!cur.sid && typeof performance !== "undefined" && performance.mark) performance.mark("m113-ready");
+    setResult({ ...base, error: out.error, levels, round: out, reward });
     setPhase("results");
   }, [clock, put, best]);
 
@@ -246,6 +257,7 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
       else if (h?.t === "hint") { if (h.ok && h.fact !== undefined && h.anchor !== undefined) { setHint({ fact: h.fact, anchor: h.anchor }); say("hint"); } }
       else if (ev.length && ev[0].t !== "noop") say(statusOf(ev));
       if (entry !== "Z" && entry !== "H" && ev[0]?.t !== "noop") learnedAt.current = learned.length;
+      if (ev.some((e) => e.t === "trap")) feel("mismatch"); else if (ev.some((e) => e.t === "merge")) feel("match"); // REQ-11306/11307: one cue per entry
       for (const e of ev) {
         if (e.t === "complete") setLearned((l) => [...l, learnedOf(cur.byId, e.set, res.round.session)]);
         else if (e.t === "merge" && hint && e.fact === hint.fact) setHint(null);

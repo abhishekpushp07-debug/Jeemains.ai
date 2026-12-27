@@ -21,33 +21,19 @@ import { MarksProvider } from "@/src/witcards/data";
 import { MotionProvider } from "@/src/motion/MotionProvider";
 import { NoteProvider } from "@/src/note/Note";
 import { PrefsProvider, StackTheme } from "@/src/prefs/PrefsProvider";
+import { GEIST, RF_FONTS } from "@/src/fonts/files"; // Phase 113b: TTF on phones, woff2 on the web (same glyphs, lossless)
 import { useTheme } from "@/src/theme";
 
 const WEB = Platform.OS === "web";
-const GEIST = {
-  "Geist-400": require("../assets/fonts/Geist-400.ttf"),
-  "Geist-500": require("../assets/fonts/Geist-500.ttf"),
-  "Geist-600": require("../assets/fonts/Geist-600.ttf"),
-  "Geist-700": require("../assets/fonts/Geist-700.ttf"),
-};
 // Phase 106 part 2 (web): the four Geist weights are the files index.html preloads alongside the JS (public/fonts/v1; not under /assets, which the dev server keeps for its own assets).
 // They are registered straight through the browser's font API as soon as this module runs, so they are usually ready
 // before the first render.
 let webFontsReady = !WEB;
 const webFonts: Promise<void> | null = WEB && typeof FontFace !== "undefined"
-  ? Promise.all(["400", "500", "600", "700"].map((w) => new FontFace(`Geist-${w}`, `url(/fonts/v1/Geist-${w}.ttf)`).load().then((f) => { document.fonts.add(f); })))
-      .then(() => { webFontsReady = true; performance.mark?.("wc:fonts"); }, () => { console.warn("Geist web fonts did not load from /fonts/v1; using expo-font"); return loadAsync(GEIST).catch(() => undefined).then(() => { webFontsReady = true; }); }) // fallback: expo-font's own copies
+  ? Promise.all(["400", "500", "600", "700"].map((w) => new FontFace(`Geist-${w}`, `url(/fonts/v2/Geist-${w}.woff2)`).load().then((f) => { document.fonts.add(f); })))
+      .then(() => { webFontsReady = true; performance.mark?.("wc:fonts"); }, () => { console.warn("Geist web fonts did not load from /fonts/v2; using expo-font"); return loadAsync(GEIST).catch(() => undefined).then(() => { webFontsReady = true; }); }) // fallback: expo-font's own copies
   : null;
 if (WEB && !webFonts) webFontsReady = true;
-const RF_FONTS = {
-  "Figtree-400": require("../assets/fonts/jl/figtree-latin-400-normal.ttf"),
-  "Figtree-500": require("../assets/fonts/jl/figtree-latin-500-normal.ttf"),
-  "Figtree-600": require("../assets/fonts/jl/figtree-latin-600-normal.ttf"),
-  "Figtree-700": require("../assets/fonts/jl/figtree-latin-700-normal.ttf"),
-  "Figtree-800": require("../assets/fonts/jl/figtree-latin-800-normal.ttf"),
-  "RobotoMono-400": require("../assets/fonts/jl/roboto-mono-latin-400-normal.ttf"),
-  "RobotoMono-700": require("../assets/fonts/jl/roboto-mono-latin-700-normal.ttf"),
-};
 // Phase 102 (web cold start): Home's route chunk is fetched alongside the fonts; with async routes the router would only
 // ask for it after them (measured: a 1.8 s serial step at 6× CPU, Fast 4G). Same chunk, so the router's own import is a hit.
 if (Platform.OS === "web") void import("./(tabs)/home").catch(() => undefined);

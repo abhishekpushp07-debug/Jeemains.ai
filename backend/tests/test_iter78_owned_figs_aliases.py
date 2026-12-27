@@ -122,7 +122,12 @@ def test_favourites_roundtrip():
         r = requests.put(f"{BASE}/api/me/favourites", headers=h, json={"cards": ["wc-phy11-p-v3-001", "wc-chem11-sbc-v3-061"], "chapters": orig["fav_chapters"]}, timeout=30)
         assert r.status_code == 200, r.text
         g = requests.get(f"{BASE}/api/me/witcards", headers=h, timeout=30).json()
-        assert set(g["fav_cards"]) == {"wc-math11-p-v3-001", "wc-chem11-sbc-v3-061"}  # 18 Dec: the server resolves a renamed id through its alias
+        from pymongo import MongoClient as _MC
+        from core.config import DB_NAME as _DB, MONGO_URL as _MU
+        _w = _MC(_MU)[_DB]["witcards"]
+        live = lambda i: (_w.find_one({"aliases": i, "hidden": {"$ne": True}}, {"id": 1}) or {"id": i})["id"]  # noqa: E731
+        # P116 triage (stale): later dedup also aliased wc-chem11-sbc-v3-061; each id resolves through its current alias
+        assert set(g["fav_cards"]) == {"wc-math11-p-v3-001", live("wc-chem11-sbc-v3-061")}  # 18 Dec: the server resolves a renamed id through its alias
     finally:
         requests.put(f"{BASE}/api/me/favourites", headers=h, json={"cards": orig["fav_cards"], "chapters": orig["fav_chapters"]}, timeout=30)
         g = requests.get(f"{BASE}/api/me/witcards", headers=h, timeout=30).json()

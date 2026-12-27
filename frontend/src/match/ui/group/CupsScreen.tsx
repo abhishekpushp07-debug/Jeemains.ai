@@ -70,7 +70,7 @@ function Hub({ who, chosen, level, title }: { who: Who; chosen: string[]; level:
       <GlassCard testID="match-cups-list" radius={22} style={styles.card}>
         <T variant="eyebrow" style={{ color: w.accentText, letterSpacing: 1.4 }}>OPEN CUPS</T>
         <View style={styles.btns}>{([4, 8, 16] as const).map((n) => (
-          <Pressable key={n} testID={`match-cups-size-${n}`} accessibilityRole="tab" accessibilityState={{ selected: size === n }} onPress={() => setSize(n)} style={[styles.chip, { borderColor: size === n ? w.deep : colors.hairline, backgroundColor: size === n ? w.deep : "transparent" }]}>
+          <Pressable key={n} testID={`match-cups-size-${n}`} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="tab" accessibilityState={{ selected: size === n }} onPress={() => setSize(n)} style={[styles.chip, { borderColor: size === n ? w.deep : colors.hairline, backgroundColor: size === n ? w.deep : "transparent" }]}>
             <T variant="label" style={{ color: size === n ? "#FFFFFF" : colors.text, fontFamily: fonts.bold }}>{`Cup of ${n}`}</T>
           </Pressable>))}</View>
         {list === null ? <ActivityIndicator testID="match-cups-list-loading" /> : !list.length ? <T testID="match-cups-list-empty" variant="caption" tone="secondary">{`No open cups of ${size} right now. Open one above.`}</T>
@@ -86,7 +86,7 @@ function Hub({ who, chosen, level, title }: { who: Who; chosen: string[]; level:
       </GlassCard>
       <GlassCard testID="match-cups-join-card" radius={22} style={styles.card}>
         <T variant="eyebrow" style={{ color: w.accentText, letterSpacing: 1.4 }}>JOIN PRIVATE CUP</T>
-        <TextInput testID="match-cup-code-input" value={inv} onChangeText={(t) => setInv(t.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 6))} placeholder="6-character code" placeholderTextColor={colors.textTertiary} autoCapitalize="characters" autoCorrect={false}
+        <TextInput allowFontScaling={false} testID="match-cup-code-input" value={inv} onChangeText={(t) => setInv(t.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 6))} placeholder="6-character code" placeholderTextColor={colors.textTertiary} autoCapitalize="characters" autoCorrect={false}
           style={[styles.input, styles.code, { borderColor: colors.hairline, color: colors.text }]} />
         <GlossyCTA testID="match-cup-join-code" label="Join private cup" busy={busy === "j"} disabled={inv.length !== 6 || !!busy} onPress={() => void run("j", () => cups.joinCode(who, inv))} />
       </GlassCard>

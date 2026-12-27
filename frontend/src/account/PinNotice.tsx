@@ -16,6 +16,7 @@ export function PinNotice() {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   if (!notice) return null;
+  const stillIn = notice.includes("set a new PIN now"); // P118: still signed in - offer the PIN change, not sign-in
   return (
     <View pointerEvents="box-none" style={[styles.wrap, { top: insets.top + 8 }]}>
       {/* the glass's own solid fill underneath, so the screen behind never shows through the notice */}
@@ -24,9 +25,10 @@ export function PinNotice() {
         <T variant="headline">Your PIN was changed</T>
         <T variant="callout" tone="secondary" testID="pin-changed-notice-text">{notice}</T>
         <View style={styles.row}>
-          <PressScale testID="pin-changed-notice-signin" accessibilityRole="button" accessibilityLabel="Sign in" style={styles.btn}
-            onPress={() => { clearNotice(); router.push("/entry"); }}>
-            <T variant="callout">Sign in</T>
+          <PressScale testID={stillIn ? "pin-changed-notice-change" : "pin-changed-notice-signin"} accessibilityRole="button"
+            accessibilityLabel={stillIn ? "Set a new PIN" : "Sign in"} style={styles.btn}
+            onPress={() => { clearNotice(); router.push(stillIn ? "/change-pin?reset=1" : "/entry"); }}>
+            <T variant="callout">{stillIn ? "Set a new PIN" : "Sign in"}</T>
           </PressScale>
           <PressScale testID="pin-changed-notice-dismiss" accessibilityRole="button" accessibilityLabel="Dismiss" style={styles.btn} onPress={clearNotice}>
             <T variant="callout" tone="secondary">OK</T>

@@ -9,6 +9,7 @@ import { Board, cellXY, type Splash } from "@/src/match/ui/Board";
 import type { TileView } from "@/src/match/ui/Tile";
 import { TILE } from "@/src/match/tilefit";
 import { hueOf, type Colours } from "@/src/match/ui/colours";
+import { useMotion } from "@/src/motion/MotionProvider";
 import type { Fx } from "./useMatchGame";
 
 export const boardSize = (w: number) => w; // v4.2: square cells, a square board
@@ -31,7 +32,10 @@ export const GameBoard = memo(function GameBoard(p: P) {
   const release = useRef(() => hold.current(null)).current;
   const peekOf = (id: number) => { let f = peeks.current.get(id); if (!f) { f = () => { const v = live.current.get(id); if (v) hold.current(v); }; peeks.current.set(id, f); } return f; };
   const fact = (set: string, f?: string) => byId.get(set)?.fact_pool.find((x) => x.fact_id === f);
-  const base = { tint, deep, dark, reduce, onPeek: () => {} };
+  // Phase 113 (REQ-11305): on the low-end tier (Smooth Mode level 2) the tiles drop their decorative layers (shadow, specular
+  // cap, glints, the inner bounce light) and splashes their flying droplets. Slides, merges and fills stay UI-thread animations.
+  const lite = useMotion().smoothLevel === 2;
+  const base = { tint, deep, dark, reduce, lite, onPeek: () => {} };
 
   // The last move's ghosts and splashes, built in the SAME render as the new board (v3: before, they came one frame
   // later from an effect, so merging/completing tiles blinked out for a frame). They clear after the animation.
@@ -79,8 +83,9 @@ export const GameBoard = memo(function GameBoard(p: P) {
         onPeek: peekOf(t.id), onRelease: release, label: t.kind === "anchor" ? `Anchor: ${text}, ${k} of ${n} facts` : t.frost ? `Frozen fact: ${text}` : `Fact: ${text}` }];
     });
     return [...out, ...ghosts];
-  }, [s, ghosts, born, w, byId, tint, deep, dark, reduce, col, p.hint]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [s, ghosts, born, w, byId, tint, deep, dark, reduce, lite, col, p.hint]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shown = useMemo(() => (lite ? splashes.map((x) => ({ ...x, drops: 0 })) : splashes), [lite, splashes]);
 
-  return <Board w={w} h={boardSize(w)} tiles={tiles} splashes={splashes} reduce={reduce} onSwipe={p.onSwipe} setScroll={p.setScroll} surface={p.surface} cell={p.cell} skin={p.skin}
+  return <Board w={w} h={boardSize(w)} tiles={tiles} splashes={shown} reduce={reduce} onSwipe={p.onSwipe} setScroll={p.setScroll} surface={p.surface} cell={p.cell} skin={p.skin}
     label="Match board. Swipe up, down, left or right to slide every tile." />;
 });

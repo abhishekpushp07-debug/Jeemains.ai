@@ -29,3 +29,14 @@ def _mark_issued():
     """Every account a test made on an issued number is a tester account: marked `is_test` (so cleanup can clear it)."""
     if _issued:
         _db.accounts.update_many({"phone": {"$in": _issued}}, {"$set": {"is_test": True}})
+
+
+def aged(session_id: str, seconds: int = 120) -> None:
+    """P116 triage (stale tests): Phase 71's wall-clock check refuses answers faster than 0.5 s each since the round began. Tests
+    that complete a scripted round at once move its start back instead of sleeping (the test's own round only)."""
+    from datetime import datetime, timedelta, timezone
+
+    from pymongo import MongoClient
+    from core.config import DB_NAME, MONGO_URL
+    MongoClient(MONGO_URL)[DB_NAME]["rf_sessions"].update_one(
+        {"id": session_id}, {"$set": {"created_at": (datetime.now(timezone.utc) - timedelta(seconds=seconds)).isoformat()}})

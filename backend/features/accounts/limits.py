@@ -12,8 +12,9 @@ LIMITS = {"pin": 5, "code": 5, "ip": 30,
           # per player; and per IP for guests, so bulk-made guests from one device or network are capped together
           "social": 40, "social_ip": 150,
           # Phase 71 (REQ-7102): new guest ids per IP per 24 h; past it the device's existing guest is reused
-          "guest_ip": 5, "reset": 3, "reset_ip": 10}
-WINDOWS = {"guest_ip": timedelta(hours=24), "reset": timedelta(hours=24), "reset_ip": timedelta(hours=24)}  # root (Phase 71): PIN resets a day
+          "guest_ip": 5, "reset": 3, "reset_ip": 10,
+          "create_ip": 20}  # P117: new accounts per network per 24 h
+WINDOWS = {"guest_ip": timedelta(hours=24), "create_ip": timedelta(hours=24), "reset": timedelta(hours=24), "reset_ip": timedelta(hours=24)}  # root (Phase 71): PIN resets a day
 ESCALATE = {"pin"}  # Phase 71 (REQ-7101): a repeat lock doubles (15 min, 30, 60 ...) up to 24 h; strikes fade after 24 h clean
 MAX_LOCK = timedelta(hours=24)
 

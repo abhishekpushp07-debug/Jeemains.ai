@@ -1,3 +1,4 @@
+import os  # P116: per-worker DB names
 """Phase 99a: GET /api/match/v1/stats/levels (REQ-9907) on an isolated DB: <DB_NAME>_pytest_match99 only.
 Bands from verified rounds, >= 20 rounds only, test players and unknown players left out, closed exams hidden,
 no personal fields, 10 min cache."""
@@ -17,7 +18,7 @@ from features.match.duels import api as D
 from features.match.router import router as match_router
 from features.match.store import CHAPTERS, SESSIONS
 
-PYDB = DB_NAME + "_pytest_match99"
+PYDB = DB_NAME + os.environ.get("PYTEST_XDIST_WORKER", "") + "_pytest_match99"
 _loops: dict = {}
 
 

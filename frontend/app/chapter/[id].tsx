@@ -1,4 +1,5 @@
 // Chapter page (pocket o): subtopics for easy navigation, "Start Wit Cards", seen X / N, star; "Soon" when empty.
+import { GlassError } from "@/src/kit/WaterKit";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -45,16 +46,19 @@ export default function ChapterPage() {
   const [glyphs, setGlyphs] = useState<Glyphs>({});
   const [next, setNext] = useState<Chapter | null>(null);
   const [offline, setOffline] = useState(false);
+  const [noLine, setNoLine] = useState(false); // Phase 109 (REQ-10902): the syllabus did not load - an error card with Retry, not "not found"
+  const [tick, setTick] = useState(0);
   useEffect(() => {
-    void loadSyllabus(exam).then((s) => { setChapter(findChapter(s, id ?? "") ?? null); setNext(nextChapter(s, id ?? "")); });
+    void loadSyllabus(exam).then((s) => { setNoLine(!s); setChapter(s ? findChapter(s, id ?? "") ?? null : null); setNext(s ? nextChapter(s, id ?? "") : null); });
     void loadChapterCards(id ?? "").then((r) => { setOffline(r === null); setCards(r?.cards ?? []); setGlyphs(r?.glyphs ?? {}); });
-  }, [id, exam]);
+  }, [id, exam, tick]);
   // Phase 34f: the topic stories (rings with cards only); remembered so a ring opens its story from memory.
   const rings = useMemo(() => (chapter ? ringsOf(chapter, cards).filter((r) => r.cards.length) : []), [chapter, cards]);
   useEffect(() => { if (chapter && cards.length) rememberPack({ chapter, cards, glyphs, next }); }, [chapter, cards, glyphs, next]);
   const perSub = useMemo(() => cards.reduce<Record<string, number>>((m, c) => ({ ...m, [c.subtopic_key]: (m[c.subtopic_key] ?? 0) + 1 }), {}), [cards]);
   const seenHere = cards.filter((c) => seen.includes(c.id)).length;
   if (chapter === undefined) return <Page wash="water" testID="chapter-page" title=""><Loading testID="chapter-loading" shape="chapter" /></Page>;
+  if (chapter === null && noLine) return <Page wash="water" testID="chapter-page" title="Chapter"><GlassError testID="chapter-error" textTestID="chapter-offline" text="Internet nahi mil raha. Net check karke Retry dabao." retry={{ label: "Retry", testID: "chapter-retry", onPress: () => { setChapter(undefined); setTick((t) => t + 1); } }} /></Page>;
   if (chapter === null) return <Page wash="water" testID="chapter-page" title="Chapter"><T variant="callout" tone="secondary">Chapter not found</T></Page>;
   const starred = fav_chapters.includes(chapter.id);
   const hue = hues[subjectHueKey(chapter.group ?? chapter.subject)];

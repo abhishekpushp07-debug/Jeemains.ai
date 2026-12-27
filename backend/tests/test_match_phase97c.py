@@ -1,3 +1,4 @@
+import os  # P116: per-worker DB names
 """Phase 97c (Match W8): Match cups, Cup Night, Friends League, All India. Runs ONLY against <DB_NAME>_pytest_match97c (fixture-guarded)."""
 import asyncio
 import json
@@ -22,7 +23,7 @@ from features.match.store import CHAPTERS, PACKS
 from features.rewards.service import IST
 from features.trophy.trophy import week_of
 
-PYDB = DB_NAME + "_pytest_match97c"
+PYDB = DB_NAME + os.environ.get("PYTEST_XDIST_WORKER", "") + "_pytest_match97c"
 CH = "jee-phy-11-laws-of-motion"
 K = "ABCDE"
 H = {k: {"X-Guest-Id": f"pytest-cup-{k}"} for k in K}

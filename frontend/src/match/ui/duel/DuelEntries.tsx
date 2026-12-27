@@ -109,7 +109,7 @@ function CodeSheet({ go, onClose }: { go: Go; onClose: () => void }) {
   };
   return (
     <Sheet testID="match-duel-code-sheet" title="Join with code" onClose={onClose}>
-      <TextInput testID="match-duel-code-input" value={code} onChangeText={(t) => setCode(t.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 6))} autoCapitalize="characters" autoCorrect={false}
+      <TextInput allowFontScaling={false} testID="match-duel-code-input" value={code} onChangeText={(t) => setCode(t.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 6))} autoCapitalize="characters" autoCorrect={false}
         placeholder="6-character code" placeholderTextColor={colors.textTertiary} style={[styles.input, { borderColor: colors.hairline, color: colors.text }]} onSubmitEditing={() => { if (code.length === 6) void join(); }} />
       {note ? <T testID="match-duel-code-note" variant="caption" tone="secondary">{note}</T> : null}
       <GlossyCTA testID="match-duel-join" label="Join duel" busy={busy} disabled={code.length !== 6 || busy} onPress={() => void join()} />

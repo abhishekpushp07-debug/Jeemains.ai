@@ -3,6 +3,7 @@ adds coins, xp or streak twice — and a sign-up after offline use carries all o
 import os
 import sys
 import uuid
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
@@ -19,7 +20,7 @@ def batch() -> dict:
     res = [{"card_id": c["id"], "outcome": "correct", "choice": c["answer"], "ms": 4000} for c in cards[:5]]
     res.append({"card_id": cards[5]["id"], "outcome": "incorrect", "choice": (cards[5]["answer"] + 1) % 4, "ms": 5000})
     return {"request_id": "off" + uuid.uuid4().hex[:20], "exam": "JEE", "card_ids": [c["id"] for c in cards], "results": res,
-            "played_at": "2026-12-20T10:00:00+05:30"}
+            "played_at": datetime.now(timezone.utc).isoformat()}  # P116 triage (stale): a fixed 20 Dec date fell out of the 7-day window
 
 
 def gains(uid: str) -> tuple:
@@ -28,8 +29,17 @@ def gains(uid: str) -> tuple:
     return p.get("coins", 0), st.get("xp", 0), p.get("streak"), DB["rf_sessions"].count_documents({"user_id": uid, "status": "completed"})
 
 
+NET: dict = {}
+
+
 def send(h: dict, b: dict) -> requests.Response:
-    return requests.post(f"{B}/rf/sessions/offline", headers=h, json=b)
+    """P116 triage (stale): since root 20 Dec only a registered guest is paid offline, and a network pays 6 offline rounds a day,
+    so each test guest registers once from its own test address and plays from it."""
+    g = h.get("X-Guest-Id")
+    if g and g not in NET:
+        NET[g] = f"10.{uuid.uuid4().int % 200 + 20}.{uuid.uuid4().int % 250}.{uuid.uuid4().int % 250}"
+        requests.post(f"{B}/guest", json={"guest_id": g}, headers={"X-Forwarded-For": NET[g]})
+    return requests.post(f"{B}/rf/sessions/offline", headers={**h, **({"X-Forwarded-For": NET[g]} if g else {})}, json=b)
 
 
 def test_a_replayed_offline_batch_never_counts_twice():

@@ -216,6 +216,7 @@ function SegOption<V extends string>({ o, on, size, radius, ink, glow, onPick, i
   return (
     <Pressable
       testID={o.testID}
+      hitSlop={{ top: 4, bottom: 4 }} // Phase 109 (REQ-10911): 38-pt option, 44-pt touch target (the track is 44)
       accessibilityRole="tab"
       accessibilityState={{ selected: on }}
       aria-selected={on}

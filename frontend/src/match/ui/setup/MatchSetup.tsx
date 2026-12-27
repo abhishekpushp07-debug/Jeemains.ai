@@ -10,6 +10,7 @@ import { HistoryCard } from "./History";
 import { DuelDock, DuelInbox } from "@/src/match/ui/duel/DuelEntries";
 import { GroupDock } from "@/src/match/ui/group/GroupEntries";
 import { ReviseEntry } from "./ReviseEntry";
+import { FeelSettings, FirstGuide } from "./FirstGuide";
 import { storage } from "@/src/utils/storage";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
@@ -47,6 +48,7 @@ function Setup() {
   const exam = usePrefs().exam === "NEET" ? "NEET" : "JEE";
   const ids = EXAM_SUBJECTS[exam];
   const [syl, setSyl] = useState<Syllabus | null | undefined>(undefined);
+  const [tick, setTick] = useState(0); // Phase 109 (REQ-10902): Retry
   // Phase 104 (REQ-10416..10418, 10427): one active subject tab at a time; chapters chosen under other tabs stay chosen
   const [active, setActive] = useState<MatchSubjectId>(() => EXAM_SUBJECTS[exam][0]);
   const [seenTabs, setSeenTabs] = useState<MatchSubjectId[]>([]); // tabs opened once stay mounted (hidden), so going back is instant
@@ -63,7 +65,7 @@ function Setup() {
     setSyl(undefined);
     void loadSyllabus(exam).then((v) => { if (live) setSyl(v); });
     return () => { live = false; };
-  }, [exam]);
+  }, [exam, tick]);
   useEffect(() => { // REQ-9402 / 10427: ?subject= (or the ?chapter='s subject) opens its tab; without them, the exam's first subject
     const fromChapter = chapter ? (Object.entries(PREFIX).find(([k]) => chapter.startsWith(k))?.[1] ?? null) : null;
     const pre = parseSubjects(subject ?? fromChapter ?? undefined, exam);
@@ -129,6 +131,7 @@ function Setup() {
         <AfterPaint>
           <DuelInbox title={names[chosen[0]] ?? "Match duel"} />{/* phase 96b: duel invites + friends playing now */}
           <HistoryCard chosen={chosen} names={names} />{/* REQ-9506 */}
+          <FeelSettings />{/* Phase 113: haptics (on) and sounds (off by default) */}
         </AfterPaint>
         <View style={styles.bar}>
           <T testID="match-count" variant="label" style={{ flex: 1, color: colors.text }}>{`${chosen.length} of ${order.length} chapters`}</T>
@@ -137,7 +140,7 @@ function Setup() {
           <TextPill testID="match-clear-all" label="Clear" a11y={`Clear ${SUBJECT[active].name} chapters`} onPress={() => clearOf(active)} off={!activeOn} />
         </View>
         {syl === undefined ? <Loading testID="match-loading" /> : syl === null ? (
-          <GlassError textTestID="match-offline" text="Internet nahi mil raha. Net check karke dobara try karo." />
+          <GlassError textTestID="match-offline" text="Internet nahi mil raha. Net check karke Retry dabao." retry={{ label: "Retry", testID: "match-retry", onPress: () => setTick((t) => t + 1) }} />
         ) : <AfterPaint>{seenTabs.map((id) => ( // only the active tab shows; opened tabs stay mounted underneath (display none), so a switch is cheap
           <View key={id} style={id === active ? null : styles.hidden}>
             <SubjectSection id={id} classes={bySubject[id]} picked={picked} levels={levelOf} soon={soon} onToggle={toggle} onAll={allOf} onClear={clearOf} head={false} />
@@ -148,6 +151,7 @@ function Setup() {
       <LevelDock level={level} onLevel={setLevel} count={chosen.length} onPlay={() => play()} onHeight={setDockH} extra={<><ReviseEntry chosen={chosen} onStart={() => play(true)} /><DuelDock chosen={chosen} level={level} title={names[chosen[0]] ?? "Match duel"} /><GroupDock chosen={chosen} level={level} title={names[chosen[0]] ?? "Match"} /></>}
         max={MAX_ROUND_CHAPTERS}
         note={chosen.length > MAX_ROUND_CHAPTERS ? `One round plays up to ${MAX_ROUND_CHAPTERS} chapters: ${chosen.length} are chosen.` : level > ceil ? `Highest level for now: L ${ceil}. Above it you play L ${ceil} content at your level's pace.` : def?.note ?? "Each chapter remembers your level."} />
+      <FirstGuide />{/* after the dock: the guide sits on top of it (iteration 97) */}
     </>
   );
 }

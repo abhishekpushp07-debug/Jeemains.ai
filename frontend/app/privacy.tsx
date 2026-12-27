@@ -12,7 +12,7 @@ const POINTS: { id: string; title: string; text: string }[] = [
   { id: "otp", title: "No SMS, no OTP", text: "Wit Cards never sends an SMS or OTP. Your PIN protects sign-in. If you forget it, Forgot PIN on the sign-in screen lets you set a new one. We don't verify that the number is yours." },
   { id: "use", title: "How it's used", text: "Only to sign you in and keep your progress on any phone. We don't sell or share it." },
   { id: "guest", title: "Guest use", text: "You can use everything as a guest. A guest is a random id on this phone, with no name or number." },
-  { id: "delete", title: "Deleting your account", text: "Signed in, open Me → Delete account, enter your PIN and type DELETE. Your name, number, PIN and recovery code are erased at once and every session ends. The number can then make a new account." },
+  { id: "delete", title: "Deleting your account", text: "Signed in, open Me → Delete account, enter your PIN and type DELETE. Your name, number, PIN and recovery code are erased at once, every session ends, and your personal progress (scores, streaks, coins, friends, dream college, rank details) is deleted. The number can then make a new account." },
 ];
 
 export default function Privacy() {

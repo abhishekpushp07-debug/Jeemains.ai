@@ -106,6 +106,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
           savedExam.current = me.data.exam;
           setAccount(me.data);
           if (me.data.exam) setExam(me.data.exam);
+          // P118 REQ-11808: this phone stays signed in after someone reset the PIN by number; it is told and can set a new one
+          if (me.data.pin_reset_notice) setNotice("Your PIN was changed by a reset with your number. If this wasn't you, set a new PIN now. Deleting the account is paused for 7 days.");
         } else if (me.status === 401) {
           if (me.detail.startsWith("Your PIN was changed")) setNotice(me.detail); // Phase 71: said once, then a guest again
           await dropSession(); // REQ-175: a guest again
@@ -153,6 +155,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
 
   const changePin = useCallback<Ctx["changePin"]>(async (f) => {
     const r = await call("POST", "/account/change-pin", f, token.current);
+    if (r.ok) setAccount((a) => (a ? { ...a, pin_reset_notice: false } : a)); // P118: the reset is answered; the old PIN is needed again
     return r.ok ? { ok: true } : fail(r, true);
   }, [fail]);
 

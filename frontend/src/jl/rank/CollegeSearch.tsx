@@ -22,7 +22,7 @@ export function CollegeSearch({ visible, title, options, onPick, onClose, testID
   useSearchTrack("colleges", q, options.length ? shown.length : null);
   return <DSheet visible={visible} onClose={onClose} title={title} testID={testID}>
     {header}
-    <TextInput testID={`${testID}-search`} value={q} onChangeText={setQ} placeholder={hint} placeholderTextColor={colors.custom_dim}
+    <TextInput allowFontScaling={false} testID={`${testID}-search`} value={q} onChangeText={setQ} placeholder={hint} placeholderTextColor={colors.custom_dim}
       style={styles.input} keyboardAppearance="dark" selectionColor={colors.custom_rankBloodInk} autoCorrect={false} returnKeyType="search" accessibilityLabel={hint} />
     <View>
       {shown.map(o => {

@@ -5,7 +5,7 @@ import pytest, requests
 from dotenv import load_dotenv
 
 load_dotenv('/app/frontend/.env')
-BASE = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/') + '/api'
+BASE = 'http://localhost:8001/api'  # P116 triage (env): its bulk loop (hundreds of GETs) tripped the public edge's bot check / 429 in parallel runs; same server
 
 
 @pytest.fixture(scope='module')

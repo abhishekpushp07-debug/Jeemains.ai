@@ -1,3 +1,4 @@
+import os  # P116: per-worker DB names
 """Phase 97b (Match W8): rooms + Gang War, backend. Runs ONLY against <DB_NAME>_pytest_match97b (fixture-guarded like 96/97)."""
 import asyncio
 import json
@@ -17,7 +18,7 @@ from features.match.duels import api as D, rooms as RM
 from features.match.router import router as match_router
 from features.match.store import CHAPTERS, PACKS
 
-PYDB = DB_NAME + "_pytest_match97b"
+PYDB = DB_NAME + os.environ.get("PYTEST_XDIST_WORKER", "") + "_pytest_match97b"
 CH = "jee-phy-11-laws-of-motion"
 K = "ABCDEFG"
 H = {k: {"X-Guest-Id": f"pytest-rm-{k}"} for k in K}

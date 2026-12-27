@@ -46,7 +46,10 @@ def test_copy_complete_and_unchanged(src):  # JRN-61, JRN-67, Q-18, Q-19
     for cid in rnd.sample(sorted(src), 400):
         doc = db.content_cards.find_one({"id": cid}, {"_id": 0, "wc": 0})
         # every copied field unchanged; later pipelines may ADD fields (picture, review_status), never alter the copied ones
-        assert {k: doc.get(k) for k in src[cid]} == src[cid], cid
+        # P116 triage (stale): since P114/P115 (root-approved) the verification releases own `verified` and `review_status`
+        # (revertible release logs; the source values stay in the reference copy this test reads)
+        own = {"verified", "review_status"} if str(doc.get("review_status") or "").startswith(("p114-", "p115-")) else set()
+        assert {k: doc.get(k) for k in src[cid] if k not in own} == {k: v for k, v in src[cid].items() if k not in own}, cid
 
 
 def test_exam_tags(src):  # REQ-117, REQ-117b, JRN-75
@@ -59,7 +62,8 @@ def test_exam_tags(src):  # REQ-117, REQ-117b, JRN-75
         else:
             assert wc["exams"] == [wc["exam"]]
         if not wc["served"] and not str(c.get("provenance") or "").startswith("Witcircle"):  # a Witcircle card is unserved while in review, not as a duplicate
-            assert wc.get("held") or (wc["exam"] == "NEET" and wc["duplicate_of"] and wc["links"] == [])  # a duplicate, or on the source hold list
+            assert wc.get("held") or (wc["exam"] == "NEET" and wc["duplicate_of"] and wc["links"] == []) \
+                or str((wc.get("removed") or {}).get("reason") or "").startswith(("p110 quarantine", "p114-", "p115-"))  # P116 triage: + the P114/P115 quarantines  # a duplicate, on the source hold list, or quarantined (Phase 110)
 
 
 def test_duplicates_are_same_question():

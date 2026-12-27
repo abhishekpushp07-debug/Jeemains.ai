@@ -1,3 +1,4 @@
+import os  # P116: per-worker DB names
 """Phase 98a (Match W9): learning depth - outcomes from the server replay, Leitner revision, Revise decks, tile reports + auto-pause, owner CLI.
 Runs ONLY against <DB_NAME>_pytest_match98 (every module's get_db is pointed there; the fixture refuses any other name and fails the run if a
 pytest player ever lands in the live DB's learning collections)."""
@@ -24,7 +25,7 @@ from features.match.engine.v2 import deck_content, finish_round, replay_round, s
 from features.match.router import router as match_router
 from features.match.store import CHAPTERS, IMPORTS, PACKS, SETS
 
-PYDB = DB_NAME + "_pytest_match98"
+PYDB = DB_NAME + os.environ.get("PYTEST_XDIST_WORKER", "") + "_pytest_match98"
 CH = "jee-phy-11-laws-of-motion"
 FX = "pytest-lr-fixture"
 GOLD = "/app/frontend/src/match/engine/test/golden_rules_v2.json"
@@ -237,7 +238,8 @@ async def test_verified_solo_finish_stores_replay_outcomes_box1_tomorrow_and_is_
         assert (row["seen"], row["merged"], row["trapped"], row["unfinished"]) == (1, int(f["merged"]), f["trapped"], int(f["unfinished"]))
     before = json.dumps([list(db[x].find({}, {"_id": 0, "last_at": 0, "updated_at": 0})) for x in (LR.SRS, LR.FACTS)], default=str, sort_keys=True)
     assert await LR.record({"player_id": PID["A"]}, f"solo:{s['session_id']}", log, pack(db, FX)) is None  # the same ref never counts twice
-    assert (await c.post(f"/sessions/{s['session_id']}/finish", json={"log": log}, headers=H["A"])).status_code == 409
+    again = await c.post(f"/sessions/{s['session_id']}/finish", json={"log": log}, headers=H["A"])  # P113 (REQ-11310): the same log again
+    assert again.status_code == 200 and again.json()["duplicate"] is True  # -> the first answer, nothing booked twice
     assert json.dumps([list(db[x].find({}, {"_id": 0, "last_at": 0, "updated_at": 0})) for x in (LR.SRS, LR.FACTS)], default=str, sort_keys=True) == before
     # JRN-9803: the next IST day the sets are due
     d = (await c.get("/learning/due", params={"chapter_ids": FX}, headers=H["A"])).json()

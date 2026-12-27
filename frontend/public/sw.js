@@ -3,7 +3,7 @@
 // never HTML, never the dev server's unhashed bundle. Scripts cached while installing get V8's code cache at once.
 const CACHE = "wc-static-v1";
 const HASHED = /^\/_expo\/static\/.+-[0-9a-f]{16,}\.(js|css)$/;
-const FONTS = /^\/fonts\/v1\/[\w-]+\.ttf$/;
+const FONTS = /^\/fonts\/v[12]\/[\w-]+\.(ttf|woff2)$/; // Phase 113b: v2 = woff2
 const keyOf = (p) => p.replace(/-[0-9a-f]{16,}(\.\w+)$/, "$1"); // same chunk, any build
 
 self.addEventListener("install", (e) => {
@@ -12,7 +12,7 @@ self.addEventListener("install", (e) => {
     try {
       const html = await (await fetch("/", { cache: "no-cache" })).text();
       const urls = [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1]).filter((u) => HASHED.test(u));
-      const fonts = [...html.matchAll(/href="(\/fonts\/v1\/[^"]+)"/g)].map((m) => m[1]);
+      const fonts = [...html.matchAll(/href="(\/fonts\/v[12]\/[^"]+)"/g)].map((m) => m[1]);
       await (await caches.open(CACHE)).addAll([...urls, ...fonts]);
     } catch { /* a warm start simply uses the network */ }
   })());

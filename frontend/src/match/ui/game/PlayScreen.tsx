@@ -111,15 +111,15 @@ function Play() {
   const skin = useMemo(() => ({ rim: w.boardRim, glow: w.boardGlow, shade: w.cellShade, light: w.cellLight }), [w]); // stable: the board never re-renders for a clock tick
   const back = () => (router.canGoBack() ? router.back() : router.replace("/match"));
   const quit = async () => { setPaused(false); await m.quit(); back(); };
-  const next = () => { const n = m.result?.round?.nextLevel ?? m.result?.levels[0]?.to ?? level; setLvl(n); if (n === level) void m.again(n); };
-  const again = () => void m.again(level);
+  const next = () => { if (m.result?.checking) return; const n = m.result?.round?.nextLevel ?? m.result?.levels[0]?.to ?? level; setLvl(n); if (n === level) void m.again(n); };
+  const again = () => { if (!m.result?.checking) void m.again(level); }; // P113: wait for the server's answer (a few hundred ms)
   const title = names[ids[0]] ?? "Match";
   // REQ-9507: "Open card": the learned sets' source cards resolved with one batched call per results screen
   const [cardsN, setCardsN] = useState(0);
   const [chooser, setChooser] = useState<CardRef[] | null>(null);
   const srcIds = (set: string) => srcIdsOf(byId, set);
   useEffect(() => { // 98b: learned + not finished + traps (the set each trapped fact belongs to), one batch
-    if (m.phase !== "results" || !m.result) return;
+    if (m.phase !== "results" || !m.result || m.result.checking) return; // P113: once, on the server's answer
     let live = true;
     const sets = [...m.learned.map((l) => l.set), ...m.result.summary.unfinished.map((u) => u.set), ...m.result.traps.map((t) => t.set)];
     void resolveCards([...m.learned.flatMap((l) => l.cards), ...sets.flatMap(srcIds)]).then(() => { if (live) setCardsN((n) => n + 1); });

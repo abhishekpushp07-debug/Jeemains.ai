@@ -182,3 +182,14 @@ Live strip; spectator duo/list/team layouts; circle-only watching (max 100); gan
 - Backlog: native FlashList and loop pausing, a cheaper navigation mount, and the Quiz arena scroll.
 - Phase 106 part 2 (2026-12-26): splash ≤ 240 ms cold / skipped warm; fonts preloaded and registered via FontFace; start work deferred; web service worker for hashed bundles; lazy MDI on the web; tree-shaking flags on the export; per-tab fixed theme; layout-free gradients on the web; loops pause while scrolling. Export 64→75 and preview 54→57; the ≥ 80 must is NOT met (S7 jank, cold parse). See `phase106/perf.md`.
 - Phase 106 part 3 (2026-12-26): idle pre-mount of Home's next screens (web), StackTheme, loops pause by class, background loads wait for a calm page, Quiz sync after paint. Export 74→75 (best 78) and preview 56; the ≥ 80 must is NOT met. S7 and S4 are the blockers (perf.md part 3).
+
+- 2026-12-26: Phase 107 (launch safety net: backup drill, parity, dev-route lock, owner speed read + /owner-speed, beacon rate limit, /api/health/deep, smoke scripts, rollback + Hinglish deploy checklist, crash counts) and Phase 108 (Colleges names only, COLLEGE_PHOTOS flag, index v=2) done. Evidence: memory/product/phase107|108/evidence.md
+
+- 2026-12-26: Phase 109 (scope freeze: error/empty states with Retry, Draft banner removed, NEET Match Soon, Delete account purges personal data, public legal URLs, version+support, Android double-back, input font scaling, P108 nits, Object Storage backup) and Phase 110 (content quality gate: validators, health report, quarantine r110-1, safe fixes, verified-first RF, $100 budget ledger + guard) done. Evidence: memory/product/phase109|110/evidence.md
+
+- 2026-12-26: Phase 111/112 NEET state quota: schema + API /api/rank/neet/state, per-state flags; Maharashtra ON (official CAP R1 list, 38,372 rows, 20/20), 8 states OFF with reasons; State picker + State quota section in NEET Rank, college page rows, Compare row. Evidence: memory/product/phase111|112/evidence.md
+
+## 27 Dec 2026 · P116 + P117 (built, $0)
+- P116: full backend suite triaged to green (sequential and parallel), Play Store kit (phase116/play.md), store graphics (/app/store-screenshots/v1), targetSdk 36 / 16 KB pages, web SEO (meta/OG/robots/sitemap), RF count-up shows the final credited value, scope-sheet tabs scroll the active one into view.
+- P117: no account-exists leak in forgot-PIN, sign-up probe cap, IDOR sweep from openapi.json, production lockdown + own-origin CORS + security headers, write rate/body limits, WS forged-player tests, bundle/log secret scan, dependency audit (oauthlib 4.0.1), deletion sweep with tombstoned shared seats.
+- Earmarked $21.63 for P124 (42 NEET Physics/Chemistry RF chapters from verified Wit Cards).

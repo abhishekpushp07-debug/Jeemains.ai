@@ -111,7 +111,7 @@ export function WaterSwitch({ value, onChange, testID, ids, exam }: { value: Cls
       {(["Class 11", "Class 12"] as const).map((v, i) => {
         const on = v === value;
         return (
-          <View key={v} style={styles.cell}><PressScale testID={ids?.[i] ?? `${testID}-${v.slice(-2)}`} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChange(v)}
+          <View key={v} style={styles.cell}><PressScale testID={ids?.[i] ?? `${testID}-${v.slice(-2)}`} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChange(v)}
             style={[styles.seg, cell > 0 ? null : on && { backgroundColor: lab.pearl.light, borderColor: lab.pearlRim.light, boxShadow: onSheet ? water.pillGlow[ex] : undefined }]}>
             <T variant="label" style={[{ color: on ? (deep ? "#FFFFFF" : colors.text) : ink.on }, on && styles.magnify, on && deep && styles.lit]}>{v}</T>
           </PressScale></View>

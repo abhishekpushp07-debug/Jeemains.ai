@@ -25,10 +25,10 @@ from features.rank import jee_seats as rp
 from features.rank import x_seats as xs
 
 load_dotenv('/app/frontend/.env')
-API = os.environ['EXPO_PUBLIC_BACKEND_URL'].rstrip('/') + '/api'
+API = 'http://localhost:8001/api'  # P116 triage (env): its bulk loop (hundreds of GETs) tripped the public edge's bot check / 429 in parallel runs; same server
 HERE = Path(__file__).parent / "fixtures" / "colleges"
 S = requests.Session()
-SCRATCH = "witcards_p31_scratch"
+SCRATCH = "witcards_p31_scratch" + os.environ.get("PYTEST_XDIST_WORKER", "")  # P116: one per xdist worker
 
 
 def run(fn):

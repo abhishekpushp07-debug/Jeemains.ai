@@ -1,0 +1,782 @@
+...F...F.....F.F.F...FEEEEEEEE.................................F...F.... [ 23%]
+......F.FEEEEEE..F......F.F......................F..F.....FF....F..FFF.F [ 46%]
+........................................................................ [ 69%]
+.....................................FFFF...FFF......................... [ 92%]
+....................F.                                                   [100%]
+==================================== ERRORS ====================================
+________________ ERROR at setup of test_api_rejects[F*ck Gang] _________________
+
+    @pytest.fixture(scope="module")
+    def tok():
+        r = requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Wrong mobile number or PIN"}
+E       assert 401 == 200
+E        +  where 401 = <Response [401]>.status_code
+
+tests/test_iter28_gang_filter.py:18: AssertionError
+________________ ERROR at setup of test_api_rejects[Fvck Gang] _________________
+
+    @pytest.fixture(scope="module")
+    def tok():
+        r = requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Wrong mobile number or PIN"}
+E       assert 401 == 200
+E        +  where 401 = <Response [401]>.status_code
+
+tests/test_iter28_gang_filter.py:18: AssertionError
+________________ ERROR at setup of test_api_rejects[B*tch Gang] ________________
+
+    @pytest.fixture(scope="module")
+    def tok():
+        r = requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Wrong mobile number or PIN"}
+E       assert 401 == 200
+E        +  where 401 = <Response [401]>.status_code
+
+tests/test_iter28_gang_filter.py:18: AssertionError
+_________________ ERROR at setup of test_api_rejects[Ch*tiya] __________________
+
+    @pytest.fixture(scope="module")
+    def tok():
+        r = requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Wrong mobile number or PIN"}
+E       assert 401 == 200
+E        +  where 401 = <Response [401]>.status_code
+
+tests/test_iter28_gang_filter.py:18: AssertionError
+__________________ ERROR at setup of test_api_rejects[Ph*ck] ___________________
+
+    @pytest.fixture(scope="module")
+    def tok():
+        r = requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Wrong mobile number or PIN"}
+E       assert 401 == 200
+E        +  where 401 = <Response [401]>.status_code
+
+tests/test_iter28_gang_filter.py:18: AssertionError
+_________________ ERROR at setup of test_api_rejects[f.u.c.k] __________________
+
+    @pytest.fixture(scope="module")
+    def tok():
+        r = requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Wrong mobile number or PIN"}
+E       assert 401 == 200
+E        +  where 401 = <Response [401]>.status_code
+
+tests/test_iter28_gang_filter.py:18: AssertionError
+__________________ ERROR at setup of test_api_rejects[B1tch] ___________________
+
+    @pytest.fixture(scope="module")
+    def tok():
+        r = requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Wrong mobile number or PIN"}
+E       assert 401 == 200
+E        +  where 401 = <Response [401]>.status_code
+
+tests/test_iter28_gang_filter.py:18: AssertionError
+________________ ERROR at setup of test_api_rejects[Sh!t Crew] _________________
+
+    @pytest.fixture(scope="module")
+    def tok():
+        r = requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Wrong mobile number or PIN"}
+E       assert 401 == 200
+E        +  where 401 = <Response [401]>.status_code
+
+tests/test_iter28_gang_filter.py:18: AssertionError
+___________________ ERROR at setup of test_names_and_limits ____________________
+
+    @pytest.fixture(autouse=True)
+    def fresh_tokens():
+        """Fresh sign-ins for every test: a token made when the module loads can be retired by other tests' sign-ins."""
+        global D, E, F, A1, C3
+>       D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+        ^^^^^^^^^^^^^^^
+
+tests/test_phase16.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase16.py:26: in <genexpr>
+    D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+                       ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+phone = '6000000103', pin = '3579'
+
+    def sign(phone, pin):
+>       return {"Authorization": "Bearer " + S.post(f"{BASE}/account/signin", json={"phone": phone, "pin": pin}).json()["token"]}
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'token'
+
+tests/test_phase16.py:15: KeyError
+________________ ERROR at setup of test_name_filter_obfuscation ________________
+
+    @pytest.fixture(autouse=True)
+    def fresh_tokens():
+        """Fresh sign-ins for every test: a token made when the module loads can be retired by other tests' sign-ins."""
+        global D, E, F, A1, C3
+>       D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+        ^^^^^^^^^^^^^^^
+
+tests/test_phase16.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase16.py:26: in <genexpr>
+    D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+                       ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+phone = '6000000103', pin = '3579'
+
+    def sign(phone, pin):
+>       return {"Authorization": "Bearer " + S.post(f"{BASE}/account/signin", json={"phone": phone, "pin": pin}).json()["token"]}
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'token'
+
+tests/test_phase16.py:15: KeyError
+____________________ ERROR at setup of test_name_filter_api ____________________
+
+    @pytest.fixture(autouse=True)
+    def fresh_tokens():
+        """Fresh sign-ins for every test: a token made when the module loads can be retired by other tests' sign-ins."""
+        global D, E, F, A1, C3
+>       D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+        ^^^^^^^^^^^^^^^
+
+tests/test_phase16.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase16.py:26: in <genexpr>
+    D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+                       ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+phone = '6000000103', pin = '3579'
+
+    def sign(phone, pin):
+>       return {"Authorization": "Bearer " + S.post(f"{BASE}/account/signin", json={"phone": phone, "pin": pin}).json()["token"]}
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'token'
+
+tests/test_phase16.py:15: KeyError
+________________ ERROR at setup of test_create_add_rules_leave _________________
+
+    @pytest.fixture(autouse=True)
+    def fresh_tokens():
+        """Fresh sign-ins for every test: a token made when the module loads can be retired by other tests' sign-ins."""
+        global D, E, F, A1, C3
+>       D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+        ^^^^^^^^^^^^^^^
+
+tests/test_phase16.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase16.py:26: in <genexpr>
+    D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+                       ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+phone = '6000000103', pin = '3579'
+
+    def sign(phone, pin):
+>       return {"Authorization": "Bearer " + S.post(f"{BASE}/account/signin", json={"phone": phone, "pin": pin}).json()["token"]}
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'token'
+
+tests/test_phase16.py:15: KeyError
+________________ ERROR at setup of test_watch_rules_and_privacy ________________
+
+    @pytest.fixture(autouse=True)
+    def fresh_tokens():
+        """Fresh sign-ins for every test: a token made when the module loads can be retired by other tests' sign-ins."""
+        global D, E, F, A1, C3
+>       D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+        ^^^^^^^^^^^^^^^
+
+tests/test_phase16.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase16.py:26: in <genexpr>
+    D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+                       ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+phone = '6000000103', pin = '3579'
+
+    def sign(phone, pin):
+>       return {"Authorization": "Bearer " + S.post(f"{BASE}/account/signin", json={"phone": phone, "pin": pin}).json()["token"]}
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'token'
+
+tests/test_phase16.py:15: KeyError
+___________________ ERROR at setup of test_gang_war_3v5_once ___________________
+
+    @pytest.fixture(autouse=True)
+    def fresh_tokens():
+        """Fresh sign-ins for every test: a token made when the module loads can be retired by other tests' sign-ins."""
+        global D, E, F, A1, C3
+>       D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+        ^^^^^^^^^^^^^^^
+
+tests/test_phase16.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase16.py:26: in <genexpr>
+    D, E, F, A1, C3 = (sign(*x) for x in PEOPLE)
+                       ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+phone = '6000000103', pin = '3579'
+
+    def sign(phone, pin):
+>       return {"Authorization": "Bearer " + S.post(f"{BASE}/account/signin", json={"phone": phone, "pin": pin}).json()["token"]}
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'token'
+
+tests/test_phase16.py:15: KeyError
+=================================== FAILURES ===================================
+_ test_chapter_holds_only_its_own_content[jee-math-11-statistics-jee-math-11-sets] _
+
+a = 'jee-math-11-statistics', b = 'jee-math-11-sets'
+
+    @pytest.mark.parametrize("a,b", PAIRS + [(y, x) for x, y in PAIRS])
+    def test_chapter_holds_only_its_own_content(a, b):
+        mine, other = saved(a), saved(b)
+        own_f = {c.get("formula") for c in mine.values() if c.get("formula")}
+        foreign_f = {c.get("formula") for c in other.values() if c.get("formula")} - own_f
+        own_fig = set().union(*(fig_keys(c.get("figure")) for c in mine.values()))
+        foreign_fig = set().union(*(fig_keys(c.get("figure")) for c in other.values())) - own_fig
+        other_ids = {d["id"] for d in LIVE["witcards"].find({"chapter_id": b}, {"id": 1})}
+        cards = live(a, hidden=True)
+        assert cards, a
+        bad = []
+        for c in cards:
+            if c.get("formula") in foreign_f:
+                bad.append((c["id"], "foreign formula", c["formula"]))
+            if fig_keys(c.get("figure")) & foreign_fig:
+                bad.append((c["id"], "foreign figure"))
+            if c.get("alias_of") in other_ids:
+                bad.append((c["id"], "alias to other chapter", c["alias_of"]))
+            if not c["id"].startswith(PREFIX[a]):
+                bad.append((c["id"], "unexpected prefix"))
+            if c["id"] in mine and c["title"].strip() != mine[c["id"]]["title"].strip() and c["id"] in other and c["title"].strip() == other[c["id"]]["title"].strip():
+                bad.append((c["id"], "other chapter's title"))
+>       assert not bad, bad[:10]
+E       AssertionError: [('wc-math11-s-v3-100', 'unexpected prefix'), ('wc-math11-s-v3-101', 'unexpected prefix'), ('wc-math11-s-v3-102', 'une...', 'unexpected prefix'), ('wc-math11-s-v3-104', 'unexpected prefix'), ('wc-math11-s-v3-105', 'unexpected prefix'), ...]
+E       assert not [('wc-math11-s-v3-100', 'unexpected prefix'), ('wc-math11-s-v3-101', 'unexpected prefix'), ('wc-math11-s-v3-102', 'une...', 'unexpected prefix'), ('wc-math11-s-v3-104', 'unexpected prefix'), ('wc-math11-s-v3-105', 'unexpected prefix'), ...]
+
+tests/test_b71_collision_recovery.py:62: AssertionError
+__________________________ test_in_subscripts_upright __________________________
+
+    def test_in_subscripts_upright():
+        r = json.load(open("/app/memory/product/phase76/tex77_in_result.json"))
+        assert len(r["changed"]) == 13 and not r["errors"]
+>       assert W.count_documents({"hidden": {"$ne": True}, "formula": {"$regex": r"_\{in\}"}}) == 0
+E       AssertionError: assert 3 == 0
+E        +  where 3 = count_documents({'hidden': {'$ne': True}, 'formula': {'$regex': '_\\{in\\}'}})
+E        +    where count_documents = W.count_documents
+
+tests/test_flora78.py:21: AssertionError
+____________________________ test_chapter_etag_gzip ____________________________
+
+    def test_chapter_etag_gzip():
+        r = requests.get(f"{BASE}/witcards/chapter/{CH}", headers={"Accept-Encoding": "gzip"})
+        assert r.status_code == 200
+        d = r.json()
+>       assert d["chapter_id"] == CH and len(d["cards"]) >= 117  # Phase 60 pilot (120); 3 duplicates retired + aliased in the final audit
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ('jee-phy-11-laws-of-motion' == 'jee-phy-11-laws-of-motion'
+E         
+E           jee-phy-11-laws-of-motion and 104 >= 117)
+E        +  where 104 = len([{'id': 'wc-phy11-lom-v3-001', 'aliases': ['wc-phy11-lom-s01-07'], 'chapter_id': 'jee-phy-11-laws-of-motion', 'core': ...tion of modern science and is used in every JEE physics problem involving smooth or frictionless surfaces.', ...}, ...])
+
+tests/test_iter11_quick.py:28: AssertionError
+_________________________________ test_counts __________________________________
+
+    def test_counts():
+        j = requests.get(f"{BASE}/witcards/counts?exam=JEE").json()
+>       assert j.get(CH) >= 117 and j.get("jee-math-12-integrals") >= 60  # phase 62: rebuilt, 60-card floor
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert (104 >= 117)
+E        +  where 104 = <built-in method get of dict object at 0xfdea2058afc0>('jee-phy-11-laws-of-motion')
+E        +    where <built-in method get of dict object at 0xfdea2058afc0> = {'jee-chem-11-hydrocarbons': 241, 'jee-phy-11-mechanical-properties-of-fluids': 178, 'jee-math-12-continuity-and-differentiability': 175, 'jee-phy-12-electromagnetic-induction': 64, ...}.get
+
+tests/test_iter11_quick.py:48: AssertionError
+_______________________________ test_forgot_pin ________________________________
+
+    def test_forgot_pin():
+        # a fresh test phone with no account at all, picked each run (a fixed number can be taken by another test's account)
+        from pymongo import MongoClient
+        load_dotenv("/app/backend/.env")
+        db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+        free = next(p for p in (f"600000{random.randint(1000, 9999)}" for _ in range(500)) if not db.accounts.find_one({"phone": p}))
+        r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": free, "pin": "1111", "pin2": "1111"})
+        assert r.status_code == 404 and "No account with this number" in r.text
+        r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": T.phone(3), "pin": "1111", "pin2": "2222"})
+        assert r.status_code == 400
+        r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": T.phone(3), "pin": "4321", "pin2": "4321"})
+>       assert r.status_code == 200 and r.json()["message"] == "Your new PIN is set."
+E       AssertionError: assert (200 == 200 and 'Your new PIN...old for 24 h.' == 'Your new PIN is set.'
+E        +  where 200 = <Response [200]>.status_code
+E         
+E         - Your new PIN is set.
+E         + Your new PIN is set. Leaderboard and battle rewards are on hold for 24 h.)
+
+tests/test_iter11_quick.py:86: AssertionError
+________________________ test_weak_and_revision_labels _________________________
+
+    def test_weak_and_revision_labels():
+        h = guest()
+        s = new(h).json()
+        res = [{"card_id": c["id"], "outcome": "incorrect", "choice": (c["answer"] + 1) % 4, "ms": 900} for c in s["cards"]]
+        complete(h, s, res)
+        topics = requests.get(f"{BASE}/weak?exam=JEE", headers=h, timeout=20).json()["topics"]
+>       assert len(topics) >= 1 and all("weak" in t and "topic" in t for t in topics)
+E       assert (0 >= 1)
+E        +  where 0 = len([])
+
+tests/test_iter19_weak_revision_rival.py:58: AssertionError
+__________________________ test_favourites_roundtrip ___________________________
+
+    def test_favourites_roundtrip():
+        s = requests.post(f"{BASE}/api/account/signin", json={"phone": T.phone(1), "pin": T.pin(1)}, timeout=30)
+        assert s.status_code == 200, s.text
+        h = {"Authorization": f"Bearer {s.json()['token']}"}
+        orig = requests.get(f"{BASE}/api/me/witcards", headers=h, timeout=30).json()
+        print("orig favs", orig.get("fav_cards"), orig.get("fav_chapters"))
+        try:
+            r = requests.put(f"{BASE}/api/me/favourites", headers=h, json={"cards": ["wc-phy11-p-v3-001", "wc-chem11-sbc-v3-061"], "chapters": orig["fav_chapters"]}, timeout=30)
+            assert r.status_code == 200, r.text
+            g = requests.get(f"{BASE}/api/me/witcards", headers=h, timeout=30).json()
+>           assert set(g["fav_cards"]) == {"wc-math11-p-v3-001", "wc-chem11-sbc-v3-061"}  # 18 Dec: the server resolves a renamed id through its alias
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: assert {'wc-chem11-s...h11-p-v3-001'} == {'wc-chem11-s...h11-p-v3-001'}
+E             
+E             Extra items in the left set:
+E             'wc-chem11-sbc-10'
+E             Extra items in the right set:
+E             'wc-chem11-sbc-v3-061'
+E             Use -v to get more diff
+
+tests/test_iter78_owned_figs_aliases.py:125: AssertionError
+----------------------------- Captured stdout call -----------------------------
+orig favs ['wc-phy11-lom-v3-012'] ['jee-math-12-integrals']
+______________________ test_scoring_tamper_and_idempotent ______________________
+
+    def test_scoring_tamper_and_idempotent():  # Q-37 (20 scripted sprints incl. tampered), JRN-122
+        bad = 0
+        for k in range(20):
+            h = guest()
+            s = deal(h).json()
+            cards = s["cards"]
+            res = []
+            for j, c in enumerate(cards[:12]):
+                choice = c["answer"] if j % 3 == 0 else (c["answer"] + 1) % 4
+                res.append({"card_id": c["id"], "outcome": "correct", "choice": choice, "ms": 999999})  # claims all correct
+            res += [{"card_id": "not-a-card", "outcome": "correct", "choice": 0, "ms": 5}, dict(res[0])]  # unknown + duplicate
+            if k % 4 == 0:
+                res.append({"card_id": cards[13]["id"], "outcome": "timed_out", "choice": None, "ms": 25000})
+            done = httpx.post(f"{API}/sessions/{s['id']}/complete", headers=h, json={"results": res}).json()
+            expect = sum(1 for j in range(12) if j % 3 == 0)
+            sm = done["summary"]
+            ok = sm["correct"] == expect and sm["incorrect"] == 12 - expect and sm["total"] == 30 and max(r["ms"] for r in done["results"]) <= 21000
+            ok &= sm["skipped"] == 30 - 12 - (1 if k % 4 == 0 else 0) and len(done["results"]) == 30
+            again = httpx.post(f"{API}/sessions/{s['id']}/complete", headers=h, json={"results": [{"card_id": c["id"], "outcome": "correct", "choice": c["answer"], "ms": 1} for c in cards]}).json()
+            ok &= again["summary"] == sm
+            bad += not ok
+        print(f"Q-37 mismatches: {bad} / 20")
+>       assert bad == 0
+E       assert 20 == 0
+
+tests/test_phase13.py:79: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Q-37 mismatches: 20 / 20
+____________________________ test_weak_and_revision ____________________________
+
+    def test_weak_and_revision():
+        h = guest()
+        for _ in range(3):
+            play(h, "w" * 12)
+        w = httpx.get(f"{API}/weak?exam=JEE", headers=h).json()["topics"]
+>       assert 1 <= len(w) <= 8
+E       assert 1 <= 0
+E        +  where 0 = len([])
+
+tests/test_phase14.py:102: AssertionError
+__________________________ test_guest_xp_merges_once ___________________________
+
+    def test_guest_xp_merges_once():
+        gid = f"rf-test-{uuid.uuid4().hex[:12]}"
+        H = {"X-Guest-Id": gid}
+        s = requests.post(f"{BASE}/rf/sessions", headers=H, json={"exam": "JEE", "request_id": uuid.uuid4().hex, "picks": PICKS, "count": 30}).json()
+        res = [{"card_id": c["id"], "outcome": "correct", "choice": c["answer"], "ms": 2000} for c in s["cards"][:3]]
+        done = requests.post(f"{BASE}/rf/sessions/{s['id']}/complete", headers=H, json={"results": res}).json()
+>       assert done["reward"]["xp"] == 30 and done["reward"]["coins"] == 6
+E       assert (0 == 30)
+
+tests/test_phase14_merge.py:20: AssertionError
+_______________________ test_friends_cup_rules_and_byes ________________________
+
+    def test_friends_cup_rules_and_byes():
+>       a, b, c3, g7 = sign(T.phone(4), T.pin(4)), sign(T.phone(5), T.pin(5)), sign(T.phone(3), T.pin(3)), sign(T.phone(7), T.pin(7))
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase18.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+phone = '6000000103', pin = '3579'
+
+    def sign(phone, pin):
+>       return {"Authorization": "Bearer " + S.post(f"{B}/account/signin", json={"phone": phone, "pin": pin}).json()["token"]}
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'token'
+
+tests/test_phase18.py:32: KeyError
+____________________________ test_forgot_pin_simple ____________________________
+
+    def test_forgot_pin_simple():  # Revision 2: JRN-111..113
+        other = sign_in(T1[0], T1[1]).json()["token"]
+        r = post("/account/forgot-pin", {"phone": T1[0], "pin": "9753", "pin2": "9753"})
+        SECRETS.add("9753")
+>       assert r.status_code == 200 and r.json()["message"] == "Your new PIN is set."
+E       AssertionError: assert (200 == 200 and 'Your new PIN...old for 24 h.' == 'Your new PIN is set.'
+E        +  where 200 = <Response [200 OK]>.status_code
+E         
+E         - Your new PIN is set.
+E         + Your new PIN is set. Leaderboard and battle rewards are on hold for 24 h.)
+
+tests/test_phase3.py:92: AssertionError
+________________________ test_ip_from_ingress_hop_only _________________________
+
+    def test_ip_from_ingress_hop_only():  # REQ-203: a spoofed left-most X-Forwarded-For does not move the IP bucket
+        from starlette.requests import Request
+    
+        from features.accounts.router import client_ip
+        req = Request({"type": "http", "headers": [(b"x-forwarded-for", b"1.2.3.4, 10.0.0.9")], "client": ("10.0.0.1", 1)})
+>       assert client_ip(req) == "10.0.0.9"
+E       AssertionError: assert '1.2.3.4' == '10.0.0.9'
+E         
+E         - 10.0.0.9
+E         + 1.2.3.4
+
+tests/test_phase3.py:118: AssertionError
+_____________ test_read_api_serves_every_ring_with_both_svg_looks ______________
+
+    def test_read_api_serves_every_ring_with_both_svg_looks():
+        rings = requests.get(f"{API}/stories/rings", timeout=30).json()["rings"]
+>       assert len(rings) == 14 and {r["exam"] for r in rings} == {"JEE", "NEET"} and all(r["count"] == 10 for r in rings)
+E       AssertionError: assert (14 == 14 and {'JEE', 'NEET'} == {'JEE', 'NEET'}
+E        +  where 14 = len([{'id': 'jee-chemistry-11', 'exam': 'JEE', 'subject': 'Chemistry', 'class': 11, ...}, {'id': 'jee-chemistry-12', 'exam...t': 'Physics', 'class': 11, ...}, {'id': 'jee-physics-12', 'exam': 'JEE', 'subject': 'Physics', 'class': 12, ...}, ...])
+E         )
+E         Use -v to get more diff and False
+E        +  and   False = all(<generator object test_read_api_serves_every_ring_with_both_svg_looks.<locals>.<genexpr> at 0xfdea205fd2f0>)
+
+tests/test_phase34a_stories.py:87: AssertionError
+_______________ test_a_replayed_offline_batch_never_counts_twice _______________
+
+    def test_a_replayed_offline_batch_never_counts_twice():
+        gid, g = guest()
+        b1, b2 = batch(), batch()
+        first = send(g, b1)
+        assert first.status_code == 200, first.text
+        once = gains(f"g:{gid}")
+>       assert once[3] == 1 and (once[0] > 0 or once[1] > 0)
+E       assert (1 == 1 and (0 > 0 or 0 > 0))
+
+tests/test_phase37c.py:41: AssertionError
+____________________ test_shared_physics_card_reaches_neet _____________________
+
+    def test_shared_physics_card_reaches_neet():  # REQ-117b carried into Wit Cards
+        n = httpx.get(f"{API}/witcards/counts?exam=NEET").json()
+        j = httpx.get(f"{API}/witcards/counts?exam=JEE").json()
+        # Phase 60: Laws of Motion is the engine pilot (120 cards; 3 duplicates retired + aliased in the final audit); still shared JEE -> NEET
+>       assert j["jee-phy-11-laws-of-motion"] >= 117 and n.get("neet-phy-11-laws-of-motion") == j["jee-phy-11-laws-of-motion"]
+E       assert (104 >= 117)
+
+tests/test_phase4.py:76: AssertionError
+________________________ test_marks_roundtrip_and_merge ________________________
+
+    def test_marks_roundtrip_and_merge():  # JRN-101..104
+        s = httpx.post(f"{API}/account/signin", json={"phone": T.phone(1), "pin": T.pin(1)}).json()
+        h = {"Authorization": f"Bearer {s['token']}"}
+        assert httpx.put(f"{API}/me/favourites", json={"cards": ["wc-phy11-lom-01"], "chapters": ["jee-math-12-integrals"]}, headers=h).status_code == 200
+        assert httpx.post(f"{API}/me/seen", json={"ids": ["wc-phy11-lom-02"]}, headers=h).status_code == 200
+        m = httpx.get(f"{API}/me/witcards", headers=h).json()
+>       assert m["fav_cards"] == ["wc-phy11-lom-01"] and "wc-phy11-lom-02" in m["seen"]
+E       AssertionError: assert (['wc-phy11-lom-v3-012'] == ['wc-phy11-lom-01']
+E         
+E         At index 0 diff: 'wc-phy11-lom-v3-012' != 'wc-phy11-lom-01'
+E         Use -v to get more diff)
+
+tests/test_phase4.py:86: AssertionError
+_____________________ test_spend_cap_stops_before_the_call _____________________
+
+    def test_spend_cap_stops_before_the_call():
+        r = Run("test-cap-chapter", 0.0)
+        with pytest.raises(CapReached, match="Spend cap reached"):
+>           r.ai("text", "anthropic", "claude-haiku-5-5", "sys", "a prompt that is never sent", est=0.01)
+
+tests/test_phase60_engine.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+features/witcards/engine/core.py:478: in ai
+    require_preview("paid model call")  # root (iteration 98): content spend happens only in the preview, never in production
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+what = 'paid model call'
+
+    def require_preview(what: str):
+        """Content lanes and paid content calls run only where the preview-only flag is explicitly on. It is never in backend/.env
+        (which deploys), so a deployed build can neither spend nor write Wit Cards content."""
+        if not preview_on():
+            sys.stderr.write(f"REFUSED: {what} needs {FLAG}=1 (preview-only flag, off by default; never set in production)\n")
+>           raise SystemExit(3)
+E           SystemExit: 3
+
+features/witcards/engine/supervised.py:33: SystemExit
+----------------------------- Captured stderr call -----------------------------
+REFUSED: paid model call needs WC_CONTENT_LANES_PREVIEW=1 (preview-only flag, off by default; never set in production)
+__________________ test_every_live_figure_is_unique_app_wide ___________________
+
+    def test_every_live_figure_is_unique_app_wide():
+        keys = [d["figure"]["key"] for d in _db()["witcards"].find({"hidden": {"$ne": True}, "figure.key": {"$exists": True}}, {"figure.key": 1})]
+        dup = [k for k, n in collections.Counter(keys).items() if n > 1]
+>       assert keys and not dup, dup[:5]
+E       AssertionError: ['thermodynami/89e92f4fb73b873e.webp', 'waves/a5e0169067067c0c.webp', 'electromagne/a3c0aa5d792683a3.webp', 'atoms/2012066cc947441d.webp', 'atoms/63cb0b60c5d59936.webp']
+E       assert (['laws-of-moti/8ca74572f55bd29c.webp', 'kit/b7071e2151300360.webp', 'kit/3a60f60ac07b0eea.webp', 'kit/b357810644ba05fd.webp', 'kit/d27b440e96cedbed.webp', 'kit/d3cc0d12ce797ec0.webp', ...] and not ['thermodynami/89e92f4fb73b873e.webp', 'waves/a5e0169067067c0c.webp', 'electromagne/a3c0aa5d792683a3.webp', 'atoms/2012066cc947441d.webp', 'atoms/63cb0b60c5d59936.webp', 'equilibrium/4f30b577564cba27.webp', ...])
+
+tests/test_phase61_data.py:22: AssertionError
+____________ test_retired_cards_are_hidden_and_aliased_exactly_once ____________
+
+    def test_retired_cards_are_hidden_and_aliased_exactly_once():
+        db = _db()
+        hidden = {d["id"] for d in db["witcards"].find({"chapter_id": CH, "hidden": True}, {"id": 1})}
+        live = list(db["witcards"].find({"chapter_id": CH, "hidden": {"$ne": True}}, {"id": 1, "aliases": 1}))
+        al = [a for d in live for a in d.get("aliases") or []]
+        pilot = {i for i in hidden if "-v3-" not in i}
+        assert len(pilot) >= 110 and len(al) == len(set(al))
+        assert pilot - set(al) == set(), sorted(pilot - set(al))[:5]
+>       assert {f"wc-phy11-lom-{i:02d}" for i in range(1, 11)} <= {d["id"] for d in live}  # the 10 original ids stay live
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert {'wc-phy11-lo...-lom-06', ...} <= {'wc-phy11-lo...-v3-001', ...}
+E         
+E         Extra items in the left set:
+E         'wc-phy11-lom-04'
+E         'wc-phy11-lom-01'
+E         'wc-phy11-lom-02'
+E         'wc-phy11-lom-05'
+E         'wc-phy11-lom-07'
+
+tests/test_phase61_data.py:33: AssertionError
+_____________________ test_v3_payload_hides_retired_cards ______________________
+
+    def test_v3_payload_hides_retired_cards():
+        r = requests.get(f"{BASE}/witcards/chapter/{CH}", timeout=30).json()
+        ids = {c["id"] for c in r["cards"]}
+>       assert len(ids) >= 115 and not any(i.startswith("wc-phy11-lom-s0") or i.startswith("wc-phy11-lom-s1") for i in ids)
+E       AssertionError: assert (104 >= 115)
+E        +  where 104 = len({'wc-phy11-lom-03', 'wc-phy11-lom-06', 'wc-phy11-lom-08', 'wc-phy11-lom-09', 'wc-phy11-lom-10', 'wc-phy11-lom-v3-001', ...})
+
+tests/test_phase61_data.py:39: AssertionError
+________________________ test_heading_case_and_governor ________________________
+
+    def test_heading_case_and_governor():
+        from features.witcards.engine import governor as G
+        from features.witcards.engine.text2 import heading_case
+        assert heading_case("NEWTON’S SECOND LAW OF MOTION") == "Newton’s Second Law of Motion"
+        assert G.cards_for("physics", 10, 28, 0.006, spent=0.0) == 80  # target when affordable
+>       assert G.cards_for("physics", 10, 28, 0.011, spent=0.0) == 80  # the bucket now pays the target ($25.55 after root's +$1.20 for Experimental Skills)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 63 == 80
+E        +  where 63 = <function cards_for at 0xfdea206aa2a0>('physics', 10, 28, 0.011, spent=0.0)
+E        +    where <function cards_for at 0xfdea206aa2a0> = <module 'features.witcards.engine.governor' from '/app/backend/features/witcards/engine/governor.py'>.cards_for
+
+tests/test_phase61_data.py:87: AssertionError
+_______________ TestGuestCapPublic.test_01_real_ip_used_and_cap ________________
+
+self = <test_phase71_retest.TestGuestCapPublic object at 0xfdea904b9410>
+
+    def test_01_real_ip_used_and_cap(self):
+        """Fill my real IP's bucket to 5 through the public URL, then the next new id is 429 without any guest_id."""
+        key = f"guest_ip:{MYIP}"
+        CREATED["limit_keys"] += [key, "guest_ip:1.2.3.4", "guest_ip:9.9.9.9"]
+        lb0 = (DB["auth_limits"].find_one({"key": f"guest_ip:{LB}"}) or {}).get("count")
+        codes = []
+        for i in range(8):
+            g = gid(f"c{i}")
+            r = requests.post(f"{PUB}/guest", json={"guest_id": g}, timeout=30)
+            codes.append((r.status_code, r.json()))
+            d = DB["auth_limits"].find_one({"key": key})
+            if d and d["count"] >= 5 and r.status_code == 429:
+                break
+        print("codes", [c for c, _ in codes])
+        st, body = codes[-1]
+>       assert st == 429, codes
+E       AssertionError: [(200, {'ok': True, 'message': 'Guest ready', 'guest_id': None, 'reused': False, ...}), (200, {'ok': True, 'message': ...ne, 'reused': False, ...}), (200, {'ok': True, 'message': 'Guest ready', 'guest_id': None, 'reused': False, ...}), ...]
+E       assert 200 == 429
+
+tests/test_phase71_retest.py:66: AssertionError
+----------------------------- Captured stdout call -----------------------------
+codes [200, 200, 200, 200, 200, 200, 200, 200]
+_______________ TestGuestCapPublic.test_02_known_guest_still_200 _______________
+
+self = <test_phase71_retest.TestGuestCapPublic object at 0xfdea9075dc10>
+
+    def test_02_known_guest_still_200(self):
+>       r = requests.post(f"{PUB}/guest", json={"guest_id": self.known}, timeout=30)
+                                                            ^^^^^^^^^^
+E       AttributeError: 'TestGuestCapPublic' object has no attribute 'known'
+
+tests/test_phase71_retest.py:79: AttributeError
+_________ TestGuestCapPublic.test_03_spoofed_leftmost_xff_same_bucket __________
+
+self = <test_phase71_retest.TestGuestCapPublic object at 0xfdea9027e6d0>
+
+    def test_03_spoofed_leftmost_xff_same_bucket(self):
+        g = gid("spoof")
+        r = requests.post(f"{PUB}/guest", json={"guest_id": g}, headers={"X-Forwarded-For": "9.9.9.9"}, timeout=30)
+>       assert r.status_code == 429, r.text
+E       AssertionError: {"ok":true,"message":"Guest ready","guest_id":null,"reused":false,"limited":true}
+E       assert 200 == 429
+E        +  where 200 = <Response [200]>.status_code
+
+tests/test_phase71_retest.py:85: AssertionError
+_________________ TestGuestCapPublic.test_04_spoofed_x_real_ip _________________
+
+self = <test_phase71_retest.TestGuestCapPublic object at 0xfdea9027f1d0>
+
+    def test_04_spoofed_x_real_ip(self):
+        """client_ip trusts X-Real-IP first: does the ingress pass a client-sent one through?"""
+        g = gid("xreal")
+        r = requests.post(f"{PUB}/guest", json={"guest_id": g}, headers={"X-Real-IP": "1.2.3.4"}, timeout=30)
+        print("x-real-ip spoof ->", r.status_code)
+>       assert r.status_code == 429, f"X-Real-IP spoof bypassed the cap: {r.status_code} {r.text}"
+E       AssertionError: X-Real-IP spoof bypassed the cap: 200 {"ok":true,"message":"Guest ready","guest_id":null,"reused":false,"limited":true}
+E       assert 200 == 429
+E        +  where 200 = <Response [200]>.status_code
+
+tests/test_phase71_retest.py:93: AssertionError
+----------------------------- Captured stdout call -----------------------------
+x-real-ip spoof -> 200
+________________________ TestOfflinePay.test_daily_cap _________________________
+
+self = <test_phase71_retest.TestOfflinePay object at 0xfdea902948d0>
+
+    def test_daily_cap(self):
+        g = gid("off")
+        CREATED["limit_keys"].append("guest_ip:10.182.0.1")
+        requests.post(f"{LOC}/guest", json={"guest_id": g}, headers={"X-Forwarded-For": "10.182.0.1"}, timeout=30)
+        cards = _bank()
+        xps, dia = [], []
+        for i in range(5):
+            d = _offline(g, cards[i * 10:(i + 1) * 10], i)
+            rw = d.get("reward") or {}
+            xps.append(rw.get("xp", 0))
+            dia.append(rw.get("diamonds") or rw.get("gems"))
+            s = DB["rf_sessions"].find_one({"id": d["id"]})
+            if i >= 3:
+>               assert s.get("unpaid") == "daily_cap", s.get("unpaid")
+E               AssertionError: network_cap
+E               assert 'network_cap' == 'daily_cap'
+E                 
+E                 - daily_cap
+E                 + network_cap
+
+tests/test_phase71_retest.py:168: AssertionError
+_________________ TestOfflinePay.test_played_at_future_and_old _________________
+
+self = <test_phase71_retest.TestOfflinePay object at 0xfdea90294ed0>
+
+    def test_played_at_future_and_old(self):
+        g = gid("pat")
+        cards = _bank()
+        fut = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
+        old = (datetime.now(timezone.utc) - timedelta(days=8)).isoformat()
+        for n, p in (("f", fut), ("o", old)):
+            d = _offline(g, cards[:10], n, p)
+            assert (d.get("reward") or {}).get("xp", 0) == 0, d.get("reward")
+            assert DB["rf_sessions"].find_one({"id": d["id"]}).get("unpaid") == "played_at"
+        # within 5 min in the future still pays
+        d = _offline(g, cards[10:20], "ok", (datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat())
+>       assert (d.get("reward") or {}).get("xp", 0) > 0
+E       AssertionError: assert 0 > 0
+E        +  where 0 = <built-in method get of dict object at 0xfdea023dff40>('xp', 0)
+E        +    where <built-in method get of dict object at 0xfdea023dff40> = ({'xp': 0, 'coins': 0, 'streak': 0, 'freeze_used': False, ...}).get
+E        +      where {'xp': 0, 'coins': 0, 'streak': 0, 'freeze_used': False, ...} = <built-in method get of dict object at 0xfdea023dff80>('reward')
+E        +        where <built-in method get of dict object at 0xfdea023dff80> = {'id': '97c24e8c-60f4-4f6e-b031-6640f1a4e65a', 'request_id': 'p71r557973ok2f96', 'exam': 'JEE', 'mode': 'fresh', ...}.get
+
+tests/test_phase71_retest.py:188: AssertionError
+_________________ TestOfflinePay.test_idempotent_same_request __________________
+
+self = <test_phase71_retest.TestOfflinePay object at 0xfdea902954d0>
+
+    def test_idempotent_same_request(self):
+        g = gid("idem")
+        cards = _bank()[:10]
+        body = {"request_id": f"p71ridem{TAG}", "exam": "JEE", "card_ids": [c["id"] for c in cards], "played_at": datetime.now(timezone.utc).isoformat(),
+                "results": [{"card_id": c["id"], "outcome": "correct", "choice": c["answer"], "ms": 3000} for c in cards]}
+        r1 = requests.post(f"{LOC}/rf/sessions/offline", json=body, headers={"X-Guest-Id": g}, timeout=30).json()
+        r2 = requests.post(f"{LOC}/rf/sessions/offline", json=body, headers={"X-Guest-Id": g}, timeout=30).json()
+        CREATED["sessions"].append(r1["id"])
+        assert r1["id"] == r2["id"]
+>       assert DB["rf_offline_pay"].find_one({"uid": f"g:{g}"})["n"] == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_phase71_retest.py:199: TypeError
+__________________________ test_no_live_defects_left ___________________________
+
+    def test_no_live_defects_left():
+        r = S.run()
+>       assert r["unit_formulas_multi"] == 0 and r["leak_chip"] == 0 and r["garble_chip"] == 0 and r["garble_formula"] == 0
+E       assert (8 == 0)
+
+tests/test_tex77.py:97: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_b71_collision_recovery.py::test_chapter_holds_only_its_own_content[jee-math-11-statistics-jee-math-11-sets]
+FAILED tests/test_flora78.py::test_in_subscripts_upright - AssertionError: as...
+FAILED tests/test_iter11_quick.py::test_chapter_etag_gzip - AssertionError: a...
+FAILED tests/test_iter11_quick.py::test_counts - AssertionError: assert (104 ...
+FAILED tests/test_iter11_quick.py::test_forgot_pin - AssertionError: assert (...
+FAILED tests/test_iter19_weak_revision_rival.py::test_weak_and_revision_labels
+FAILED tests/test_iter78_owned_figs_aliases.py::test_favourites_roundtrip - A...
+FAILED tests/test_phase13.py::test_scoring_tamper_and_idempotent - assert 20 ...
+FAILED tests/test_phase14.py::test_weak_and_revision - assert 1 <= 0
+FAILED tests/test_phase14_merge.py::test_guest_xp_merges_once - assert (0 == 30)
+FAILED tests/test_phase18.py::test_friends_cup_rules_and_byes - KeyError: 'to...
+FAILED tests/test_phase3.py::test_forgot_pin_simple - AssertionError: assert ...
+FAILED tests/test_phase3.py::test_ip_from_ingress_hop_only - AssertionError: ...
+FAILED tests/test_phase34a_stories.py::test_read_api_serves_every_ring_with_both_svg_looks
+FAILED tests/test_phase37c.py::test_a_replayed_offline_batch_never_counts_twice
+FAILED tests/test_phase4.py::test_shared_physics_card_reaches_neet - assert (...
+FAILED tests/test_phase4.py::test_marks_roundtrip_and_merge - AssertionError:...
+FAILED tests/test_phase60_engine.py::test_spend_cap_stops_before_the_call - S...
+FAILED tests/test_phase61_data.py::test_every_live_figure_is_unique_app_wide
+FAILED tests/test_phase61_data.py::test_retired_cards_are_hidden_and_aliased_exactly_once
+FAILED tests/test_phase61_data.py::test_v3_payload_hides_retired_cards - Asse...
+FAILED tests/test_phase61_data.py::test_heading_case_and_governor - Assertion...
+FAILED tests/test_phase71_retest.py::TestGuestCapPublic::test_01_real_ip_used_and_cap
+FAILED tests/test_phase71_retest.py::TestGuestCapPublic::test_02_known_guest_still_200
+FAILED tests/test_phase71_retest.py::TestGuestCapPublic::test_03_spoofed_leftmost_xff_same_bucket
+FAILED tests/test_phase71_retest.py::TestGuestCapPublic::test_04_spoofed_x_real_ip
+FAILED tests/test_phase71_retest.py::TestOfflinePay::test_daily_cap - Asserti...
+FAILED tests/test_phase71_retest.py::TestOfflinePay::test_played_at_future_and_old
+FAILED tests/test_phase71_retest.py::TestOfflinePay::test_idempotent_same_request
+FAILED tests/test_tex77.py::test_no_live_defects_left - assert (8 == 0)
+ERROR tests/test_iter28_gang_filter.py::test_api_rejects[F*ck Gang] - Asserti...
+ERROR tests/test_iter28_gang_filter.py::test_api_rejects[Fvck Gang] - Asserti...
+ERROR tests/test_iter28_gang_filter.py::test_api_rejects[B*tch Gang] - Assert...
+ERROR tests/test_iter28_gang_filter.py::test_api_rejects[Ch*tiya] - Assertion...
+ERROR tests/test_iter28_gang_filter.py::test_api_rejects[Ph*ck] - AssertionEr...
+ERROR tests/test_iter28_gang_filter.py::test_api_rejects[f.u.c.k] - Assertion...
+ERROR tests/test_iter28_gang_filter.py::test_api_rejects[B1tch] - AssertionEr...
+ERROR tests/test_iter28_gang_filter.py::test_api_rejects[Sh!t Crew] - Asserti...
+ERROR tests/test_phase16.py::test_names_and_limits - KeyError: 'token'
+ERROR tests/test_phase16.py::test_name_filter_obfuscation - KeyError: 'token'
+ERROR tests/test_phase16.py::test_name_filter_api - KeyError: 'token'
+ERROR tests/test_phase16.py::test_create_add_rules_leave - KeyError: 'token'
+ERROR tests/test_phase16.py::test_watch_rules_and_privacy - KeyError: 'token'
+ERROR tests/test_phase16.py::test_gang_war_3v5_once - KeyError: 'token'
+30 failed, 266 passed, 14 errors in 131.66s (0:02:11)

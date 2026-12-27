@@ -4,7 +4,7 @@ import { isOwnServer } from "@/src/net/api";
 
 const BASE = process.env.EXPO_PUBLIC_BACKEND_URL ?? "";
 
-export type AccountInfo = { name: string; phone_masked: string; exam: "JEE" | "NEET" | null; created_at: string };
+export type AccountInfo = { name: string; phone_masked: string; exam: "JEE" | "NEET" | null; created_at: string; pin_reset_notice?: boolean };
 export type ApiResult<T> = { ok: true; data: T } | { ok: false; status: number; detail: string; retryAfter: number };
 
 export const OFFLINE_TEXT = "Internet nahi mil raha. Net check karke dobara try karo — aapka account safe hai.";

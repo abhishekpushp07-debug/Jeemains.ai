@@ -28,6 +28,7 @@ import { useWho } from "@/src/duel/api";
 import { useRankDetails } from "@/src/rank/details";
 import { RuleTitle } from "@/src/jl/rank/controls";
 import { NeetCutoff, NeetWorld } from "@/src/jl/rank/Neet";
+import { StateQuotaSection } from "@/src/jl/rank/StateQuota";
 import type { NeetFocus } from "@/src/jl/rank/neetApi";
 import { ProfileBar } from "@/src/jl/rank/ProfileBar";
 import { Handover, RankWorld } from "@/src/jl/rank/RankWorld";
@@ -112,6 +113,8 @@ export default function RankTab() {
           <View testID="rank-neet-cutoff" style={[styles.tool, neetTool !== "cutoff" && styles.hidden]}>
             <AccentContext.Provider value={ACCENTS.cutoff}><NeetCutoff focus={neetFocus} /></AccentContext.Provider>
           </View>
+          {/* Phase 112 (REQ-11202): the State quota 85 % section beside the MCC results */}
+          <View style={styles.tool}><StateQuotaSection /></View>
           {neetTool === "college" ? <View testID="rank-neet-world" style={styles.tool}>
             <AccentContext.Provider value={ACCENTS.college}><NeetWorld /></AccentContext.Provider>
           </View> : null}

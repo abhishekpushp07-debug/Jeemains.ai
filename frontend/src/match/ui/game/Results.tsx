@@ -29,6 +29,7 @@ export function Results({ r, byId, learned, names, onOpen, hasCard, onCard, onNe
   const cleared = ro.outcome === "cleared", score = ro.score;
   const same = ro.client.score === ro.score && ro.client.stars === ro.stars;
   const fact = (id: string) => { for (const s of byId.values()) { const f = s.fact_pool.find((x) => x.fact_id === id); if (f) return f.text; } return id; };
+  useEffect(() => { if (typeof performance !== "undefined" && performance.mark) requestAnimationFrame(() => performance.mark("m113-paint")); }, []); // REQ-11309: the results-open harness
   return (
     <View testID="match-results" style={styles.wrap}>
       <GlassCard radius={28} style={styles.card}>
@@ -42,7 +43,7 @@ export function Results({ r, byId, learned, names, onOpen, hasCard, onCard, onNe
         {ro.timeBonus ? <T testID="match-results-bonus" variant="label" style={{ color: w.ink }}>{`Time bonus +${ro.timeBonus} (${ro.leftS}s left)`}</T> : null}
         {ro ? <T testID="match-results-best" variant="caption" style={{ color: w.inkSoft }}>{`BEST ${ro.best.toLocaleString("en-US")}`}</T> : null}
         <T testID="match-results-verified" variant="caption" tone="secondary">
-          {r.practice ? "Practice · not scored" : ro.verified ? (same ? "Verified by the server: equal to your game" : `Verified by the server (your phone said ${ro.client.score}, ${ro.client.stars}★)`) : r.error ?? "Not verified"}
+          {r.practice ? "Practice · not scored" : r.checking ? "Checking with the server…" : ro.verified ? (same ? "Verified by the server: equal to your game" : `Verified by the server (your phone said ${ro.client.score}, ${ro.client.stars}★)`) : r.error ?? "Not verified"}
         </T>
         {!r.practice ? <RewardLine reward={r.reward} /> : null}{/* phase 97 REQ-9709: the server's payout or zero reason */}
         <View style={styles.row}>

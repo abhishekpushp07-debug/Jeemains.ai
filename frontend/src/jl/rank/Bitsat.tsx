@@ -63,7 +63,7 @@ export function BitsatPanel({ onShortlist }: { onShortlist: () => void }) {
     {open || score === null ? <Strip form title="Your BITSAT score" testID="bitsat-input">
       <View style={{ gap: 4 }}>
         <T w="semibold" size={12} color={colors.muted}>Score (out of 390)</T>
-        <TextInput testID="bitsat-score-input" value={text} onChangeText={v => setText(v.replace(/[^0-9-]/g, "").slice(0, 4))} keyboardType="numbers-and-punctuation"
+        <TextInput allowFontScaling={false} testID="bitsat-score-input" value={text} onChangeText={v => setText(v.replace(/[^0-9-]/g, "").slice(0, 4))} keyboardType="numbers-and-punctuation"
           placeholder="e.g. 280" placeholderTextColor={colors.custom_dim} style={[styles.input, field.style]} keyboardAppearance="dark" selectionColor={field.selectionColor} returnKeyType="done" onSubmitEditing={show} maxLength={4} accessibilityLabel="BITSAT score out of 390" />
       </View>
       <T size={12} color={colors.muted}>BITSAT 2026: 130 sawaal, +3 / −1. Cutoff BITS ki official 2022–2026 list se.</T>

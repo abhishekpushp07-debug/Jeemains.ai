@@ -57,7 +57,7 @@ def test_private_buckets_refuse_anonymous_reads_and_all_writes():
     """Q-7404: 20 random private objects are not readable without the service-role key; anonymous writes are refused."""
     paths = []
     for b, prefix in (("research-cache", "fetch"), ("research-cache", "colleges"), ("backups", "preview/daily")):
-        es = supa.listing(b, prefix, limit=200)
+        es = supa.listing(b, prefix, limit=200, max_items=200)  # P116 triage (env): research-cache grew to thousands; one page is enough
         files = [f"{prefix}/{e['name']}" for e in es if e.get("id")]
         if not files and es:  # a folder level: one level deeper
             sub = es[0]["name"]

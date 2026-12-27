@@ -102,7 +102,7 @@ export function GlassSearch({ value, onChange, placeholder, testID }: { value: s
       {/* The recessed Liquid Glass track on its own layer: the field holding text carries no shadow (REQ-651). */}
       <Track radius={22} />
       <Icon name="target" size={16} color={colors.iconMuted} />
-      <TextInput testID={testID} value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={colors.textTertiary}
+      <TextInput allowFontScaling={false} testID={testID} value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={colors.textTertiary}
         style={[type.callout, styles.input, { color: colors.inputText }]} returnKeyType="search" autoCorrect={false} />
       {value ? (
         <Animated.View entering={animate ? FadeIn.springify().damping(14) : undefined} exiting={animate ? FadeOut.duration(200) : undefined}>

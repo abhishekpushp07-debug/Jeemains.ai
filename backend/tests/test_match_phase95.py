@@ -16,7 +16,7 @@ from features.match import api_v1, identity, portal, rounds
 from features.match.router import router as match_router
 from features.match.store import CHAPTERS, PACKS, SESSIONS
 
-PYDB = DB_NAME + "_pytest_match95"
+PYDB = DB_NAME + os.environ.get("PYTEST_XDIST_WORKER", "") + "_pytest_match95"
 CH = "jee-phy-11-laws-of-motion"
 G1, G2 = {"X-Guest-Id": "pytest-guest-95-one"}, {"X-Guest-Id": "pytest-guest-95-two"}
 

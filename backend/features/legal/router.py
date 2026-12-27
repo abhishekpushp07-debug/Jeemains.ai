@@ -26,8 +26,8 @@ async def page(doc: str):
     return HTMLResponse(
         f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"<title>{html.escape(x['title'])} · Wit Cards</title><style>body{{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;"
-        f"padding:0 20px;line-height:1.55;color:#1d2430}}h1{{font-size:28px}}h2{{font-size:18px;margin-top:28px}}.d{{color:#a15c00;font-weight:600}}</style>"
-        f"</head><body><h1>{html.escape(x['title'])}</h1><p class='d'>{html.escape(d['draft'])} · Updated {d['updated']}</p>{body}"
+        f"padding:0 20px;line-height:1.55;color:#1d2430}}h1{{font-size:28px}}h2{{font-size:18px;margin-top:28px}}.d{{color:#5b6475}}</style>"
+        f"</head><body><h1>{html.escape(x['title'])}</h1><p class='d'>{(html.escape(d['draft']) + ' · ') if d.get('draft') else ''}Updated {d['updated']}</p>{body}"
         f"<h2>Contact</h2><p>{html.escape(d['contact'])}</p></body></html>", headers={"Cache-Control": "public, max-age=3600"})
 
 

@@ -1,0 +1,8 @@
+# P116 (REQ-11609). The same rules, with the Sitemap line for whichever host serves them: /api/seo/robots.txt
+User-agent: *
+Allow: /
+Allow: /api/legal/
+Allow: /api/seo/
+Disallow: /api/
+
+Sitemap: https://jee-match-preview--6m5g9ita.preview.emergentagent.com/api/seo/sitemap.xml

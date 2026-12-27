@@ -198,7 +198,7 @@ export function MatchLab() {
           </View>
           <View style={styles.row}>
             <Text style={[styles.lbl, { color: ink }]}>Seed</Text>
-            <TextInput testID="match-seed-input" value={seed} onChangeText={setSeed} keyboardType="number-pad" style={[styles.seed, { color: ink, borderColor: c.surfaceTertiary }]} />
+            <TextInput allowFontScaling={false} testID="match-seed-input" value={seed} onChangeText={setSeed} keyboardType="number-pad" style={[styles.seed, { color: ink, borderColor: c.surfaceTertiary }]} />
             <Chip tint={tint} c={c} testID="match-debug-toggle" on={debug} label="Debug" onPress={() => setDebug((v) => !v)} />
             <Chip tint={tint} c={c} testID="match-start-button" on label="Start" onPress={start} />
             {debug ? <Chip tint={tint} c={c} testID="match-auto-button" on={false} label="Auto ×40" onPress={auto} /> : null}

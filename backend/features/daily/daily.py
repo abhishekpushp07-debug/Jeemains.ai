@@ -60,7 +60,7 @@ def db():
 _tests: dict = {}
 
 
-QA_GUESTS = ("t19", "t20", "t21", "qa")
+QA_GUESTS = ("t19", "t20", "t21", "qa", "load118-")  # P118: the load-test guests are synthetic
 
 
 async def is_test(uid: str) -> bool:

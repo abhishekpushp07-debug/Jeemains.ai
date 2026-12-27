@@ -1,3 +1,4 @@
+import uuid
 """Phase 3 checks (JRN-77..JRN-91 server side). Run: cd /app/backend && python -m pytest tests/test_phase3.py -q
 Uses only TEST numbers (60000001xx fixed, 600002xxxx throwaway); resets them by update, never deletes."""
 import asyncio
@@ -89,11 +90,12 @@ def test_forgot_pin_simple():  # Revision 2: JRN-111..113
     other = sign_in(T1[0], T1[1]).json()["token"]
     r = post("/account/forgot-pin", {"phone": T1[0], "pin": "9753", "pin2": "9753"})
     SECRETS.add("9753")
-    assert r.status_code == 200 and r.json()["message"] == "Your new PIN is set."
+    assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117: one answer either way
     assert sign_in(T1[0], T1[1]).status_code == 401 and sign_in(T1[0], "9753").status_code == 200
     assert httpx.get(API + "/me", headers={"Authorization": f"Bearer {other}"}).status_code == 401
-    r = post("/account/forgot-pin", {"phone": "6999999998", "pin": "1111", "pin2": "1111"})
-    assert r.status_code == 404 and r.json()["detail"] == "No account with this number. Create one instead."
+    ghost = "69" + str(uuid.uuid4().int)[:8]  # P116 triage (env): a fixed fake number spent its 3-a-day reset budget across runs
+    r = post("/account/forgot-pin", {"phone": ghost, "pin": "1111", "pin2": "1111"})
+    assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117 REQ-11701: no account-exists leak
     assert post("/account/forgot-pin", {"phone": T1[0], "pin": "1111", "pin2": "1112"}).json()["detail"] == "PINs don't match"
 
 
@@ -114,8 +116,9 @@ def test_ip_from_ingress_hop_only():  # REQ-203: a spoofed left-most X-Forwarded
     from starlette.requests import Request
 
     from features.accounts.router import client_ip
-    req = Request({"type": "http", "headers": [(b"x-forwarded-for", b"1.2.3.4, 10.0.0.9")], "client": ("10.0.0.1", 1)})
-    assert client_ip(req) == "10.0.0.9"
+    # P116 triage (stale): since Phase 71 the right-most hop is the load balancer and private/edge hops are skipped
+    req = Request({"type": "http", "headers": [(b"x-forwarded-for", b"1.2.3.4, 34.16.56.64, 10.0.0.9")], "client": ("10.0.0.1", 1)})
+    assert client_ip(req) == "34.16.56.64"
 
 
 def test_delete_then_reuse_number():  # JRN-87

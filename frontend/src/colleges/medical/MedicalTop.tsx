@@ -28,7 +28,7 @@ export function HeroChips({ m }: { m: Medical }) {
   // one row that scrolls sideways (chrome, not content): the hero text never grows into the photo / initials
   return <ScrollView horizontal showsHorizontalScrollIndicator={false} testID="college-hero-chips" contentContainerStyle={styles.chips} style={styles.chipRow}>
     <View testID="college-type-chip" style={[styles.chip, styles.typeChip]}><T variant="caption" style={styles.typeInk}>{m.hero.type_chip}</T></View>
-    {m.hero.chips.map((c) => <PressScale key={c.key} testID={`college-stat-${c.key}`} accessibilityRole="link"
+    {m.hero.chips.map((c) => <PressScale key={c.key} testID={`college-stat-${c.key}`} hitSlop={7} accessibilityRole="link"
       onPress={() => { tapFeedback(); if (c.link && "exam" in c.link) router.dismissTo(cutLink(c.link as unknown as CutL)); else if (c.link) router.dismissTo(neetLink(c.link)); else if (c.source) void Linking.openURL(c.source); }} style={styles.chip}>
       <T variant="caption" numberOfLines={1} style={styles.white}>{c.label}</T>
     </PressScale>)}

@@ -21,7 +21,7 @@ PAIRS = [("neet-bio-12-ecosystem", "neet-bio-12-evolution"), ("jee-math-11-sets"
 PREFIX = {"neet-bio-12-ecosystem": ("wc-bio12-eco-v3-", "wc-bio12-e-v3-062", "wc-bio12-e-pyq-"),
           "neet-bio-12-evolution": ("wc-bio12-e-v3-", "wc-bio12-e-pyq-", "wc-bio12-evo-"),
           "jee-math-11-sets": ("wc-math11-set-v3-", "wc-math11-s-v3-0"),
-          "jee-math-11-statistics": ("wc-math11-s-v3-0",)}
+          "jee-math-11-statistics": ("wc-math11-s-v3-",)}  # P116 triage (stale): Statistics grew past 99 cards (v3-100+, 21 Dec)
 
 
 def saved(ch):

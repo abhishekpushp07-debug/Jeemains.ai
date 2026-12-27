@@ -55,7 +55,7 @@ export function FriendCodeBox({ uid, onAdded, onOpen }: { uid: string; onAdded: 
 
     <View style={styles.entry}>
       <Icon name="account-plus" size={22} color={arena.aqua} />
-      <TextInput testID="rf-code-input" accessibilityLabel="Enter a friend’s Friend Code" value={text} onChangeText={(v) => setText(v.toUpperCase())} placeholder="Enter a friend’s code" placeholderTextColor={arena.faint}
+      <TextInput allowFontScaling={false} testID="rf-code-input" accessibilityLabel="Enter a friend’s Friend Code" value={text} onChangeText={(v) => setText(v.toUpperCase())} placeholder="Enter a friend’s code" placeholderTextColor={arena.faint}
         autoCapitalize="characters" autoCorrect={false} maxLength={12} style={styles.input} />
       {busy === "find" ? <ActivityIndicator testID="rf-code-finding" color={arena.aqua} style={styles.finding} /> : text ? <CloseButton testID="rf-code-clear" label="Clear code" onPress={() => setText("")} /> : null}
     </View>

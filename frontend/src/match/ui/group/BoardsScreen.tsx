@@ -31,7 +31,7 @@ export function BoardsScreen() {
         </View>
         <View style={[styles.tabs, { borderColor: colors.hairline }]}>
           {([["league", "Match League"], ["india", "Match All India"]] as const).map(([k, l]) => (
-            <Pressable key={k} testID={`match-boards-tab-${k}`} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)} style={[styles.tab, tab === k && { backgroundColor: w.deep }]}>
+            <Pressable key={k} testID={`match-boards-tab-${k}`} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)} style={[styles.tab, tab === k && { backgroundColor: w.deep }]}>
               <T variant="label" style={{ color: tab === k ? "#FFFFFF" : colors.text, fontFamily: fonts.bold }}>{l}</T>
             </Pressable>))}
         </View>

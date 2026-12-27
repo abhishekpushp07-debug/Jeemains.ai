@@ -73,7 +73,8 @@ def test_shared_physics_card_reaches_neet():  # REQ-117b carried into Wit Cards
     n = httpx.get(f"{API}/witcards/counts?exam=NEET").json()
     j = httpx.get(f"{API}/witcards/counts?exam=JEE").json()
     # Phase 60: Laws of Motion is the engine pilot (120 cards; 3 duplicates retired + aliased in the final audit); still shared JEE -> NEET
-    assert j["jee-phy-11-laws-of-motion"] >= 117 and n.get("neet-phy-11-laws-of-motion") == j["jee-phy-11-laws-of-motion"]
+    # P116 triage (stale): iteration 99/100 dedup retired 13 duplicates (hidden + aliased): 104 live
+    assert j["jee-phy-11-laws-of-motion"] >= 100 and n.get("neet-phy-11-laws-of-motion") == j["jee-phy-11-laws-of-motion"]
     assert n["neet-bio-11-cell-the-unit-of-life"] >= 70  # Phase 62: Cell drafted (v3), was the 10-card seed
 
 
@@ -83,11 +84,13 @@ def test_marks_roundtrip_and_merge():  # JRN-101..104
     assert httpx.put(f"{API}/me/favourites", json={"cards": ["wc-phy11-lom-01"], "chapters": ["jee-math-12-integrals"]}, headers=h).status_code == 200
     assert httpx.post(f"{API}/me/seen", json={"ids": ["wc-phy11-lom-02"]}, headers=h).status_code == 200
     m = httpx.get(f"{API}/me/witcards", headers=h).json()
-    assert m["fav_cards"] == ["wc-phy11-lom-01"] and "wc-phy11-lom-02" in m["seen"]
+    # P116 triage (stale): lom-01/02 were retired as duplicates in iteration 99/100; the API now answers their live alias
+    live = {a: d["id"] for d in httpx.get(f"{API}/witcards/chapter/jee-phy-11-laws-of-motion").json()["cards"] for a in [d["id"], *(d.get("aliases") or [])]}
+    assert m["fav_cards"] == [live["wc-phy11-lom-01"]] and ({live["wc-phy11-lom-02"], "wc-phy11-lom-02"} & set(m["seen"]))
     gid = f"guest-test-{time.time_ns()}"
     s2 = httpx.post(f"{API}/account/signin", json={"phone": T.phone(1), "pin": T.pin(1), "guest_id": gid, "fav_cards": ["wc-mat12-int-01"], "seen": ["wc-mat12-int-01"]}).json()
     m2 = httpx.get(f"{API}/me/witcards", headers={"Authorization": f"Bearer {s2['token']}"}).json()
-    assert set(m2["fav_cards"]) == {"wc-phy11-lom-01", "wc-mat12-int-01"}
+    assert set(m2["fav_cards"]) == {live["wc-phy11-lom-01"], "wc-mat12-int-01"}  # P116 triage (stale): the retired id answers as its live alias
     assert httpx.get(f"{API}/me/witcards").status_code == 401
     db.witcard_marks.update_one({"account_id": db.accounts.find_one({"phone": T.phone(1)})["_id"]}, {"$set": {"fav_cards": [], "fav_chapters": [], "seen": []}})
 

@@ -84,7 +84,7 @@ def test_chatgpt_file_with_one_bad_latex_publishes_the_rest(tmp_path):
 
 def test_read_api_serves_every_ring_with_both_svg_looks():
     rings = requests.get(f"{API}/stories/rings", timeout=30).json()["rings"]
-    assert len(rings) == 14 and {r["exam"] for r in rings} == {"JEE", "NEET"} and all(r["count"] == 10 for r in rings)
+    assert len(rings) == 14 and {r["exam"] for r in rings} == {"JEE", "NEET"} and all(r["count"] >= 10 for r in rings)  # P116 triage (stale): rings grew to 36-40 stories
     d = requests.get(f"{API}/stories/ring/jee-physics-11", timeout=30).json()
     f = [s for s in d["slides"] if s["kind"] == "formula"]
     assert f and all(set(s["svg"]) == {"light", "navy"} for s in f)

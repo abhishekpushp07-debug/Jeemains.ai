@@ -4,6 +4,7 @@ GET /api/stories/ring/{id}        → the newest version's slides (formulas as S
 GET /api/stories/svg/{name}       → a pre-rendered formula, cached for a year (names are content hashes)
 GET/POST /api/stories/seen/me     → the slides this student has read, per ring (account; a guest's own, merged once)"""
 import re
+import time
 from typing import Optional
 
 from fastapi import APIRouter, Header, HTTPException, Query
@@ -28,8 +29,30 @@ def _slide(s: dict) -> dict:
     return out
 
 
+_RINGS: dict = {}  # P118 REQ-11802/11804: exam -> (monotonic time, answer)
+RINGS_TTL_S = 60
+
+
 @router.get("/rings")
 async def rings(exam: str | None = Query(None, pattern="^(JEE|NEET)$")):
+    # P118: Home calls this on every open and the database had to read all 64 full rings (every slide) to count slides,
+    # the heaviest read in the launch mix. Rings change only on a content release, so each worker keeps the answer 60 s,
+    # and keeps serving the last one if Mongo is unreachable.
+    from core.overload import DB_DOWN
+    hit = _RINGS.get(exam)
+    if hit and time.monotonic() - hit[0] < RINGS_TTL_S:
+        return hit[1]
+    try:
+        out = await _rings_db(exam)
+    except DB_DOWN:
+        if hit:
+            return hit[1]
+        raise
+    _RINGS[exam] = (time.monotonic(), out)
+    return out
+
+
+async def _rings_db(exam: str | None) -> dict:
     m = {"exam": exam} if exam else {}
     # Phase 102 part 2 (P3): the database counts the slides; it used to send every ring's every slide to be counted here
     rows = await get_db().story_rings.aggregate([{"$match": m}, {"$sort": {"version": -1}},

@@ -13,6 +13,7 @@ import gzip
 import hashlib
 import asyncio
 import json
+import os
 import logging
 from pathlib import Path
 
@@ -84,6 +85,7 @@ def resync_hash(db, name: str, key: str, path: Path) -> int:
     mid-load continues where it stopped; replace-on-differ is idempotent."""
     db[LEDGER].create_index([("c", ASCENDING)], name="by_collection")
     led = {d["_id"].split("|", 1)[1]: d["sha"] for d in db[LEDGER].find({"c": name}, {"sha": 1})}
+    bundle_at = str(((json.loads((BUNDLE / "manifest.json").read_text()).get("release") or {}).get("at")) or "")
     ops, pend, n, size = [], {}, 0, 0
     for ln in _lines(path):
         sha = hashlib.sha256(ln).hexdigest()[:24]
@@ -95,15 +97,38 @@ def resync_hash(db, name: str, key: str, path: Path) -> int:
             size += len(ln)
         if len(ops) >= BATCH or size >= BATCH_BYTES:  # big documents (Stories rings) go a few at a time
             size = 0
+            ops = _keep_newer(db[name], key, ops, bundle_at)
             n += _flush(db[name], ops)
             _save_ledger(db, name, pend)
             ops, pend = [], {}
             state["progress"] = {"collection": name, "applied": n}
-    n += _flush(db[name], ops)
+    n += _flush(db[name], _keep_newer(db[name], key, ops, bundle_at))
     _save_ledger(db, name, pend)
     if n:
         log.warning("bootstrap: %s re-applied %d documents from the bundle", name, n)
     return n
+
+
+def _stamp(d: dict) -> str:
+    """The newest edit time recorded on a document (text / figure history, updated / hidden time), as an ISO string."""
+    ts = [d.get("updated_at"), d.get("hidden_at")] + [h.get("at") for f in ("text_history", "figure_history") for h in (d.get(f) or []) if isinstance(h, dict)]
+    ts = [t.isoformat() if hasattr(t, "isoformat") else str(t) for t in ts if t]
+    return max(ts, default="")
+
+
+def _keep_newer(col, key: str, ops: list, bundle_at: str) -> list:
+    """P118 guard: never replace a document whose database copy was edited after this bundle was made (an older bundle
+    re-applied over newer content, as in the 27 Dec incident). In a real production database every edit arrives through a
+    bundle, so its stamps are never newer than the bundle and nothing is skipped."""
+    if not ops or not bundle_at or os.environ.get("WC_RELEASE_FORCE") == "1":
+        return ops
+    keys = [op._filter[key] for op in ops]
+    newer = {d[key] for d in col.find({key: {"$in": keys}}, {key: 1, "updated_at": 1, "hidden_at": 1, "text_history.at": 1, "figure_history.at": 1})
+             if _stamp(d) > bundle_at}
+    if newer:
+        state.setdefault("kept_newer", {})[col.name] = state.get("kept_newer", {}).get(col.name, 0) + len(newer)
+        log.warning("bootstrap: %s kept %d documents edited after bundle %s (not overwritten)", col.name, len(newer), bundle_at)
+    return [op for op in ops if op._filter[key] not in newer]
 
 
 def _sha(path: Path) -> str:

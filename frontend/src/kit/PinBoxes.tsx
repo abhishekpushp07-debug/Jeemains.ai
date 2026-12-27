@@ -26,7 +26,7 @@ export const PinBoxes = forwardRef<ComponentRef<typeof TextInput>, Props>(functi
       <T variant="caption" tone="secondary">{label}</T>
       <Pressable accessibilityLabel={label} onPress={() => input.current?.focus()} style={styles.row}>
         {[0, 1, 2, 3].map((i) => <Box key={i} digit={value[i]} active={focused && i === Math.min(value.length, 3)} testID={`${testID}-box-${i}`} />)}
-        <TextInput ref={input} testID={testID} value={value} onChangeText={(t) => onChangeText(t.replace(/\D/g, "").slice(0, 4))} keyboardType="number-pad" maxLength={4}
+        <TextInput allowFontScaling={false} ref={input} testID={testID} value={value} onChangeText={(t) => onChangeText(t.replace(/\D/g, "").slice(0, 4))} keyboardType="number-pad" maxLength={4}
           secureTextEntry textContentType="password" autoComplete="off" autoFocus={autoFocus} caretHidden onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
           onSubmitEditing={onSubmitEditing} returnKeyType={returnKeyType} style={styles.hidden} />
       </Pressable>

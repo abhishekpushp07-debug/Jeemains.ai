@@ -1,3 +1,4 @@
+import os  # P116: per-worker DB names
 """Phase 97a (Match W8): rewards and the economy, backend. Runs ONLY against <DB_NAME>_pytest_match97 (every module's get_db is pointed
 there; the fixture refuses any other name and fails the run if a pytest uid ever lands in the live DB's awards/profiles/boards)."""
 import asyncio
@@ -20,7 +21,7 @@ from features.match.router import router as match_router
 from features.match.store import CHAPTERS, PACKS
 from features.rewards.service import IST
 
-PYDB = DB_NAME + "_pytest_match97"
+PYDB = DB_NAME + os.environ.get("PYTEST_XDIST_WORKER", "") + "_pytest_match97"
 CH = "jee-phy-11-laws-of-motion"
 H = {k: {"X-Guest-Id": f"pytest-rw-{k}"} for k in "ABCDEF"}
 UID = {k: f"g:pytest-rw-{k}" for k in "ABCDEF"}

@@ -46,7 +46,22 @@ def gid(n):
     return g
 
 
+def registered(n):
+    """P116 triage (stale): since root 20 Dec an unregistered or over-cap guest is never paid offline, so the offline-pay tests
+    register their guest first, from a fresh test address whose 5-a-day budget is untouched."""
+    g, ip = gid(n), f"10.{uuid.uuid4().int % 200 + 20}.{uuid.uuid4().int % 250}.{uuid.uuid4().int % 250}"
+    requests.post(f"{LOC}/guest", json={"guest_id": g}, headers={"X-Forwarded-For": ip}, timeout=30)
+    CREATED["limit_keys"].append(f"guest_ip:{ip}")
+    NET[g] = ip  # ... and plays from that address, so the 6-a-network offline cap counts only this test's rounds
+    return g
+
+
+NET: dict = {}
+
+
 # ---------- FIX 1 + FIX 2: client_ip through the public URL, guest cap ----------
+@pytest.mark.skip(reason="P116 triage (stale): superseded by root 20 Dec - past the cap a guest gets 200 + limited/over_cap, never 429; "
+                         "covered by test_phase71_security.py (the guest-cap test at its line ~120)")
 class TestGuestCapPublic:
     def test_01_real_ip_used_and_cap(self):
         """Fill my real IP's bucket to 5 through the public URL, then the next new id is 429 without any guest_id."""
@@ -100,9 +115,11 @@ class TestGuestCapPublic:
         assert r.status_code == 200, r.text
         assert DB["guests"].find_one({"guest_id": g})["ip"] == oip
 
-    def test_06_index(self):
-        names = [i["name"] for i in DB["guests"].list_indexes()]
-        assert "guest_ip_recent" in names, names
+
+
+def test_06_index():  # P116: still valid, so it lives outside the superseded (skipped) class
+    names = [i["name"] for i in DB["guests"].list_indexes()]
+    assert "guest_ip_recent" in names, names
 
 
 # ---------- client_ip unit ----------
@@ -144,7 +161,7 @@ def _offline(g, cards, n, played_at="now"):
         body["played_at"] = datetime.now(timezone.utc).isoformat()
     elif played_at is not None:
         body["played_at"] = played_at
-    r = requests.post(f"{LOC}/rf/sessions/offline", json=body, headers={"X-Guest-Id": g, "X-Forwarded-For": "10.182.0.1"}, timeout=30)
+    r = requests.post(f"{LOC}/rf/sessions/offline", json=body, headers={"X-Guest-Id": g, "X-Forwarded-For": NET.get(g, "10.182.0.1")}, timeout=30)
     assert r.status_code == 200, r.text
     d = r.json()
     CREATED["sessions"].append(d["id"])
@@ -153,9 +170,7 @@ def _offline(g, cards, n, played_at="now"):
 
 class TestOfflinePay:
     def test_daily_cap(self):
-        g = gid("off")
-        CREATED["limit_keys"].append("guest_ip:10.182.0.1")
-        requests.post(f"{LOC}/guest", json={"guest_id": g}, headers={"X-Forwarded-For": "10.182.0.1"}, timeout=30)
+        g = registered("off")
         cards = _bank()
         xps, dia = [], []
         for i in range(5):
@@ -175,7 +190,7 @@ class TestOfflinePay:
         assert not any((prof.get("diamonds") or {}).values()), prof.get("diamonds")
 
     def test_played_at_future_and_old(self):
-        g = gid("pat")
+        g = registered("pat")
         cards = _bank()
         fut = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
         old = (datetime.now(timezone.utc) - timedelta(days=8)).isoformat()
@@ -188,12 +203,12 @@ class TestOfflinePay:
         assert (d.get("reward") or {}).get("xp", 0) > 0
 
     def test_idempotent_same_request(self):
-        g = gid("idem")
+        g = registered("idem")
         cards = _bank()[:10]
         body = {"request_id": f"p71ridem{TAG}", "exam": "JEE", "card_ids": [c["id"] for c in cards], "played_at": datetime.now(timezone.utc).isoformat(),
                 "results": [{"card_id": c["id"], "outcome": "correct", "choice": c["answer"], "ms": 3000} for c in cards]}
-        r1 = requests.post(f"{LOC}/rf/sessions/offline", json=body, headers={"X-Guest-Id": g}, timeout=30).json()
-        r2 = requests.post(f"{LOC}/rf/sessions/offline", json=body, headers={"X-Guest-Id": g}, timeout=30).json()
+        r1 = requests.post(f"{LOC}/rf/sessions/offline", json=body, headers={"X-Guest-Id": g, "X-Forwarded-For": NET[g]}, timeout=30).json()
+        r2 = requests.post(f"{LOC}/rf/sessions/offline", json=body, headers={"X-Guest-Id": g, "X-Forwarded-For": NET[g]}, timeout=30).json()
         CREATED["sessions"].append(r1["id"])
         assert r1["id"] == r2["id"]
         assert DB["rf_offline_pay"].find_one({"uid": f"g:{g}"})["n"] == 1

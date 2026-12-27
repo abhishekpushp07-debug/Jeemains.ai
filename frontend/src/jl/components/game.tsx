@@ -85,7 +85,8 @@ function CountUp({ to, color, size = 26, prefix = "+" }: { to: number; color: st
     }, 35);
     return () => clearInterval(iv);
   }, [to]);
-  return <T w="heavy" size={size} color={color}>{prefix}{reduced ? to : v}</T>;
+  // P116 REQ-11602: the figure counts up for ~0.7 s; the final (= ledger) value is always readable for screen readers and tests.
+  return <T w="heavy" size={size} color={color} accessibilityLabel={`${prefix}${to}`}>{prefix}{reduced ? to : v}</T>;
 }
 
 function XpBar({ r }: { r: Reward }) {

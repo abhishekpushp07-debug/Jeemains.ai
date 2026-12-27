@@ -18,12 +18,15 @@ export default function ChangePin() {
   const [error, setError] = useState("");
   const [wait, setWait] = useState(0);
   const [busy, setBusy] = useState(false);
+  // P118: only the server decides (GET /me pin_reset_notice): this phone was signed in before a reset by number, so it may
+  // set a new PIN without the old one. A plain link with ?reset=1 changes nothing.
+  const afterReset = account?.pin_reset_notice === true;
   const left = useCountdown(wait);
   useEffect(() => { if (ready && !account) router.replace("/me"); }, [ready, account, router]);
 
   const go = async () => {
     if (busy || left > 0) return;
-    const problem = formError({ pin: cur }) || formError({ pin, pin2 });
+    const problem = (afterReset ? "" : formError({ pin: cur })) || formError({ pin, pin2 });
     setError(problem);
     if (problem) return;
     setBusy(true);
@@ -37,7 +40,7 @@ export default function ChangePin() {
   return (
     <AuthShell testID="change-pin-screen" title="Change PIN" subtitle="Other phones signed in to this account will be signed out.">
       <View style={{ gap: 14 }}>
-        <PinField testID="change-current-pin-input" label="Current PIN" value={cur} onChangeText={setCur} checking={busy} />
+        {afterReset ? null : <PinField testID="change-current-pin-input" label="Current PIN" value={cur} onChangeText={setCur} checking={busy} />}
         <PinField testID="change-pin-input" label="New 4-digit PIN" value={pin} onChangeText={setPin} />
         <PinField testID="change-confirm-pin-input" label="Confirm new PIN" value={pin2} onChangeText={setPin2} onSubmitEditing={() => void go()} />
         <ErrorLine testID="change-error" text={error} />

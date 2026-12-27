@@ -130,6 +130,8 @@ def test_rf_bank_parts_and_pool_byte_identical():
             async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0}).batch_size(4000):
                 link = next(x for x in c["wc"]["links"] if x in chs)
                 card = R.public_card(c, link, chs)
+                if c.get("verified") == 1:
+                    card["v"] = 1  # P114 (REQ-11405): the bank marks verified cards
                 by.setdefault(card["subject"], []).append(card)
             old = {}
             for subject, cards in by.items():

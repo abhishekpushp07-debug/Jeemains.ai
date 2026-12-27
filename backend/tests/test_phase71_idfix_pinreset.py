@@ -172,12 +172,15 @@ class TestPinReset:
         r = post("/account/forgot-pin", {"phone": phone, "pin": "5937", "pin2": "5937"}, ip(2))
         assert r.status_code == 200, r.text
         assert "24 h" in r.json()["message"]
+        # P118 REQ-11808 (root): devices signed in before the reset STAY signed in and are told; deletion waits 7 days
         for t in (t0, t1):
             m = requests.get(f"{LOC}/me", headers={"Authorization": f"Bearer {t}"}, timeout=20)
-            assert m.status_code == 401 and m.json()["detail"].startswith("Your PIN was changed"), m.text
+            assert m.status_code == 200 and m.json()["pin_reset_notice"] is True, m.text
         acc = DB["accounts"].find_one({"phone": phone, "deleted_at": None})
-        ss = list(DB["sessions"].find({"account_id": acc["_id"]}))
-        assert ss and all(s.get("revoked_reason") == "pin_reset" and s.get("revoked_at") for s in ss)
+        assert acc["delete_blocked_until"] > acc["pin_reset_at"]
+        d = post("/account/delete", {"pin": "5937", "confirm": "DELETE"}, ip(1, 3), token=t1)
+        assert d.status_code == 403 and "paused until" in d.json()["detail"], d.text
+        KEYS.add(f"ip:{ip(1, 3)}")
         assert acc.get("rewards_hold_until")
         # new PIN signs in, old doesn't
         KEYS.add(f"ip:{ip(1, 2)}")
@@ -213,7 +216,7 @@ class TestPinReset:
             KEYS.add(f"reset:{ph}")
             codes.append(post("/account/forgot-pin", {"phone": ph, "pin": "5937", "pin2": "5937"}, x).status_code)
         print(codes)
-        assert codes[:10] == [404] * 10 and codes[10] == 429
+        assert codes[:10] == [200] * 10 and codes[10] == 429  # P117 REQ-11701: an unknown number answers 200 like a known one (no leak)
 
     def test_unknown_number_counts_toward_number_cap(self):
         ph = f"7{TAG}999"
@@ -222,7 +225,7 @@ class TestPinReset:
         for i in range(4):
             KEYS.add(f"reset_ip:{ip(5, i)}")
             codes.append(post("/account/forgot-pin", {"phone": ph, "pin": "5937", "pin2": "5937"}, ip(5, i)).status_code)
-        assert codes == [404, 404, 404, 429], codes
+        assert codes == [200, 200, 200, 429], codes  # P117: same answer as a real number
 
     def test_validation(self):
         KEYS.add(f"reset_ip:{ip(6)}")

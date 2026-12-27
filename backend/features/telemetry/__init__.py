@@ -84,6 +84,20 @@ async def client_error(body: ClientError, request: Request):
     return {"ok": True}
 
 
+_SLOW_WIN = [0.0, 0]  # [window start, rows written in it]
+SLOW_MAX_PER_S = 5
+
+
+def _slow_budget() -> bool:
+    """P118 REQ-11803: at most 5 slow-log rows per second per worker. Under overload every request is slow, and one extra
+    insert per slow request fed the overload (measured: app_slow_log was the 3rd busiest write in the 10k stage)."""
+    now = time.monotonic()
+    if now - _SLOW_WIN[0] >= 1.0:
+        _SLOW_WIN[0], _SLOW_WIN[1] = now, 0
+    _SLOW_WIN[1] += 1
+    return _SLOW_WIN[1] <= SLOW_MAX_PER_S
+
+
 def install_slow_log(app, threshold_ms: int = 1000):
     """Record requests slower than threshold_ms, and every 5xx, to the capped slow log (fire-and-forget)."""
 
@@ -98,7 +112,7 @@ def install_slow_log(app, threshold_ms: int = 1000):
             return resp
         finally:
             ms = round((time.perf_counter() - t0) * 1000)
-            if ms >= threshold_ms or status >= 500:
+            if (ms >= threshold_ms or status >= 500) and _slow_budget():
                 route = request.scope.get("route")
                 path = getattr(route, "path", None) or request.url.path
                 asyncio.get_running_loop().create_task(_write(SLOW, {"method": request.method, "route": path[:160], "status": status,

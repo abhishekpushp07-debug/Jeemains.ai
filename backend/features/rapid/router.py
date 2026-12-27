@@ -4,6 +4,7 @@ duplicate ids dropped, ms capped at 21000, atomic and idempotent), offline round
 history, review, the phone's card bank (parts with hashes), and the guest -> account merge plug-in.
 A player is "a:<account id>" when signed in (Bearer token) or "g:<guest id>" (X-Guest-Id)."""
 import asyncio
+import os
 import hashlib
 import json
 import random
@@ -70,12 +71,18 @@ def _lock(name: str) -> asyncio.Lock:
     return _build_locks.setdefault(name, asyncio.Lock())
 
 
+# Phase 110 (REQ-11007/11008): verified-first serving - inside a chapter with at least RF_MIN verified questions, verified ones are
+# drawn first (pending ones still fill the round, so no chapter ever runs short). Flag: RF_VERIFIED_FIRST=0 turns it off.
+RF_MIN = 20
+VERIFIED_FIRST = os.environ.get("RF_VERIFIED_FIRST", "1") != "0"
+
+
 def _pool_groups(docs: list, chs: dict) -> dict:
     groups: dict = {}
     for c in docs:
         for link in c["wc"]["links"]:
             if link in chs:
-                groups.setdefault(link, []).append([c["id"], fingerprint(c["prompt"])])
+                groups.setdefault(link, []).append([c["id"], fingerprint(c["prompt"]), c.get("verified") == 1])
     return groups
 
 
@@ -88,7 +95,7 @@ async def pool(exam: str) -> dict:
         if hit and time.monotonic() - hit[0] < POOL_TTL:
             return hit[1]
         chs = chapters_for(exam)
-        docs = [c async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0, "id": 1, "prompt": 1, "wc.links": 1}).batch_size(4000)]
+        docs = [c async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0, "id": 1, "prompt": 1, "wc.links": 1, "verified": 1}).batch_size(4000)]
         groups = await asyncio.to_thread(_pool_groups, docs, chs)
         _pools[exam] = (time.monotonic(), groups)
         return groups
@@ -172,7 +179,11 @@ def choose(groups: dict, picks: list[dict], chs: dict, count: int, avoid: set) -
         left = lane["left"].get(key)
         if left is None:
             rows = groups[key]
-            left = lane["left"][key] = ([r for r in rows if r[0] not in avoid], [r for r in rows if r[0] in avoid])
+            fresh, seen_ = [r for r in rows if r[0] not in avoid], [r for r in rows if r[0] in avoid]
+            tiers = (fresh, seen_)
+            if VERIFIED_FIRST and sum(1 for r in rows if len(r) > 2 and r[2]) >= RF_MIN:
+                tiers = tuple([r for r in t if r[2] == v] for t in (fresh, seen_) for v in (True, False))  # fresh verified, fresh pending, seen ...
+            left = lane["left"][key] = tiers
         for rows in left:
             if rows:
                 i = random.randrange(len(rows))
@@ -393,6 +404,8 @@ async def finish(s: dict, results: List[CardResult], forfeit: bool = False, riva
             if why:
                 outcomes = ["skipped" for _ in rows]
                 await db["rf_sessions"].update_one({"id": s["id"]}, {"$set": {"unpaid": why}})
+            elif s.get("paid_day"):
+                done["paid_day"] = s["paid_day"]  # P116 triage (real bug): the first answer equals a replay's, which reads it back
         reward = await award(db, s["user_id"], s["id"], "bot" if rival else "solo", outcomes, won=(rival or {}).get("verdict") == "win",
                              diamonds_ok=s.get("mode") in ("fresh", "rival") and not forfeit and not s.get("offline"), exam=s.get("exam"))
         await db["rf_sessions"].update_one({"id": s["id"]}, {"$set": {"reward": reward}})
@@ -432,6 +445,7 @@ async def offline_unpaid(db, s) -> Optional[str]:
         except DuplicateKeyError:
             return "daily_cap"
     await db["rf_sessions"].update_one({"id": s["id"]}, {"$set": {"paid_day": day}})
+    s["paid_day"] = day
     return None
 
 
@@ -515,6 +529,8 @@ def _build_parts(docs: list, chs: dict) -> dict:
     for c in docs:
         link = next(x for x in c["wc"]["links"] if x in chs)
         card = public_card(c, link, chs)
+        if c.get("verified") == 1:
+            card["v"] = 1  # Phase 114 (REQ-11405): the phone's own deal is verified-first too
         by.setdefault(card["subject"], []).append(card)
     built = {}
     for subject, cards in by.items():

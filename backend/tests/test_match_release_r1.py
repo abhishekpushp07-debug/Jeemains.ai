@@ -1,3 +1,4 @@
+import os  # P116: per-worker DB names
 """Phase 98 R1: the Match JEE release loader and the bundle hash-resync (isolated <DB>_pytest_r1 only)."""
 import gzip
 import json
@@ -11,7 +12,7 @@ from features.content import bootstrap
 from features.match import release as R
 from features.storage import backup74
 
-PYDB = DB_NAME + "_pytest_r1"
+PYDB = DB_NAME + os.environ.get("PYTEST_XDIST_WORKER", "") + "_pytest_r1"
 
 
 @pytest.fixture

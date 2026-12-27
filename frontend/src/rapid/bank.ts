@@ -66,12 +66,13 @@ async function pool(exam: Exam, subject: string): Promise<Map<string, RfCard[]> 
   return groups;
 }
 
+const RF_MIN = 20; // backend features/rapid/router.py RF_MIN
 const mark = (prompt: string) => prompt.trim().toLowerCase().replace(/\s+/g, " ");
 
 /** The server's deal (backend choose()): even share per pick and per chapter, no prompt twice, `avoid` last. */
 export function choose(pools: Record<string, Map<string, RfCard[]>>, picks: Pick[], count: number, avoid: Set<string>): RfCard[] {
   const shuffle = <T,>(l: T[]) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
-  type Lane = { groups: Map<string, RfCard[]>; keys: string[]; turn: number; left: Map<string, [RfCard[], RfCard[]]> };
+  type Lane = { groups: Map<string, RfCard[]>; keys: string[]; turn: number; left: Map<string, RfCard[][]> };
   const lanes: Lane[] = picks.map((p) => {
     const groups = pools[p.subject] || new Map();
     return { groups, keys: shuffle((p.chapter ? [p.chapter] : [...groups.keys()]).filter((k) => groups.get(k)?.length)), turn: 0, left: new Map() };
@@ -80,7 +81,13 @@ export function choose(pools: Record<string, Map<string, RfCard[]>>, picks: Pick
   const seen = new Set<string>(), ids = new Set<string>(), out: RfCard[] = [];
   const draw = (lane: Lane, k: string) => {
     let left = lane.left.get(k);
-    if (!left) { const rows = lane.groups.get(k)!; left = [rows.filter((c) => !avoid.has(c.id)), rows.filter((c) => avoid.has(c.id))]; lane.left.set(k, left); }
+    if (!left) {
+      const rows = lane.groups.get(k)!;
+      left = [rows.filter((c) => !avoid.has(c.id)), rows.filter((c) => avoid.has(c.id))] as RfCard[][];
+      // Phase 114 (REQ-11405), the server's rule: a chapter with >= RF_MIN verified cards deals fresh verified, fresh pending, seen verified, seen pending
+      if (rows.filter((c) => c.v === 1).length >= RF_MIN) left = left.flatMap((t) => [t.filter((c) => c.v === 1), t.filter((c) => c.v !== 1)]);
+      lane.left.set(k, left);
+    }
     for (const rows of left) if (rows.length) { const i = Math.floor(Math.random() * rows.length); [rows[i], rows[rows.length - 1]] = [rows[rows.length - 1], rows[i]]; return rows.pop()!; }
     return null;
   };

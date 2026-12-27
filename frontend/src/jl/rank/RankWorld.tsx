@@ -115,7 +115,7 @@ function JeeWorld({ onColleges, onScore }: { onColleges: (h: Handover) => void; 
       {open || !query ? <Strip form title="Your marks" testID="rw-input">
         <View style={{ gap: 4 }}>
           <T w="semibold" size={12} color={colors.muted}>Marks (out of 300)</T>
-          <TextInput testID="rw-marks" value={form.marks} keyboardType="numbers-and-punctuation"
+          <TextInput allowFontScaling={false} testID="rw-marks" value={form.marks} keyboardType="numbers-and-punctuation"
             onChangeText={v => patch({ marks: v.replace(/[^0-9-]/g, "").slice(0, 4) })}
             placeholder="e.g. 180" placeholderTextColor={colors.custom_dim} style={[styles.input, field.style]} keyboardAppearance="dark"
             selectionColor={field.selectionColor} returnKeyType="done" maxLength={4} accessibilityLabel="Marks out of 300" onSubmitEditing={() => run(form)} />

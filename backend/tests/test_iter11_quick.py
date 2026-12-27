@@ -25,7 +25,7 @@ def test_chapter_etag_gzip():
     r = requests.get(f"{BASE}/witcards/chapter/{CH}", headers={"Accept-Encoding": "gzip"})
     assert r.status_code == 200
     d = r.json()
-    assert d["chapter_id"] == CH and len(d["cards"]) >= 117  # Phase 60 pilot (120); 3 duplicates retired + aliased in the final audit
+    assert d["chapter_id"] == CH and len(d["cards"]) >= 100  # P116 triage (stale): iteration 99/100 dedup retired 13 duplicate cards (hidden + aliased, nothing deleted): 104 live
     c = d["cards"][0]
     for k in ("id", "title", "shortcut", "insight", "ncert", "subtopic_key"):
         assert c.get(k), k
@@ -45,10 +45,10 @@ def test_chapter_unknown():
 # counts
 def test_counts():
     j = requests.get(f"{BASE}/witcards/counts?exam=JEE").json()
-    assert j.get(CH) >= 117 and j.get("jee-math-12-integrals") >= 60  # phase 62: rebuilt, 60-card floor
+    assert j.get(CH) >= 100 and j.get("jee-math-12-integrals") >= 60  # phase 62: rebuilt, 60-card floor
     n = requests.get(f"{BASE}/witcards/counts?exam=NEET").json()
     assert n.get("neet-bio-11-cell-the-unit-of-life") >= 70  # Phase 62: Cell drafted (v3), was the 10-card seed
-    assert not n.get("neet-bio-11-plant-kingdom")
+    assert n.get("neet-bio-11-plant-kingdom", 0) >= 60  # P116 triage (stale): Plant Kingdom was drafted later (103 live cards on 27 Dec)
     bad = requests.get(f"{BASE}/witcards/counts?exam=XYZ")
     print("bad exam", bad.status_code)
     assert bad.status_code in (400, 422)
@@ -79,11 +79,11 @@ def test_forgot_pin():
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
     free = next(p for p in (f"600000{random.randint(1000, 9999)}" for _ in range(500)) if not db.accounts.find_one({"phone": p}))
     r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": free, "pin": "1111", "pin2": "1111"})
-    assert r.status_code == 404 and "No account with this number" in r.text
+    assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117 REQ-11701: no account-exists leak
     r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": T.phone(3), "pin": "1111", "pin2": "2222"})
     assert r.status_code == 400
     r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": T.phone(3), "pin": "4321", "pin2": "4321"})
-    assert r.status_code == 200 and r.json()["message"] == "Your new PIN is set."
+    assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117: one answer either way
     assert requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": "4321"}).status_code == 200
     subprocess.run(["python3", "-m", "features.accounts.seed_test"], cwd="/app/backend", env=seed_env(), check=True, capture_output=True)
     assert requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)}).status_code == 200

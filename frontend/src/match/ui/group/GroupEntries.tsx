@@ -56,7 +56,7 @@ function FriendsSheet({ chosen, level, title, onOff, onClose }: { chosen: string
             <T variant="caption" tone="secondary">A room of 3 to 5: you and up to 4 friends on one identical round. Empty seats can take practice rivals.</T>
             <GlossyCTA testID="match-room-create" label={chosen.length ? "Create a room" : "Pick a chapter to create a room"} icon="users" busy={busy === "create"} disabled={!chosen.length || !!busy} onPress={() => void run("create", () => rooms.create(who, chosen, level))} />
             <T variant="label" style={{ fontFamily: fonts.bold, marginTop: 4 }}>Got a room code? Join with it</T>
-            <TextInput testID="match-room-code-input" value={code} onChangeText={(t) => setCode(t.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 6))} autoCapitalize="characters" autoCorrect={false}
+            <TextInput allowFontScaling={false} testID="match-room-code-input" value={code} onChangeText={(t) => setCode(t.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 6))} autoCapitalize="characters" autoCorrect={false}
               placeholder="6-character code" placeholderTextColor={colors.textTertiary} style={[styles.input, { borderColor: colors.hairline, color: colors.text }]} />
             {note ? <T testID="match-room-entry-note" variant="caption" tone="secondary">{note}</T> : null}
             <GlossyCTA testID="match-room-join" label="Join room" busy={busy === "join"} disabled={code.length !== 6 || !!busy} onPress={() => void run("join", () => rooms.join(who, code))} />

@@ -55,7 +55,10 @@ def test_fairness_ten_days_two_exams():
     # iteration 94: ten FRESH fixture days per run (a random January of 1950-1999). Re-using 2020 meant reading decks frozen by
     # earlier runs (a card later moved to review), and deleting them fights the server's in-memory deck cache.
     import random as _r
-    year = _r.SystemRandom().randint(1950, 1999)
+    # P116 triage (stale): 50 years ran out - a re-drawn year read decks frozen before the P114/P115 quarantines. Use a year
+    # that has no deck yet (1000-1899 too), so every day is dealt now from today's served pool.
+    taken = {int(d[-10:-6]) for d in M.rf_daily.distinct("_id") if d[-10:-6].isdigit()}
+    year = _r.SystemRandom().choice([y for y in range(1000, 2000) if y not in taken])
     for k in range(10):
         day = f"{year}-01-{k + 1:02d}"
         clock(f"{day}T10:00:00")
@@ -141,6 +144,7 @@ def test_board_order_and_places():
     assert real["players"] == 0  # the real board never shows test rows
 
 
+@pytest.mark.timeout(240)  # P116 triage: it used to hang a full run; a hung clock wait now fails in 4 min, never blocks
 def test_midnight():
     """Q-114 / JRN-208: a run that began at 23:59:30 finishes after midnight on its own day; the new day opens a fresh deck."""
     d0 = f"2020-{random.randint(4, 12):02d}-{random.randint(1, 27):02d}"  # a fresh QA day each run: its board starts empty

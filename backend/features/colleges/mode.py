@@ -25,7 +25,9 @@ def mode() -> str:
     if m in ("production", "preview"):
         return m
     host = (urlparse(config.MONGO_URL).hostname or "").lower()
-    return "preview" if host in LOCAL else "production"
+    # P118 incident: a Unix-socket URL (mongodb://%2Ftmp%2Fmongodb-27017.sock) is this machine too, never "production".
+    local = host in LOCAL or host.endswith(".sock") or host.startswith(("%2f", "/"))
+    return "preview" if local else "production"
 
 
 def production() -> bool:

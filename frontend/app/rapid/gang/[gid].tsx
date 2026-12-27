@@ -38,7 +38,7 @@ function WarSheet({ uid, gid, onClose, visible }: { uid: string; gid: string; on
   return <Sheet visible={visible} onClose={onClose} testID="gang-war-sheet">
     <GoldTitle size={22}>Gang War</GoldTitle>
     <T size={13} color={arena.muted}>Your gang against another gang, up to 5 a side, on {scopeLabel(picks)}. Rivals don’t need to be your friends.</T>
-    <TextInput testID="gang-war-search" value={q} onChangeText={setQ} placeholder="Rival gang name or code (G…)" placeholderTextColor={arena.faint} autoCorrect={false} style={arenaInput} />
+    <TextInput allowFontScaling={false} testID="gang-war-search" value={q} onChangeText={setQ} placeholder="Rival gang name or code (G…)" placeholderTextColor={arena.faint} autoCorrect={false} style={arenaInput} />
     {rows?.map((g) => <View key={g.id} testID={`gang-war-row-${g.id}`} style={styles.match}>
       <Emblem id={g.emblem} size={44} />
       <View style={styles.flex}>

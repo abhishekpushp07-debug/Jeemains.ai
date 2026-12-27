@@ -1,3 +1,4 @@
+import os  # P116: per-worker DB names
 """Phase 96a (Match W7): live duels, backend. Runs ONLY against <DB_NAME>_pytest_match96: every module's get_db is pointed there, and a guard
 fails the run if any pytest player ever lands in the live DB's duel/session collections."""
 import json
@@ -18,7 +19,7 @@ from features.match.duels import api as D, bot
 from features.match.router import router as match_router
 from features.match.store import CHAPTERS, PACKS
 
-PYDB = DB_NAME + "_pytest_match96"
+PYDB = DB_NAME + os.environ.get("PYTEST_XDIST_WORKER", "") + "_pytest_match96"
 MIN_MS = 80
 CH = "jee-phy-11-laws-of-motion"
 H = {k: {"X-Guest-Id": f"pytest-duel-{k}"} for k in "ABCDEF"}
@@ -166,7 +167,8 @@ async def test_finish_winner_checkpoint_fallback_and_integrity(api):
     bl = _log(va, db, "B1", 0.5)
     pre = dict(bl, moves=bl["moves"][:6], ms=bl["ms"][:6], timeouts=[t for t in bl["timeouts"] if t < 6])
     ck = await c.post(f"/{did}/checkpoint", json={"log": pre}, headers=H["B"])
-    assert ck.status_code == 200 and ck.json()["checkpoint"]["entries"] == 6
+    # P116 triage (flaky): a 50%-mistake bot on a randomly dealt board can lose its last life before move 6
+    assert ck.status_code == 200 and ck.json()["checkpoint"]["entries"] == len(pre["moves"]) >= 1
     f = await c.post(f"/{did}/finish", json={"log": good}, headers=H["A"])
     assert f.status_code == 200 and f.json()["status"] == "live"  # B has not finished yet
     db["match_duels"].update_one({"duel_id": did}, {"$set": {"ends_at": datetime.now(timezone.utc) - timedelta(seconds=1)}})

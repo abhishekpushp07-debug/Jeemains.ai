@@ -6,6 +6,7 @@
 //   reported once. The rest of the app (other tabs, back) stays usable.
 // - OfflineBanner (REQ-10204): a thin pill above the tab bar while the device is offline; cached screens stay readable; it hides by
 //   itself when the connection is back.
+import { recordCrash } from "@/src/perf/meter";
 import NetInfo from "@react-native-community/netinfo";
 import Constants from "expo-constants";
 import { usePathname, useRouter } from "expo-router";
@@ -24,6 +25,7 @@ export const setScreen = (s: string) => { screen = s; };
 const device = () => `${Platform.OS} ${Platform.OS === "web" ? "browser" : Platform.OS === "ios" && Platform.isPad ? "tablet" : "phone"}`;
 
 export function report(kind: "error" | "rejection" | "boundary", e: unknown) {
+  recordCrash(e);
   if (sent >= 10) return;
   sent += 1;
   const err = e instanceof Error ? e : new Error(String(e));

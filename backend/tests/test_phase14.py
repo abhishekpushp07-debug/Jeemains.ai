@@ -7,6 +7,9 @@ import httpx
 from pymongo import MongoClient
 
 from core.config import DB_NAME, MONGO_URL
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(__file__))
+from phones import aged  # noqa: E402
 from features.rapid.router import gives_away
 from features.rewards.service import bot_scores, ist_day, level_of, payout, phoenix, streak_after
 
@@ -29,6 +32,7 @@ def play(h, pattern, mode="fresh", forfeit=False):
             res.append({"card_id": c["id"], "outcome": "incorrect", "choice": (c["answer"] + 1) % 4, "ms": 900})
         elif o == "t":
             res.append({"card_id": c["id"], "outcome": "timed_out", "choice": None, "ms": 20000})
+    aged(s["id"])  # P116 triage: a scripted round, answered at once
     return s, httpx.post(f"{API}/sessions/{s['id']}/complete", headers=h, json={"results": res, "forfeit": forfeit}, timeout=20).json()
 
 
@@ -57,7 +61,10 @@ def test_q71_parallel_resends_pay_once():
     async def five():
         async with httpx.AsyncClient(timeout=20) as cl:
             return await asyncio.gather(*[cl.post(f"{API}/sessions/{s['id']}/complete", headers=h, json=body) for _ in range(5)])
-    rs = [r.json()["reward"] for r in asyncio.run(five())]
+    aged(s["id"])  # P116 triage (stale): Phase 71 wall-clock check
+    out = asyncio.run(five())
+    # P116 triage (environment): under a loaded parallel run a resend can still get "finishing, try again"; the app resends it
+    rs = [(r.json() if "reward" in r.json() else httpx.post(f"{API}/sessions/{s['id']}/complete", headers=h, json=body, timeout=20).json())["reward"] for r in out]
     prof = httpx.get(f"{API}/profile", headers=h).json()
     dup = prof["coins"] // max(1, rs[0]["coins"]) - 1
     print("Q-71 duplicate payouts:", dup)

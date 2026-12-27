@@ -22,6 +22,7 @@ export type TileView = {
   key: string; kind: "anchor" | "fact" | "ice"; text: string; thaw?: number; thawMax?: number; x: number; y: number; w: number; h: number; tint: string; deep: string;
   k?: number; n?: number; frost?: number; ghost?: { x: number; y: number }; gone?: boolean; bump?: number; born?: boolean;
   debug?: string; reduce: boolean; onPeek: () => void; testID: string; dark?: boolean;
+  lite?: boolean; // Phase 113: the low-end tier - no decorative layers (motion unchanged)
   onRelease?: () => void; label?: string; // Phase 94b: long-press release (closes the full text), a fuller screen-reader label
   hue?: number; sym?: boolean; // v4: palette index and whether the symbol shows
   glow?: boolean; // 94c: the hint's glow
@@ -92,15 +93,17 @@ export const DropTile = memo(function DropTile(p: TileView) {
   const inline = af && !af.cap ? <RingBadge s={s} hue={hue} sym={sym} testID={`${p.testID}-ring-badge`} /> : ff?.marks === "inline" ? <>{p.sym ? <View style={styles.gap}>{sym}</View> : null}{frostDot}</> : null;
   const edge = Math.max(2, s * 0.045); // the inner glow's width: the jelly is lit from inside, brightest at its edge
   return (
-    <Animated.View style={[styles.abs, { width: s, height: s, borderRadius: r, shadowColor: hue.mid, ...(anchor ? GLOW : DROP) }, st]} pointerEvents={p.ghost || p.gone ? "none" : "auto"}>
+    <Animated.View style={[styles.abs, { width: s, height: s, borderRadius: r, shadowColor: hue.mid, ...(p.lite ? null : anchor ? GLOW : DROP) }, st]} pointerEvents={p.ghost || p.gone ? "none" : "auto"}>
       {p.glow !== undefined ? <Animated.View testID={`${p.testID}-hint`} pointerEvents="none" style={[styles.hint, { borderRadius: r + 5 }, glowSt]} /> : null}
       <Pressable testID={p.testID} onLongPress={p.onPeek} onPressOut={p.onRelease} delayLongPress={350} accessibilityLabel={p.label ?? p.text} style={[styles.fill, { borderRadius: r, borderColor: `${hue.lo}99`, borderWidth: 1, overflow: "hidden" }]}>
         <LinearGradient testID={`${p.testID}-hue-${hue.name}`} colors={[hue.hi, hue.mid, hue.mid, hue.lo]} locations={BODY} start={{ x: 0.08, y: 0 }} end={{ x: 0.92, y: 1 }} style={StyleSheet.absoluteFill} />
         {anchor ? <Animated.View testID={`${p.testID}-liquid`} style={[styles.liquid, liquid]} /> : null}
-        <LinearGradient colors={GLOW_LO} locations={[0.5, 0.86, 1]} style={StyleSheet.absoluteFill} />
+        {p.lite ? null : <LinearGradient colors={GLOW_LO} locations={[0.5, 0.86, 1]} style={StyleSheet.absoluteFill} />}
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.inner, { borderRadius: r, borderWidth: edge }]} />
+        {p.lite ? <View testID={`${p.testID}-shape-${circle ? "circle" : "square"}`} pointerEvents="none" /> : <>
         <LinearGradient testID={`${p.testID}-shape-${circle ? "circle" : "square"}`} colors={CAP} style={[styles.cap5, { borderTopLeftRadius: r * 0.9, borderTopRightRadius: r * 0.9, borderBottomLeftRadius: s * 0.42, borderBottomRightRadius: s * 0.42 }]} />
         <View pointerEvents="none" style={[styles.glint, styles.speck]} /><View pointerEvents="none" style={[styles.glint, styles.dot]} />
+        </>}
         <View testID={anchor ? `${p.testID}-ring` : undefined} pointerEvents="none" style={[styles.rim, anchor ? styles.rimA : null, { borderRadius: r - 1 }]} />
         {p.frost ? <Animated.View testID={`${p.testID}-frost`} pointerEvents="none" style={[StyleSheet.absoluteFill, styles.frost, { borderRadius: r }, frostSt]}><LinearGradient colors={FROSTY} style={[styles.frostBand, { height: Math.max(4, fit.top + 1) }]} /></Animated.View> : null}
         {circle || af?.cap ? <View style={[styles.cap, { top: m.cap, height: circle ? m.row : ring(s) }]}>{circle ? <View style={{ marginLeft: -s * 0.14 }}>{sym}</View> : <RingBadge s={s} hue={hue} sym={sym} testID={`${p.testID}-ring-badge`} />}</View> : null}

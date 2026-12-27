@@ -4,6 +4,7 @@
 // 7 seconds and a concept in 9; one bar per slide of the chapter in front, 20 at a time, with "Chapter · 37/200" under
 // the name; it opens at the ring's first unread slide; a slide counts as read once it has been in front for 2 seconds
 // (holding it is reading it).
+import { GlassError } from "@/src/kit/WaterKit";
 import { LinearGradient } from "@/src/kit/Gradient";
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -31,7 +32,8 @@ export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ st
   const look = scheme === "dark" ? "navy" : "light";
   useStoriesTick();
   const doc = ringDoc(story.id);
-  useEffect(() => { void loadDoc(story.id).then((d) => prefetchFormulas(d, look)); }, [story.id, look]);
+  const [failed, setFailed] = useState(false), [tick, setTick] = useState(0); // Phase 109 (REQ-10902): no slides came - error + Retry
+  useEffect(() => { setFailed(false); void loadDoc(story.id).then((d) => { if (!d) setFailed(true); prefetchFormulas(d, look); }).catch(() => setFailed(true)); }, [story.id, look, tick]);
   const slides = doc?.slides ?? [];
   const ready = slides.length > 0;
   // Where it opens: its first unread slide, decided once, when its slides are first on the phone.
@@ -42,6 +44,7 @@ export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ st
   const ch = chapterOf(slides, i);
   const prog = useSharedValue(0);
   const step = useCallback((dir: 1 | -1) => {
+    if (!slides.length) return; // Phase 109 (iteration_94): nothing loaded yet / error card - a tap (e.g. on Retry) must not close the story
     if (dir === 1 ? i >= slides.length - 1 : i === 0) { onLeave(dir); return; }
     prog.value = 0;
     setAt(i + dir);
@@ -88,7 +91,9 @@ export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ st
           </View>
         </View>
       </Animated.View>
-      {ready && slide ? <SlideCard testID="story-slide" slide={slide} look={look} subject={story.subject} front={active} /> : <Waiting />}
+      {ready && slide ? <SlideCard testID="story-slide" slide={slide} look={look} subject={story.subject} front={active} /> : failed ? (
+        <View style={styles.failWrap}><GlassError testID="story-error" textTestID="story-offline" text="Internet nahi mil raha. Net check karke Retry dabao." retry={{ label: "Retry", testID: "story-retry", onPress: () => setTick((t) => t + 1) }} /></View>
+      ) : <Waiting />}
     </View>
   );
 });
@@ -111,6 +116,7 @@ function Waiting() {
 }
 
 const styles = StyleSheet.create({
+  failWrap: { flex: 1, justifyContent: "center", paddingHorizontal: 24 },
   fill: { flex: 1, overflow: "hidden" },
   chrome: { paddingHorizontal: space.md, gap: space.md },
   bars: { flexDirection: "row", gap: space.xs },

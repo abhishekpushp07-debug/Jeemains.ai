@@ -1,4 +1,5 @@
-"""Phase 4 Wit Cards: checker + idempotent import (CLI and function), chapter payload, favourites, seen.
+"""Phase 4 Wit Cards: checker + idempotent
+import (CLI and function), chapter payload, favourites, seen.
 Import:  cd /app/backend && python -m features.witcards.importer /app/content_kit/samples/sample_phase4.json
 """
 import hashlib
@@ -6,6 +7,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -228,6 +230,16 @@ PUBLIC_FIG = ("key", "kind", "credit", "licence", "source_url", "source", "label
 
 
 async def _chapter_payload(chapter_id: str):
+    from core.overload import DB_DOWN
+    try:
+        return await _chapter_payload_db(chapter_id)
+    except DB_DOWN:  # P118 REQ-11804: Mongo unreachable -> the last body this worker served, else the usual 503
+        if chapter_id in _cache:
+            return _cache[chapter_id]
+        raise
+
+
+async def _chapter_payload_db(chapter_id: str):
     db = get_db()
     # Phase 61: a retired card is hidden (kept, never deleted); its id lives on as an alias of the card that replaced it
     docs = await db["witcards"].find({"links": chapter_id, "hidden": {"$ne": True}}, {"_id": 0, "created_at": 0, "links": 0, "formula": 0, "format": 0, "hidden": 0,
@@ -328,13 +340,36 @@ async def resolve_ids(body: IdsIn):
     return {"map": out}
 
 
+_COUNTS: dict = {}
+COUNTS_TTL_S = 60
+
+
 @router.get("/witcards/counts")
 async def counts(exam: str = ""):
     if exam not in ("JEE", "NEET"):
         return JSONResponse(status_code=400, content={"detail": "exam must be JEE or NEET"})
-    rows = await get_db()["witcards"].aggregate([{"$match": {"hidden": {"$ne": True}}}, {"$unwind": "$links"}, {"$match": {"links": {"$regex": f"^{exam.lower()}-"}}},
-                                                  {"$group": {"_id": "$links", "n": {"$sum": 1}}}]).to_list(None)
-    return {r["_id"]: r["n"] for r in rows}
+    hit = _COUNTS.get(exam)
+    if hit and time.monotonic() - hit[0] < COUNTS_TTL_S:
+        return hit[1]
+    # P118 REQ-11802: the Home hot path. Match on the indexed links first (prefix regex on the multikey {links: 1} index)
+    # instead of scanning every card, then keep the answer 60 s per exam (counts only move on a content release).
+    pre = "^jee-" if exam == "JEE" else "^neet-"
+    from core.overload import DB_DOWN
+    try:
+        rows = await _counts_rows(pre)
+    except DB_DOWN:  # P118 REQ-11804: Mongo unreachable -> the last counts (stale is fine: they move only on a release)
+        if hit:
+            return hit[1]
+        raise
+    out = {r["_id"]: r["n"] for r in rows}
+    _COUNTS[exam] = (time.monotonic(), out)
+    return out
+
+
+async def _counts_rows(pre: str) -> list:
+    return await get_db()["witcards"].aggregate([{"$match": {"links": {"$regex": pre}, "hidden": {"$ne": True}}}, {"$project": {"_id": 0, "links": 1}},
+                                                 {"$unwind": "$links"}, {"$match": {"links": {"$regex": pre}}},
+                                                 {"$group": {"_id": "$links", "n": {"$sum": 1}}}]).to_list(None)
 
 
 class Marks(BaseModel):

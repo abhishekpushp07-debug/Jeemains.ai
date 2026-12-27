@@ -21,7 +21,7 @@ import { RingFrame } from "@/src/objects/StoryRing";
 import { EmptyState, GlassError, GlassSheet, GlassSkeleton } from "@/src/kit/WaterKit";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { EXAM_LABEL, IndexRow, prefetchCollege, search, setBrowseList, streamOf, useDream, useIndex } from "./api";
-import { Chip, Cover, Eyebrow, Rise, Tag } from "./parts";
+import { Chip, COLLEGE_PHOTOS, Cover, Eyebrow, Rise, Tag } from "./parts";
 import { afterPaint } from "@/src/kit/afterPaint";
 
 const TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS", "Central University", "Institute of National Importance"];
@@ -93,7 +93,7 @@ export function CollegesHome() {
       </View>
       <View style={[styles.search, { borderColor: colors.border }]}>
         <LiquidMaterial radius={radius.lg} shadow={false} fill={colors.glassTop} />
-        <TextInput testID="colleges-search" value={q} onChangeText={setQ} placeholder="College, short name ya shehar" placeholderTextColor={colors.textTertiary}
+        <TextInput allowFontScaling={false} testID="colleges-search" value={q} onChangeText={setQ} placeholder="College, short name ya shehar" placeholderTextColor={colors.textSecondary}
           style={[styles.input, { color: colors.inputText ?? colors.text }]} autoCorrect={false} returnKeyType="search" clearButtonMode="while-editing" accessibilityLabel="College dhoondo" />
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.chips} contentContainerStyle={styles.chipRow} testID="colleges-filters">
@@ -141,14 +141,17 @@ function DreamCard() {
   return <PressScale testID="colleges-dream" onPress={() => afterPaint(() => router.push(`/colleges/${c.id}`))} style={styles.dream} accessibilityRole="button" accessibilityLabel={`Mera Dream: ${c.short}`}>
     {/* Phase 36b: the Dream card wears the one story ring as its frame */}
     <RingFrame testID="colleges-dream-ring" r={radius.xl} fill={colors.surface} slot={{ i: 0, n: 4 }} style={StyleSheet.absoluteFill} inner={styles.dreamInner}>
-    <Cover c={c} size="full" mono={56} style={StyleSheet.absoluteFill} />
-    <LinearGradient colors={["rgba(6,10,28,0.05)", "rgba(6,10,28,0.15)", "rgba(6,10,28,0.78)"]} style={StyleSheet.absoluteFill} />
+    {COLLEGE_PHOTOS ? <>
+      <Cover c={c} size="full" mono={56} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={["rgba(6,10,28,0.05)", "rgba(6,10,28,0.15)", "rgba(6,10,28,0.78)"]} style={StyleSheet.absoluteFill} />
+    </> : null}
+    {/* Phase 108: name first, on the ring's glass (no photo) */}
     <View style={styles.dreamText}>
-      <View style={styles.dreamTag}><Icon name="target" size={12} color="#FFFFFF" /><T variant="eyebrow" style={styles.onPhoto}>MERA DREAM</T></View>
-      <T style={[styles.dreamName, styles.onPhoto]} numberOfLines={2}>{c.short}</T>
-      <T variant="callout" style={styles.onPhotoSoft}>{place(c)}</T>
+      <View style={styles.dreamTag}><Icon name="target" size={12} color={COLLEGE_PHOTOS ? "#FFFFFF" : colors.brandPrimary} /><T variant="eyebrow" style={COLLEGE_PHOTOS ? styles.onPhoto : { color: colors.brandPrimary }}>MERA DREAM</T></View>
+      <T style={[styles.dreamName, COLLEGE_PHOTOS ? styles.onPhoto : { color: colors.text }]} numberOfLines={2}>{c.short}</T>
+      <T variant="callout" style={COLLEGE_PHOTOS ? styles.onPhotoSoft : { color: colors.textSecondary }}>{c.type} · {place(c)}</T>
     </View>
-    <View style={styles.open}><T variant="label" style={styles.onPhoto}>Open</T><Icon name="chevronRight" size={14} color="#FFFFFF" /></View>
+    <View style={[styles.open, !COLLEGE_PHOTOS && { backgroundColor: colors.glassTop, borderColor: colors.border, borderWidth: 1 }]}><T variant="label" style={COLLEGE_PHOTOS ? styles.onPhoto : { color: colors.text }}>Open</T><Icon name="chevronRight" size={14} color={COLLEGE_PHOTOS ? "#FFFFFF" : colors.text} /></View>
     </RingFrame>
   </PressScale>;
 }
@@ -159,7 +162,7 @@ const Row = memo(function Row({ c, i }: { c: IndexRow; i: number }) {
   const moves = useMoves();
   const body = <Pressable testID={`colleges-row-${c.id}`} onPressIn={() => prefetchCollege(c.id)} onPress={() => { tapFeedback(); afterPaint(() => router.push(`/colleges/${c.id}`)); }} accessibilityRole="button"
     accessibilityLabel={`${c.short}, ${place(c)}`} style={({ pressed }) => [styles.row, { backgroundColor: colors.glassTop, borderColor: colors.border }, pressed && (moves ? styles.pressed : styles.dim)]}>
-    <Cover c={c} style={styles.thumb} testID={`colleges-row-${c.id}-cover`} />
+    {COLLEGE_PHOTOS ? <Cover c={c} style={styles.thumb} testID={`colleges-row-${c.id}-cover`} /> : null}
     <View style={{ flex: 1, gap: 4 }}>
       <T variant="headline" style={styles.rowName}>{c.short}</T>
       <T variant="caption" tone="secondary">{place(c)}</T>
@@ -179,28 +182,44 @@ const LIST_WINDOW = 11, LIST_BATCH = 8, LIST_PERIOD = 30;
 const TOP_W = 228; // styles.topCard width
 // the tallest a card can be (photo 156 + gap 8 + a 2-line name 48 + 2 + one caption line 16): the eager rail stretched every
 // card to its tallest one (230 on JEE and NEET, measured), the virtualised rail keeps that height whatever is on screen
-const TOP_H = 156 + space.sm + 2 * 24 + 2 + 16;
+const TOP_H = COLLEGE_PHOTOS ? 156 + space.sm + 2 * 24 + 2 + 16 : 112 + space.sm + 18; // Phase 109 (REQ-10911): no photo, no dead space under the card
 const topLayout = (_: unknown, index: number) => ({ length: TOP_W, offset: space.lg + index * (TOP_W + space.md), index });
 const TopCard = memo(function TopCard({ c }: { c: IndexRow }) {
   return <PressScale key={c.id} testID={`colleges-top-${c.id}`} onPressIn={() => prefetchCollege(c.id)} onPress={() => afterPaint(() => router.push(`/colleges/${c.id}`))} style={styles.topCard} accessibilityRole="button" accessibilityLabel={typeof c.nirf === "number" ? `${c.short}, NIRF ${c.nirf_year ?? ""} ${c.nirf}` : `${c.short}, list #${c.list_pos}`}>
-          <View style={styles.topPhoto}>
+          {COLLEGE_PHOTOS ? <View style={styles.topPhoto}>
             <Cover c={c} mono={36} style={StyleSheet.absoluteFill} />
             <LinearGradient colors={["rgba(6,10,28,0)", "rgba(6,10,28,0.55)"]} style={styles.topScrim} />
             <View style={styles.nirf} testID={`colleges-top-${c.id}-nirf`}><T variant="eyebrow" style={styles.onPhoto}>{typeof c.nirf === "number" ? (c.nirf_year ? `NIRF '${String(c.nirf_year).slice(2)}` : "NIRF") : "LIST"}</T><T style={styles.nirfNum}>#{String(typeof c.nirf === "number" ? c.nirf : c.list_pos)}</T></View>
-          </View>
+          </View> : <TopFace c={c} />}
           <View style={styles.topText}>
-            <T variant="headline" numberOfLines={2}>{c.short}</T>
+            {COLLEGE_PHOTOS ? <T variant="headline" numberOfLines={2}>{c.short}</T> : null}
             <T variant="caption" tone="secondary" numberOfLines={1}>{place(c)}</T>
           </View>
         </PressScale>;
 });
 
+/** Phase 108: the Top card without a photo - a glass panel, rank up top, the name large at the bottom, the type chip */
+function TopFace({ c }: { c: IndexRow }) {
+  const { colors } = useTheme();
+  return <View testID={`colleges-top-${c.id}-face`} style={[styles.topPhoto, styles.topFace, { backgroundColor: colors.glassTop, borderColor: colors.border }]}>
+    <T style={[styles.topName, { color: colors.text }]} numberOfLines={2}>{c.short}</T>
+    <View style={styles.topFaceRow}>
+      <View testID={`colleges-top-${c.id}-nirf`} style={styles.topRank}><T variant="eyebrow" tone="secondary">{typeof c.nirf === "number" ? (c.nirf_year ? `NIRF '${String(c.nirf_year).slice(2)}` : "NIRF") : "LIST"}</T><T style={[styles.nirfNum, { color: colors.text }]}>#{String(typeof c.nirf === "number" ? c.nirf : c.list_pos)}</T></View>
+      <Tag label={c.type} />
+    </View>
+  </View>;
+}
+
 const styles = StyleSheet.create({
+  topFace: { height: 112, borderWidth: 1, padding: space.md, justifyContent: "space-between" },
+  topFaceRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.sm },
+  topRank: { flexDirection: "row", alignItems: "baseline", gap: 6 },
+  topName: { fontFamily: fonts.bold, fontSize: 24, lineHeight: 28, letterSpacing: -0.6 },
   header: { paddingHorizontal: space.lg, gap: space.md },
   titleRow: { flexDirection: "row", alignItems: "center", gap: space.md },
   title: { fontFamily: fonts.bold, fontSize: 34, lineHeight: 41, letterSpacing: -1.1 }, // 36c: room for the face (no clipped glyphs)
   search: { height: 48, borderRadius: radius.lg, borderWidth: 1, flexDirection: "row", alignItems: "center", paddingHorizontal: space.md },
-  input: { flex: 1, height: 46, fontFamily: fonts.medium, fontSize: 15 },
+  input: { flex: 1, height: 46, fontFamily: fonts.medium, fontSize: 15, position: "relative" }, // web: above the glass layers (iteration_94)
   chips: { flexGrow: 0, marginHorizontal: -space.lg },
   chipRow: { gap: space.sm, paddingHorizontal: space.lg, alignItems: "center", height: 56 },
   center: { alignItems: "center", gap: space.md, padding: space.xl },

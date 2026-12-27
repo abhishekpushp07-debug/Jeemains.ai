@@ -6,7 +6,7 @@ import uuid
 import httpx
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-from phones import free_phone  # noqa: E402
+from phones import aged, free_phone  # noqa: E402
 
 API = "http://localhost:8001/api/rf"
 LOM = {"subject": "Physics", "chapter": "jee-phy-11-laws-of-motion"}
@@ -67,6 +67,7 @@ def test_scoring_tamper_and_idempotent():  # Q-37 (20 scripted sprints incl. tam
         res += [{"card_id": "not-a-card", "outcome": "correct", "choice": 0, "ms": 5}, dict(res[0])]  # unknown + duplicate
         if k % 4 == 0:
             res.append({"card_id": cards[13]["id"], "outcome": "timed_out", "choice": None, "ms": 25000})
+        aged(s["id"])  # P116 triage: a scripted round, answered at once
         done = httpx.post(f"{API}/sessions/{s['id']}/complete", headers=h, json={"results": res}).json()
         expect = sum(1 for j in range(12) if j % 3 == 0)
         sm = done["summary"]

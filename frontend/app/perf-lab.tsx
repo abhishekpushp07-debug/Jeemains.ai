@@ -24,7 +24,7 @@ export default function PerfLab() {
       .then((d) => setRows(d.sessions)).catch(() => setErr(true));
   };
   useEffect(load, []);
-  if (process.env.EXPO_PUBLIC_DEV_ROUTES !== "1") return <Redirect href="/" />;
+  if (process.env.EXPO_PUBLIC_DEV_ROUTES !== "1" || !/preview\.emergentagent\.com|localhost|127\.0\.0\.1/.test(process.env.EXPO_PUBLIC_BACKEND_URL ?? "")) return <Redirect href="/" />; // Phase 107 (REQ-10703): never on a production backend
   return (
     <ScrollView testID="perf-lab" style={{ flex: 1, backgroundColor: colors.surface }} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 24, paddingHorizontal: 16, gap: 12 }}>
       <Text style={[styles.h, { color: colors.text }]}>Speed meter</Text>

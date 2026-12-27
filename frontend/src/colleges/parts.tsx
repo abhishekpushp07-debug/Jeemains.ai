@@ -30,6 +30,10 @@ const TYPE_TONE: Record<string, string> = { IIT: "#22336E", NIT: "#145257", IIIT
 const mix = (hex: string, to: number, t: number) => "#" + [1, 3, 5].map((k) => Math.round(parseInt(hex.slice(k, k + 2), 16) * (1 - t) + to * t).toString(16).padStart(2, "0")).join("");
 const toneOf = (type: string, preview?: string | null) => (preview && /^#[0-9a-f]{6}$/i.test(preview) ? mix(preview, 0, 0.35) : TYPE_TONE[type] ?? "#2A3550");
 /** "IIT (BHU) Varanasi" → "BV", "NIT Trichy" → "Tr", "R V College of Engineering" → "RV". */
+/** Phase 108 (REQ-10805/10806): colleges show names only - no cover, monogram or photo anywhere. The cover/photo code is
+ *  kept, behind this flag (off). */
+export const COLLEGE_PHOTOS = false;
+
 export function monogram(short: string, type: string) {
   const w = short.replace(/[()\-,.&'‘’`"]/g, " ").split(/\s+/).filter((x) => x && !/^(of|and|the|for|in|at)$/i.test(x));
   const rest = w.length > 1 && /^(IIT|NIT|IIIT|BITS)$/i.test(w[0]) && type !== "Private" ? w.slice(1) : w;
@@ -96,7 +100,7 @@ export function CreditLine({ pic, testID, onPhoto = false }: { pic?: Picture | n
 export function Chip({ label, on, onPress, testID, caret, icon }: { label: string; on: boolean; onPress: () => void; testID: string; caret?: boolean; icon?: IconName }) {
   const { colors } = useTheme();
   const fg = on ? colors.onBrandPrimary : colors.text;
-  return <PressScale testID={testID} onPress={() => { tapFeedback(); onPress(); }} accessibilityRole="button" accessibilityState={{ selected: on }}
+  return <PressScale testID={testID} hitSlop={4} onPress={() => { tapFeedback(); onPress(); }} accessibilityRole="button" accessibilityState={{ selected: on }}
     style={[styles.chip, on ? { backgroundColor: colors.brandPrimary, borderColor: colors.brandPrimary } : { borderColor: colors.border }]}>
     {/* Phase 63c: a clear glass chip; the chosen one a glossy brand droplet */}
     {on ? <GlossOverlay radius={18} strong /> : <LiquidMaterial radius={18} shadow={false} />}

@@ -265,6 +265,8 @@ async def finish_session(session_id: str, body: FinishIn, authorization: Optiona
     if doc["player_id"] != who["player_id"]:
         return err(403, "forbidden", "this session belongs to another player")
     if doc["status"] != "open":
+        if doc["config"].get("rules_version") == "2.0.0" and doc["status"] == "finished":
+            return await rounds.duplicate(doc, body.log, who)  # Phase 113 (REQ-11310): the same log again -> the first answer
         return err(409, "already_finished", "this session was already finished")
     exp = doc["expires_at"] if doc["expires_at"].tzinfo else doc["expires_at"].replace(tzinfo=timezone.utc)
     if datetime.now(timezone.utc) > exp:

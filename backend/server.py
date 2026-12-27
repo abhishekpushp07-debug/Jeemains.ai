@@ -36,7 +36,7 @@ from features.health.router import router as health_router
 from features.home.router import router as home_router
 from features.home.service import seed_home_config
 from features.content import bootstrap as content_bootstrap
-from features.perf import router as perf_router
+from features.perf import router as perf_router, health as health_deep_router
 
 
 _release_task: list = []
@@ -169,6 +169,8 @@ async def lifespan(_: FastAPI):
     await guarded("home_config", seed_home_config())  # insert-if-missing only; never overwrites or deletes
     await guarded("account_indexes", ensure_account_indexes(get_db()))
     await guarded("rapid_indexes", ensure_rapid_indexes(get_db()))
+    from core import indexes118
+    await guarded("p118_indexes", indexes118.ensure_indexes(get_db()))
     for mod in (social_mod, gangs_mod, duels_mod, rooms_mod):
         await guarded(f"{mod.__name__}.indexes", mod.ensure_indexes(get_db()))
     await guarded("cups_indexes", cups_mod.ensure_indexes(get_db()))
@@ -207,6 +209,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+from core.etag_mw import ETagMiddleware  # noqa: E402
+app.add_middleware(ETagMiddleware)  # Phase 113b (REQ-11352): inside gzip - strong ETag + revalidation on the large indexes
 app.add_middleware(ThreadedGZipMiddleware, minimum_size=1024, compresslevel=5)  # Phase 102 p2: big bodies compressed off the loop (core/gzip_mw.py);  # Phase 102: level 9 (the default) cost ~3× the CPU for ~2% smaller bodies; 0.25-CPU load test
 
 
@@ -223,6 +227,12 @@ async def body_limit(request, call_next):
 telemetry.install_slow_log(app)  # Phase 102 (REQ-10206): > 1 s and 5xx to the capped app_slow_log, fire-and-forget
 college_errorlog.install(app)  # Phase 43c (REQ-1090): college-route errors to a rotated file, no personal data
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST", "PUT"], allow_headers=["*"], expose_headers=["ETag", "Retry-After"])
+from core.abuse import AbuseLimits  # noqa: E402  P117 (REQ-11705): write rate + body-size limits
+app.add_middleware(AbuseLimits)
+from core.lockdown import Lockdown  # noqa: E402  P117: outermost - production 404s for dev routes, own-origin CORS, security headers
+app.add_middleware(Lockdown)
+from core.overload import Backpressure  # noqa: E402  P118 (REQ-11803/11804): outermost - fast 503 + Retry-After on overload or Mongo down
+app.add_middleware(Backpressure)
 
 app.include_router(health_router, prefix="/api")
 from features.fast_mode import router as fast_router  # noqa: E402  Phase 49: preview-only Expo Go Fast mode
@@ -261,10 +271,15 @@ app.include_router(store_mod.router, prefix="/api")
 app.include_router(rank_mod.router, prefix="/api")
 from features.rank.neet import router as neet_router  # noqa: E402  Phase 50: NEET Cut off / College world
 app.include_router(neet_router, prefix="/api")
+from features.rank.neet_state import router as neet_state_router  # noqa: E402  Phase 111/112: NEET state quota (85 %)
+app.include_router(neet_state_router, prefix="/api")
 app.include_router(colleges_router, prefix="/api")
 app.include_router(art_router, prefix="/api")
 app.include_router(telemetry.router, prefix="/api")
 app.include_router(perf_router, prefix="/api")  # Phase 106: real-phone speed meter
+app.include_router(health_deep_router, prefix="/api")  # Phase 107: /api/health/deep
 app.include_router(stories_router, prefix="/api")
 from features.legal.router import router as legal_router  # noqa: E402  Phase 71 (REQ-7106)
 app.include_router(legal_router, prefix="/api")
+from features.seo.router import router as seo_router  # noqa: E402  P116 (REQ-11609)
+app.include_router(seo_router, prefix="/api")

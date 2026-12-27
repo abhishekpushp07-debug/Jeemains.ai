@@ -72,8 +72,10 @@ def test_health_and_error_log():
     assert r.status_code == 404
     time.sleep(0.5)
     lines = before.read_text().splitlines()
-    assert len(lines) == n + 1
-    last = json.loads(lines[-1])
+    # P116 triage (env): in a parallel run other workers append to the same log, so find OUR line among the new ones
+    mine = [x for x in lines[n:] if "/api/colleges/iit-bombay/section/no-such-section" in x]
+    assert len(mine) == 1, lines[n:][-3:]
+    last = json.loads(mine[0])
     assert set(last) == {"time", "method", "route", "path", "status", "error"} and last["status"] == 404
-    assert last["route"] == "/api/colleges/{cid}/section/{key}" and "g-secret" not in lines[-1]
+    assert last["route"] == "/api/colleges/{cid}/section/{key}" and not any("g-secret" in x for x in lines[n:])
     assert requests.get(f"{API}/colleges/test-max?cover=1", timeout=30).status_code == 200  # the preview keeps its fixtures

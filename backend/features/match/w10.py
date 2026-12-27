@@ -221,7 +221,8 @@ def pick(n_flag: int = 75, n_rand: int = 75, seed: int = 99, exam: str = "JEE", 
     return out
 
 
-def audit(picks: list, cap: float, tag: str = "pilot", db=None, batch: int = 10, limit: int | None = None, params=None, compact: bool = False, run_name: str | None = None) -> dict:
+def audit(picks: list, cap: float, tag: str = "pilot", db=None, batch: int = 10, limit: int | None = None, params=None, compact: bool = False, run_name: str | None = None,
+          bucket: str | None = None, model: tuple | None = None, sink=None, done_ids: set | None = None) -> dict:
     """q0 / q2 / q4 per tile with the strong model (gemini Pro, default thinking), bucket match-jee-w10-audit. Results ->
     match_w10_audit (one row per set, idempotent per set + tag: an audited set is never paid for twice)."""
     from features.match.pilot import PRO, _json
@@ -229,16 +230,19 @@ def audit(picks: list, cap: float, tag: str = "pilot", db=None, batch: int = 10,
     from features.witcards.engine import approvals
     from features.witcards.engine.core import Run
     db = db if db is not None else _db()
-    approvals.check(f"{AUDIT_BUCKET}-{tag}", AUDIT_BUCKET, cap)
+    B = bucket or AUDIT_BUCKET  # Phase 113 (W12): a launch-* bucket is capped by Run.guard (bucket + $100 parent); verdicts go to `sink`, not the DB
+    if B == AUDIT_BUCKET:
+        approvals.check(f"{AUDIT_BUCKET}-{tag}", AUDIT_BUCKET, cap)
+    PRO = model or PRO
     why = dict(picks)
-    done = {r["set_id"] for r in db[AUDIT].find({"tag": tag}, {"_id": 0, "set_id": 1})}
+    done = done_ids if done_ids is not None else {r["set_id"] for r in db[AUDIT].find({"tag": tag}, {"_id": 0, "set_id": 1})}
     todo = [x for x in db["match_v1_sets"].find({"set_id": {"$in": [s for s, _ in picks if s not in done]}}, {"_id": 0})]
     if limit is not None:
         todo = sorted(todo, key=lambda x: x["set_id"])[:limit]
     from features.witcards.engine.core import BUCKETS
-    before = Run.spent_bucket(AUDIT_BUCKET)
-    cap = min(cap, round(BUCKETS[AUDIT_BUCKET] - before, 4))  # root 22 Dec: every paid step re-checks the bucket's remaining amount
-    run = Run(f"{AUDIT_BUCKET}:{run_name or tag}", cap, AUDIT_BUCKET)
+    before = Run.spent_bucket(B)
+    cap = min(cap, round(BUCKETS[B] - before, 4))  # root 22 Dec: every paid step re-checks the bucket's remaining amount
+    run = Run(f"{B}:{run_name or tag}", cap, B)
     calls = 0
     decks: dict = {}
 
@@ -282,12 +286,15 @@ def audit(picks: list, cap: float, tag: str = "pilot", db=None, batch: int = 10,
                 tiles.append({"fact_id": f["fact_id"], "text": f["text"], "q0": a_.get("q0"), "q2": a_.get("q2"), "better": a_.get("better"),
                               "q4": a_.get("q4"), "also": a_.get("also"), "why": a_.get("why") or ""})
             fails = [t for t in tiles if t["q0"] is False or t["q2"] is False or t["q4"] is False]
-            db[AUDIT].update_one({"set_id": x["set_id"], "tag": tag}, {"$set": {
-                "set_id": x["set_id"], "tag": tag, "chapter_id": ch, "subject": x["subject"], "level": x["level"], "picked": why.get(x["set_id"]),
-                "anchor": x["anchor"]["text"], "anchor_ok": v.get("anchor_ok"), "anchor_why": v.get("anchor_why") or "", "tiles": tiles,
-                "verdict": "fail" if fails or v.get("anchor_ok") is False else "pass", "failed_tiles": len(fails),
-                "model": PRO[1], "batch": len(part), "at": datetime.now(timezone.utc)}}, upsert=True)
-    spent = Run.spent_bucket(AUDIT_BUCKET) - before
+            row = {"set_id": x["set_id"], "tag": tag, "chapter_id": ch, "subject": x["subject"], "level": x["level"], "picked": why.get(x["set_id"]),
+                   "anchor": x["anchor"]["text"], "anchor_ok": v.get("anchor_ok"), "anchor_why": v.get("anchor_why") or "", "tiles": tiles,
+                   "verdict": "fail" if fails or v.get("anchor_ok") is False else "pass", "failed_tiles": len(fails),
+                   "model": PRO[1], "batch": len(part), "at": datetime.now(timezone.utc)}
+            if sink is not None:
+                sink(row)
+            else:
+                db[AUDIT].update_one({"set_id": x["set_id"], "tag": tag}, {"$set": row}, upsert=True)
+    spent = Run.spent_bucket(B) - before
     return {"calls": calls, "sets": len(todo), "spent": round(spent, 4)}
 
 
@@ -439,7 +446,7 @@ def dedupe(exam: str = "JEE", db=None, dry: bool = False) -> dict:
     return out
 
 
-def build_conflicts(exam: str = "JEE", db=None) -> dict:
+def build_conflicts(exam: str = "JEE", db=None, extra: list | None = None) -> dict:
     """step 2 ($0): conflict pairs from the widened synonym gate (subset anchors), strong cross-anchor hits, near-dup anchor
     pairs still published, and every audited q4 / q2 pair ('also' / 'better' names a deck anchor). Upsert into match_conflicts."""
     from features.match.conflicts import CONFLICTS, pair_id
@@ -471,7 +478,7 @@ def build_conflicts(exam: str = "JEE", db=None) -> dict:
     names = defaultdict(dict)  # chapter -> anchor text (folded) -> set ids
     for x in sets:
         names[x["chapter_id"]].setdefault(" ".join(sorted(akeys(x["anchor"]["text"]))), []).append(x["set_id"])
-    for r in db[AUDIT].find({}, {"_id": 0, "set_id": 1, "chapter_id": 1, "tiles": 1}):
+    for r in [*db[AUDIT].find({}, {"_id": 0, "set_id": 1, "chapter_id": 1, "tiles": 1}), *(extra or [])]:  # P113: + the W12 verdicts (kept in /tmp)
         for t in r["tiles"]:
             for k, other in (("q4", t.get("also")), ("q2", t.get("better"))):
                 if t.get(k) is False and other:
@@ -540,7 +547,7 @@ def plan_fixes(db) -> dict:
     return plan
 
 
-def apply_fixes(cap: float, db=None) -> dict:
+def apply_fixes(cap: float, db=None, bucket: str | None = None, suffix: str = "w10", snap=None, log_to=None) -> dict:
     """rewrite (Pro, from the source card) -> $0 gates -> re-audit the changed sets (q0/q2/q4); a tile that fails again is
     dropped; a set left with < 2 facts is retired. Wrong (q0) tiles the budget cannot reach are dropped (free); q2/q4 ones
     are queued. Snapshot first, every change in changes_99.jsonl; the source Wit Cards are never touched."""
@@ -552,11 +559,13 @@ def apply_fixes(cap: float, db=None) -> dict:
     plan = plan_fixes(db)
     live = {x["set_id"]: x for x in db["match_v1_sets"].find({"status": "published", "exams": "JEE"}, {"_id": 0})}
     touched = sorted({w["set_id"] for w in plan["rewrite"]} | {r["set_id"] for r in plan["retire"]})
-    snap = _snapshot(db, "fixes", touched, sorted({live[s]["chapter_id"] for s in touched}))
-    cap = min(cap, round(BUCKETS[AUDIT_BUCKET] - Run.spent_bucket(AUDIT_BUCKET), 4))
-    approvals.check(f"{AUDIT_BUCKET}-rewrite", AUDIT_BUCKET, cap)
+    B = bucket or AUDIT_BUCKET  # Phase 113 (W12): the launch bucket (Run.guard caps it); W10 kept its own approval
+    snap = (snap or _snapshot)(db, "fixes", touched, sorted({live[s]["chapter_id"] for s in touched}))
+    cap = min(cap, round(BUCKETS[B] - Run.spent_bucket(B), 4))
+    if B == AUDIT_BUCKET:
+        approvals.check(f"{AUDIT_BUCKET}-rewrite", AUDIT_BUCKET, cap)
     at = datetime.now(timezone.utc).isoformat()
-    run = Run(f"{AUDIT_BUCKET}:rewrite:{at[:19]}", cap, AUDIT_BUCKET)  # 99c fix: a Run's cap is per name and cumulative - one name per pass
+    run = Run(f"{B}:rewrite:{at[:19]}", cap, B)  # 99c fix: a Run's cap is per name and cumulative - one name per pass
     log, new_text, dropped, queued = [], {}, [], []
     work = plan["rewrite"]
     for i in range(0, len(work), 12):
@@ -586,7 +595,7 @@ def apply_fixes(cap: float, db=None) -> dict:
         changed[sid].append(("rewrite", fid, txt, quote))
     for w in dropped:
         changed[w["set_id"]].append(("drop", w["fact_id"], None, None))
-    model = PRO[1]
+    model = PRO[1]  # P113: the rewrite id suffix has no hyphen - the schema's fact id tail is [A-Za-z0-9]+ (the 3 malformed "-w10" ids)
     for sid, ops in changed.items():
         x = live[sid]
         pool = []
@@ -595,7 +604,7 @@ def apply_fixes(cap: float, db=None) -> dict:
             if op is None:
                 pool.append(f)
             elif op[0] == "rewrite":
-                pool.append({**f, "fact_id": f["fact_id"] + "-w10", "text": op[2], "source_quote": op[3], "verify": {"ok": True, "by": f"w10-rewrite:{model}"}})
+                pool.append({**f, "fact_id": f["fact_id"] + suffix, "text": op[2], "source_quote": op[3], "verify": {"ok": True, "by": f"w10-rewrite:{model}"}})
                 log.append({"at": at, "step": "99c-fix", "action": "rewrite", "set_id": sid, "fact_id": f["fact_id"], "old": f["text"], "new": op[2], "why": next(w for w in work if w["set_id"] == sid and w["fact_id"] == f["fact_id"])["why"]})
             else:
                 log.append({"at": at, "step": "99c-fix", "action": "drop", "set_id": sid, "fact_id": f["fact_id"], "old": f["text"], "why": "failed review; no sound rewrite"})
@@ -605,11 +614,11 @@ def apply_fixes(cap: float, db=None) -> dict:
     left = round(cap - run.spent(), 4)
     if re_ids and left > 0.1:
         try:
-            audit([(s, "recheck") for s in re_ids], cap=left, tag="recheck", batch=24, run_name=f"recheck:{at[:19]}")
+            audit([(s, "recheck") for s in re_ids], cap=left, tag="recheck", batch=24, run_name=f"recheck:{at[:19]}", bucket=B, done_ids=set())
         except Exception as e:
             print("recheck stopped:", str(e)[:100])
     for r in db[AUDIT].find({"tag": "recheck", "set_id": {"$in": re_ids}}, {"_id": 0}):
-        bad = {t["fact_id"] for t in r["tiles"] if t["fact_id"].endswith("-w10") and (t["q0"] is False or t["q2"] is False or t["q4"] is False)}
+        bad = {t["fact_id"] for t in r["tiles"] if t["fact_id"].endswith(suffix) and (t["q0"] is False or t["q2"] is False or t["q4"] is False)}
         if bad:
             x = db["match_v1_sets"].find_one({"set_id": r["set_id"]}, {"_id": 0, "fact_pool": 1})
             db["match_v1_sets"].update_one({"set_id": r["set_id"]}, {"$set": {"fact_pool": [f for f in x["fact_pool"] if f["fact_id"] not in bad]}})
@@ -617,7 +626,7 @@ def apply_fixes(cap: float, db=None) -> dict:
     unchecked = [s for s in re_ids if not db[AUDIT].find_one({"tag": "recheck", "set_id": s, "at": {"$gte": datetime.fromisoformat(at)}}, {"_id": 1})]
     for sid in unchecked:  # root: a rewrite that did not pass the recheck is dropped - an unrechecked one too
         x = db["match_v1_sets"].find_one({"set_id": sid}, {"_id": 0, "fact_pool": 1})
-        gone = [f["fact_id"] for f in x["fact_pool"] if (sid, f["fact_id"][:-4]) in new_text and f["fact_id"].endswith("-w10")]
+        gone = [f["fact_id"] for f in x["fact_pool"] if (sid, f["fact_id"][:-len(suffix)]) in new_text and f["fact_id"].endswith(suffix)]
         db["match_v1_sets"].update_one({"set_id": sid}, {"$set": {"fact_pool": [f for f in x["fact_pool"] if f["fact_id"] not in gone]}})
         log += [{"at": at, "step": "99c-fix", "action": "drop", "set_id": sid, "fact_id": b, "why": "rewrite not rechecked (budget)"} for b in gone]
     # retire: failed anchors, and sets left with fewer than 2 facts
@@ -627,14 +636,17 @@ def apply_fixes(cap: float, db=None) -> dict:
         if n < 2:
             retire.setdefault(sid, f"only {n} fact(s) left after the review")
     for sid, why in retire.items():
-        db["match_v1_sets"].update_one({"set_id": sid, "status": "published"}, {"$set": {"status": "retired", "retired_by": f"w10-fix:{at}", "retire_reason": "w10 99c: " + why}})
-        log.append({"at": at, "step": "99c-fix", "action": "retire", "set_id": sid, "anchor": live[sid]["anchor"]["text"], "why": why})
+        if B == AUDIT_BUCKET:
+            db["match_v1_sets"].update_one({"set_id": sid, "status": "published"}, {"$set": {"status": "retired", "retired_by": f"w10-fix:{at}", "retire_reason": "w10 99c: " + why}})
+        else:  # Phase 113: never deleted or retired - quarantined (hidden, kept, reversible)
+            db["match_v1_sets"].update_one({"set_id": sid, "status": "published"}, {"$set": {"status": "quarantined", "quarantined_by": f"{suffix}-fix:{at}", "quarantine_reason": why}})
+        log.append({"at": at, "step": f"{suffix}-fix", "action": "retire" if B == AUDIT_BUCKET else "quarantine", "set_id": sid, "anchor": live[sid]["anchor"]["text"], "why": why})
     chs = sorted({live[s]["chapter_id"] for s in set(changed) | set(retire)})
     for ch in chs:
         c = refresh_chapter(db, ch)
         db[IMPORTS].insert_one({"batch_id": f"w10-fix-{ch}", "at": datetime.now(timezone.utc), "owner": "w10", "kind": "fix", "reason": "w10 99c: audit fixes",
                                 "chapters": [{k: c[k] for k in ("chapter_id", "set_count", "content_ceiling", "content_hash")}], "status": "ok"})
-    _log(log)
+    (log_to or _log)(log)
     acts = Counter(r["action"] for r in log)
     return {"snapshot": snap, "planned_rewrites": len(work), "paired_by_conflicts": plan["paired"], "rewritten": acts["rewrite"], "dropped": acts["drop"],
             "retired": acts["retire"], "queued_q2_q4": len(queued), "unrechecked_rewrites": len(unchecked), "spent": round(run.spent(), 4), "chapters": len(chs)}

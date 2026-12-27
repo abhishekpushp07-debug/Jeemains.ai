@@ -69,7 +69,7 @@ export const Field = forwardRef<ComponentRef<typeof TextInput>, FieldProps>(func
       <View style={[styles.field, { borderColor: focus ? hue.stroke : colors.hairline, boxShadow: focus ? `0 0 14px ${hue.wash.replace(/[\d.]+\)$/, "0.55)")}, inset 0 0 8px ${hue.wash.replace(/[\d.]+\)$/, "0.35)")}` : undefined }]}>
         <LiquidMaterial radius={16} shadow={false} fill={colors.glassTop} />
         {prefix ? <T variant="body" tone="secondary" style={styles.prefix}>{prefix}</T> : null}
-        <TextInput ref={ref} testID={testID} accessibilityLabel={label} placeholderTextColor={colors.textTertiary}
+        <TextInput allowFontScaling={false} ref={ref} testID={testID} accessibilityLabel={label} placeholderTextColor={colors.textTertiary}
           selectionColor={colors.text} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
           style={[styles.input, { color: colors.inputText }, style]} {...rest} />
       </View>

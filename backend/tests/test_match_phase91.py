@@ -22,7 +22,7 @@ from features.match.engine.core import DIRS, move, rng_next, seed_state
 from features.match.router import router as match_router
 from features.match.store import CHAPTERS, PACKS, SESSIONS, SETS
 
-PYDB = DB_NAME + "_pytest_match91"  # its own DB: the fixture drops collections, so it must never share the suite-wide pytest DB
+PYDB = DB_NAME + os.environ.get("PYTEST_XDIST_WORKER", "") + "_pytest_match91"  # its own DB: the fixture drops collections, so it must never share the suite-wide pytest DB
 CH_P, CH_C = "jee-phy-11-laws-of-motion", "jee-chem-11-chemical-bonding-and-molecular-structure"
 G1, G2 = {"X-Guest-Id": "pytest-guest-91-one"}, {"X-Guest-Id": "pytest-guest-91-two"}
 
@@ -236,7 +236,7 @@ def test_module_boundary():
     root = pathlib.Path("/app/backend")
     # The W1 paid pilot builders are offline tools (closed buckets) that read the witcards generation engine; the runtime
     # (router, api_v1, store, importer, engine, identity, ...) may never import them, and only identity.py crosses to the app.
-    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py", "repair2.py", "w10.py"}  # w10.py: 99 offline QA/audit tool; factory.py, regate.py: W3 offline content builders (lane-run); factory2.py, repair2.py: W4
+    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py", "repair2.py", "w10.py", "w12.py"}  # w12.py: P113 offline audit tool, like w10  # w10.py: 99 offline QA/audit tool; factory.py, regate.py: W3 offline content builders (lane-run); factory2.py, repair2.py: W4
     bad = []
     for f in (root / "features/match").rglob("*.py"):
         for node in ast.walk(ast.parse(f.read_text())):

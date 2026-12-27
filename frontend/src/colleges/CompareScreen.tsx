@@ -1,5 +1,7 @@
 // Phase 43c (REQ-1087): moved from app/colleges/compare.tsx so the route can load it lazily.
 // Phase 39b (REQ-954): Compare from the stories (v2, or v1 read as stories): up to 3 colleges of one stream side by side.
+import { stateCompareValue } from "./medical/StateRows";
+import { useCollegeStates } from "@/src/jl/rank/StateQuota";
 import { router, useLocalSearchParams } from "expo-router";
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
@@ -31,11 +33,12 @@ function dropRank(c: College, rankList: CompareCollege[]) {
   const ex = (["jee", "comedk", "bitsat"] as const).find((e) => c.rank_ids?.[e]);
   if (ex && rankList.some((x) => x.id === `${ex}-${c.rank_ids[ex]}`)) toggleCollege({ id: `${ex}-${c.rank_ids[ex]}`, exam: ex, key: c.rank_ids[ex], title: c.short, sub: "" });
 }
-const LABELS = (med: boolean) => ["Type", "Place", "NIRF", "Established", med ? "MBBS seats" : "Seats", med ? "Hospital beds" : "Median", "Fees / yr"];
+const LABELS = (med: boolean) => ["Type", "Place", "NIRF", "Established", med ? "MBBS seats" : "Seats", med ? "Hospital beds" : "Median", "Fees / yr", ...(med ? ["State quota"] : [])];
 
 function Column({ id, onRows }: { id: string; onRows: (id: string, r: Record<string, string> | null, c: College | null) => void }) {
   const { c } = useCollege(id);
-  React.useEffect(() => { onRows(id, c ? rowsOf(c) : null, c); }, [c, id, onRows]);
+  const states = useCollegeStates(c?.stream === "medical" ? id : undefined); // Phase 112 (REQ-11204): State quota row
+  React.useEffect(() => { onRows(id, c ? { ...rowsOf(c), ...(c.stream === "medical" ? { "State quota": stateCompareValue(states) } : {}) } : null, c); }, [c, id, onRows, states]);
   return null;
 }
 
@@ -46,7 +49,7 @@ export function CompareScreen() {
   const { list, toggle } = useStoryCompare(stream);
   const rank = useCompareColleges();
   const [got, setGot] = React.useState<Record<string, { r: Record<string, string> | null; c: College | null }>>({});
-  const onRows = React.useCallback((id: string, r: Record<string, string> | null, c: College | null) => setGot((g) => (g[id]?.c === c ? g : { ...g, [id]: { r, c } })), []);
+  const onRows = React.useCallback((id: string, r: Record<string, string> | null, c: College | null) => setGot((g) => (g[id]?.c === c && JSON.stringify(g[id]?.r) === JSON.stringify(r) ? g : { ...g, [id]: { r, c } })), []);
   const cols = list.map((id) => ({ id, ...got[id] }));
   return <Screen testID="colleges-compare" opaque>
     {list.map((id) => <Column key={id} id={id} onRows={onRows} />)}

@@ -75,7 +75,7 @@ function NeetCutoffBody({ m, focus }: { m: NeetMeta; focus: NeetFocus | null }) 
         {CATS.map((c) => <Toggle key={c} testID={`neet-cut-cat-${c}`} label={CAT_LABEL[c]} on={cat === c} onPress={() => setCat(c)} />)}
         <Toggle testID="neet-cut-pwd" label="PwD" on={pwd} onPress={() => setPwd(!pwd)} />
       </View>
-      <T size={11.5} color={colors.custom_dim}>MCC 2025 ke har round ki closing AIR (Round 1, 2, 3, Stray). PwD rows alag. State quota MCC ka data nahi hai.</T>
+      <T size={11.5} color={colors.custom_dim}>MCC 2025 ke har round ki closing AIR (Round 1, 2, 3, Stray). PwD rows alag. State quota (85 %) neeche alag dikhaya hai.</T>
     </Strip>
     <ErrorBox error={t.error ?? undefined} retry={t.retry} testID="neet-cut-error" />
     {d && !q ? <T testID="neet-cut-none" size={13} color={colors.muted}>{`${d.institute.name}: MCC ${d.year} mein ${course} seats nahi mili.`}</T> : null}

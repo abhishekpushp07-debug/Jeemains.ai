@@ -59,7 +59,7 @@ export function RankWorldComedk({ onColleges }: { onColleges: (marks: number) =>
     {open || query === null ? <Strip form title="Your marks" testID="rw-comedk-input">
       <View style={{ gap: 4 }}>
         <T w="semibold" size={12} color={colors.muted}>Marks (out of 180)</T>
-        <TextInput testID="rw-comedk-marks" value={marks} keyboardType="numbers-and-punctuation" onChangeText={v => { setMarks(v.replace(/[^0-9]/g, "").slice(0, 3)); setProblem(null); }}
+        <TextInput allowFontScaling={false} testID="rw-comedk-marks" value={marks} keyboardType="numbers-and-punctuation" onChangeText={v => { setMarks(v.replace(/[^0-9]/g, "").slice(0, 3)); setProblem(null); }}
           placeholder="e.g. 110" placeholderTextColor={colors.custom_dim} style={[styles.input, field.style]} keyboardAppearance="dark"
           selectionColor={field.selectionColor} returnKeyType="done" maxLength={4} accessibilityLabel="Marks out of 180" onSubmitEditing={run} />
       </View>

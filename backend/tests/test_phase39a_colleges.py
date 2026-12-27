@@ -32,7 +32,7 @@ load_dotenv('/app/frontend/.env')
 API = os.environ['EXPO_PUBLIC_BACKEND_URL'].rstrip('/') + '/api'
 HERE = Path(__file__).parent / "fixtures" / "colleges"
 V2 = HERE / "v2"
-SCRATCH = "witcards_p39a_scratch"
+SCRATCH = "witcards_p39a_scratch" + os.environ.get("PYTEST_XDIST_WORKER", "")  # P116: one scratch DB per xdist worker
 CALLS = {"download": 0}
 
 
