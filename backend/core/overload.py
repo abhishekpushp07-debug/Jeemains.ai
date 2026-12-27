@@ -16,6 +16,9 @@ from pymongo.errors import AutoReconnect, NetworkTimeout, ServerSelectionTimeout
 MAX_INFLIGHT = int(os.environ.get("WC_MAX_INFLIGHT", "32"))
 ROUTE_TIMEOUT_S = float(os.environ.get("WC_ROUTE_TIMEOUT_S", "30"))
 FREE = ("/api/health", "/api/fast")
+# P119 finding: one student opening a story fires ~60 formula SVG GETs at once, and the cap of 32 turned part of that burst
+# into 503s (missing formulas). Cheap immutable or memory-cached GETs therefore never count against the cap.
+FREE_GET = ("/api/stories/svg/", "/api/art/v1/", "/api/stories/rings", "/api/witcards/counts", "/api/colleges/index")
 DB_DOWN = (ServerSelectionTimeoutError, AutoReconnect, NetworkTimeout, WaitQueueTimeoutError)
 _inflight = 0
 _minutes: dict = {}  # minute -> [requests, 5xx] (this worker), the last 15 kept: the error rate for the uptime alert (REQ-11805)
@@ -50,12 +53,14 @@ class Backpressure:
 
     async def __call__(self, scope, receive, send):
         global _inflight
-        if scope["type"] != "http" or scope.get("path", "").startswith(FREE):
+        path = scope.get("path", "") if scope["type"] == "http" else ""
+        if scope["type"] != "http" or path.startswith(FREE):
             return await self.app(scope, receive, send)
-        if _inflight >= MAX_INFLIGHT:
+        capped = not (scope.get("method") in ("GET", "HEAD") and path.startswith(FREE_GET))  # still timed + Mongo-guarded below
+        if capped and _inflight >= MAX_INFLIGHT:
             _count(503)
             return await _send(send, 503, b'{"detail":"Wit Cards is busy, try again in a moment","retry":true}', 2)
-        _inflight += 1
+        _inflight += capped
         started = False
 
         async def track(msg):
@@ -75,4 +80,4 @@ class Backpressure:
                 _count(503)
                 await _send(send, 503, b'{"detail":"Wit Cards is busy, try again in a moment","retry":true}', 5)
         finally:
-            _inflight -= 1
+            _inflight -= capped

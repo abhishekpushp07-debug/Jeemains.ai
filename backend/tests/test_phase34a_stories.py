@@ -100,9 +100,17 @@ def test_reimport_of_the_same_file_is_unchanged():
     from pymongo import MongoClient
     from features.stories.importer import import_file
     load_dotenv("/app/backend/.env")
-    db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
-    out = import_file(db, SAMPLES / "neet-botany-11.json")
-    assert out["status"] == "unchanged" and out["version"] >= 1
+    # P119: a scratch database. This test used to import its 10-slide sample into the live DB, so the served NEET
+    # botany-11 ring flipped to the sample on every suite run.
+    client = MongoClient(os.environ["MONGO_URL"])
+    db = client["witcards_scratch_p34_reimport"]
+    try:
+        put = lambda name, data: None  # noqa: E731  (no object-storage upload from a test)
+        first = import_file(db, SAMPLES / "neet-botany-11.json", put=put)
+        out = import_file(db, SAMPLES / "neet-botany-11.json", put=put)
+        assert first["status"] == "imported" and out["status"] == "unchanged" and out["version"] == first["version"] >= 1
+    finally:
+        client.drop_database("witcards_scratch_p34_reimport")
 
 
 # ---------- 34b: seen state on the account (a guest's merged once) ----------

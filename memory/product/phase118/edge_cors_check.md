@@ -25,6 +25,14 @@ curl -s -D - -o /dev/null "LIVE/api/health" | grep -i -E "strict-transport|x-con
 ```
 PASS: all four lines are present.
 
+## Check 4: formula and art files keep their one-year cache through the edge (P119)
+```
+curl -s -D - -o /dev/null "LIVE/api/stories/svg/9a3ecaa62d037b321e9ccdbf.svg" | grep -i cache-control
+```
+PASS: `cache-control: public, max-age=31536000, immutable` (the app sends this). In the preview the edge rewrites it to
+`no-store`; if the live edge does the same, phones re-download every formula on every open. That is not broken, only slower:
+ask support@emergent.sh to pass the app's Cache-Control through for `/api/stories/svg/*` and `/api/art/v1/*`.
+
 ## If Check 1 fails
 The edge is overriding the app. The app's own rule is correct (tests in `tests/test_phase117_security.py`), so this is a hosting
 setting: write to support@emergent.sh with the Check 1 output and ask them to stop adding `Access-Control-Allow-Origin: *` for

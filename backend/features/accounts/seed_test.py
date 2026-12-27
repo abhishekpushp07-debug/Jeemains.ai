@@ -29,6 +29,7 @@ async def seed() -> None:
         await db["accounts"].update_one({"test_key": t["test_key"]}, {
             "$set": {"phone": t["phone"], "name": t["name"], "pin_hash": hash_secret(t["pin"]), "code_hash": hash_secret(norm_code(t["code"])),
                      "exam": t["exam"], "deleted_at": None, "is_test": True},
+            "$unset": {"pin_reset_at": "", "delete_blocked_until": ""},  # P118: a test's reset by number would otherwise pause deletion for 7 days
             "$setOnInsert": {"_id": ObjectId(), "created_at": now}}, upsert=True)
         for kind in ("pin", "code"):
             await db["auth_limits"].update_one({"key": f"{kind}:{t['phone']}"}, {"$set": {"count": 0}})

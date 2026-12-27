@@ -92,7 +92,8 @@ def test_forgot_pin_simple():  # Revision 2: JRN-111..113
     SECRETS.add("9753")
     assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117: one answer either way
     assert sign_in(T1[0], T1[1]).status_code == 401 and sign_in(T1[0], "9753").status_code == 200
-    assert httpx.get(API + "/me", headers={"Authorization": f"Bearer {other}"}).status_code == 401
+    me = httpx.get(API + "/me", headers={"Authorization": f"Bearer {other}"})  # P118 REQ-11808: stays signed in, told
+    assert me.status_code == 200 and me.json()["pin_reset_notice"] is True
     ghost = "69" + str(uuid.uuid4().int)[:8]  # P116 triage (env): a fixed fake number spent its 3-a-day reset budget across runs
     r = post("/account/forgot-pin", {"phone": ghost, "pin": "1111", "pin2": "1111"})
     assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117 REQ-11701: no account-exists leak

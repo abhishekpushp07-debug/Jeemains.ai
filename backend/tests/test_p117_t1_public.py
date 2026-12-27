@@ -52,6 +52,9 @@ def acct():
     r = requests.post(f"{L}/account/create", headers={"X-Real-IP": ip()}, json={"name": "TEST Tone", "phone": p, "pin": pin, "pin2": pin})
     assert r.status_code == 201, r.text
     M["accounts"].update_one({"phone": p, "deleted_at": None}, {"$set": {"is_test": True}})
+    # the 60000002xx pool reuses numbers: clear a lock an earlier run left on this one
+    M["auth_limits"].update_one({"key": f"pin:{p}"}, {"$set": {"count": 0}, "$unset": {"lock_s": "", "struck_at": ""}})
+    M["auth_limits"].update_one({"key": f"reset:{p}"}, {"$set": {"count": 0}})
     yield {"phone": p, "pin": pin, "token": r.json()["token"]}
     M["auth_limits"].update_many({"key": {"$in": [f"pin:{p}", f"reset:{p}"]}}, {"$set": {"count": 0}, "$unset": {"lock_s": ""}})
     acc = M["accounts"].find_one({"phone": p, "deleted_at": None})
@@ -97,14 +100,16 @@ def test_missing_number_also_locks_identically():
 
 def test_forgot_pin_same_200_and_capped_at_3(acct):
     missing = free_phone()
+    M["auth_limits"].update_one({"key": f"reset:{missing}"}, {"$set": {"count": 0}})  # pool numbers repeat across runs
     a = requests.post(f"{L}/account/forgot-pin", headers={"X-Real-IP": ip()}, json={"phone": missing, "pin": "1212", "pin2": "1212"})
     assert a.status_code == 200 and RESET in a.json()["message"]
     codes = [requests.post(f"{L}/account/forgot-pin", headers={"X-Real-IP": ip()}, json={"phone": missing, "pin": "1212", "pin2": "1212"}) for _ in range(3)]
     assert [c.status_code for c in codes] == [200, 200, 429], [c.text for c in codes]
     r = requests.post(f"{L}/account/forgot-pin", headers={"X-Real-IP": ip()}, json={"phone": acct["phone"], "pin": acct["pin"], "pin2": acct["pin"]})
     assert r.status_code == 200 and r.json() == a.json()
-    # the old session is signed out by the reset
-    assert requests.get(f"{B}/me", headers={"Authorization": "Bearer " + acct["token"]}).status_code == 401
+    # P118 REQ-11808: the device signed in before the reset stays signed in and is told about it
+    me = requests.get(f"{B}/me", headers={"Authorization": "Bearer " + acct["token"]})
+    assert me.status_code == 200 and me.json()["pin_reset_notice"] is True
 
 
 def test_create_ip_cap_20_per_network(acct):

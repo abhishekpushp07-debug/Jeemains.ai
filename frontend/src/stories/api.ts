@@ -144,7 +144,21 @@ export function loadDoc(id: string): Promise<Ring | null> {
 export function prefetchFormulas(d: Ring | null, look: Look, first?: number) {
   if (!d) return;
   const urls = d.slides.slice(0, first ?? d.slides.length).map((s) => s.svg?.[look]?.url).filter(Boolean).map((u) => `${BASE}${u}`);
-  if (urls.length) void Image.prefetch(urls).catch(() => false);
+  if (urls.length) void prefetchPool(urls);
+}
+
+/** P119: at most 6 formula fetches at a time (a 60-slide ring used to fire all 60 at once), and one retry 2 s later for a
+ *  formula that failed (a 503 says "try again"). */
+const POOL = 6;
+async function prefetchPool(urls: string[]) {
+  let next = 0;
+  const one = async (u: string) => {
+    if (await Image.prefetch(u).catch(() => false)) return;
+    await new Promise((r) => setTimeout(r, 2000));
+    await Image.prefetch(u).catch(() => false);
+  };
+  const lane = async () => { while (next < urls.length) await one(urls[next++]); };
+  await Promise.all(Array.from({ length: Math.min(POOL, urls.length) }, lane));
 }
 
 // ---------- read slides ----------

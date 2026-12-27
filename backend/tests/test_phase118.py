@@ -65,6 +65,16 @@ def _app(slow=0.0, boom=None):
     @app.get("/api/health")
     async def h():
         return {"ok": 1}
+
+    @app.get("/api/stories/svg/{name}")
+    async def svg_(name: str):
+        await asyncio.sleep(slow)
+        return {"ok": 1}
+
+    @app.post("/api/stories/svg/{name}")
+    async def svg_post(name: str):  # same prefix, but a write: still capped
+        await asyncio.sleep(slow)
+        return {"ok": 1}
     app.add_middleware(overload.Backpressure)
     return app
 
@@ -81,6 +91,20 @@ def test_overload_answers_503_fast_and_health_still_answers(monkeypatch):
     assert codes.count(200) == 3 and codes.count(503) == 5 and rs[8].status_code == 200
     busy = next(r for r in rs if r.status_code == 503)
     assert busy.headers["retry-after"] == "2" and busy.json()["retry"] is True
+
+
+def test_a_60_formula_burst_is_never_capped_but_api_routes_still_are(monkeypatch):
+    """P119: one student's story opens ~60 formula SVGs at once; those immutable GETs skip the cap, API routes keep it."""
+    monkeypatch.setattr(overload, "MAX_INFLIGHT", 3)
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=_app(slow=0.3)), base_url="http://t") as c:
+            return await asyncio.gather(*[c.get(f"/api/stories/svg/f{i}.svg") for i in range(60)],
+                                        *[c.get("/api/x") for _ in range(8)], *[c.post(f"/api/stories/svg/p{i}.svg") for i in range(6)])
+    rs = asyncio.run(run())
+    assert [r.status_code for r in rs[:60]].count(200) == 60  # 0 x 503 for the burst
+    api = [r.status_code for r in rs[60:]]
+    assert api.count(503) >= 8 and api.count(200) <= 6  # GET /api/x and the POSTs still share the cap of 3
 
 
 def test_mongo_down_and_hung_routes_become_503(monkeypatch):
