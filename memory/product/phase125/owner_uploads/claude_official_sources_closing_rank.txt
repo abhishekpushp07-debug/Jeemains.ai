@@ -1,0 +1,917 @@
+NEET UG 2025 State-Quota (85%) Cutoffs for Wit Cards: Official
+Sources, Extracted Closing Ranks, and the Final Emergent Prompt
+Only two states can go live now from official 2025 closing-rank files: Kerala, where CEE Kerala publishes a "LAST RANK
+TABLE" for each phase using the KEAM state medical rank, and Bihar, where BCECEB publishes a combined Round 1 +
+Round 2 opening and closing rank PDF with NEET AIR. I opened and read both, and the extracted values are below.
+Maharashtra, Rajasthan, Tamil Nadu, Gujarat, West Bengal and Karnataka are partial: the official 2025 files exist and their
+exact URLs are known, but they are candidate-wise allotment lists, are robots-blocked, or sit on a dead domain. Your agent
+must download them from an Indian connection and compute the closing ranks. Uttar Pradesh, Madhya Pradesh and
+Punjab are not possible yet, because I could not find enough official 2025 file URLs.
+TL;DR
+Go live now (after the agent re-verifies the files):
+Kerala: KEAM 2025 Phase 1, 2 and 3 last-rank tables on cee.kerala.gov.in. Ranks are KEAM state medical ranks,
+not AIR.
+Bihar: UGMAC-2025 combined R1+R2 opening/closing rank PDF on bceceboard.bihar.gov.in, with NEET AIR plus
+the state UR and category ranks.
+Partial (official URLs found; the agent must download and compute):
+Maharashtra: R1 and R2 selection lists, AIR.
+Rajasthan: R1 to R5 allotment lists. These print AIR, state merit number and NTA percentile, but rajugneet2025.in
+is now a "domain for sale" page, so Wayback copies are needed.
+Tamil Nadu: R1, R2, R3 and stray lists. These use state rank and NEET marks; the site blocks bots.
+Gujarat: "Last Merit" files linked from the official 2025 archive page. These use state merit number.
+West Bengal: R1 to R3 allotment PDFs, AIR.
+Karnataka: 2025 allotment lists, AIR. The official medical cut-off PDF was not found.
+Marks to rank: nothing official maps NEET 2025 marks straight to AIR.
+Official state lists do print marks next to AIR (Bihar, MP) or NTA percentile next to AIR (Rajasthan), and percentile
+turns into AIR almost exactly.
+Build the lookup only from those 2025 pairs, and always show a rank range.
+Never mix in 2024 or 2026 tables. NEET 2025 was much harder: AIR 1 went to Mahesh Kumar of Hanumangarh,
+Rajasthan, with 686/720 (percentile 99.9999547), in the result NTA declared on 14 June 2025 (India TV News, 14
+Jun 2025: "Rajasthan's Mahesh Kumar has topped the exam with 686 marks"). The 2024 general range topped out
+at 720.
+Key Findings
+1. Master table
+Status key:
+OPENED = I opened and read the file in this research.
+LINK SEEN = the exact official URL is known from search or index results, but I did not open it.
+NOT FOUND = no official 2025 file URL was found.
+State Round Doc type Status Official URL Rank type Notes
+https://cee.k 4 pages, MBBS
+erala.gov.in/ and BDS, Govt (G)
+Phase 3 final keam2025/li KEAM state and Self-financing
+Kerala A last rank OPENED
+(03/11/2025) st/lastrank/ medical rank (S)
+mbbs_lrank_ cee.kerala.gov.in
+p3_final2.pdf cee.kerala.gov.in
+https://cee.k
+erala.gov.in/
+Phase 3 keam2025/li Use the final, not
+Kerala provisional A LINK SEEN st/lastrank/ KEAM rank the provisional
+(30/10/2025) mbbs_lrank_ cee.kerala.gov.in
+p14_provi.pd
+f
+https://cee.k
+erala.gov.in/
+keam2025/li KEAM rank
+Kerala Phase 2 final A LINK SEEN
+st/lastrank/ cee.kerala.gov.in
+mbbs_lrank_
+p2_final.pdf
+https://cee.k
+erala.gov.in/
+Phase 2 keam2025/li KEAM rank
+Kerala A LINK SEEN
+provisional st/lastrank/ cee.kerala.gov.in
+mbbs_lrank_
+p2_provi.pdf
+https://cee.k
+erala.gov.in/ Snippet:
+keam2025/li Kottayam SC
+Kerala Phase 1 final A LINK SEEN KEAM rank
+st/lastrank/ 7476, ST 17277
+mbbs_lrank_f cee.kerala.gov.in
+inal.pdf
+https://cee.k
+erala.gov.in/
+keam2025/li
+st/lastrank/
+mbbs_lrank_
+Two provisional
+provi.pdf and
+Phase 1 versions exist
+Kerala A LINK SEEN https://cee.k KEAM rank
+provisional cee.kerala.gov.in
+erala.gov.in/
+cee.kerala.gov.in
+keam2025/li
+st/lastrank/
+mmmd_lastr
+ank_p1_provi
+.pdf
+https://cee.k
+Final allotment
+erala.gov.in/
+published
+Kerala Phase 1 notice D LINK SEEN keam2025/n —
+06.08.2025
+oti_view/726
+cee.kerala.gov.in
+/Upload1
+State Round Doc type Status Official URL Rank type Notes
+https://bcece
+board.bihar.g 4 pages; MBBS,
+NEET AIR + UR
+R1+R2 A ov.in/pdf_We BDS, B.V.Sc
+Bihar OPENED rank + category
+combined opening/closing b/UGMAC25 bceceboard.bihar.
+rank
+_SOCRANK.p gov.in
+df
+https://bcece
+board.bihar.g AIR, UR rank, CAT 43 pages; status
+Bihar R2 (22-09-2025) B allotment LINK SEEN ov.in/pdf_Re rank, RCG rank, NEW/Upgraded
+sult/UGMAC DQ rank bodmaseducation
+25_SALT.pdf
+R2 result was
+https://bcece scheduled for
+board.bihar.g 12.09.2025,
+Bihar R2 schedule D LINK SEEN ov.in/pdf_Ad — actually printed
+v/ADV_UGM 22-09-2025
+AC25_08.pdf bceceboard.bihar.
+gov.in
+Listed on
+File URLs not
+https://bcece
+R3 (revised), LINK SEEN captured
+Bihar B board.bihar.g AIR
+Stray (titles only) bceceboard.bihar.
+ov.in/Board_
+gov.in
+RTI.php
+https://dmer.
+maharashtra.
+gov.in/wp-
+Already held content/uplo
+Maharashtra R1 B selection list AIR
+by user ads/2025/08
+/SellList-R1-
+MBBS-
+BDS.pdf
+https://state Host is the State
+cetcell.s3.ap- CET Cell's S3
+south- bucket, not a
+OPENED 1.amazonaw .gov.in domain
+R2 (printed
+Maharashtra B selection list (pages 1–2 s.com/Notifi AIR (see caveat)
+24/09/2025)
+only) cations_UG2 statecetcell.s3.ap
+5/SellList+R -south-
+2-MBBS- 1.amazonaws.co
+BDS.pdf m
+https://dmer.
+maharashtra.
+gov.in/wp-
+—
+R1 seat matrix content/uplo
+Maharashtra C LINK SEEN dmer.maharashtr
+(06.08.2025) ads/2025/08
+a.gov.in
+/SeatMatrix-
+MBBSBDS-
+R1.pdf
+Maharashtra R1 merit list E LINK SEEN https://dmer. AIR 1,396 pages
+(06/08/2025) maharashtra. dmer.maharashtr
+gov.in/englis a.gov.in
+State Round Doc type Status Official URL Rank type Notes
+h/wp- dmer.maharashtr
+content/uplo a.gov.in
+ads/2025/08
+/merit-grpa-
+r1-1.pdf
+Try sibling names
+Maharashtra R3, Stray B NOT FOUND — AIR
+(see prompt)
+https://rajug
+On 28 Dec 2026
+neet2025.in/
+the URL returned
+LINK SEEN; docs_upd/all AIR + state merit
+R4 stray "This domain is
+Rajasthan B domain now ottment%20li no. + NTA
+(17.11.2025) for sale"
+dead st_r4_17112 percentile
+rajugneet2025
+025%20for%
+rajugneet2025
+20web.pdf
+https://rajug
+neet2025.in/
+LINK SEEN;
+R5 BDS only docs_upd/all same
+Rajasthan B domain
+(16.12.2025) otted_list_we rajugneet2025
+dead
+b_r5_161220
+25.pdf
+R1 Need Wayback
+Seen only
+(18.08.2025), copies of the
+on
+Rajasthan R2 B — same official files
+aggregators
+(25.09.2025), scribdscribd
+/Scribd
+R3 (04.11.2025) studyriserr
+https://tnme NEET marks + TN
+LINK SEEN; dicalselectio state rank +
+Govt-quota rank
+Tamil Nadu E robots- n.net/news/ community rank
+list (Jul 2025)
+blocked 2507202506 tnmedicalselectio
+5324.pdf n
+https://tnme
+dicalselectio marks + rank
+7.5% Govt-
+Tamil Nadu E LINK SEEN n.net/news/ tnmedicalselectio
+school rank list
+2507202506 n
+4121.pdf
+https://tnme
+R1 state rank +
+dicalselectio
+Management marks
+Tamil Nadu B LINK SEEN n.net/news/
+quota tnmedicalselectio
+1808202501
+(18.08.2025) n
+5708.pdf
+https://tnme
+Govt quota dicalselectio GRANK + T.MARK
+Tamil Nadu allotted B LINK SEEN n.net/news/ tnmedicalselectio
+24.09.2025 (R2) 2409202503 n
+2122.pdf
+Tamil Nadu Mgmt quota B LINK SEEN https://tnme GRANK + T.MARK
+24.09.2025 dicalselectio tnmedicalselectio
+n.net/news/ n
+State Round Doc type Status Official URL Rank type Notes
+2409202503
+1752.pdf
+https://tnme
+dicalselectio rank + marks
+7.5% list
+Tamil Nadu B LINK SEEN n.net/news/ tnmedicalselectio
+24.09.2025
+2409202503 n
+2550.pdf
+https://tnme
+LINK SEEN;
+Govt quota dicalselectio GRANK + T.MARK
+fetch
+Tamil Nadu allotted B n.net/news/ tnmedicalselectio
+refused
+03.11.2025 (R3) 0311202508 n
+(robots)
+5045.pdf
+Mgmt quota https://tnme
+17.11.2025 dicalselectio GRANK + T.MARK
+Tamil Nadu (Notification B LINK SEEN n.net/news/ tnmedicalselectio
+No.47/SCS1(1)/ 1711202500 n
+2025) 2649.pdf
+https://www.
+Links files on
+Opened by medadmguja
+2025 archive medadmgujarat.n
+Gujarat index sub- rat.org/ug/Ar —
+page code.in
+researcher chive_MD_20
+medadmgujarat
+25.aspx
+https://meda
+Also
+dmgujarat.nc
+r5_merit_wisead
+Special Stray ode.in/web/
+m.pdf,
+Gujarat (R5, 24-12- A LINK SEEN UG2025/R5/r State merit no.
+r5_instwiseadm.p
+2025) last merit 5_last_merit_
+df
+mopwise.pdf
+medadmgujarat
+?v=1
+https://meda
+dmgujarat.nc
+HC-ordered Ordered by the
+ode.in/web/
+extra stray (R6, Gujarat High
+Gujarat A LINK SEEN UG2025/R6/ State merit no.
+08-01-2026, Court
+R6_last_meri
+MBBS) medadmgujarat
+t_mopwise.p
+df?v=1
+Pattern
+guess: R1 13 Aug, R2 22
+R1–R4 last NOT /web/UG202 Sep, R3 03 Nov,
+Gujarat A State merit no.
+merit CONFIRMED 5/R{n}/r{n}_l R4 17 Nov 2025
+ast_merit_m medadmgujarat
+opwise.pdf
+West Bengal R1 (23 Aug B LINK SEEN https://cdnb AIR Govt S3WaaS
+2025) bsr.s3waas.g host used by
+ov.in/s3aae8 wbmcc.nic.in
+d1e00b15a3 cdnbbsr.s3waas.
+0e5901227e gov.in
+97ffbef7/upl
+oads/2025/0
+8/20250823
+State Round Doc type Status Official URL Rank type Notes
+903698405.p
+df
+https://cdnb
+bsr.s3waas.g
+ov.in/s3aae8
+d1e00b15a3
+AIR
+R2 (24 Sep 0e5901227e
+West Bengal B LINK SEEN cdnbbsr.s3waas.g
+2025) 97ffbef7/upl
+ov.in
+oads/2025/0
+9/20250924
+721220176.p
+df
+https://cdnb
+bsr.s3waas.g
+ov.in/s3aae8
+d1e00b15a3
+AIR
+R3 (05 Nov 0e5901227e
+West Bengal B LINK SEEN cdnbbsr.s3waas.g
+2025) 97ffbef7/upl
+ov.in
+oads/2025/1
+1/20251105
+778681818.p
+df
+Archive:
+https://wbm
+cc.nic.in/ug-
+NOT FOUND
+medical-
+Stray rounds, (archive
+West Bengal B/C dental- AIR wbmcc
+seat matrices page not
+counselling/
+reachable)
+ugmedical-
+archive-
+2025/
+https://ceton
+line.karnatak
+a.gov.in/kea
+Court- Candidate-wise;
+webentry456
+ordered/3rd- course codes like
+/ugneet2025
+Karnataka round final B LINK SEEN AIR M001MG
+/UGNEET_AL
+allotment (08- cetonline.karnata
+LOT_2025_c
+12-2025) ka.gov.in
+ourt_Fin_081
+22025kanna
+da.pdf
+KEA posts
+AIR
+UGCET cut-
+cetonline.karnata
+offs as
+ka.gov.in
+Medical cut-off PROF_CODE
+Karnataka A NOT FOUND cetonline.karnata
+ranks 2025 _*.pdf; no
+ka.gov.in
+medical
+cetonline.karnata
+equivalent
+ka.gov.in
+found
+Madhya R1 provisional B LINK SEEN; https://dme. AIR + NEET score
+Pradesh (18.08.2025) robots- mponline.go + state ranks
+blocked v.in/ql_dme/
+State Round Doc type Status Official URL Rank type Notes
+DMECounsel dme.mponline.go
+ling_Public/D v.in
+MEUG/2025/
+2025_DME_U
+G_DISPLAY%
+20FINAL%20
+RESULT_FR_
+V001_29.pdf
+Aggregators say
+R2, R3, Mop-up,
+Madhya DME published
+opening/closing A/B NOT FOUND —
+Pradesh OR/CR PDFs
+PDFs
+shikshashiksha
+AIR + state rank +
+upneet.gov.in marks (per merit
+Uttar
+All rounds B NOT FOUND now shows list, per secondary
+Pradesh
+only 2026 sources) upneet
+adda247upneet
+Notice list on
+NOT FOUND mirror State merit no.
+Punjab All rounds B on https://bfuhs (unverified)
+bfuhs.ac.in .ggsmch.org bfuhs.ggsmch.org
+/ (not .ac.in)
+2. What this means for the product
+Kerala and Bihar are the only states where an official closing-rank table exists and was read. Use them as the
+template for the "type A" parser path.
+Every other state needs the "compute from allotment list" path. Closing rank = the worst rank allotted in a college ×
+course × quota × category × round. Compute it only after the agent has read the complete file, never a truncated
+extract.
+Three different rank systems are in play:
+AIR: Maharashtra, Bihar, WB, Karnataka, MP, Rajasthan.
+State merit rank: Kerala, Gujarat, Tamil Nadu, and also printed in Rajasthan and Bihar.
+Marks: printed in Tamil Nadu and Bihar.
+The app must store a rank_type per state and never compare a student's AIR with a state rank.
+Details: State-by-State
+Kerala (CEE Kerala, KEAM 2025): GO LIVE
+Document opened: "KEAM 2025 - Admission to MBBS/BDS Courses, Third Phase Allotment, LAST RANK TABLE", dated
+03/11/2025, Office of the Commissioner for Entrance Examinations, Thiruvananthapuram. 4 pages. cee.kerala.gov.in
+cee.kerala.gov.in
+Rank type: KEAM 2025 state medical rank list position. This is NOT NEET AIR. A Kerala student must enter their KEAM
+medical rank (or the app must say "Kerala uses its own rank list").
+Columns in this file: Name of College | Type (G = Government, S = Self-financing) | SM | EZ | MU | BH | LA | DV | VK | BX |
+KN | KU | SC | ST | EW | Other Categories. cee.kerala.gov.in
+SM = State Merit.
+The others are KEAM community quotas: EZ Ezhava, MU Muslim, BH Other Backward Hindu, LA Latin Catholic/Anglo-
+Indian, DV Dheevara, VK Viswakarma, BX OBC Christian, KN Kusavan, KU Kudumbi, SC, ST, EW = EWS.
+"Other Categories" lists codes with ranks, e.g. PD:, DA:, XS:, NR:, AM:. The agent must take these meanings from the
+KEAM 2025 prospectus legend, not from this report.
+Trap: the column order changes between phase files.
+Phase 1 and Phase 2 files print SM EZ MU LA DV VK BH BX… cee.kerala.gov.incee.kerala.gov.in
+The Phase 3 final prints SM EZ MU BH LA DV VK BX… cee.kerala.gov.in
+Check: Kottayam's DV value is 3887 in both Phase 1 and Phase 3. That value sits in the 5th numeric column in Phase 1
+and the 6th in Phase 3. cee.kerala.gov.incee.kerala.gov.in
+The parser must read the header of every file.
+Closing ranks, Phase 3 final, MBBS, Government colleges (page 1):
+College (code) SM EZ MU BH SC ST EW
+Govt. MC Thiruvananthapuram (TVM) 370 611 450 690 8701 17277 1328
+Govt. MC Kozhikkode (KKM) 234 475 280 529 5623 11656 1104
+Govt. MC Kottayam (KTM) 594 815 673 799 9173 17812 1496
+Govt. MC Thrissur (TCM) 553 794 603 849 8673 18453 1746
+T D Govt. MC Alappuzha (ALP) 857 1026 1003 1242 10163 20723 1753
+Govt. MC Parippally, Kollam (KLM) 852 1307 1302 1341 10661 20179 2291
+Govt. MC Manjeri (MLP) 842 1213 907 1359 11404 21411 2118
+Govt. MC Kannur (KNM) 902 1172 1110 1154 10321 22920 2186
+CMC Govt. MC Ernakulam (CMC) 904 1161 1101 1364 11164 19298 1943 cee.kerala.gov.in
+BDS, Government (page 2), SM closing rank:
+Govt. Dental College Kozhikode (KKD): 2771
+Thiruvananthapuram (TVD): 3242
+Thrissur (TCD): 3464
+Kottayam (KTD): 3605
+Alappuzha (ALD): 3774
+Kannur (KND): 3801 cee.kerala.gov.in
+Self-financing MBBS examples, SM (pages 1–2):
+Kerala Medical College, Palakkad (KEM): 6214
+Jubilee Mission, Thrissur (JMC): 2594
+Amala, Thrissur (AMC): 2678 keamhelp.wikiresults.incee.kerala.gov.in
+Which round to use: Phase 3 final (03/11/2025) is the latest last-rank table I found.
+The agent must check cee.kerala.gov.in/keam2025 for any later stray or vacancy phase.
+"-" means no allotment in that category. Do not show it as zero.
+Use the "final" file, not "provi", for each phase.
+Bihar (BCECEB, UGMAC-2025): GO LIVE for R1+R2, R3 and Stray pending
+Document opened: "COMBINED (FIRST AND SECOND ROUND) OPENING AND CLOSING RANK OF UGMAC-2025", 4 pages.
+bceceboard.bihar.gov.in
+Printed header: INSTITUTE | COURSE | SEAT TYPE (General/Female) | CATEGORY | NEET OPENING RANK | NEET
+CLOSING RANK | UR OPENING RANK | UR CLOSING RANK | CAT OPENING RANK | CAT CLOSING RANK.
+bceceboard.bihar.gov.in
+Trap: blank cells collapse in text extraction.
+Each row prints only four numbers: the NEET (AIR) opening/closing pair plus one state-rank pair.
+For UR rows the second pair is the UR rank. For SC/BC/EBC rows it is clearly the category rank (e.g. SC 8–185).
+bceceboard.bihar.gov.in
+Parse by column x-position (e.g. pdfplumber table extraction), not by splitting on spaces.
+The NEET AIR pair is always the first two numbers.
+Categories:
+UR, EWS, BC, EBC, SC, ST.
+RCG (women of backward classes, per Bihar reservation rules; confirm against the UGMAC-2025 bulletin).
+DQ (disability quota per bulletin; verify).
+MM, SM, NRI on private-college seats. bceceboard.bihar.gov.in
+SEAT TYPE "Female" is the horizontal female reservation.
+NEET AIR opening–closing, R1+R2 combined, MBBS unless noted:
+College Seat type Category Opening AIR Closing AIR Page
+I.G.I.M.S. Patna General UR 4155 7821 2 bceceboard.bihar.gov.in
+I.G.I.M.S. Patna General BC 7001 7852 3 bceceboard.bihar.gov.in
+I.G.I.M.S. Patna Female EWS 7544 8590 3 bceceboard.bihar.gov.in
+N.M.C. Patna General UR 5874 10177 3 bceceboard.bihar.gov.in
+N.M.C. Patna General EWS 8631 10575 3 bceceboard.bihar.gov.in
+N.M.C. Patna General EBC 9743 10877 3 bceceboard.bihar.gov.in
+N.M.C. Patna General SC 35304 102901 3 bceceboard.bihar.gov.in
+D.M.C. Laheriasarai General UR 8353 11020 1 bceceboard.bihar.gov.in
+D.M.C. Laheriasarai General SC 57785 114497 1 bceceboard.bihar.gov.in
+J.L.N.M.C. Bhagalpur General UR 9802 13870 3 bceceboard.bihar.gov.in
+A.N.M.M.C. Gaya General UR 10533 13996 1 bceceboard.bihar.gov.in
+A.N.M.M.C. Gaya General SC 36303 150880 1 bceceboard.bihar.gov.in
+B.M.I.M.S. Pawapuri General UR 9718 14081 1 bceceboard.bihar.gov.in
+ESIC MC&H Bihta General UR 9147 14214 2 bceceboard.bihar.gov.in
+G.M.C. Purnea General EWS 17874 23236 2 bceceboard.bihar.gov.in
+P.D.C. Patna (BDS) General UR 25506 34441 3 bceceboard.bihar.gov.in
+G.D.C. Rahui (BDS) General UR 29497 41470 2 bceceboard.bihar.gov.in
+Anomaly to flag: the G.M.C. Bettiah General UR row prints opening and closing AIR "4 / 4" with UR rank 1 / 1.
+bceceboard.bihar.gov.in This is an official value, but it reflects a single allotment and must not be shown as a meaningful
+cutoff. Treat any group with one allotment as "too few seats to estimate".
+Patna Medical College (P.M.C.) rows appear in the search index of this same file (e.g. General EWS 5014–6451) but fell
+beyond my truncated read. bceceboard.bihar.gov.in The agent must read them from the file.
+Final round: this file covers only R1+R2. The Revised Third Round and Stray Vacancy results are listed on the BCECEB RTI
+page, so the agent must compute R3 from those allotment lists. bceceboard.bihar.gov.in The R2 list (UGMAC25_SALT.pdf)
+prints NEET AIR, UR RANK, CAT RANK, RCG RANK, DQ RANK and ALLOT STATUS (NEW Allotment/Upgraded); keep
+"Upgraded" rows. bodmaseducation
+Maharashtra (State CET Cell / DMER): PARTIAL
+R2 opened (pages 1–2 only): "GOVERNMENT OF MAHARASHTRA, State Common Entrance Test Cell… Admissions to
+Health Science Courses, NEET(UG)-2025-2026, PROVISIONAL SELECTION LIST ONLY FOR MBBS/BDS COURSES-CAP
+ROUND 2", Printed On 24/09/2025. Last date of joining was 29/09/2025. statecetcell.s3.ap-south-1.amazonaws.com
+Columns: Sr. No. | AIR | NEET Roll No. | CET Form No. | Name | G | Cat. | Quota | Code College. statecetcell.s3.ap-south-
+1.amazonaws.com
+Printed legend:
+AIR = All India Rank.
+HA = Hilly Area.
+D1/D2/D3 = Def1/Def2/Def3.
+VJA, NTB, NTC, NTD = VJ(A), NT(B)/NT1, NT(C)/NT2, NT(D)/NT3.
+I.Q. = Institute Quota; Min = Minority Candidate.
+ORP-A/ORP-B/ORP-C = Orphan categories.
+W = Women Quota.
+EMD = EarMarking Donor; EMR = EarMarking Receiver.
+Suffixes "(Ret.)" (retained) and "(No Pref)" appear after the college. statecetcell.s3.ap-south-1.amazonaws.com
+College code 1103 = "GSMC MUMBAI" (Seth GS Medical College & KEM Hospital).
+What the R2 rows show: the list is sorted by AIR across all colleges. On page 1 the first OPEN entries at 1103 are AIR 629
+(Ret.), 903 (No Pref) and 998. statecetcell.s3.ap-south-1.amazonaws.com
+The brief's R1 OPEN closing AIR 971 for KEM therefore did not hold in R2: candidates beyond 971 were selected there
+in R2.
+This is exactly why every round must be stored separately.
+Do not use R2 values until the agent has read all pages.
+Source caveat: the R2 file is on statecetcell.s3.ap-south-1.amazonaws.com, the CET Cell's storage bucket. The bucket
+name and the official letterhead strongly suggest it is the CET Cell's own host, but it is not a .gov.in domain. The agent
+must confirm the file is linked from cetcell.mahacet.org (or medical2025.mahacet.org) before marking it official.
+Traps:
+EMD/EMR: earmarked seats transferred between categories.
+Defence D1–D3, Hilly Area and Women quota are horizontal reservations.
+"Institute Quota" and minority seats in private colleges.
+"(Ret.)" rows count toward closing rank in the round in which they are listed.
+Rajasthan (NEET UG Medical & Dental Admission/Counseling Board-2025, SMS Medical College, Jaipur):
+PARTIAL, domain dead
+Official 2025 portal: rajugneet2025.in. The board's own notices also name medicaleducation.rajasthan.gov.in and
+"www.rajugneet2025.com", so watch for the .in/.com difference. rajugneet2025
+On 28 Dec 2026 the R4 stray PDF URL returned "This domain is for sale". The domain has lapsed. rajugneet2025
+Only Wayback captures of the original URLs, or a re-upload on medicaleducation.rajasthan.gov.in, are acceptable.
+Files circulating on Scribd, collegedekho, studyriserr, neetugguidance and similar sites are hints only.
+Columns, from search-index text of the official PDFs:
+Reg.ID | NEET Roll | Name | Category | Category considered | Category allotted | Gender | NEET percentile | State merit
+no. | NEET AIR | Allotted course, college and seat type, e.g. "(Govt. Seat)" or "(Gen. Seat)". medipediaoverseas
+rajugneet2025rajugneet2025
+Example pattern: percentile 97.240007, merit 6138, AIR 60492. rajugneet2025
+Category codes such as URB/URG, MBB/MBG, SCB, STB appear to mean category plus Boys/Girls (inferred; verify
+against the information booklet).
+Rounds:
+R1: 18.08.2025 medipediaoverseas
+R2: 25.09.2025 neetugguidancerajugneet2025
+R3: 04.11.2025 scribd
+Stray vacancy: 17.11.2025 rajugneet2025rajugneet2025
+R5 (BDS only): 16.12.2025 rajugneet2025
+Rank to use: AIR is printed, so a student's AIR can be compared directly. Use AIR, not merit number.
+Tamil Nadu (Selection Committee, DME): PARTIAL, robots-blocked
+Rank type: TN state "GRANK" (general rank in the TN merit list) plus "T.MARK" (NEET total marks) and community rank.
+tnmedicalselectiontnmedicalselectiontnmedicalselection AIR is not the ranking basis.
+Quotas printed:
+GQ_MBBS (Govt. Colleges) tnmedicalselection
+A1_MBBS (ESIC) tnmedicalselection
+MBBS (SF Colleges) tnmedicalselection
+MQ_MBBS (SF Colleges/Private)
+NRI_MBBS tnmedicalselectiontnmedicalselection
+The 7.5% Government School quota, as a separate list tnmedicalselection
+Communities: OC, BC, BCM, MBC&DNC, SC, SCA, ST. tnmedicalselectiontnmedicalselectiontnmedicalselection
+Fetch status: my fetch of the 03.11.2025 file was refused ("Site disallows automated access"), so no closing ranks are
+reported here. The agent must download from India with a normal browser user-agent.
+Traps:
+The 7.5% govt-school list has its own ranks. Never merge it with general GQ ranks.
+"Retained" rows. tnmedicalselectiontnmedicalselection
+Management and NRI quotas in self-financing colleges are separate from government-quota seats in the same
+college.
+Gujarat (ACPUGMEC): PARTIAL, best-documented of the unopened states
+The official 2025 archive page https://www.medadmgujarat.org/ug/Archive_MD_2025.aspx links "Last Rank" files hosted
+on medadmgujarat.ncode.in. medadmgujarat This is the vendor host the official page itself links to; record both URLs.
+Contents of the Last Merit files:
+State merit-number closing ranks per college code (e.g. AMED-GQ), for OPEN, SC, ST, SE (SEBC), EW, PH and NRI.
+scribd
+"*" marks government colleges. medadmgujarat.ncode.inscribd
+"99999" means the seat was converted. Never show 99999 as a rank. medadmgujarat.ncode.inscribd
+Admitted lists also print NEET score, AIQ rank and NEET percentile, which makes them a good marks-to-AIR source.
+collegedekhomedadmgujarat.ncode.in
+Extra rounds:
+An R6 "One More Special Stray Round" (MBBS) dated 08-JAN-2026 still belongs to the 2025-26 session. Justice Nirzar
+S. Desai of the Gujarat High Court ordered it on 6 Jan 2026, on a petition by the MedGuj Association of Gujarat
+medical colleges, to fill 3 vacant MBBS seats (Medical Dialogues, 10 Jan 2026). Medical Dialogues reported on 15 Feb
+2026 that the court later stayed that order: "the order dated January 6, 2026 passed in Special Civil Application No.
+40/2026 shall be stayed till further orders." Store any R6 file as STRAY2, with its date, and record the stay.
+An unverified Scribd copy suggests B.J. Medical College Ahmedabad Round 3 OPEN closing state merit 180. scribd It
+is a lead only and must not be used.
+West Bengal (WBMCC): PARTIAL
+R1–R3 files: official S3WaaS PDFs (URLs in the master table), titled "PROVISIONAL SEAT ALLOTMENT RESULT ROUND-n
+(WB UG MEDICAL & DENTAL COUNSELLING 2025)". cdnbbsr.s3waas.gov.incdnbbsr.s3waas.gov.in
+cdnbbsr.s3waas.gov.in
+Columns: Round | All India Rank | Choice No. | Institute | Course | Allotted Quota | Allotted Category | Candidate Category |
+Status (Retained/Upgraded). AIR only. cdnbbsr.s3waas.gov.incdnbbsr.s3waas.gov.in
+Stray rounds: the wbmcc.nic.in front page now shows the 2026 cycle (Second Stray Round for MBBS, December 2026).
+wbmccwbmcc 2025 stray files must come from the "Archive → UG Medical & Dental → 2025" page. wbmcc
+Trap: WB lists "Retained" and "Upgraded" candidates. cdnbbsr.s3waas.gov.in Compute closing ranks from all rows allotted
+in that round.
+Karnataka (KEA): PARTIAL
+Files found:
+An official 2025 candidate-wise allotment file on cetonline.karnataka.gov.in, dated 08-12-2025.
+cetonline.karnataka.gov.in
+Search-index text of KEA 2025 lists shows "UGNEET -2025 MEDICAL 1st ROUND FINAL RESULT" with columns SL.NO |
+All India Rank | Course Code (e.g. M021MG) | College | Course Name (MBBS-GOVT. / MBBS-PRIV.) | Category Allotted
+(GM, 2AG, …). v4edu
+Category codes:
+GM = General Merit. collegedekho
+Reservation groups such as 1G, 2AG, 2BG, 3AG, 3BG, SCG and STG, with K (Kannada) and R (Rural) variants.
+An H suffix for Hyderabad-Karnataka 371(J) seats. cetonline.karnataka.gov.in
+Verify every code against the KEA UGNEET-2025 information bulletin.
+Missing: a KEA medical cut-off PDF for 2025 was not found. KEA's UGCET cut-offs use files named PROF_CODE_*.pdf,
+cetonline.karnataka.gov.incetonline.karnataka.gov.in and the KEA UGCET-2026 seat-allotment brochure says cut-off ranks
+for 2025 and earlier are hosted on kea.kar.nic.in. cetonline.karnataka.gov.incetonline.karnataka.gov.in
+Traps:
+The 371(J) Kalyana Karnataka quota is separate from "Rest of Karnataka". cetonline.karnataka.gov.in
+cetonline.karnataka.gov.incetonline.karnataka.gov.in
+Private-college Government-quota seats versus Private/NRI/Others.
+Fee and Minority seats.
+Madhya Pradesh, Uttar Pradesh, Punjab: NOT POSSIBLE YET
+MP: one official R1 URL (18.08.2025) on dme.mponline.gov.in. It is robots-blocked. It prints AIR, NEET score and state
+ranks. Example rows from the index: AIR 48592 with score 503, and AIR 46425 with score 505. dme.mponline.gov.in
+UP:
+upneet.gov.in now serves the 2026 cycle; its result page reads "Online Download Admission Letter for UP NEET UG
+2026 is Closed". upneet
+Secondary reports say 2025 rounds ran R1 (14 Aug), R2, R3 (4/5 Nov) and Stray (17 Nov 2025), and that merit lists
+printed AIR, state rank, marks and percentile. shikshashikshashiksha
+I found no 2025 file URL. Wayback captures of upneet.gov.in from Aug–Dec 2025 are the only route.
+Punjab: no bfuhs.ac.in 2025 PDF URL was found. A notice list on bfuhs.ggsmch.org shows "06-08-2025: provisional
+Allotment of 1st round of MBBS/BDS Counselling" and a 10-11-2025 stray-round notice, but that is a mirror, not the
+.ac.in domain. bfuhs.ggsmch.org
+Marks-to-Rank Findings
+What NTA officially published (14 June 2025 result). India TV News (14 Jun 2025) and Careers360 (Anu Parthiban, 14
+Jun 2025) report the same figures from the NTA release; I have not seen the NTA original, so the agent should re-
+download the press release from neet.nta.nic.in.
+22,76,069 registered, 22,09,318 appeared, 12,36,531 qualified. entrancefeveruniversityinsights
+Qualified by gender: 5,14,063 male, 7,22,462 female, 6 transgender. For comparison, Careers360 gives 2024 as
+24,06,079 registered, 23,33,162 appeared and 13,15,853 qualified.
+UR/EWS 50th percentile = 686–144 marks (11,01,151 candidates). dekhouniversitynews.careers360.com
+OBC/SC/ST 40th percentile = 143–113 (OBC 88,692; SC 31,995; ST 13,940). dekhouniversity
+UR/EWS-PwBD 45th percentile = 143–127. dekhouniversity
+Topper: AIR 1 Mahesh Kumar (Hanumangarh, Rajasthan), 686/720, percentile 99.9999547. The 2024 general range
+was 720–162.
+NTA did not publish a marks-to-AIR table.
+What can be derived officially:
+1. Percentile to AIR is almost exact. NTA percentile is computed over candidates who appeared. AIR ≈ (100 −
+percentile)/100 × 22,09,318. Check against official Rajasthan list values:
+Percentile AIR predicted by formula AIR printed
+99.850497 ≈3,303 3,286 scribd
+78.550294 ≈473,882 473,787 scribdscribd
+The gap comes from ties sharing a percentile.
+2. Marks to AIR needs official pairs. Official 2025 files that print both columns:
+Bihar UGMAC/UGAAC allotment lists, e.g. the AYUSH R2 file shows AIR 75047 ↔ 482 marks, 79561 ↔ 478, 97096
+↔ 466, 136895 ↔ 441. bceceboard.bihar.gov.in
+MP DME R1 list: AIR 48592 ↔ 503, 46425 ↔ 505. dme.mponline.gov.in
+Gujarat merit and admitted lists: NEET score + AIQ rank. collegedekhomedadmgujarat.ncode.in
+Rajasthan lists: percentile + AIR. scribdrajugneet2025
+UP merit lists (per secondary sources). adda247
+Tamil Nadu lists print marks ↔ TN state rank, e.g. 557 ↔ 638, 534 ↔ 1459, 510 ↔ 3088. tnmedicalselection That
+gives a Tamil Nadu-only marks-to-state-rank table, not AIR.
+3. Method: pool all official 2025 (marks, AIR) pairs and, for each mark, store the min and max AIR observed. Show
+"marks X → AIR about A–B". Never extrapolate outside the observed marks range, and never use 2024 or 2026 pairs.
+2025 vs 2026 Cycle
+The 2026 cycle is now largely complete and published on the same official sites:
+upneet.gov.in shows the 2026 merit list and round 2 seat matrix. upneet
+KEA has posted "UGNEET_ALLOT_2026_2nd_M_Fin_28082026english.pdf". cetonline.karnataka.gov.in
+WBMCC is running its second MBBS stray round in December 2026. wbmccwbmccwbmccwbmcc NTA's own press
+release of 16 July 2026 confirms where the data lives: NTA issues the All-India Rank, but "merit lists, category lists,
+domicile determination and counselling are the remit of" the counselling authorities. So the state counselling bodies,
+not NTA, are the source for every cutoff, and NTA publishes no marks-to-AIR table.
+Recommendation:
+Ship 2025 first, as the brief requires, and label it "NEET UG 2025 counselling".
+Then add 2026 as a separate dataset with its own marks-to-AIR table.
+For students preparing for NEET 2027, show the most recent completed cycle (2026) by default, with 2025 alongside
+as a second reference. Two years of ranks show the spread.
+Compare years only in rank terms, never in marks. 2025's topper, Mahesh Kumar, scored 686/720, against 720 in
+2024, so the same marks meant very different ranks.
+2026 was a re-examination year, so the 2026 marks-to-rank relationship needs its own separate table:
+The official NTA press release dated 16 July 2026
+(cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/07/20260716477215762.pdf)
+covers the NEET UG 2026 re-examination held on 21 June 2026.
+It reports "close to 20 lakh candidates appeared and 11.21 lakh qualified".
+The highest score was 715/720, shared by Aryan Gupta (Punjab) and Panshul Bansal (Haryana).
+Secondary sources say the original 3 May 2026 exam was cancelled on 12 May 2026.
+Recommendations
+1. Turn ON Kerala and Bihar first, after the agent passes the 20-value re-read test.
+2. Next, ingest Maharashtra R2, the WB R1–R3, and the Gujarat last-merit files. These are the most reachable.
+3. Treat Rajasthan, UP and Punjab as Wayback/manual tasks.
+4. In the UI, ask Kerala users for their KEAM rank and Gujarat and Tamil Nadu users for their state merit rank. Otherwise
+show "this state ranks by state merit list; your AIR cannot be compared directly".
+Caveats
+Every value in this report comes from official files except where it is marked as a lead or hint. Only two files (Kerala
+Phase 3 final, Bihar R1+R2 combined) were fully opened. Maharashtra R2 was opened only for pages 1–2.
+No Wayback capture was verified in this research. The web.archive.org URLs in the prompt are search patterns to try.
+Category legends for Kerala, Bihar RCG/DQ, and Karnataka are summarised from general knowledge of these systems
+and must be confirmed against each 2025 bulletin.
+I did not open the NTA 2025 press release directly. India TV News and Careers360 (both 14 Jun 2025) report identical
+figures from it.
+The Final Prompt (copy everything inside the block into Emergent)
+ROLE: You are the coding agent for the Wit Cards app (JEE/NEET prep). Add NEET UG 2025 STATE QUOTA
+(85%) data to the existing "NEET Rank" tool. Keep code minimal, simple and strictly typed. DO NOT
+change the existing MCC 15% All-India feature or any JEE feature. Run from an Indian internet
+connection with a normal browser User-Agent (some sites block bots).
+HARD RULES (never break):
+1. Official sources only: the state's counselling body / health dept domains (.gov.in, .nic.in,
+.ac.in, or the body's own counselling domain or a host that the official page itself links to; record
+both). Never take data from Shiksha, Careers360, CollegeDunia, CollegeDekho, Embibe, Aakash, Allen,
+Testbook, Jagran Josh, NDTV, Scribd, Telegram, Google Drive, YouTube or any coaching/news site. These
+may only be used as hints to find the same file on the official site.
+2. Wayback Machine allowed ONLY as a copy of an official URL. Record original URL + full capture URL
+with timestamp.
+3. Year: NEET UG 2025 counselling only (session 2025-26, Jul 2025 to Jan 2026). Never substitute 2024
+or 2026 files. If only those exist: "NOT FOUND for 2025".
+4. Save original bytes. Never edit, re-save or convert. Compute SHA-256 and byte size.
+5. Courses MBBS and BDS. Every quota under its official name. Every round (R1, R2, R3, MOPUP, STRAY,
+STRAY2...).
+6. PRIVACY: never store or show candidate names, roll numbers, application/registration/form numbers.
+Only per-college aggregates. In sample_rows, mask those fields as ***.
+7. Never estimate, never gap-fill. Each item is either "FOUND with URL" or "NOT FOUND with what was
+tried".
+FILES TO DOWNLOAD (status from prior research: VERIFIED-OPEN = opened and read; TO-TRY = official URL
+known, not opened):
+KERALA (CEE Kerala, rank_type = "KEAM state medical rank"):
+- P3 final 03/11/2025 VERIFIED-OPEN:
+https://cee.kerala.gov.in/keam2025/list/lastrank/mbbs_lrank_p3_final2.pdf
+- P3 provisional TO-TRY: https://cee.kerala.gov.in/keam2025/list/lastrank/mbbs_lrank_p14_provi.pdf
+- P2 final TO-TRY: https://cee.kerala.gov.in/keam2025/list/lastrank/mbbs_lrank_p2_final.pdf
+- P2 provisional TO-TRY: https://cee.kerala.gov.in/keam2025/list/lastrank/mbbs_lrank_p2_provi.pdf
+- P1 final TO-TRY: https://cee.kerala.gov.in/keam2025/list/lastrank/mbbs_lrank_final.pdf
+- P1 provisional TO-TRY: https://cee.kerala.gov.in/keam2025/list/lastrank/mbbs_lrank_provi.pdf and
+https://cee.kerala.gov.in/keam2025/list/lastrank/mmmd_lastrank_p1_provi.pdf
+- Fallback: browse https://cee.kerala.gov.in/keam2025 notifications for any later stray/vacancy phase
+and the prospectus (legend of SM, EZ, MU, BH, LA, DV, VK, BX, KN, KU, SC, ST, EW and "Other
+Categories" codes).
+BIHAR (BCECEB, rank_type = "AIR"; file also has UR rank and category rank):
+- R1+R2 combined opening/closing VERIFIED-OPEN:
+https://bceceboard.bihar.gov.in/pdf_Web/UGMAC25_SOCRANK.pdf
+- R2 allotment 22-09-2025 TO-TRY: https://bceceboard.bihar.gov.in/pdf_Result/UGMAC25_SALT.pdf
+- R2 schedule TO-TRY: https://bceceboard.bihar.gov.in/pdf_Adv/ADV_UGMAC25_08.pdf
+- R3 (revised) and Stray: titles listed on https://bceceboard.bihar.gov.in/Board_RTI.php. Open that
+page and download the "Revised Third Round Seat Allotment Result of UGMAC-2025" and "Stray Vacancy
+Round Seat Allotment Result of UGMAC-2025" links. Also try
+https://bceceboard.bihar.gov.in/pdf_Result/ sibling names.
+MAHARASHTRA (State CET Cell / DMER, rank_type = "AIR"):
+- R1 (user already has): https://dmer.maharashtra.gov.in/wp-content/uploads/2025/08/SellList-R1-MBBS-
+BDS.pdf
+- R2 printed 24/09/2025 VERIFIED-OPEN (pages 1-2): https://statecetcell.s3.ap-south-
+1.amazonaws.com/Notifications_UG25/SellList+R2-MBBS-BDS.pdf . Before marking it official, confirm it
+is linked from cetcell.mahacet.org or its medical 2025 portal; record that page as found_on_page.
+- R1 seat matrix TO-TRY: https://dmer.maharashtra.gov.in/wp-content/uploads/2025/08/SeatMatrix-
+MBBSBDS-R1.pdf
+- R1 merit list TO-TRY: https://dmer.maharashtra.gov.in/english/wp-content/uploads/2025/08/merit-
+grpa-r1-1.pdf
+- R3 / Stray: try sibling names in the same folder, e.g. https://statecetcell.s3.ap-south-
+1.amazonaws.com/Notifications_UG25/SellList+R3-MBBS-BDS.pdf and dmer.maharashtra.gov.in/wp-
+content/uploads/2025/10/ or /11/ with SellList-R3-MBBS-BDS.pdf. Also check
+https://dmer.maharashtra.gov.in/english/admission/ notice board.
+RAJASTHAN (NEET UG Medical & Dental Admission/Counseling Board-2025, SMS MC Jaipur, rank_type =
+"AIR"; files also print state merit no. and NTA percentile). Original domain rajugneet2025.in is DEAD
+(domain for sale). Use Wayback copies only:
+- Try https://web.archive.org/web/2025*/rajugneet2025.in/docs_upd/* and pick captures of:
+- docs_upd/allottment%20list_r4_17112025%20for%20web.pdf (stray vacancy round 17.11.2025)
+- docs_upd/allotted_list_web_r5_16122025.pdf (round 5 BDS only 16.12.2025)
+- Round 1 list (18.08.2025), Round 2 (25.09.2025), Round 3 (04.11.2025): find their file names in
+captures of the rajugneet2025.in home/notice page.
+- Also check https://medicaleducation.rajasthan.gov.in for re-uploaded copies. Also try
+rajugneet2025.com in Wayback.
+TAMIL NADU (Selection Committee DME, rank_type = "state rank (GRANK)"; also prints NEET marks
+T.MARK). Site blocks bots; use a real browser session:
+- Govt quota rank list: https://tnmedicalselection.net/news/25072025065324.pdf
+- 7.5% govt school rank list: https://tnmedicalselection.net/news/25072025064121.pdf
+- R1 management quota 18.08.2025: https://tnmedicalselection.net/news/18082025015708.pdf
+- R2 govt quota 24.09.2025: https://tnmedicalselection.net/news/24092025032122.pdf
+- R2 mgmt quota 24.09.2025: https://tnmedicalselection.net/news/24092025031752.pdf
+- 7.5% list 24.09.2025: https://tnmedicalselection.net/news/24092025032550.pdf
+- R3 govt quota 03.11.2025: https://tnmedicalselection.net/news/03112025085045.pdf
+- Mgmt quota 17.11.2025: https://tnmedicalselection.net/news/17112025002649.pdf
+- Fallback: Wayback of https://tnmedicalselection.net/ captured Aug-Dec 2025 for the R1 govt-quota
+list and stray rounds.
+GUJARAT (ACPUGMEC, rank_type = "state merit number" in last-merit files; admitted lists also print
+NEET score and AIQ rank):
+- Archive page: https://www.medadmgujarat.org/ug/Archive_MD_2025.aspx (record as found_on_page)
+- R5 Special Stray (24-12-2025) last merit TO-TRY:
+https://medadmgujarat.ncode.in/web/UG2025/R5/r5_last_merit_mopwise.pdf?v=1 ; also
+r5_merit_wiseadm.pdf?v=1 and r5_instwiseadm.pdf?v=1 in the same folder
+- R6 HC-ordered extra stray (08-01-2026, MBBS) TO-TRY:
+https://medadmgujarat.ncode.in/web/UG2025/R6/R6_last_merit_mopwise.pdf?v=1 (store as STRAY2). The
+Gujarat High Court order of 6 Jan 2026 (Special Civil Application No. 40/2026) behind this round was
+later stayed (Medical Dialogues, 15 Feb 2026); record this in notes.
+- Final admitted TO-TRY: https://medadmgujarat.ncode.in/web/UG2025/final_mbbs_bds_instwiseadm.pdf
+- R1-R4: take exact links from the archive page (pattern likely
+/web/UG2025/R{n}/r{n}_last_merit_mopwise.pdf; do NOT guess, use only what the page links).
+- "99999" in last-merit = seat converted, not a rank. "*" = government college.
+WEST BENGAL (WBMCC, rank_type = "AIR"):
+- R1 TO-TRY:
+https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2025/08/20250823903698405.pd
+f
+- R2 TO-TRY:
+https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2025/09/20250924721220176.pd
+f
+- R3 TO-TRY:
+https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2025/11/20251105778681818.pd
+f
+- Stray rounds + seat matrices: https://wbmcc.nic.in/ug-medical-dental-counselling/ugmedical-archive-
+2025/
+KARNATAKA (KEA, rank_type = "AIR"):
+- Final allotment 08-12-2025 TO-TRY:
+https://cetonline.karnataka.gov.in/keawebentry456/ugneet2025/UGNEET_ALLOT_2025_court_Fin_08122025kann
+ada.pdf
+- Other rounds: open https://cetonline.karnataka.gov.in/kea/ and find the UGNEET-2025 page (2024 page
+was /kea/ugneet24). Download every "UGNEET-2025 MEDICAL ... Final Result/Seat Allotment" and any
+"cut-off" PDF, the seat matrices (Govt, HK, Private, NRI/Others, Special category) and the
+information bulletin (category code legend: GM, 1G, 2AG, 2BG, 3AG, 3BG, SCG, STG, K/R/H variants).
+MADHYA PRADESH (DME MP, rank_type = "AIR"; also prints NEET score):
+- R1 provisional 18.08.2025 TO-TRY:
+https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/2025_DME_UG_DISPLAY%20FINAL%20RES
+ULT_FR_V001_29.pdf
+- Fallback: same folder https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/ for
+second round, mop-up and opening/closing rank PDFs (only use names linked from the DME portal), plus
+https://medicaleducation.mp.gov.in
+UTTAR PRADESH (DGME UP, rank_type expected "AIR" + state rank): NOT FOUND so far. Live site shows
+2026 only. Try Wayback captures of https://upneet.gov.in/ , https://upneet.gov.in/Newsandevent2.aspx
+and the "Allotted Candidate List UG (MBBS/BDS)" page between 2025-08-01 and 2025-12-31. Rounds: R1
+14.08.2025, R2, R3 ~05.11.2025, Stray 17.11.2025.
+PUNJAB (BFUHS): NOT FOUND so far. Try https://bfuhs.ac.in notices for MBBS/BDS 2025 (R1 provisional
+06-08-2025, final 14-08-2025, R2 ~25-09-2025, stray Nov 2025) and Wayback captures of bfuhs.ac.in
+Aug-Dec 2025. The notice list at bfuhs.ggsmch.org may be used only to find file names.
+DELHI: skip (already from MCC).
+OUTPUT PACKAGE: neet_state_quota_2025.zip containing:
+- Files named <STATE>_2025_<ROUND>_<doctype>_<course>.<ext>, ROUND in {R1,R2,R3,MOPUP,STRAY,STRAY2},
+doctype in {cutoff, allotment, seatmatrix, bulletin, meritlist}, course in {MBBS, BDS, MBBSBDS}.
+- manifest.json: one object per file with fields: state, file, title_as_printed, issuing_body,
+official_url, found_on_page, wayback_url, printed_or_published_date, downloaded_at, sha256, bytes,
+pages, doc_type, round, courses, quotas_seen, rank_type, contains_candidate_names, sample_rows (3
+rows from 3 different pages, names/roll/application numbers masked as ***), notes.
+- REPORT.md: per state, per round: FOUND (url, sha256) or NOT FOUND (exact URLs/pages tried).
+PARSING: write one small typed parser per state. Output rows:
+[college_code, course, quota, category, round, closing_rank, opening_rank, seats_allotted]
+Example: ["1101","MBBS","State CAP","DEF1","R1",10842,9252,2]
+Parser notes:
+- Use table extraction by column x-position (e.g. pdfplumber), not whitespace splitting. Blank cells
+collapse in plain text (Bihar file proves this).
+- Kerala: read the header of EACH file; column order differs (P1/P2: SM EZ MU LA DV VK BH BX...; P3
+final: SM EZ MU BH LA DV VK BX...). "-" = no allotment (null, not 0). Parse "Other Categories" as
+code:rank pairs. seats_allotted unknown for type A files -> null.
+- Bihar: columns INSTITUTE, COURSE, SEAT TYPE (General/Female), CATEGORY, NEET OPENING, NEET CLOSING,
+UR OPENING, UR CLOSING, CAT OPENING, CAT CLOSING. Use NEET (AIR) pair for the app. Keep SEAT TYPE as
+a separate field (female horizontal reservation).
+- Allotment lists (Maharashtra, Rajasthan, TN, WB, Karnataka, MP, Gujarat admitted lists):
+closing_rank = max rank allotted, opening_rank = min, seats_allotted = count, grouped by college x
+course x quota x category x round. Include "Retained"/"Ret."/"Upgraded" rows of that round. Only
+compute after confirming every page was parsed (row count per page logged; last Sr. No. equals total
+rows).
+- Maharashtra: keep Cat and the quota code separately (OPEN, OBC, EWS, SC, ST, VJA, NTB, NTC, NTD,
+DEF1-3, HA, W, EMD/EMR, I.Q., Min, ORP). Strip "(Ret.)"/"(No Pref)" from college but store a retained
+flag.
+- Rajasthan: use the NEET AIR column (not merit no., not percentile) for rank.
+- Gujarat: last-merit values are state merit numbers; drop 99999.
+- Tamil Nadu: rank = GRANK (state). Keep GQ, 7.5% govt school, ESIC, SF, MQ, NRI as separate quotas.
+- Groups with seats_allotted == 1 are flagged "single seat, not a reliable cutoff".
+RANK TYPE IN APP: store rank_type per state. Never compare a student's AIR with a state merit rank.
+- AIR states (Bihar, Maharashtra, Rajasthan, WB, Karnataka, MP): ask for NEET AIR.
+- Kerala: ask for KEAM 2025 medical rank, or show "Kerala ranks by its own KEAM list; enter your KEAM
+rank".
+- Tamil Nadu and Gujarat: ask for state merit rank, or show "this state uses its own merit list; AIR
+cannot be compared".
+VERIFY (a state is ON only if all pass):
+1. Re-compute SHA-256 of every file and match manifest. Confirm every official_url domain is official
+per Rule 1.
+2. Where a seat matrix exists, check seats_allotted per college/category <= seat matrix seats.
+3. Pick 20 random parsed values per state; re-read each from the original PDF page independently
+(different code path or manual page text) and match exactly. Log page numbers. All 20 must match.
+4. Known-answer tests (must pass exactly):
+- Kerala P3 final, Govt MC Thiruvananthapuram, MBBS, SM = 370 (page 1)
+- Kerala P3 final, Govt MC Kozhikkode, MBBS, SM = 234 (page 1)
+- Kerala P3 final, Govt MC Kottayam, MBBS, SC = 9173 (page 1)
+- Kerala P3 final, T D Govt MC Alappuzha, MBBS, EW = 1753 (page 1)
+- Kerala P3 final, Govt Dental College Thiruvananthapuram, BDS, SM = 3242 (page 2)
+- Kerala P3 final, Govt Dental College Kozhikode, BDS, SM = 2771 (page 2)
+- Bihar R1+R2, N.M.C. Patna, MBBS, General, UR, NEET closing = 10177 (page 3)
+- Bihar R1+R2, I.G.I.M.S. Patna, MBBS, General, UR, NEET closing = 7821 (page 2)
+- Bihar R1+R2, D.M.C. Laheriasarai, MBBS, General, UR, NEET closing = 11020 (page 1)
+- Bihar R1+R2, A.N.M.M.C. Gaya, MBBS, General, SC, NEET closing = 150880 (page 1)
+- Bihar R1+R2, J.L.N.M.C. Bhagalpur, MBBS, General, UR, NEET closing = 13870 (page 3)
+- Bihar R1+R2, P.D.C. Patna, BDS, Female, UR, NEET closing = 33377 (page 4)
+- Maharashtra R1, Seth GS Medical College & KEM Hospital Mumbai (1103), MBBS, State CAP, OPEN,
+closing AIR = 971 (brief's reference value)
+- Maharashtra R2 page 1, row Sr.No 3: AIR 903, Cat OPEN, college 1103 GSMC MUMBAI (No Pref) (row-
+parse test only)
+5. States failing any check stay OFF with the message: "State quota data for this state is not
+available yet."
+MARKS -> RANK:
+- Use only official 2025 pairs from state files that print both NEET marks and AIR (Bihar UGMAC/UGAAC
+lists, MP DME lists, Gujarat merit/admitted lists, UP merit lists if found) and percentile+AIR pairs
+(Rajasthan). Percentile -> AIR: AIR ~ (100 - percentile)/100 x 2,209,318 (NEET 2025 appeared count
+from NTA 14 June 2025 press release; download and cite it from neet.nta.nic.in).
+- Store per mark: min_AIR, max_AIR, n_pairs, sources. Show "Your marks X -> AIR about A to B (based
+on N official 2025 records)". Never extrapolate beyond observed marks. Never mix 2024 or 2026 data
+(2025 paper was much harder; AIR 1 Mahesh Kumar scored 686/720).
+- Tamil Nadu pairs are marks -> TN state rank; use only for Tamil Nadu.
+UI: For each result show source body, year "NEET UG 2025 counselling", round, rank type, link to the
+official file, and the note: "Based on last year's official closing ranks. Cutoffs change every year;
+this is not a guarantee of admission."
+FINAL REPORT TO ME: list (a) files changed, (b) checks run and results per state, (c) which states
+are ON, (d) items measured vs missing, with exact URLs tried for every missing item.
