@@ -22,6 +22,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from core.db import get_db
+from features.colleges import mode
 from features.match import identity
 from features.match.duels import bot
 from features.match.engine.core import cap_for, content_ceiling, level_window
@@ -46,7 +47,7 @@ _swept = [0.0]
 
 def bot_wait_s() -> float:
     """20 s; DEV_ROUTES only: MATCH_DUEL_BOT_WAIT_S shortens it for testers (documented in /app/memory/test_credentials.md)"""
-    return float(os.environ.get("MATCH_DUEL_BOT_WAIT_S", 20)) if os.environ.get("DEV_ROUTES") == "1" else 20.0
+    return float(os.environ.get("MATCH_DUEL_BOT_WAIT_S", 20)) if mode.dev_routes() else 20.0
 
 
 def now() -> datetime:
@@ -77,7 +78,7 @@ async def _who(authorization, guest):
 
 
 async def _gate(exam: str) -> bool:
-    if os.environ.get("DEV_ROUTES") == "1":
+    if mode.dev_routes():
         return True
     from features.match.portal import portal_flags
     return bool((await portal_flags(get_db())).get(exam))

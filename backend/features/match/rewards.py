@@ -11,13 +11,13 @@ pays 0, the RF reward_hold after a PIN reset. Every zero (or capped) payout reco
 Diamonds: the Match phoenix run over consecutive verified clears (solo or duel) at 3/5/10/15/20; a failed round resets it; a
 forfeit pays none (and resets it). Rewards pay only when the exam's portal flag is on or DEV_ROUTES=1 (REQ-9724)."""
 import asyncio
-import os
 import time
 from typing import Optional
 
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
+from features.colleges import mode
 from features.rewards.service import MILESTONES, ist_day, level_floor, level_of, reward_hold
 from features.trophy.trophy import week_of
 
@@ -64,7 +64,7 @@ def short(v: Optional[dict]) -> Optional[str]:
 
 
 async def rewards_on(db, exam: Optional[str]) -> bool:
-    if os.environ.get("DEV_ROUTES") == "1":
+    if mode.dev_routes():
         return True
     from features.match.portal import portal_flags
     return bool((await portal_flags(db)).get(exam))

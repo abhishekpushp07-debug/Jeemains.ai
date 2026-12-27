@@ -9,6 +9,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from core.db import get_db
+from features.colleges import mode
 
 IST = timezone(timedelta(hours=5, minutes=30))
 NIGHT_HOUR, NIGHT_MINUTE = (int(x) for x in os.environ.get("RF_CUP_NIGHT_AT", "20:00").split(":"))
@@ -19,7 +20,7 @@ _cache = [-10.0, 0.0, 0]  # read at (monotonic), offset seconds, epoch
 async def qa_shift() -> tuple:
     """(offset seconds, epoch). (0, 0) unless a tester switched the QA clock on."""
     if time.monotonic() - _cache[0] > 1:
-        row = await get_db()["rf_qa"].find_one({"_id": "cup_clock", "on": True})
+        row = None if mode.production() else await get_db()["rf_qa"].find_one({"_id": "cup_clock", "on": True})  # never in production
         _cache[:] = [time.monotonic(), float(row["offset"]) if row else 0.0, int(row.get("epoch", 0)) if row else 0]
     return _cache[1], _cache[2]
 

@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { Platform } from "react-native";
 
+import { DEV_ROUTES } from "@/src/devRoutes";
 import { storage } from "@/src/utils/storage";
 
 export type PortalExam = "JEE" | "NEET";
@@ -71,7 +72,7 @@ export function usePortal(exam: PortalExam): Portal & { ready: boolean } {
   useEffect(() => {
     let live = true, fresh = false;
     if (!mem) void readDisk().then((d) => { if (live && !fresh && d) setP({ ...decide({ snap: d, live: true }, exam, false), ready: true }); });
-    void Promise.all([loadPortalSnap(), __DEV__ && process.env.EXPO_PUBLIC_DEV_ROUTES === "1" ? storage.getItem<boolean | string>("match.portal.dev", false) : Promise.resolve(false)]) // dev-only override, folded away in production
+    void Promise.all([loadPortalSnap(), DEV_ROUTES ? storage.getItem<boolean | string>("match.portal.dev", false) : Promise.resolve(false)]) // dev-only override, folded away in production
       .then(([v, d]) => { fresh = true; if (live) setP({ ...decide(v, exam, d === true || d === "1" || d === "true"), ready: true }); });
     return () => { live = false; };
   }, [exam]);

@@ -25,6 +25,7 @@ from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 from core.db import get_db
+from features.colleges import mode
 from features.cups.clock import IST, ist_time, qa_shift
 from features.cups.cups import BREAK_SECONDS, LOBBY_SECONDS, ROUND_NAMES, cup_gems
 from features.match import identity, rewards
@@ -213,7 +214,7 @@ async def tonight(now: float) -> dict:
 async def night_open(exam: str) -> bool:
     from features.match.portal import portal_flags
     flags = await portal_flags(get_db())
-    return bool(flags.get(exam)) or (exam == "JEE" and os.environ.get("DEV_ROUTES") == "1")  # NEET only with its flag on, never by DEV_ROUTES
+    return bool(flags.get(exam)) or (exam == "JEE" and mode.dev_routes())  # NEET only with its flag on, never by DEV_ROUTES
 
 
 NIGHT_SUBJECTS, NIGHT_LEVEL, NIGHT_CHAPTERS = ("Physics", "Chemistry", "Mathematics"), 20, 3

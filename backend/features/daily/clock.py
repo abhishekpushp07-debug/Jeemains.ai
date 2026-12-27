@@ -7,6 +7,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from core.db import get_db
+from features.colleges import mode
 
 IST = timezone(timedelta(hours=5, minutes=30))
 _cache = [-10.0, 0.0]  # read at (monotonic), offset seconds
@@ -19,7 +20,7 @@ async def qa_on() -> bool:
 
 async def now() -> float:
     if time.monotonic() - _cache[0] > 1:
-        row = await get_db()["rf_qa"].find_one({"_id": "daily_clock", "on": True})
+        row = None if mode.production() else await get_db()["rf_qa"].find_one({"_id": "daily_clock", "on": True})  # never in production
         _cache[:] = [time.monotonic(), float(row["offset"]) if row else 0.0]
     return time.time() + _cache[1]
 

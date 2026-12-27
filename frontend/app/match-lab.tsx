@@ -5,6 +5,7 @@
 import { Redirect } from "expo-router";
 
 import { DEV_ROUTES } from "@/app/design-lab";
+import { PREVIEW_BACKEND } from "@/src/devRoutes";
 // Phase 95 (REQ-9513): the lab module is required only behind a STATIC condition, so a production build folds it to
 // null and Metro never bundles src/match/ui/MatchLab (verified by grepping the production web export).
 const Lab: React.ComponentType | null = __DEV__ || process.env.EXPO_PUBLIC_MATCH_PERF_EXPORT === "1"
@@ -12,6 +13,6 @@ const Lab: React.ComponentType | null = __DEV__ || process.env.EXPO_PUBLIC_MATCH
   ? (require("@/src/match/ui/MatchLab") as typeof import("@/src/match/ui/MatchLab")).MatchLab : null;
 
 export default function MatchLabScreen() {
-  if (!Lab || (!DEV_ROUTES && process.env.EXPO_PUBLIC_MATCH_PERF_EXPORT !== "1")) return <Redirect href="/" />;
+  if (!Lab || !PREVIEW_BACKEND || (!DEV_ROUTES && process.env.EXPO_PUBLIC_MATCH_PERF_EXPORT !== "1")) return <Redirect href="/" />;
   return <Lab />;
 }

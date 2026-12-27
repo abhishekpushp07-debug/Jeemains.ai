@@ -14,6 +14,9 @@ from features.cups.clock import IST
 
 
 async def main(arg: str, fresh: bool) -> None:
+    from features.colleges import mode
+    if mode.production():
+        raise SystemExit("REFUSED: the QA clock is preview only (production mode)")
     db = get_db()
     row = await db["rf_qa"].find_one({"_id": "cup_clock"}) or {}
     if arg == "off":

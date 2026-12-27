@@ -34,6 +34,12 @@ def production() -> bool:
     return mode() == "production"
 
 
+def dev_routes() -> bool:
+    """Pre-deploy (root): DEV_ROUTES=1 (put on the preview's [program:backend] by the watchdog) counts only off production,
+    so a stray DEV_ROUTES in a deployed environment still opens nothing."""
+    return os.environ.get("DEV_ROUTES") == "1" and not production()
+
+
 def is_test(cid: str | None) -> bool:
     return bool(TEST.match(cid or ""))
 

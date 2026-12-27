@@ -246,10 +246,11 @@ def test_module_boundary():
                 if f.name not in builders and m.startswith("features.match.pilot"):
                     bad.append(f"{f.name}: runtime imports builder {m}")
                 if m.startswith("features.") and not m.startswith("features.match") and f.name not in builders and not (f.name == "identity.py" and m in ("features.accounts.router", "features.duels.social", "features.duels.duels")) \
-                    and m not in {"rewards.py": ("features.rewards.service", "features.trophy.trophy", "features.daily.daily"),  # 97a/c: RF award helpers + the test-player rule
+                    and m not in {"rewards.py": ("features.rewards.service", "features.trophy.trophy", "features.daily.daily", "features.colleges"),  # pre-deploy: mode.dev_routes()
+                                  "api.py": ("features.colleges",),  # 97a/c: RF award helpers + the test-player rule
                                   "economy.py": ("features.rewards.service",),
                                   "boards.py": ("features.daily", "features.daily.daily", "features.trophy.trophy"),  # 97c: dclock, is_test, week_of
-                                  "cups.py": ("features.cups.clock", "features.cups.cups"),  # 97c: RF cup clock/bracket/gem helpers (pure)
+                                  "cups.py": ("features.cups.clock", "features.cups.cups", "features.colleges"),  # 97c: RF cup clock/bracket/gem helpers (pure)
                                   "learning.py": ("features.daily",),
                                   "release.py": ("features.colleges",)}.get(f.name, ()):  # 97c: RF cup clock/bracket/gem helpers (pure)  # 96a social adapter; 97a reuses RF award helpers
                     bad.append(f"{f.name}: {m}")

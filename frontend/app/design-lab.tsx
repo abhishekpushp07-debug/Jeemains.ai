@@ -4,7 +4,9 @@ import { Redirect } from "expo-router";
 
 import { DesignLab } from "@/src/designlab/DesignLab";
 
-export const DEV_ROUTES = __DEV__ && process.env.EXPO_PUBLIC_DEV_ROUTES === "1";
+import { DEV_ROUTES } from "@/src/devRoutes";
+
+export { DEV_ROUTES }; // __DEV__ + EXPO_PUBLIC_DEV_ROUTES=1 + a preview/local backend
 
 export default function DesignLabScreen() {
   if (!DEV_ROUTES) return <Redirect href="/" />;

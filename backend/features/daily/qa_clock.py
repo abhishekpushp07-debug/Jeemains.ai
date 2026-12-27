@@ -16,6 +16,9 @@ from features.daily.clock import IST
 
 
 async def main(arg: str) -> None:
+    from features.colleges import mode
+    if mode.production():
+        raise SystemExit("REFUSED: the QA clock is preview only (production mode)")
     db = get_db()
     row = await db["rf_qa"].find_one({"_id": "daily_clock", "on": True}) or {}
     real = time.time()
