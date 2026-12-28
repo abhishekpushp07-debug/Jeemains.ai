@@ -33,3 +33,14 @@
 - **College ids:** KL 4 matched to our college pages; BR 0 (our DB has only 2 Bihar medical colleges, both abbreviated). The rest show under their official names (`college_match.json`).
 - **Aggregator hints:** an internal >15 % flag only (`hint_flags.json`: {"BR": 0, "KL": 6}). Never served.
 - **AI spend:** $0.
+
+## Release (root's rule: nothing student-visible until tested)
+- All P126 data shipped first behind `data/rank/neet_state/release_p126.json` (`on: false`) in commit 76e22385, as new files: `BR_p126.json.gz`, `KL.json.gz`, `KL_lookup.json.gz`, `index_p126.json`. With the flag off, the served picker and Bihar were exactly as before (test).
+- **Independent tests:**
+  - iteration 107: everything passed. Fixed afterwards: lookup for an AIR better than every printed row is now not_published; the round chip is kept across seat-type changes; the labels were tidied.
+  - iteration 108: one medium bug: switching state could keep another state's round. Fixed with a keyed `StateRows` plus a round guard.
+  - iteration 109: retest pass.
+  - Also: the selected round chip now scrolls into view.
+- **The flip:** one commit sets `release_p126.json` to on and updates the six superseded assertions in older phase tests (9 → 12 states; Bihar 21/26 → 24/29 colleges; KL ON).
+- **Checks after the flip:** the served API vs the PDFs is 20/20 for all 6 rounds, and the MH/MCC/JEE snapshot diff is 0.
+- Full suite after the flip: 1960 passed, 49 skipped, 0 failed. tsc 0.

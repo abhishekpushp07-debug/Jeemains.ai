@@ -1,6 +1,6 @@
 """Phase 111/112 (REQ-11101..11109, 11201..11209): NEET state quota (85 %) from official 2025 counselling files only.
 
-Data: data/rank/neet_state/index.json (the 9 states: body, official link, release flag + reason) and one compact
+Data: data/rank/neet_state/index.json (+ index_p126.json behind the P126 flag: 12 plan states: body, official link, release flag + reason) and one compact
 <code>.json.gz per state that has passed its validation and 20/20 spot-check. A state that is OFF, or a round / category that
 isn't in the official file, answers "not_published" with the official link - never an estimate (REQ-11106).
 Rank wording is copied from the source ("AIR" or "State merit rank") and never converted (REQ-11205).

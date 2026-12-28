@@ -81,7 +81,7 @@ export function StateQuotaSection() {
       <T size={13} color={colors.muted}>Internet nahi mil raha. Retry dabao.</T></Press> : null}
     {st && !v && !err ? <ActivityIndicator testID="neet-state-loading" color={colors.brand} /> : null}
     {v && v.status === "not_published" ? <NotPublished testID="neet-state-not-published" note={v.note} link={v.link} head={s ? `${s.name} · ${s.body}` : undefined} /> : null}
-    {v && v.status === "ok" ? <StateRows v={v} rank={rank} cat={cat} setCat={setCat} /> : null}
+    {v && v.status === "ok" ? <StateRows key={v.state} v={v} rank={rank} cat={cat} setCat={setCat} /> : null}
   </View>;
 }
 
@@ -91,7 +91,15 @@ function StateRows({ v, rank: air, cat, setCat }: { v: Extract<View_, { status: 
   const [more, setMore] = useState(false);
   const [allSeats, setAllSeats] = useState(false);
   // P126 (REQ-12611): the latest published round by default, a switch listing only the published rounds
-  const [round, setRound0] = useState(PICKED.get(v.state) ?? v.final_round ?? v.rounds[v.rounds.length - 1]?.key);
+  const [pick, setRound0] = useState(PICKED.get(v.state));
+  const keys = v.rounds.map((r) => r.key);
+  const round = pick && keys.includes(pick) ? pick : v.final_round ?? keys[keys.length - 1]; // never a round this state doesn't have (iteration 108)
+  const strip = React.useRef<React.ElementRef<typeof ScrollView>>(null); // the selected round chip is scrolled into view (iteration 109)
+  useEffect(() => {
+    const i = keys.indexOf(round ?? "");
+    const t = setTimeout(() => (i === keys.length - 1 ? strip.current?.scrollToEnd({ animated: false }) : strip.current?.scrollTo({ x: Math.max(0, i * 110 - 16), animated: false })), 0);
+    return () => clearTimeout(t);
+  }, [round]); // eslint-disable-line react-hooks/exhaustive-deps
   const setRound = (r: string) => { PICKED.set(v.state, r); setRound0(r); }; // kept across seat-type reloads (iteration 107)
   const isAir = /AIR/.test(v.rank_label);
   const own = useStateRank(isAir ? null : v.state, air, !!v.lookup); // REQ-12607..12610: a typed state rank wins; else the exact official lookup
@@ -105,7 +113,7 @@ function StateRows({ v, rank: air, cat, setCat }: { v: Extract<View_, { status: 
         style={[styles.chip, { borderColor: c === cat ? colors.brand : colors.border }]}><T size={12.5} color={c === cat ? colors.onSurface : colors.muted}>{c}</T></Press>)}
       {!allSeats && v.categories.some((c) => !MAIN.includes(c)) ? <Press testID="neet-state-cat-more" hitSlop={4} onPress={() => setAllSeats(true)} style={[styles.chip, { borderColor: colors.border }]}><T size={12.5} color={colors.info}>More seat types</T></Press> : null}
     </ScrollView>
-    {v.rounds.length > 1 ? <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="neet-state-rounds">
+    {v.rounds.length > 1 ? <ScrollView ref={strip} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="neet-state-rounds">
       {v.rounds.map((r) => <Press key={r.key} testID={`neet-state-round-${r.key}`} accessibilityState={{ selected: r.key === round }} hitSlop={4} onPress={() => setRound(r.key)}
         style={[styles.chip, { borderColor: r.key === round ? colors.brand : colors.border }]}><T size={12.5} color={r.key === round ? colors.onSurface : colors.muted}>{r.label}</T></Press>)}
     </ScrollView> : null}

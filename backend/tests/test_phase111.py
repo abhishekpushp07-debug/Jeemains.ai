@@ -10,7 +10,7 @@ D = "/app/backend/data/rank/neet_state"
 
 def test_meta_lists_nine_states_with_links_and_flags():
     m = httpx.get(f"{B}/meta", timeout=30).json()
-    assert [s["code"] for s in m["states"]] == ["UP", "MH", "KA", "TN", "RJ", "BR", "PB", "DL", "MP"]
+    assert [s["code"] for s in m["states"]] == ["UP", "MH", "KA", "TN", "RJ", "BR", "PB", "DL", "MP", "KL", "GJ", "WB"]  # P126 REQ-12615
     assert all(s["link"].startswith("https://") for s in m["states"]) and m["other_link"].startswith("https://")
     for s in m["states"]:
         assert s["on"] or s["reason"]  # every OFF state says why

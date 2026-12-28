@@ -19,7 +19,7 @@ def test_state_meta_lists_9_states_with_mh_br_on():
     r = requests.get(f"{BASE}/rank/neet/state/meta", timeout=20)
     assert r.status_code == 200
     st = {s["code"]: s for s in r.json()["states"]}
-    assert len(st) == 9, list(st)
+    assert len(st) == 12, list(st)  # P126 REQ-12615: 12 plan states
     assert st["MH"]["on"] is True and st["BR"]["on"] is True
     for c in ("UP", "KA", "TN", "RJ", "PB", "DL", "MP"):
         assert st[c]["on"] is False, c
@@ -33,9 +33,9 @@ def test_state_br_rows():
     assert r.status_code == 200 and d["status"] == "ok"
     assert d["rank_label"] == "NEET AIR"
     assert d["source"]["label"] == "Official (archived capture 2025-08-28)", d["source"]
-    assert len(d["colleges"]) == 21, len(d["colleges"])  # default course=MBBS: 21 MBBS colleges
+    assert len(d["colleges"]) == 24, len(d["colleges"])  # default course=MBBS: 21 MBBS colleges in R1 + 3 new private ones in later rounds (P126)
     bds = requests.get(f"{BASE}/rank/neet/state", params={"state": "BR", "course": "BDS"}, timeout=20).json()
-    assert len(set(d["colleges"]) | set(bds["colleges"])) == 26  # 26 institutes in total (MBBS + BDS)
+    assert len(set(d["colleges"]) | set(bds["colleges"])) == 29  # 26 in R1 + 3 new in R2/R3/stray (P126)
     assert len(d["rows"]) > 0
 
 
