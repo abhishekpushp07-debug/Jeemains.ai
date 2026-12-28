@@ -49,7 +49,7 @@ def test_fetched_hosts():
 def test_meta_public():
     r = requests.get(f"{BASE}/rank/neet/state/meta", timeout=30)
     assert r.status_code == 200
-    assert sorted(s["code"] for s in r.json()["states"] if s["on"]) == ["BR", "KL", "MH", "MP", "PB", "TN", "WB"]  # MP + PB since P129  # KL since P126, WB since P127, TN since P128
+    assert sorted(s["code"] for s in r.json()["states"] if s["on"]) == ["BR", "DL", "KL", "MH", "MP", "PB", "RJ", "TN", "WB"]  # DL + RJ since P130  # MP + PB since P129  # KL since P126, WB since P127, TN since P128
 
 
 # REQ-12506: no API source references the hints collection

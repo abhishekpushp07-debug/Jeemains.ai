@@ -247,3 +247,20 @@ for _m in ("get", "post", "put", "patch", "delete", "head", "options", "request"
 # existing variable); the sequential pass still goes through the public ingress.
 if os.environ.get("PYTEST_XDIST_WORKER"):
     os.environ.setdefault("EXPO_PUBLIC_BACKEND_URL", "http://localhost:8001")
+
+
+@pytest.fixture(autouse=True)
+def _pin_pre_p130(request, monkeypatch):
+    """P126-P129 suites test their own (pre-P130) contract in-process: P130 is pinned OFF for them (its own contract is tests/test_phase130.py)."""
+    if request.module.__name__.rsplit(".", 1)[-1] not in {"test_phase126", "test_phase127", "test_phase128", "test_phase129"}:
+        yield
+        return
+    import features.rank.neet_state as ns
+    import features.rank.neet_state_engine as eng
+    monkeypatch.setattr(ns, "p130_on", lambda: False)
+    for f in (ns.index, ns.state_data, eng.cells):
+        f.cache_clear()
+    yield
+    monkeypatch.undo()
+    for f in (ns.index, ns.state_data, eng.cells):
+        f.cache_clear()

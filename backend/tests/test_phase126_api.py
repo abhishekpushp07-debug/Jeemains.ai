@@ -43,7 +43,7 @@ def test_kl_label_rounds():
 def test_kl_lookup():
     j = requests.get(f"{B}/lookup", params={"state": "KL", "air": 2830}, timeout=30).json()
     assert j['row_air'] == 2829 and j['rank'] == 182
-    assert j['line'] == "Official KEAM list: AIR 2,829 → KEAM rank 182", j['line']
+    assert j['line'] == "Official Kerala list: AIR 2,829 → KEAM rank 182", j['line']  # P130 REQ-13006 wording
     # exact printed row
     j2 = requests.get(f"{B}/lookup", params={"state": "KL", "air": 2829}, timeout=30).json()
     assert j2['row_air'] == 2829 and j2['rank'] == 182
@@ -66,7 +66,7 @@ def test_mh_unchanged():
 def test_gj_wb_not_published():
     for c in ("GJ",):  # WB ON since P127
         j = requests.get(B, params={"state": c, "course": "MBBS"}, timeout=30).json()
-        assert j['status'] == 'not_published' and j['link'].startswith('http') and j['note']
+        assert j['status'] == 'andaza' and j['link'].startswith('http') and j['note'] and j['andaza']  # P130b: GJ = labelled andaza ranges
 
 
 def test_bad_round_and_cat():

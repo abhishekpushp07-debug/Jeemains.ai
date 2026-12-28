@@ -38,7 +38,7 @@ def test_mh_view_and_not_published_paths():
     assert len(json.dumps(v)) < 60_000
     assert httpx.get(B, params={"state": "MH", "round": "R9"}, timeout=30).json()["status"] == "not_published"
     up = httpx.get(B, params={"state": "UP"}, timeout=30).json()
-    assert up["status"] == "not_published" and up["link"].startswith("https://")
+    assert up["status"] in ("not_published", "andaza") and up["link"].startswith("https://")  # P130b: UP shows the owner's labelled andaza ranges
     assert httpx.get(B, params={"state": "XX"}, timeout=30).json()["status"] == "not_published"
 
 

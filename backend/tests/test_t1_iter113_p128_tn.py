@@ -35,7 +35,7 @@ class TestMeta:
 
     def test_ka_answers_not_published(self):
         d = get(state="KA").json()
-        assert d["status"] == "not_published" and "time out" in d["note"]
+        assert d["status"] == "andaza" and d["andaza"]  # P130/130b (JRN-13051/13052/13056 supersede): RJ ON from its board site, UP/GJ/KA = labelled andaza
 
 
 # TN view (no round, category, round)

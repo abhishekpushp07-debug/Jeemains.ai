@@ -10,7 +10,10 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Request
+from fastapi.responses import JSONResponse, Response
+
+from features.rank import neet_state_engine as eng
 
 DIR = Path(__file__).resolve().parents[2] / "data" / "rank" / "neet_state"
 router = APIRouter(prefix="/rank/neet/state", tags=["rank"])
@@ -51,6 +54,15 @@ def p129_on() -> bool:
     return not production() and Path("/tmp/wit_p129_preview_on").exists()
 
 
+def p130_on() -> bool:
+    """P130 release flag: Delhi ON (DL_p130.json.gz, index_p130.json). Preview-only test window as P127."""
+    p = DIR / "release_p130.json"
+    if p.exists() and json.loads(p.read_text()).get("on") is True:
+        return True
+    from features.colleges.mode import production
+    return not production() and Path("/tmp/wit_p130_preview_on").exists()
+
+
 @lru_cache(maxsize=1)
 def index() -> dict:  # the flag is read at start-up (a restart applies a flip)
     ix = json.loads((DIR / "index.json").read_text())
@@ -66,6 +78,9 @@ def index() -> dict:  # the flag is read at start-up (a restart applies a flip)
     if p129_on():  # P129: Madhya Pradesh ON; Rajasthan / Uttar Pradesh / Punjab reasons
         over = {s["code"]: s for s in json.loads((DIR / "index_p129.json").read_text())}
         ix["states"] = [over.get(s["code"], s) for s in ix["states"]]
+    if p130_on():  # P130: Delhi ON (MCC DU / IP University / CW quotas)
+        over = {s["code"]: s for s in json.loads((DIR / "index_p130.json").read_text())}
+        ix["states"] = [over.get(s["code"], s) for s in ix["states"]]
     return ix
 
 
@@ -76,6 +91,10 @@ def state_data(code: str) -> dict | None:
         p = DIR / "BR_p126.json.gz"
     if code == "MH" and p127_on():  # Maharashtra every proven round (P127)
         p = DIR / "MH_p127.json.gz"
+    if code in ("DL", "RJ"):  # P130 / P130b: Delhi + Rajasthan only from their full-row-checked files, only when the flag is ON
+        p = DIR / ("DL_p130.json.gz" if code == "DL" else "RJ_p130b.json.gz")
+        if not p130_on():
+            return None
     if not p.exists():
         return None
     d = json.loads(gzip.open(p, "rt", encoding="utf-8").read())
@@ -105,21 +124,86 @@ def _not_published(s: dict | None, why: str) -> dict:
 
 
 @router.get("/meta")
-async def meta():
+async def meta(request: Request = None):
     """The picker: 9 states + Other, each with its body, official link and whether its data is ON."""
     ix = index()
-    return {"year": ix["year"], "label": ix["label"], "other_link": ix["other_link"],
-            "states": [{k: s[k] for k in ("code", "name", "body", "link", "on")} | ({"reason": s["reason"]} if not s["on"] else {}) for s in ix["states"]]}
+    out = {"year": ix["year"], "label": ix["label"], "other_link": ix["other_link"],
+           "states": [{k: s[k] for k in ("code", "name", "body", "link", "on")} | ({"reason": s["reason"]} if not s["on"] else {}) for s in ix["states"]]}
+    if p130_on():  # P130 (REQ-13012): one engine contract - rank type, rounds R1 -> final, quotas, the profile -> state category table, andaza
+        for m in out["states"]:
+            d = state_data(m["code"]) if m["on"] else None
+            m.update(rank_type=eng.RANK_TYPE.get(m["code"], "AIR"), category_map=eng.PROFILE.get(m["code"], {}),
+                     andaza=bool(_andaza(m["code"])), source_kind="official" if d else "andaza" if _andaza(m["code"]) else "none")
+            if d:
+                fin = d.get("final_round") or d["rounds"][-1]["key"]
+                m.update(rounds=[{"key": r["key"], "label": r["label"], "final": r["key"] == fin} for r in d["rounds"]], quotas=d["quotas"],
+                         courses=sorted({r[1] for r in d["rows"]}))
+            if not m["on"] and not m["andaza"]:
+                m["reason"] = eng.NO_DATA
+    return _etag(request, out)
+
+
+def _official_file(code: str) -> str | None:
+    if not (s := _state(code)) or not s["on"] or not state_data(code):
+        return None
+    return {"BR": "BR_p126.json.gz" if p126_on() else "BR.json.gz", "MH": "MH_p127.json.gz" if p127_on() else "MH.json.gz", "DL": "DL_p130.json.gz",
+            "RJ": "RJ_p130b.json.gz"}.get(code, f"{code}.json.gz")
+
+
+def _andaza(code: str) -> tuple:
+    return eng.cells(code, _official_file(code)) if p130_on() else ()
+
+
+def _etag(request: Request | None, payload: dict):
+    """P130 (REQ-13014): ETag + 304 for a repeat call (only while the P130 flag is ON; the old answer is byte-for-byte as before)."""
+    if not p130_on() or request is None:
+        return payload
+    import hashlib
+    body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+    tag = '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+    if request.headers.get("if-none-match") == tag:
+        return Response(status_code=304, headers={"ETag": tag})
+    return Response(content=body, media_type="application/json", headers={"ETag": tag, "Cache-Control": "no-cache"})
+
+
+@router.get("/marks")
+async def marks(request: Request):
+    """P130 / 130b (REQ-13011 / 13061): NEET 2025 marks -> AIR. Official printed points first; the doc's ranges (andaza) only between them."""
+    return _etag(request, eng.marks_table())
 
 
 @router.get("")
-async def state_quota(state: str = Query(...), course: str = "MBBS", quota: str | None = None, category: str | None = None, round: str | None = None):
+async def state_quota(state: str = Query(...), course: str = "MBBS", quota: str | None = None, category: str | None = None, round: str | None = None,
+                      request: Request = None):
+    out = _state_quota(state, course, quota, category, round)
+    if p130_on() and out.get("status") == "ok":  # P130 engine (additive): rank type, profile -> state categories, andaza cells beside (never in) official cells
+        rt = eng.RANK_TYPE.get(state, "AIR")
+        out.update(rank_type=rt, category_map=eng.PROFILE.get(state, {}), source_kind="official", **({"rank_ask": eng.RANK_ASK[rt]} if rt in eng.RANK_ASK else {}))
+        if out.get("quota_groups"):
+            out["quota_groups"] = [{**g, "rank_type": eng.GROUP_RANK_TYPE.get(g["key"], rt)} for g in out["quota_groups"]]
+        if (d := state_data(state)) and d.get("view_label"):
+            out["label"] = d["view_label"]
+        az = [c for c in _andaza(state) if c["course"] == course and (not category or category in c["cats"])]
+        if az:
+            out["andaza"] = az
+    return _etag(request, out)
+
+
+def _state_quota(state: str, course: str, quota: str | None, category: str | None, round: str | None) -> dict:
     s = _state(state)
     if not s:
         return _not_published(None, "Is state ka State quota data hum nahi dikhate. Official counselling site dekho.")
     d = state_data(state) if s["on"] else None
+    if not d and p130_on() and (az := _andaza(state)):  # P130b REQ-13053: no official file -> the owner's andaza ranges, always labelled
+        order = ["UR", "OBC", "SE", "EWS", "SC", "ST"]
+        cats = sorted({c["category"] for c in az if c["course"] == course}, key=lambda x: (order.index(x) if x in order else 99, x))
+        rows = [c for c in az if c["course"] == course and (not category or c["category"] == category)]
+        return {"status": "andaza", "state": s["code"], "name": s["name"], "body": s["body"], "link": s["link"], "year": 2025,
+                "label": f"State quota 85 % · {s['body']} · 2025 · andaza", "rank_type": eng.RANK_TYPE.get(state, "AIR"), "category_map": eng.PROFILE.get(state, {}),
+                "source_kind": "andaza", "categories": cats, "andaza": rows, "chip": eng.CHIP,
+                "note": f"{s['name']} ki official 2025 file abhi hamare paas nahi hai. Neeche owner ki research ki ranges hain (official nahi)."}
     if not d:
-        return _not_published(s, s.get("reason") or "Official 2025 data abhi verified nahi hai.")
+        return _not_published(s, (eng.NO_DATA if p130_on() else None) or s.get("reason") or "Official 2025 data abhi verified nahi hai.")
     rounds = [r["key"] for r in d["rounds"]]
     if round and round not in rounds:
         return _not_published(s, f"{round} ka data official file me published nahi hai.")
@@ -175,7 +259,8 @@ async def lookup(state: str = Query(...), air: int = Query(..., ge=1, le=3_000_0
         return _not_published(s, "Official list me is AIR se upar koi row nahi: apna state rank daalo.")
     a, k = lk["air"][i], lk["state_rank"][i]
     return {"status": "ok", "state": state, "air": air, "row_air": a, "rank": k, "to": lk["to"], "source": lk["source"],
-            "line": f"Official KEAM list: AIR {a:,} → {lk['to'].split(' (')[0]} {k:,}" if state == "KL" else f"Official list: AIR {a:,} → {k:,}"}
+            "line": (f"Official Kerala list: AIR {a:,} → {lk['to'].split(' (')[0]} {k:,}" if p130_on() else f"Official KEAM list: AIR {a:,} → {lk['to'].split(' (')[0]} {k:,}")
+            if state == "KL" else f"Official list: AIR {a:,} → {k:,}"}
 
 
 @router.get("/college/{college_id}")

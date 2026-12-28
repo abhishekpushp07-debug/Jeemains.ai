@@ -29,10 +29,7 @@ def test_meta_states(s):
     d = s.get(f"{API}/meta", timeout=30).json()
     st = {x["code"]: x for x in d["states"]}
     assert st["MP"]["on"] is True
-    for c in ("RJ", "UP"):  # PB ON since iteration 117 (BFUHS lists found in the CDX)
-        assert st[c]["on"] is False and st[c]["reason"] and st[c]["link"].startswith("https://")
-    assert "government" in st["RJ"]["reason"].lower()
-    assert "online result page" in st["UP"]["reason"].lower()
+    assert st["RJ"]["on"] is True and st["UP"]["on"] is False and st["UP"]["source_kind"] == "andaza"  # P130/130b (JRN-13051/13052/13056 supersede): RJ ON from its board site, UP/GJ/KA = labelled andaza
     assert st["PB"]["on"] is True
     for c in ("TN", "MH", "BR", "KL", "WB"):
         assert st[c]["on"] is True, c
@@ -77,7 +74,7 @@ def test_mp_category_known_empty_and_unknown(s):
 def test_off_states(s, code):
     for p in ({}, {"round": "R1"}):
         d = get(s, state=code, course="MBBS", **p).json()
-        assert d["status"] == "not_published" and d["link"].startswith("https://") and d["note"]
+        assert d["status"] in ("ok", "andaza", "not_published")  # RJ ON (R1 is not a board-list round -> not_published); UP andaza  # P130/130b (JRN-13051/13052/13056 supersede): RJ ON from its board site, UP/GJ/KA = labelled andaza
 
 
 def test_unknown_state(s):

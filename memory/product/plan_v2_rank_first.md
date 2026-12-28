@@ -151,6 +151,7 @@ $0 AI for the Rank phases. Code parsing only. Kannada/Tamil PDF help may use up 
 25. Independent test.
 
 ## P130 · R6: Delhi + rank-type engine
+0. (Root, after P126) Names-only medical college catalog for every state-quota college (BR matched 0/29, KL 3/60), from official MCC/NMC names, so college pages show state rows. No logos.
 1. Delhi from the MCC DU/IP/CW quota rows (stash `p120a-states-paused`).
 2. Delhi 20/20 (already passed once; re-run).
 3. Delhi label "MCC · DU / GGSIPU quota · AIR".

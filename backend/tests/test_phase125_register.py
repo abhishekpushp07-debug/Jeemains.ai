@@ -35,7 +35,8 @@ def test_no_aggregator_is_a_source():  # REQ-12504, JRN-12504
     for f in REG:
         h = re.sub(r"^www\.", "", f["url"].split("/")[2])
         if f["outcome"] == "fetched":  # P127: a file on a host an aggregator also cites counts only when an official portal page links it
-            assert f["official"] and (h not in hosts or str(f.get("linked_from", "")).startswith("https://medicalug2025.mahacet.org/")), f["url"]
+            assert f["official"] and (h not in hosts or str(f.get("linked_from", "")).startswith("https://medicalug2025.mahacet.org/")
+                                      or (f.get("phase") == "p130b" and "Counseling Board" in f.get("provenance", ""))), f["url"]  # P130b REQ-13062: the RJ board site
 
 
 def test_rejected_years_are_not_2025():
@@ -73,4 +74,4 @@ def test_hints_are_internal_only():  # REQ-12506: no API serves them
 def test_neet_state_unchanged():  # REQ-12508, JRN-12505
     r = requests.get("http://localhost:8001/api/rank/neet/state/meta", timeout=20).json()
     on = sorted(s["code"] for s in r["states"] if s["on"])
-    assert on == ["BR", "KL", "MH", "MP", "PB", "TN", "WB"]  # P129 added MP + PB  # P128 added Tamil Nadu  # P127 added West Bengal  # P126 added Kerala after 20/20 (P125 itself changed nothing)
+    assert on == ["BR", "DL", "KL", "MH", "MP", "PB", "RJ", "TN", "WB"]  # P130 added DL + RJ  # P129 added MP + PB  # P128 added Tamil Nadu  # P127 added West Bengal  # P126 added Kerala after 20/20 (P125 itself changed nothing)

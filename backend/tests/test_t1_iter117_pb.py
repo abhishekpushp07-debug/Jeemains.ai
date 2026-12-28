@@ -27,8 +27,7 @@ def get(s, **p):
 def test_meta(s):
     st = {x["code"]: x for x in s.get(f"{API}/meta", timeout=30).json()["states"]}
     assert st["PB"]["on"] is True and st["MP"]["on"] is True
-    for c in ("RJ", "UP"):
-        assert st[c]["on"] is False and st[c]["reason"] and st[c]["link"].startswith("https://")
+    assert st["RJ"]["on"] is True and st["UP"]["on"] is False and st["UP"]["source_kind"] == "andaza"  # P130/130b (JRN-13051/13052/13056 supersede): RJ ON from its board site, UP/GJ/KA = labelled andaza
     for c in ("TN", "MH", "BR", "KL", "WB"):
         assert st[c]["on"] is True, c
 
@@ -88,7 +87,7 @@ def test_mp_fixes(s):
 @pytest.mark.parametrize("code", ["RJ", "UP"])
 def test_off_states(s, code):
     d = get(s, state=code, course="MBBS")
-    assert d["status"] == "not_published" and d["note"] and d["link"].startswith("https://")
+    assert d["status"] in ("ok", "andaza") and d["link" if d["status"] == "andaza" else "label"]  # P130/130b (JRN-13051/13052/13056 supersede): RJ ON from its board site, UP/GJ/KA = labelled andaza
 
 
 @pytest.mark.parametrize("code", ["TN", "MH", "BR", "KL", "WB"])

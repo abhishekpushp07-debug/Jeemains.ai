@@ -21,7 +21,7 @@ def test_state_meta_lists_9_states_with_mh_br_on():
     st = {s["code"]: s for s in r.json()["states"]}
     assert len(st) == 12, list(st)  # P126 REQ-12615: 12 plan states
     assert st["MH"]["on"] is True and st["BR"]["on"] is True
-    for c in ("UP", "KA", "RJ", "DL"):  # TN ON since P128, MP + PB since P129
+    for c in ("UP", "KA"):  # TN ON since P128, MP + PB since P129, RJ + DL since P130
         assert st[c]["on"] is False, c
         assert st[c].get("reason"), c
         assert st[c]["link"].startswith("http"), c
@@ -41,7 +41,7 @@ def test_state_br_rows():
 
 def test_state_up_not_published():
     d = requests.get(f"{BASE}/rank/neet/state", params={"state": "UP"}, timeout=20).json()
-    assert d["status"] == "not_published" and d["link"].startswith("http") and d["note"]
+    assert d["status"] == "andaza" and d["link"].startswith("http") and d["note"]  # P130/130b (JRN-13051/13052/13056 supersede): RJ ON from its board site, UP/GJ/KA = labelled andaza
 
 
 # --- ETag / 304 / gzip

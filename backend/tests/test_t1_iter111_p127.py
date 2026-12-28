@@ -83,7 +83,7 @@ def test_gj_not_published():
     g = next(s for s in m['states'] if s['code'] == 'GJ')
     assert g['on'] is False and 'Last Rank' in g['reason'] and g['link'].startswith('https://www.medadmgujarat.org')
     d = get(state='GJ', course='MBBS')
-    assert d['status'] == 'not_published' and 'Last Rank' in d['note']
+    assert d['status'] == 'andaza' and d['andaza'] and d['note']  # P130/130b (JRN-13051/13052/13056 supersede): RJ ON from its board site, UP/GJ/KA = labelled andaza
 
 
 # JRN-12706: every row's round carries line/title; privacy
