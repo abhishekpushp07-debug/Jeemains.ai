@@ -110,7 +110,11 @@ def gives_away(c: dict) -> bool:
     f, opts = squash(c.get("formula") or ""), c.get("options") or []
     a = int(c.get("answer", -1))
     ans = squash(str(opts[a])) if 0 <= a < len(opts) else ""
-    return bool(f) and len(ans) >= 2 and ans in f
+    if bool(f) and len(ans) >= 2 and ans in f:
+        return True
+    # P124 (root): the formula's right-hand side written inside the key and in no other option ("E = ρd/3ε₀" over "Uniform, ρd/3ε₀ …")
+    rhs = squash(str(c.get("formula") or "").split("=")[-1])
+    return len(rhs) >= 3 and rhs in ans and not any(rhs in squash(str(o)) for i, o in enumerate(opts) if i != a)
 
 
 def public_card(c: dict, chapter_id: str, chs: dict) -> dict:
