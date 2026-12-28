@@ -93,6 +93,9 @@ BUCKETS.update({"match": 190.0})  # owner 21 Dec (overview.md): per-subject caps
 # parent cap, counted from 26 Dec only (the $452.80 spent before that belongs to the old programme). The reserve needs root's OK
 # per use: an approval row in wc_spend {kind: "approval", bucket: "launch-reserve", usd: <amount>} raises its usable cap.
 LAUNCH_BUCKETS = {"launch-match-w12": 13.0, "launch-rf-jee": 30.0, "launch-rf-neet": 30.0, "launch-bitsat": 10.0, "launch-copy": 7.0, "launch-reserve": 10.0}
+# root (P124, 28 Dec): the unspent RF leftovers become their own bucket `neet-rf-gap` $21.63 = rf-jee $13.43 + rf-neet $8.20 (closed at spend);
+# bitsat = launch-bitsat $10; stories-copy = launch-copy $7. The parent cap stays $100 and the reserve is untouched.
+LAUNCH_BUCKETS.update({"launch-rf-jee": 16.57, "launch-rf-neet": 21.80, "launch-neet-rf-gap": 21.63})
 LAUNCH_CAP = 100.0
 BUCKETS.update(LAUNCH_BUCKETS)
 assert abs(sum(LAUNCH_BUCKETS.values()) - LAUNCH_CAP) < 1e-9

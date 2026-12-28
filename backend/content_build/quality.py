@@ -205,7 +205,7 @@ def report(write: bool = True) -> dict:
         labels[c.get("syllabus")] += 1
         served = bool(wc.get("served"))
         bad = check_rf(c) if served else []
-        q = bool(re.match(r"p11\d\S* quarantine", str((wc.get("removed") or {}).get("reason") or "")))  # p110 + the P114/P115 releases
+        q = bool(re.match(r"p1[12]\d\S* quarantine", str((wc.get("removed") or {}).get("reason") or "")))  # p110 + the P114/P115 releases + P124
         status = "quarantined" if q else ("broken" if bad else ("verified" if c.get("verified") == 1 else "pending")) if served else "not_served"
         for ch in wc.get("links") or [wc.get("chapter_id")]:
             rf_by[ch][status] += 1
