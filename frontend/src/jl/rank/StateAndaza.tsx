@@ -13,7 +13,9 @@ export type Andaza = { kind: "andaza"; college: string; code: string | null; cou
   low: number; high: number; rank_type: string; rank_label: string; tier: string; conf: string; sites: string[]; chip: string; tap: string;
   air_low?: number; air_high?: number; air_label?: string; single?: boolean };
 
-const band = (rank: number | null, lo: number, hi: number) => (!rank ? null : rank < lo ? "Safe" : rank <= hi ? "Possible" : "Reach");
+// P131 REQ-13104: the one andaza rule (same as chances/band.ts): Safe < low, Possible low..high, Reach <= 1.3 x high, else none
+const band = (rank: number | null, lo: number, hi: number) => (!rank ? null : rank < lo ? "Safe" : rank <= hi ? "Possible" : rank <= 1.3 * hi ? "Reach" : null);
+const band1 = (rank: number | null, v: number) => (!rank ? null : rank <= 1.1 * v ? "Possible" : rank <= 1.3 * v ? "Reach" : null); // one printed value: never Safe
 const CONF: Record<string, string> = { H: "High", M: "Medium", L: "Low" };
 
 // The chip toggles its explanation; the text is rendered by the parent on its own full-width line (iteration 118: it ran off-screen)
@@ -29,13 +31,13 @@ export function AndazaRows({ cells, air, tn, testID = "neet-andaza" }: { cells: 
   const [more, setMore] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   if (!cells.length) return null;
-  const sorted = [...cells].sort((a, b) => (a.air_high ?? a.high) - (b.air_high ?? b.high));
+  const sorted = [...cells].sort((a, b) => a.high - b.high); // iteration 124: by the value shown
   return <View testID={testID} style={styles.gap8}>
     {sorted.slice(0, more ? undefined : 30).map((c, i) => {
       const id = `${i}`;
       const own = c.rank_type === "TN_MERIT" ? tn : c.rank_type === "AIR" ? air : null;
-      const b = c.single ? (!own ? null : own <= c.high ? "Possible" : "Reach") : band(own, c.low, c.high); // one value: no invented low -> no "Safe"
-      const b2 = c.air_low && c.air_high ? band(air, c.air_low, c.air_high) : null;
+      const b = c.single ? band1(own, c.high) : band(own, c.low, c.high); // one value: no invented low -> no "Safe"
+      const b2 = c.air_low && c.air_high ? (c.air_low === c.air_high ? band1(air, c.air_high) : band(air, c.air_low, c.air_high)) : null;
       return <View key={`${c.college}-${c.category}-${c.round}-${i}`} testID={`neet-andaza-row-${i}`} style={[styles.row, { borderColor: colors.border }]}>
         <View style={styles.top}>
           <View style={styles.flex}>
@@ -44,9 +46,10 @@ export function AndazaRows({ cells, air, tn, testID = "neet-andaza" }: { cells: 
           </View>
           <View style={styles.right}>
             <T size={11} color={colors.muted}>{c.rank_label}</T>
-            <T testID={`neet-andaza-range-${i}`} size={14} w="bold">{c.single ? `≈ ${fmtRank(c.high)} · andaza (ek hi value mili)` : c.low === c.high ? fmtRank(c.low) : `${fmtRank(c.low)} – ${fmtRank(c.high)}`}</T>
+            <T testID={`neet-andaza-range-${i}`} size={14} w="bold">{c.single ? `≈ ${fmtRank(c.high)}` : c.low === c.high ? fmtRank(c.low) : `${fmtRank(c.low)} – ${fmtRank(c.high)}`}</T>
           </View>
         </View>
+        {c.single ? <T testID={`neet-andaza-single-${i}`} size={12} color={colors.warning}>{`≈ ${fmtRank(c.high)} · andaza (ek hi value mili)`}</T> : null}
         {c.air_low && c.air_high ? <T testID={`neet-andaza-air-${i}`} size={12} color={colors.muted}>{`${c.air_label}: ${fmtRank(c.air_low)} – ${fmtRank(c.air_high)}`}</T> : null}
         {b ? <T testID={`neet-andaza-band-${i}`} size={12} w="medium" color={colors.onSurface}>{`andaza · ${b}`}</T> : null}
         {b2 ? <T testID={`neet-andaza-band-air-${i}`} size={12} w="medium" color={colors.onSurface}>{`andaza (converted AIR) · ${b2}`}</T> : null}

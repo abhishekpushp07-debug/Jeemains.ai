@@ -231,5 +231,5 @@ def test_root_rulings_iteration_136():
     """One printed value + no rule -> '≈ value · andaza (ek hi value mili)', no invented low; marks note above the top official point."""
     ka, mk = call(["/rank/neet/state?state=KA&course=MBBS", "/rank/neet/state/marks"])
     single = [c for c in ka.json()["andaza"] if c.get("single")]
-    assert len(single) == 4 and all(c["single_text"].startswith("≈ ") and c["single_text"].endswith("· andaza (ek hi value mili)") for c in single)
+    assert len(single) >= 4 and all(c["single_text"].startswith("≈ ") and c["single_text"].endswith("· andaza (ek hi value mili)") for c in single)
     assert mk.json()["top_note"] == "Official point 643 marks tak hai; upar andaza"

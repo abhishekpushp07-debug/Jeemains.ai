@@ -82,7 +82,7 @@ def _cell(c: dict, code: str | None, cats: list[str]) -> dict:
            "sites": c["sites"], "chip": CHIP, "tap": TAP.format(sites=sites), "rules": c["rules"]}
     if "air_low" in c:
         out.update(air_low=c["air_low"], air_high=c["air_high"], air_label=TN_AIR)
-    if any(r.startswith("one value") for r in c["rules"]):  # root (iteration 136): one printed value, no rule -> "≈ value", never an invented low
+    if any(r.startswith("one value") for r in c["rules"]) or c["low"] == c["high"]:  # iteration 122: low == high is one printed value too  # root (iteration 136): one printed value, no rule -> "≈ value", never an invented low
         out.update(single=True, single_text=f"≈ {c['high']:,} · andaza (ek hi value mili)")
     return out
 

@@ -273,6 +273,8 @@ from features.rank.neet import router as neet_router  # noqa: E402  Phase 50: NE
 app.include_router(neet_router, prefix="/api")
 from features.rank.neet_state import router as neet_state_router  # noqa: E402  Phase 111/112: NEET state quota (85 %)
 app.include_router(neet_state_router, prefix="/api")
+from features.rank.neet_chances import router as neet_chances_router  # noqa: E402  Phase 131: NEET "Meri chances"
+app.include_router(neet_chances_router, prefix="/api")
 app.include_router(colleges_router, prefix="/api")
 app.include_router(art_router, prefix="/api")
 app.include_router(telemetry.router, prefix="/api")

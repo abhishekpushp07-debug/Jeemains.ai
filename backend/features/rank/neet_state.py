@@ -141,6 +141,9 @@ async def meta(request: Request = None):
                          courses=sorted({r[1] for r in d["rows"]}))
             if not m["on"] and not m["andaza"]:
                 m["reason"] = eng.NO_DATA
+        from features.rank import neet_chances
+        if neet_chances.on():
+            out["ux131"] = True  # P131: the "Meri chances" screen is live
     return _etag(request, out)
 
 
