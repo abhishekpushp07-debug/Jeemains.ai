@@ -77,6 +77,15 @@ for name in ("r110-1", "p114-rf-jee", "p114-rf-jee-pic", "p115-rf-neet"):
                  "quarantine_in_place": qok, "quarantine_drifted": qdrift, "held_not_applied": len(r["held"]),
                  "restored": len(drift) if RESTORE else 0}
 
+# 1b. P124 neet-rf-gap: every new question of the release served + verified; every p124 quarantine kept unserved (never deleted)
+if (REL / "p124-neet-rf-gap.json").exists():
+    on = json.loads((REL / "p124-neet-rf-gap.json").read_text())["on"]
+    live = db["content_cards"].count_documents({"id": {"$in": on}, "wc.served": True, "verified": 1})
+    qn = db["content_cards"].count_documents({"wc.source": "p124-witcards", "wc.removed.reason": {"$regex": "^p124 quarantine"}})
+    qserved = db["content_cards"].count_documents({"wc.source": "p124-witcards", "wc.removed.reason": {"$regex": "^p124 quarantine"}, "wc.served": True})
+    out["p124-neet-rf-gap"] = {"on_expected": len(on), "on_in_place": live, "on_drifted": len(on) - live, "quarantine_kept": qn, "quarantine_served": qserved}
+
+
 # 2. the 478 added (437 visible) and 116 changed Wit Cards of r110-1
 dv = json.loads((REL / "r110-1.diff_vs_published.json").read_text())["witcards"]
 added, changed = dv["added"], dv["changed"]

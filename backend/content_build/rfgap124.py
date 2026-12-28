@@ -52,6 +52,9 @@ An item is NOT ok if any of these hold: the marked answer (0-based index `answer
 unit, sign, formula or term in the key or the explanation is wrong (recompute numbers); the explanation contradicts the key or is not
 supported by the card; the question needs a fact that is NOT in its source card (outside fact); the question is ambiguous or
 unanswerable; the notation is broken. Judge by the card first, then standard NCERT facts.
+Work each item in two steps: (1) answer it yourself from the card, without looking at the key; (2) go through EVERY option one by one:
+if any option other than the key is ALSO correct, or says the same thing as the key in other words or another form (e.g. 2.5 vs 2.50,
+a paraphrase, an equivalent expression), the item is NOT ok with fault "two_right".
 Return JSON: {{"items": [{{"id": "...", "ok": true|false, "fault": "wrong_key|two_right|wrong_value|explain_mismatch|outside_fact|ambiguous|notation|other|", "why": "<= 20 words"}}]}} with one entry per item, same ids.
 
 ITEMS:
@@ -239,8 +242,15 @@ def seed(items: list, cardmap: dict, rnd: random.Random) -> list:
                 k = "wrong_key"
         if k == "wrong_key":
             y["answer"] = (a + 1 + rnd.randrange(len(opts) - 1)) % len(opts)
-        elif k == "two_right":
-            j = (a + 1) % len(opts); opts[j] = opts[a].rstrip(".") + " (approximately)" if not opts[a].endswith(")") else opts[a] + " "
+        elif k == "two_right":  # a distractor replaced by the key said again in another form: two options are now right
+            j = (a + 1) % len(opts)
+            m = re.search(r"\d+(\.\d+)?", opts[a])
+            if m and rnd.random() < 0.5:
+                v = m.group(0); nv = v + "0" if "." in v else v + ".0"
+                opts[j] = opts[a][:m.start()] + nv + opts[a][m.end():]
+            else:
+                t = opts[a].rstrip(".")
+                opts[j] = "It is " + (t[0].lower() + t[1:] if t[:2] != t[:2].upper() else t)
         elif k == "explain_mismatch":
             y["explain"] = bad[(i + 1) % len(bad)]["explain"]
         elif k == "outside_fact":  # the same question shown with an unrelated card of another chapter: it is not answerable from its source
@@ -250,10 +260,11 @@ def seed(items: list, cardmap: dict, rnd: random.Random) -> list:
     return out
 
 
-def calibrate(key: str, n: int = 100) -> dict:
+def calibrate(key: str, n: int = 100, rs: int = 124, name: str = "") -> dict:
     d = db()
     cand = [r for r in _rows("cand").values() if not r["mech"]]
-    rnd = random.Random(124)
+    cand.sort(key=lambda r: r["id"])
+    rnd = random.Random(rs)
     rnd.shuffle(cand)
     pick = cand[:n]
     cm = cardmap_for(d, {r["card_id"] for r in cand})
@@ -261,8 +272,8 @@ def calibrate(key: str, n: int = 100) -> dict:
         cm[r["card_id"]]["_ch"] = r["chapter_id"]
     items = seed(pick, cm, rnd)
     truth = {x["id"]: x["_truth"] for x in items}
-    json.dump({x["id"]: {k: x[k] for k in ("card_id", "answer", "options", "explain", "_truth")} for x in items}, open(WORK / f"cal_{key}.set.json", "w"), ensure_ascii=False)
-    name = f"cal_{key}"
+    json.dump({x["id"]: {k: x[k] for k in ("card_id", "answer", "options", "explain", "_truth")} for x in items}, open(WORK / f"{name or 'cal_' + key}.set.json", "w"), ensure_ascii=False)
+    name = name or f"cal_{key}"
     have = _rows(name)
     left = [x for x in items if x["id"] not in have]
     rnd.shuffle(left)
@@ -275,20 +286,21 @@ def calibrate(key: str, n: int = 100) -> dict:
     res = {"checker": MODEL[key][1], "items": len(got), "seeded": len(seeded), "caught": len(caught), "catch_rate": round(len(caught) / max(1, len(seeded)), 3),
            "by_kind": {k: f"{sum(1 for i in caught if truth[i] == k)}/{sum(1 for i in seeded if truth[i] == k)}" for k in ("wrong_key", "two_right", "wrong_value", "explain_mismatch", "outside_fact")},
            "good_flagged": sum(1 for i in goodi if got[i]["ok"] is False), "good": len(goodi), "spent_bucket": round(Run.spent_bucket(BUCKET), 4)}
-    (WORK / f"cal_{key}.result.json").write_text(json.dumps(res, indent=1))
+    (WORK / f"{name}.result.json").write_text(json.dumps(res, indent=1))
     return res
 
 
-def check(key: str, cap: float) -> dict:
+def check(key: str, cap: float, wk: int = 0, nw: int = 1) -> dict:
     d = db()
     cand = [r for r in _rows("cand").values() if not r["mech"]]
     have = _rows("verdict")
     left = [r for r in cand if r["id"] not in have]
     order = {t["id"]: i for i, t in enumerate(targets(d))}
     left.sort(key=lambda r: (order.get(r["chapter_id"], 99), r["id"]))
+    left = left[wk::nw]
     cm = cardmap_for(d, {r["card_id"] for r in left})
     print("to check", len(left), flush=True)
-    n = run_check(key, left, cm, "verdict", cap, f"check_{key}")
+    n = run_check(key, left, cm, f"verdict.{wk}", cap, f"check_{key}{wk}")
     return {"verdicts": n, "spent": round(Run.spent_bucket(BUCKET), 4)}
 
 
@@ -308,18 +320,23 @@ def stage() -> dict:
     """passed candidates -> staged (wc.served False: the release flag is OFF); failed -> kept as quarantined (never deleted)."""
     d = db()
     cand, ver = _rows("cand"), _rows("verdict")
+    pro = {**_rows("probe_pro"), **_rows("pro2")}  # the second, Pro pass: an item is staged only when Flash AND Pro pass it
     order = {t["id"]: i for i, t in enumerate(targets(d))}
     tv = {t["id"]: t["verified"] for t in targets(d)}
     at = datetime.now(timezone.utc).isoformat()
     took, n_ok, n_q = Counter(), 0, 0
     for r in sorted(cand.values(), key=lambda r: (order.get(r["chapter_id"], 99), r["id"])):
-        v = ver.get(r["id"])
+        v, p = ver.get(r["id"]), pro.get(r["id"])
         if r["mech"]:
             why = r["mech"]
         elif v is None:
             continue  # no verdict yet: not staged
         elif not v["ok"]:
             why = [f"{v['fault'] or 'fault'}: {v['why']}"]
+        elif p is None:
+            continue  # passed Flash but not Pro-checked (beyond the chapter's need): stays a candidate, not written
+        elif not p["ok"]:
+            why = [f"pro {p['fault'] or 'fault'}: {p['why']}"]
         elif tv.get(r["chapter_id"], 0) + took[r["chapter_id"]] >= TARGET:
             continue  # REQ-12401: stop at 30 verified per chapter
         else:
@@ -396,9 +413,9 @@ if __name__ == "__main__":
     elif a[0] == "gen":
         gen(cap, int(a[a.index("--worker") + 1]) if "--worker" in a else 0, int(a[a.index("--of") + 1]) if "--of" in a else 1)
     elif a[0] == "calibrate":
-        print(json.dumps(calibrate(a[1])))
+        print(json.dumps(calibrate(a[1], rs=int(a[2]) if len(a) > 2 else 124, name=a[3] if len(a) > 3 else "")))
     elif a[0] == "check":
-        print(json.dumps(check(a[1], cap)))
+        print(json.dumps(check(a[1], cap, int(a[a.index("--worker") + 1]) if "--worker" in a else 0, int(a[a.index("--of") + 1]) if "--of" in a else 1)))
     elif a[0] == "stage":
         print(json.dumps(stage()))
     elif a[0] == "flip":

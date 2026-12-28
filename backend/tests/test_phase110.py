@@ -15,7 +15,8 @@ def test_launch_bucket_and_parent_caps_stop_a_job():
     tag = "t110-" + uuid.uuid4().hex[:8]
     col = core.db()["wc_spend"]
     try:
-        col.insert_one({"chapter": tag, "bucket": "launch-copy", "kind": "text", "usd": 6.99, "tag": tag, "at": "2026-12-26T00:00:00"})
+        # P124: launch-copy now carries real spend (the Stories check), so the test fills it up to $6.99 from what is spent
+        col.insert_one({"chapter": tag, "bucket": "launch-copy", "kind": "text", "usd": round(6.99 - core.Run.spent_bucket("launch-copy"), 6), "tag": tag, "at": "2026-12-26T00:00:00"})
         run = core.Run(tag, cap=50.0, bucket="launch-copy")
         run.guard("text", 0.001)  # 6.991 <= 7: allowed
         run._release()
