@@ -36,7 +36,23 @@ def state_data(code: str) -> dict | None:
     p = DIR / f"{code}.json.gz"
     if code == "BR" and p126_on():  # Bihar every round (P126)
         p = DIR / "BR_p126.json.gz"
-    return json.loads(gzip.open(p, "rt", encoding="utf-8").read()) if p.exists() else None
+    if not p.exists():
+        return None
+    d = json.loads(gzip.open(p, "rt", encoding="utf-8").read())
+    hide = set(_hidden().get(code, []))  # root (iteration 132): a round withdrawn until its full-row re-check is 0 mismatches
+    if hide:
+        d["rounds"] = [r for r in d["rounds"] if r["key"] not in hide]
+        d["rows"] = [r for r in d["rows"] if r[4] not in hide]
+        if d.get("final_round") in hide:
+            d["final_round"] = d["rounds"][-1]["key"]
+        used = {r[3] for r in d["rows"]}
+        d["categories"] = [c for c in d["categories"] if c in used]
+    return d
+
+
+def _hidden() -> dict:
+    p = DIR / "release_p126.json"
+    return json.loads(p.read_text()).get("hidden_rounds", {}) if p.exists() else {}
 
 
 def _state(code: str) -> dict | None:
