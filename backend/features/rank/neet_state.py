@@ -16,14 +16,26 @@ DIR = Path(__file__).resolve().parents[2] / "data" / "rank" / "neet_state"
 router = APIRouter(prefix="/rank/neet/state", tags=["rank"])
 
 
+def p126_on() -> bool:
+    """P126 release flag (root): Kerala ON + Gujarat / West Bengal entries + Bihar's new rounds stay OFF until the flip."""
+    p = DIR / "release_p126.json"
+    return p.exists() and json.loads(p.read_text()).get("on") is True
+
+
 @lru_cache(maxsize=1)
-def index() -> dict:
-    return json.loads((DIR / "index.json").read_text())
+def index() -> dict:  # the flag is read at start-up (a restart applies a flip)
+    ix = json.loads((DIR / "index.json").read_text())
+    if p126_on():
+        have = {s["code"] for s in ix["states"]}
+        ix["states"] += [s for s in json.loads((DIR / "index_p126.json").read_text()) if s["code"] not in have]
+    return ix
 
 
 @lru_cache(maxsize=16)
 def state_data(code: str) -> dict | None:
     p = DIR / f"{code}.json.gz"
+    if code == "BR" and p126_on():  # Bihar every round (P126)
+        p = DIR / "BR_p126.json.gz"
     return json.loads(gzip.open(p, "rt", encoding="utf-8").read()) if p.exists() else None
 
 
@@ -61,8 +73,32 @@ async def state_quota(state: str = Query(...), course: str = "MBBS", quota: str 
     used = {r[0] for r in rows}
     return {"status": "ok", "state": s["code"], "name": s["name"], "body": s["body"], "year": d["year"], "label": f"State quota 85 % · {s['body']} · {d['year']}",
             "rank_label": d["rank_label"], "rule": d["rule"], "rounds": d["rounds"], "source": d["source"], "domicile": d["domicile"],
+            **({k: d[k] for k in ("final_round", "legend", "lookup") if d.get(k)} if d.get("final_round") else {}),  # P126 (additive; a P111 one-round state like MH answers byte-for-byte as before)
             "quotas": d["quotas"], "categories": d["categories"], "cols": ["college", "course", "quota", "category", "round", "close", "open", "allotted"],
             "rows": rows, "colleges": {k: v for k, v in d["colleges"].items() if k in used}}
+
+
+@lru_cache(maxsize=4)
+def lookup_data(code: str) -> dict | None:
+    p = DIR / f"{code}_lookup.json.gz"
+    return json.loads(gzip.open(p, "rt", encoding="utf-8").read()) if p.exists() else None
+
+
+@router.get("/lookup")
+async def lookup(state: str = Query(...), air: int = Query(..., ge=1, le=3_000_000)):
+    """P126 (REQ-12606/12607): an EXACT official lookup, never a formula - the state rank printed on the official rank list row
+    nearest at or below this NEET AIR (the list prints both numbers on every row). Only states whose list prints both have one."""
+    s = _state(state)
+    lk = lookup_data(state) if s and s["on"] else None
+    if not lk:
+        return _not_published(s, "Is state ki official rank list me AIR ke saath state rank nahi chhapa hai: apna state rank daalo.")
+    import bisect
+    i = bisect.bisect_right(lk["air"], air) - 1  # the printed row at or below this AIR
+    if i < 0:  # better than every printed row: no row at or below it -> ask for the KEAM rank (iteration 107)
+        return _not_published(s, "Official list me is AIR se upar koi row nahi: apna state rank daalo.")
+    a, k = lk["air"][i], lk["state_rank"][i]
+    return {"status": "ok", "state": state, "air": air, "row_air": a, "rank": k, "to": lk["to"], "source": lk["source"],
+            "line": f"Official KEAM list: AIR {a:,} → {lk['to'].split(' (')[0]} {k:,}" if state == "KL" else f"Official list: AIR {a:,} → {k:,}"}
 
 
 @router.get("/college/{college_id}")
@@ -77,5 +113,6 @@ async def for_college(college_id: str):
         rows = [r for r in d["rows"] if r[0] in keys]
         if rows:
             out.append({"state": s["code"], "name": s["name"], "label": f"State quota 85 % · {s['body']} · {d['year']}", "rank_label": d["rank_label"],
+                        **({"final_round": d["final_round"]} if d.get("final_round") else {}),
                         "official_name": d["colleges"][next(iter(keys))]["official"], "rows": rows, "rounds": d["rounds"], "source": d["source"]})
     return {"college_id": college_id, "states": out}

@@ -3,16 +3,17 @@
 // 2025 data isn't verified shows "Not published" with its official link - never an estimate. Rank wording ("AIR" / "State
 // merit rank") is the source's own and is never converted.
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Linking, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Linking, ScrollView, StyleSheet, TextInput, View } from "react-native";
 
 import { Press, T } from "@/src/jl/components/ui";
 import { rankColors as colors, radius, space } from "@/src/jl/theme";
 import { fmtRank, savedRank, useNeetProfile } from "./neetApi";
+import { storage } from "@/src/utils/storage";
 
 const BASE = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api/rank/neet/state`;
 export type StateMeta = { year: number; label: string; other_link: string; states: { code: string; name: string; body: string; link: string; on: boolean; reason?: string }[] };
 type Row = [string, string, string, string, string, number, number, number];
-type View_ = { status: "ok"; state: string; name: string; body: string; label: string; rank_label: string; rule: string; rounds: { key: string; label: string }[];
+type View_ = { status: "ok"; state: string; name: string; body: string; label: string; rank_label: string; rule: string; rounds: { key: string; label: string }[]; final_round?: string; legend?: string | null; lookup?: { from: string; to: string } | null;
   source: { title: string; url: string; printed_on?: string }; domicile: { text: string; source: string; note?: string }; categories: string[]; rows: Row[];
   colleges: Record<string, { official: string; id: string | null; course: string }> } | { status: "not_published"; state: string | null; name?: string; body?: string; link: string; note: string };
 
@@ -84,10 +85,18 @@ export function StateQuotaSection() {
   </View>;
 }
 
-function StateRows({ v, rank, cat, setCat }: { v: Extract<View_, { status: "ok" }>; rank: number | null; cat: string; setCat: (c: string) => void }) {
+const PICKED = new Map<string, string>(); // the round a student picked, per state
+
+function StateRows({ v, rank: air, cat, setCat }: { v: Extract<View_, { status: "ok" }>; rank: number | null; cat: string; setCat: (c: string) => void }) {
   const [more, setMore] = useState(false);
   const [allSeats, setAllSeats] = useState(false);
-  const rows = [...v.rows].sort((a, b) => a[5] - b[5]);
+  // P126 (REQ-12611): the latest published round by default, a switch listing only the published rounds
+  const [round, setRound0] = useState(PICKED.get(v.state) ?? v.final_round ?? v.rounds[v.rounds.length - 1]?.key);
+  const setRound = (r: string) => { PICKED.set(v.state, r); setRound0(r); }; // kept across seat-type reloads (iteration 107)
+  const isAir = /AIR/.test(v.rank_label);
+  const own = useStateRank(isAir ? null : v.state, air, !!v.lookup); // REQ-12607..12610: a typed state rank wins; else the exact official lookup
+  const rank = isAir ? air : own.rank;
+  const rows = v.rows.filter((r) => !round || r[4] === round).sort((a, b) => a[5] - b[5]);
   const fits = rank ? rows.filter((r) => r[5] >= rank) : rows;
   return <View style={styles.gap} testID="neet-state-results">
     <T testID="neet-state-label" size={13} w="medium">{v.label}</T>
@@ -96,6 +105,12 @@ function StateRows({ v, rank, cat, setCat }: { v: Extract<View_, { status: "ok" 
         style={[styles.chip, { borderColor: c === cat ? colors.brand : colors.border }]}><T size={12.5} color={c === cat ? colors.onSurface : colors.muted}>{c}</T></Press>)}
       {!allSeats && v.categories.some((c) => !MAIN.includes(c)) ? <Press testID="neet-state-cat-more" hitSlop={4} onPress={() => setAllSeats(true)} style={[styles.chip, { borderColor: colors.border }]}><T size={12.5} color={colors.info}>More seat types</T></Press> : null}
     </ScrollView>
+    {v.rounds.length > 1 ? <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="neet-state-rounds">
+      {v.rounds.map((r) => <Press key={r.key} testID={`neet-state-round-${r.key}`} accessibilityState={{ selected: r.key === round }} hitSlop={4} onPress={() => setRound(r.key)}
+        style={[styles.chip, { borderColor: r.key === round ? colors.brand : colors.border }]}><T size={12.5} color={r.key === round ? colors.onSurface : colors.muted}>{r.label}</T></Press>)}
+    </ScrollView> : null}
+    {!isAir ? <StateRankBox v={v} own={own} /> : null}
+    {v.legend ? <T testID="neet-state-legend" size={11.5} color={colors.muted}>{v.legend}</T> : null}
     <T size={12} color={colors.muted}>{rank ? `Tumhara ${v.rank_label} ${fmtRank(rank)} · ${fits.length} college(s) jinka closing ${v.rank_label} isse upar tha` : `Closing ${v.rank_label} (${v.rounds.map((r) => r.label).join(", ")}) · apna rank daalo to apne colleges dikhenge`}</T>
     {(rank ? fits : rows).slice(0, more ? undefined : 40).map((r) => {
       const c = v.colleges[r[0]];
@@ -105,7 +120,7 @@ function StateRows({ v, rank, cat, setCat }: { v: Extract<View_, { status: "ok" 
       </View>;
     })}
     {!more && (rank ? fits : rows).length > 40 ? <Press testID="neet-state-more" onPress={() => setMore(true)} style={styles.retry}><T size={13} color={colors.info}>Sab {(rank ? fits : rows).length} dikhao</T></Press> : null}
-    {rank && !fits.length ? <T testID="neet-state-none" size={13} color={colors.muted}>Is seat type me Round 1 ka koi closing {v.rank_label} tumhare rank tak nahi gaya.</T> : null}
+    {rank && !fits.length ? <T testID="neet-state-none" size={13} color={colors.muted}>Is round aur seat type me koi closing {v.rank_label} tumhare rank tak nahi gaya.</T> : null}
     <T size={11} color={colors.muted}>{v.rule}</T>
     <T size={11} color={colors.muted}>Domicile: “{v.domicile.text}”</T>
     <Press testID="neet-state-source" accessibilityRole="link" onPress={() => void Linking.openURL(v.source.url)}><T size={11} color={colors.info}>Source: {v.source.title}{v.source.printed_on ? ` (${v.source.printed_on})` : ""}</T></Press>
@@ -113,7 +128,7 @@ function StateRows({ v, rank, cat, setCat }: { v: Extract<View_, { status: "ok" 
 }
 
 // Main seat types first (the list's own codes), then the women / hilly-area / defence / PwD variants - never a hidden OPEN.
-const MAIN = ["OPEN", "OBC", "SEBC", "SC", "ST", "EWS", "VJA", "NTB", "NTC", "NTD", "OPEN (W)", "OBC (W)", "SC (W)", "ST (W)",
+const MAIN = ["SM", "EZ", "MU", "OPEN", "OBC", "SEBC", "SC", "ST", "EWS", "VJA", "NTB", "NTC", "NTD", "OPEN (W)", "OBC (W)", "SC (W)", "ST (W)",
   "UR · GENERAL", "BC · GENERAL", "EBC · GENERAL", "SC · GENERAL", "ST · GENERAL", "EWS · GENERAL", "UR · FEMALE"]; // + Bihar (category · seat type, as printed)
 function seatOrder(cats: string[]) {
   const main = MAIN.filter((c) => cats.includes(c));
@@ -136,6 +151,7 @@ export function useCollegeStates(id: string | undefined) {
 }
 
 const styles = StyleSheet.create({
+  rankInput: { height: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 15 },
   card: { borderWidth: 1, borderRadius: radius.lg, padding: space.lg, gap: space.sm },
   gap: { gap: 8 },
   chips: { gap: 8, paddingVertical: 4 },
@@ -146,3 +162,36 @@ const styles = StyleSheet.create({
   np: { borderWidth: 1, borderRadius: 12, padding: 12, gap: 6 },
   retry: { minHeight: 44, justifyContent: "center" },
 });
+
+// ---- P126 (REQ-12607..12610): a state-rank state (Kerala: "KEAM rank (state)"). Never a formula: the student's own typed
+// state rank (remembered on the phone) wins; else, when the official rank list prints AIR + state rank on every row, the
+// exact lookup of the nearest printed row at or below their AIR; else "Apna KEAM rank daalo".
+type Own = { rank: number | null; typed: number | null; line: string | null; setTyped: (n: number | null) => void; short: string };
+function useStateRank(state: string | null, air: number | null, hasLookup: boolean): Own {
+  const [typed, setT] = useState<number | null>(null);
+  const [look, setLook] = useState<{ rank: number; line: string } | null>(null);
+  const key = `neet.state.rank.v1.${state}`;
+  useEffect(() => { if (state) void storage.getItem<number | null>(key, null).then((n) => setT(n ? Number(n) : null)); }, [key, state]);
+  useEffect(() => {
+    setLook(null);
+    if (!state || !hasLookup || !air) return;
+    let live = true;
+    fetch(`${BASE}/lookup?state=${state}&air=${air}`).then((r) => r.json()).then((j) => { if (live && j.status === "ok") setLook({ rank: j.rank, line: j.line }); }).catch(() => {});
+    return () => { live = false; };
+  }, [state, air, hasLookup]);
+  const setTyped = (n: number | null) => { setT(n); void storage.setItem(key, n); };
+  return { rank: typed ?? look?.rank ?? null, typed, line: typed ? null : look?.line ?? null, setTyped, short: state === "KL" ? "KEAM rank" : "state rank" };
+}
+
+function StateRankBox({ v, own }: { v: Extract<View_, { status: "ok" }>; own: Own }) {
+  const [txt, setTxt] = useState(own.typed ? String(own.typed) : "");
+  useEffect(() => { setTxt(own.typed ? String(own.typed) : ""); }, [own.typed]);
+  return <View testID="neet-state-rank-box" style={styles.gap}>
+    {own.line ? <T testID="neet-state-lookup-line" size={12.5} color={colors.onSurface}>{own.line} (official list)</T>
+      : !own.typed ? <T testID="neet-state-rank-ask" size={12.5} color={colors.onSurface}>{`Apna ${own.short} daalo`}</T> : null}
+    <TextInput testID="neet-state-rank-input" value={txt} onChangeText={(t) => setTxt(t.replace(/\D/g, "").slice(0, 7))} keyboardType="number-pad" returnKeyType="done"
+      placeholder={`Apna ${own.short} (jo pata ho)`} placeholderTextColor={colors.muted}
+      onSubmitEditing={() => own.setTyped(txt ? Number(txt) : null)} onBlur={() => own.setTyped(txt ? Number(txt) : null)}
+      style={[styles.rankInput, { borderColor: colors.border, color: colors.onSurface }]} />
+  </View>;
+}
