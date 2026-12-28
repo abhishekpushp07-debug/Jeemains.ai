@@ -75,3 +75,6 @@ Spent in P107–P112: **$0** (the quality gate and the state-quota parsing are m
 - `/api/rf/daily` fix committed: 5a5fcb20c2c2f69f756636fe558b9dc356c786bd.
 
 ## P116 + P117 (27 Dec): $0 spent (no AI calls). Reserve unchanged at $5.68; P124 earmark $21.63 unchanged.
+
+## P130 + P130b + P131 + P132 (28 Dec): $0 spent (no AI calls). Reserve unchanged at $5.68; P124 earmark $21.63 unchanged.
+- Release ledger, rank track close (P132): state data release manifest `backend/data/rank/neet_state/release_manifest_p132.json`; backup `research-cache/backups/rank_p132/20261228T085447Z.tar.gz` (sha256 12a5b950c9c4…, read back + verified); rollback note `phase132/rollback.md`.

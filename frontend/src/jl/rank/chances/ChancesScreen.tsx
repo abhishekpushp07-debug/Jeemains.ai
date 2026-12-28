@@ -24,6 +24,8 @@ const LAST = "neet_chances_last_v1";
 const PAGE = { ...colors, surfaceSecondary: colors.custom_cardRaised };
 const BANDS: Band[] = ["Safe", "Possible", "Reach"];
 const ROW_H = 96, HEAD_H = 48;
+// root iteration 137: a row with no printed city sorts LAST
+const byCity = (a: string | null, b: string | null) => (a && b ? a.localeCompare(b) : a ? -1 : b ? 1 : 0);
 const TAG: Record<string, string> = { official: "official", andaza: "andaza", none: "not found" };
 type Line = { kind: "head"; band: Band; n: number } | { kind: "row"; it: Item; band: Band; andaza: boolean; via?: string; i: number };
 
@@ -77,7 +79,7 @@ export function ChancesScreen() {
     const key = (x: Item) => x.close ?? x.high ?? 0;
     const out: Line[] = [];
     for (const band of BANDS) {
-      const g = rows.filter((x) => x.b!.band === band).sort((a, b) => (sort === "byCity" ? (a.it.city ?? "~").localeCompare(b.it.city ?? "~") || key(a.it) - key(b.it) : key(a.it) - key(b.it)));
+      const g = rows.filter((x) => x.b!.band === band).sort((a, b) => (sort === "byCity" ? byCity(a.it.city, b.it.city) || key(a.it) - key(b.it) : key(a.it) - key(b.it)));
       out.push({ kind: "head", band, n: g.length });
       g.forEach((x, i) => out.push({ kind: "row", it: x.it, band, andaza: x.b!.andaza, via: x.b!.via, i }));
     }
@@ -128,7 +130,7 @@ export function ChancesScreen() {
     {st && d ? <FlatList testID="chances-list" data={lines} keyExtractor={(l, i) => (l.kind === "head" ? `h-${l.band}` : `${l.it.tag}-${l.it.name}-${l.it.quota}-${l.it.cat}-${i}`)}
       ListHeaderComponent={<View style={styles.pad}>{head}</View>} ListFooterComponent={<View style={[styles.pad, { paddingBottom: insets.bottom + 24 }]}>{foot}</View>}
       getItemLayout={(_, i) => ({ length: lines[i]?.kind === "head" ? HEAD_H : ROW_H, offset: offsets[i] ?? 0, index: i })}
-      initialNumToRender={14} windowSize={11} maxToRenderPerBatch={20} removeClippedSubviews={Platform.OS !== "web"}
+      initialNumToRender={24} windowSize={21} maxToRenderPerBatch={30} updateCellsBatchingPeriod={30} removeClippedSubviews={Platform.OS !== "web"}
       renderItem={({ item: l }) => l.kind === "head"
         ? <View style={[styles.head, styles.pad]} testID={`chances-band-${l.band}`}><T size={14} w="bold">{l.band}</T><T size={12} color={colors.muted}>{l.n ? `${l.n} colleges` : d.items.length ? "0 colleges" : d.empty_note}</T></View>
         : <ChanceRow it={l.it} band={l.band} andaza={l.andaza} via={l.via} id={`${l.band}-${l.i}`} onPress={() => setOpen(l.it)} />} /> : null}

@@ -193,3 +193,9 @@ Live strip; spectator duo/list/team layouts; circle-only watching (max 100); gan
 - P116: full backend suite triaged to green (sequential and parallel), Play Store kit (phase116/play.md), store graphics (/app/store-screenshots/v1), targetSdk 36 / 16 KB pages, web SEO (meta/OG/robots/sitemap), RF count-up shows the final credited value, scope-sheet tabs scroll the active one into view.
 - P117: no account-exists leak in forgot-PIN, sign-up probe cap, IDOR sweep from openapi.json, production lockdown + own-origin CORS + security headers, write rate/body limits, WS forged-player tests, bundle/log secret scan, dependency audit (oauthlib 4.0.1), deletion sweep with tombstoned shared seats.
 - Earmarked $21.63 for P124 (42 NEET Physics/Chemistry RF chapters from verified Wit Cards).
+
+## 2026-12-28 · P130 / P130b / P131 (NEET state quota)
+- P130b: owner's research ranges imported as `andaza` (740 cells, fidelity 0); official wins per cell; every andaza value chipped "Andaza · official nahi" + tier + sites; Rajasthan ON from its board site (260 rows, full-row 0); no state blank.
+- P130: Delhi ON (MCC DU/IP/CW, SHA-256 = official URLs, full-row 0); one rank-type engine (AIR / KEAM / TN merit); profile → state category table; ETag/304; marks→AIR table (official Kerala-list points first); names-only pages for all 439 served state-row colleges (0 silent unmatched, 16 fuzzy reviewed).
+- P131: "Meri chances" screen (/rank-neet-chances): MCC AIQ + state in one Safe/Possible/Reach list by one rule, rounds per college, filters/sort, Sources + Domicile cards, offline copy, rank-band share card.
+- Next: phase132 docs from root.
