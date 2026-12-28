@@ -1,4 +1,5 @@
 import { EXAM } from "@/src/jl/exam";
+import { useRoundActive } from "@/src/trial/trial";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -41,6 +42,7 @@ function CupRow({ c, busy, onOpen }: { c: NightCup; busy: boolean; onOpen: () =>
  * drawn into cups of up to 16 and the first round starts for all of them together. After that, every cup can be watched.
  */
 function Night() {
+  useRoundActive(true); // 120b (iteration 106): a live Cup Night holds the trial gate
   const router = useRouter(), uid = useAuth().user?.id || "";
   const q = useCupNight(uid), n = q.data, reload = q.reload;
   const now = useServerNow(n);

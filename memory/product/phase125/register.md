@@ -13,7 +13,7 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | Punjab (BFUHS) | 0 PDF (-) + 1 page | 0 | 0 | bfuhs.ac.in → MBBS/BDS 2025 → 'Round 1 Result / Cut-off (state quota)' PDF. Sirf home page mila. |
 | Rajasthan | 0 PDF (-) + 1 page | 0 | 0 | rajmedical.org / medicaleducation.rajasthan.gov.in → 'NEET UG 2025 State Quota Round 1 Allotment / Cut-off' PDF. Abhi kuch nahi mila. |
 | Tamil Nadu (Selection Committee) | 8 PDF (allotment, rank_list) + 1 page | 0 | 0 | tnmedicalselection.net → 2025-26 → 'Government Quota Round 1/2/3 Allotment (MBBS/BDS)' PDFs mil gaye; 'Cut-off marks / rank (category-wise)' PDF bacha. |
-| Uttar Pradesh (DGME) | 0 PDF (-) + 4 page | 0 | 0 | upneet.gov.in → UG 2025 → 'Round 1 Seat Allotment Result / Cut-off (MBBS/BDS)' PDF. Abhi sirf web pages mile, aur unme 2026 cycle dikhta hai. |
+| Uttar Pradesh (DGME) | 0 PDF (-) | 0 | 4 | upneet.gov.in → UG 2025 → 'Round 1 Seat Allotment Result / Cut-off (MBBS/BDS)' PDF. Abhi sirf web pages mile, aur unme 2026 cycle dikhta hai. |
 | West Bengal (WBMCC) | 3 PDF (allotment) + 5 page | 0 | 3 | wbmcc.nic.in → UG Medical Archive 2025 → 'State Quota Round 1/2/3 Provisional Allotment Result' PDF (3 rounds mil gaye; 'Mop-up / Stray' bacha). |
 | non-official | 0 PDF (-) | 0 | 2 | - |
 
@@ -70,9 +70,9 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | TN | fetched | rank_list | - | 102 | - | 4acae3371d49 | https://tnmedicalselection.net/news/25072025064121.pdf |
 | TN | fetched | rank_list | - | 997 | - | 73036364eb70 | https://tnmedicalselection.net/news/25072025065324.pdf |
 | - | rejected | - | - | - | - | - | https://ummid.com/news/2025/july/25-07-2025/tamil-nadu-neet-ug-mbbs-bds-rank-list-2025-published-at-tnmedicalselection-net.html · not an official domain |
-| UP | fetched | index_page | - | - | state_merit | bfc75e948ff3 | https://upneet.gov.in/ |
-| UP | fetched | index_page | - | - | state_merit | f8d730351b4a | https://upneet.gov.in/?nnerid=40zoneid%3D16cb%3Dfc1d72225c |
-| UP | fetched | index_page | - | - | - | 32f70ee925f9 | https://upneet.gov.in/oncampusresultUG/resultuG.aspx |
+| UP | rejected | index_page | - | - | state_merit | bfc75e948ff3 | https://upneet.gov.in/ · cycle 2026 in the page text (not 2025) |
+| UP | rejected | index_page | - | - | state_merit | f8d730351b4a | https://upneet.gov.in/?nnerid=40zoneid%3D16cb%3Dfc1d72225c · cycle 2026 in the page text (not 2025) |
+| UP | rejected | index_page | - | - | - | 32f70ee925f9 | https://upneet.gov.in/oncampusresultUG/resultuG.aspx · cycle 2026 in the page text (not 2025) |
 | WB | fetched | index_page | - | - | state_merit | 9739268dcd33 | https://wbmcc.nic.in/ug-medical-dental-counselling/ |
 | WB | fetched | index_page | - | - | - | db4397873409 | https://wbmcc.nic.in/ug-medical-dental-counselling/ugmedical-archive-2025/ |
 | WB | fetched | index_page | - | - | - | cc596b2cb245 | https://wbmcc.nic.in/ug-medical-dental-eservices-schedule/ |
@@ -96,7 +96,7 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | MP | duplicate | - | - | - | - | - | https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/2025_DME_UG_DISPLAY%20FINAL%20RES · a truncated copy (line break) of a URL in the owner text; the full URL is its own row |
 | MP | duplicate | - | - | - | - | - | https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/ · a truncated copy (line break) of a URL in the owner text; the full URL is its own row |
 | MP | fetched | index_page | - | - | - | eb744b94623d | https://medicaleducation.mp.gov.in |
-| UP | fetched | index_page | round 
+| UP | rejected | index_page | round 
     
 
      
@@ -110,6 +110,6 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
  
      
 
-      i | - | state_merit | 804e8b59d586 | https://upneet.gov.in/Newsandevent2.aspx |
+      i | - | state_merit | 804e8b59d586 | https://upneet.gov.in/Newsandevent2.aspx · cycle 2026 in the page text (not 2025) |
 | PB | fetched | index_page | - | - | - | 6843227d9447 | https://bfuhs.ac.in |
 | MH | duplicate | - | - | - | - | - | https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2025/06/20250 · a truncated copy (line break) of a URL in the owner text; the full URL is its own row |

@@ -1,4 +1,5 @@
 // Play Friends (Phase 24, REQ-607): the reference app's friend-challenge screen on Wit Cards' rooms, gangs and duel codes.
+import { useRoundActive } from "@/src/trial/trial";
 import React, { useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -98,5 +99,6 @@ const styles = StyleSheet.create({
 });
 
 export default function ChallengeRoute() {
+  useRoundActive(true); // 120b (iteration 106): a live round screen holds the trial gate (10 s grace after leaving)
   return <ScreenMotion><PaletteContext.Provider value={rapidColors}><Challenge /></PaletteContext.Provider></ScreenMotion>;
 }

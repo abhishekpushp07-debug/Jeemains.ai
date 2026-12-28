@@ -1,5 +1,6 @@
 // Today's All India round (Phase 24): the reference app's own screen — the 45 cards, the 20 s ring, the resume, the
 // result with the board, Misfires and the share card — on Wit Cards' /daily rules (one try a day, same cards for all).
+import { useRoundActive } from "@/src/trial/trial";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { BackHandler, ScrollView, StyleSheet, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -202,5 +203,6 @@ const styles = StyleSheet.create({
 });
 
 export default function DailyRoute() {
+  useRoundActive(true); // 120b (iteration 106): a live round screen holds the trial gate (10 s grace after leaving)
   return <ScreenMotion><PaletteContext.Provider value={colors}><DailyRound /></PaletteContext.Provider></ScreenMotion>;
 }

@@ -1,4 +1,5 @@
 // A Match Room (Phase 24): the reference app's room screen — seats filling live, the countdown, START — on Wit Cards' /challenges.
+import { useRoundActive } from "@/src/trial/trial";
 import { ScreenMotion } from "@/src/jl/motion";
 import { PaletteContext, rapidColors , arena } from "@/src/jl/theme";
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -216,5 +217,6 @@ const styles = StyleSheet.create({
 });
 
 export default function RoomRoute() {
+  useRoundActive(true); // 120b (iteration 106): a live round screen holds the trial gate (10 s grace after leaving)
   return <ScreenMotion><PaletteContext.Provider value={rapidColors}><Room /></PaletteContext.Provider></ScreenMotion>;
 }

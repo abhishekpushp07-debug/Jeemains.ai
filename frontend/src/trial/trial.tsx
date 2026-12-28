@@ -48,14 +48,14 @@ function useTrial(guestId: string | null, signedIn: boolean) {
     let alive = true;
     usedRef.current = 0; pending.current = 0; last.current = mono(); setUsed(0); // a new guest id starts from its own count
     const cfg = () => fetch(`${API}/app/config`).then((r) => r.json()).then((c) => { if (alive) setLimit(c.guest_trial_minutes > 0 ? c.guest_trial_minutes * 60 : 0); }).catch(() => {});
-    const merge = (n: number) => { if (n > usedRef.current) { usedRef.current = n; setUsed(n); void storage.setItem(key(guestId!), n); } };
+    const merge = (n: number) => { if (alive && n > usedRef.current) { usedRef.current = n; setUsed(n); void storage.setItem(key(guestId!), n); } };
     void storage.getItem<number>(key(guestId!), 0).then((n) => merge(Number(n) || 0));
     fetch(`${API}/guest/trial`, { headers: { "X-Guest-Id": guestId! } }).then((r) => r.json()).then((t) => merge(t.used_s ?? 0)).catch(() => {});
     void cfg();
     const beat = () => {
       const s = Math.min(120, Math.round(pending.current));
       fetch(`${API}/guest/trial/beat`, { method: "POST", headers: { "Content-Type": "application/json", "X-Guest-Id": guestId! }, body: JSON.stringify({ seconds: s, device_total: Math.round(usedRef.current) }) })
-        .then((r) => r.json()).then((t) => { pending.current = Math.max(0, pending.current - s); merge(t.used_s ?? 0); }).catch(() => {}); // offline: kept for the next beat
+        .then((r) => r.json()).then((t) => { if (!alive) return; pending.current = Math.max(0, pending.current - s); merge(t.used_s ?? 0); }).catch(() => {}); // offline: kept for the next beat
     };
     const tick = () => {
       const now = mono(), d = Math.min(30, (now - last.current) / 1000); last.current = now;

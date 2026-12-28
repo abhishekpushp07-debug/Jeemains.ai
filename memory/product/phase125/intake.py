@@ -159,7 +159,7 @@ def main():
                 name = re.sub(r"[^A-Za-z0-9._-]", "_", urlparse(url).path.rsplit("/", 1)[-1] or "index.html")[:80]
                 path = f"state-quota-2025/{st}/{sha[:12]}-{name}"
                 stored = supa.put_verified(BUCKET, path, data, "application/pdf" if is_pdf else "text/html")
-                ok_year = c["cycle"] == "2025" or not is_pdf
+                ok_year = c["cycle"] == "2025" or (not is_pdf and c["cycle"] != "2026" and len(data) > 500)  # iteration 106: a 2026 / empty page is no 2025 source
                 row.update(outcome="fetched" if ok_year else "rejected", reason=None if ok_year else f"cycle {c['cycle']} (not 2025) in the file's own text",
                            via=via, wayback_ts=ts, bytes=len(data), pages=pages, sha256=sha, pdf=is_pdf, object=path if stored else None,
                            stored=bool(stored), fetched_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), **c)

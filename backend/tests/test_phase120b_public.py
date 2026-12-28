@@ -63,11 +63,11 @@ class TestRFReplay:
         assert r.status_code == 404
 
     def test_replay_of_open_round(self):
-        # Observation only: replay of an un-completed own session
+        # iteration 106: replay of an un-completed own session -> 404
         h = G()
         s = rf_round(h)
         r = requests.post(f"{BASE}/rf/sessions", json={"exam": "JEE", "request_id": uuid.uuid4().hex, "replay_of": s["id"]}, headers=h, timeout=30)
-        print("replay of OPEN session ->", r.status_code)
+        assert r.status_code == 404, r.status_code
 
 
 # Match replay + review
@@ -91,7 +91,7 @@ class TestMatch:
         s = s.json()
         # replay of an unfinished round
         un = requests.post(f"{BASE}/match/v1/sessions", json={"replay_of": s["session_id"], "level": 1, "rules_version": "2.0.0"}, headers=h, timeout=30)
-        print("match replay of OPEN round ->", un.status_code)
+        assert un.status_code == 404, un.status_code  # iteration 106
         db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
         import datetime as dt
         db.match_sessions.update_one({"session_id": s["session_id"]}, {"$set": {"status": "finished", "finished_at": dt.datetime.now(dt.timezone.utc), "verified": {

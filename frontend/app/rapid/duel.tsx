@@ -1,6 +1,7 @@
 // A live match (Phase 15): Quick Match, a friend duel by code, or a room's match. Waiting with the radar sweep, the
 // entry show on the server's start_at, the same cards for everyone with server-timed answers, live scores, leave,
 // "Waiting for {name} to finish…", then the result paid by the Phase 14 rules.
+import { useRoundActive } from "@/src/trial/trial";
 import * as Clipboard from "expo-clipboard";
 import { StatusBar } from "expo-status-bar";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -34,6 +35,7 @@ type Params = { kind?: "quick" | "code" | "join"; exam?: Exam; picks?: string; n
 type Reply = { index: number; outcome: string; answer: number; explain: string; score: number };
 
 export default function DuelRoute() {
+  useRoundActive(true); // 120b (iteration 106): a live round screen holds the trial gate (10 s grace after leaving)
   return <ScreenMotion><PaletteContext.Provider value={colors}><DuelScreen /></PaletteContext.Provider></ScreenMotion>;
 }
 

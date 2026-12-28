@@ -1,7 +1,7 @@
 # Phase 125 evidence: R1 official file intake (28 Dec 2026)
 
 ## Results
-- **58/58 official URLs have a definitive outcome (Q-12501).** Outcome counts for the 58: {'fetched': 41, 'needs_ocr': 1, 'failed': 11, 'rejected': 5}.
+- **58/58 official URLs have a definitive outcome (Q-12501).** Outcome counts for the 58: {'fetched': 38, 'needs_ocr': 1, 'failed': 11, 'rejected': 8}. Iteration 106: 4 UP index pages showing the 2026 cycle (one an empty page) were moved to rejected.
 - The owner's text adds 20 more URLs:
   - truncated duplicates (line breaks)
   - 2024/2026 paths
