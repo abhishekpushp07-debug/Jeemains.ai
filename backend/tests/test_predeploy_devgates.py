@@ -71,3 +71,17 @@ def test_dev_paths_404_in_production(prod):
                                                                "/api/telemetry/loop", "/api/telemetry/stalls", "/api/perf/v1/sessions")}
     codes = asyncio.run(go())
     assert set(codes.values()) == {404}, codes
+
+
+def test_trial_config_and_p125_not_reachable_in_production(prod):
+    from server import app
+    from features.trial import router as tr
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+            return (await c.get("/api/app/config")).json()
+    cfg = asyncio.run(go())
+    assert cfg["guest_trial_minutes"] == int(__import__("os").environ.get("GUEST_TRIAL_MINUTES", "10"))
+    assert tr._out(True, 10 ** 6)["limit_s"] is None  # a signed-in student never has a limit
+    paths = list(app.openapi()["paths"])  # every mounted API path
+    assert not [p for p in paths if "hint" in p or "research" in p or "state-quota-2025" in p]
