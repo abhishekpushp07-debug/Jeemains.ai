@@ -79,3 +79,13 @@ def test_register_outcomes_and_rj_provenance_rule():
     p129 = [f for f in reg if f.get("phase") == "p129"]
     assert len(p129) >= 13 and all(f["outcome"] in ("fetched", "failed", "rejected") for f in p129)
     assert all(f["outcome"] == "rejected" and "REQ-12902" in f["reason"] for f in p129 if "rajugneet2025.in" in f["url"])
+
+
+def test_mp_two_row_groups_shown_as_printed():
+    """Root (29 Dec): the 129 Mop-up two-row groups are never combined: both printed values are shown, the fit band uses the larger."""
+    out = json.load(open(f"{P}/fullcheck_mp_served.json"))
+    assert all(v["mismatches"] == 0 for v in out.values()) and out["MOPUP"]["two_row_groups"] == 129
+    d = json.loads(gzip.open(f"{DIR}/MP.json.gz", "rt", encoding="utf-8").read())
+    for k, rows2 in d["printed_rows"].items():
+        r = next(x for x in d["rows"] if "|".join(map(str, x[:5])) == k)
+        assert r[5] == max(x[0] for x in rows2) and d["printed_ranks"][k][0].endswith("(do rows printed)")

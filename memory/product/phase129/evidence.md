@@ -25,7 +25,7 @@ Release: `release_p129.json` (`on: true` in the flip commit). Before the flip, M
 ## MP data (REQ-12903..12907)
 - **Rank:** NEET AI rank, as printed, so AIR fit bands compare on the same scale.
 - **Rows:** institute + course + institute type + MP-domicile status + the **seat's** allotted category/class, as printed (e.g. UR/X/OP, SC/FF/OP).
-- **Mop-up merge:** the Mop-up report prints 129 seat groups on two adjacent rows with no column telling them apart (tester: 56 / 129 rank ranges overlap; probably fresh vs upgrade, not printed). They are merged: closing = the larger, opening = the smaller, total = the sum. An info line says so in the UI.
+- **Mop-up two-row groups (root, 29 Dec):** the Mop-up report prints 129 seat groups on two adjacent rows with no column telling them apart. They are **never combined**: both printed values are shown as-is ("Closing: 268,665 · 229,261 (do rows printed)"), the fit band uses the larger closing AIR, and an info note explains it. Full-row check of the SERVED API (`fullcheck_mp_served.py`): R1 489, R2 392, Mop-up 287 (129 two-row), 0 mismatches.
 - **Privacy:** aggregates only; no names, roll or application numbers (test).
 - **Rounds:** each round's source line carries its printed date.
 

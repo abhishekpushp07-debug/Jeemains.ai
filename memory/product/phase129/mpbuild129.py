@@ -23,7 +23,7 @@ ROUNDS = [("R1", "Round 1 (revised)", B + "2025_DME_UG_%20Revised%20First%20Roun
           ("R2", "Round 2", B + "Display%20Second%20Round%20Allotment%20Opening%20Closing%202025_DME_UG_SR_REPORT_65.pdf"),
           ("MOPUP", "Mop-up Round", B + "DISPLAY_OPENING_CLOSING%20MOPUP%20ROUND%20V2_93.pdf")]
 OUT = "/app/backend/data/rank/neet_state/MP.json.gz"
-MERGED = set()
+PRINTED, TWO = {}, {}  # two-row seat groups: the printed text per value, and the printed rows (for the served full-row check)
 
 
 def pdf_of(url):
@@ -52,11 +52,8 @@ def build(url):
                         v = dict(zip(cols, c))
                         k = (v["INST_CODE"], v["COURSE"], f"{v['INST_TYPE']} · MP domicile {('YES' if v['MPDOMICILESTATUS'] in ('YES', 'Y') else 'NO')}", v["ALLOTTEDCATEGORY/CLASS"])
                         val = (int(v["CLOSINGAIRANK"]), int(v["OPENINGAIRANK"]), int(v["TOTALALLOTTED"]), v["INST_NAME"])
-                        if k in rows:  # the mop-up report prints a few seat groups on two rows: merged (closing = the larger, total = the sum)
-                            o = rows[k]
-                            val = (max(o[0], val[0]), min(o[1], val[1]), o[2] + val[2], o[3])
-                            MERGED.add(k)
-                        rows[k] = val
+                        # root (29 Dec): the mop-up report prints some seat groups on two rows - kept as printed, never combined
+                        rows.setdefault(k, []).append(val)
             pg.flush_cache()
     return rows, title, sorted(heads)
 
@@ -81,12 +78,8 @@ def second(url):
                 continue
             v = dict(zip(labels, vals))
             k = (m.group(1), m.group(3), f"{m.group(2)} · MP domicile {('YES' if v['MP DOMICILE STATUS'] in ('YES', 'Y') else 'NO')}", v["CATEGORY/CLASS"])
-            val = (int(v["CLOSING AI RANK"]), int(v["OPENING AI RANK"]), int(v["TOTAL ALLOTTED"]))
-            if k in out:  # same merge rule, applied independently
-                o = out[k]
-                val = (max(o[0], val[0]), min(o[1], val[1]), o[2] + val[2])
-            out[k] = val
-    return out
+            out.setdefault(k, []).append((int(v["CLOSING AI RANK"]), int(v["OPENING AI RANK"]), int(v["TOTAL ALLOTTED"])))
+    return {k: tuple(v) for k, v in out.items()}
 
 
 if __name__ == "__main__":
@@ -96,17 +89,22 @@ if __name__ == "__main__":
     allrows, names, files, fc, spot = [], {}, [], {}, {}
     for key, label, url in ROUNDS:
         rows, title, heads = build(url)
-        for (code, course, quota, cat), (cl, op, n, name) in sorted(rows.items()):
-            allrows.append([code, course, quota, cat, key, cl, op, n])
-            names.setdefault(code, name)
+        for (code, course, quota, cat), vals in sorted(rows.items()):
+            top = max(vals, key=lambda x: x[0])  # the fit band uses the larger printed closing AIR
+            allrows.append([code, course, quota, cat, key, top[0], top[1], top[2]])
+            names.setdefault(code, top[3])
+            if len(vals) > 1:  # both printed values shown as-is
+                two = "|".join(map(str, (code, course, quota, cat, key)))
+                PRINTED[two] = [" · ".join(f"{x[0]:,}" for x in vals) + " (do rows printed)", " · ".join(f"{x[1]:,}" for x in vals)]
+                TWO[two] = [list(x[:3]) for x in vals]
         sec = second(url)
-        fc[key] = compare({k: v[:3] for k, v in rows.items()}, sec) | {"header_orders": heads}
+        fc[key] = compare({k: tuple(x[:3] for x in v) for k, v in rows.items()}, sec) | {"header_orders": heads}
         sample = random.Random(1290 + len(key)).sample(sorted(rows), 20)
-        spot[key] = {"cells": 20, "passed": sum(sec.get(k) == rows[k][:3] for k in sample)}
+        spot[key] = {"cells": 20, "passed": sum(sec.get(k) == tuple(x[:3] for x in rows[k]) for k in sample)}
         r = REG[url]
         files.append({"round": key, "title": title, "url": url, "sha256": r["sha256"], "pages": r["pages"], "object": r["object"]})
-        fc[key]["merged_two_printed_rows"] = len([k for k in MERGED if k in rows])
-        print(key, title[:80], "merged", fc[key]["merged_two_printed_rows"], "rows", len(rows), "full-row", fc[key]["served"], fc[key]["printed"], fc[key]["mismatches"], "spot", spot[key]["passed"])
+        fc[key]["two_printed_rows"] = sum(len(v) > 1 for v in rows.values())
+        print(key, title[:80], "two-row groups", fc[key]["two_printed_rows"], "rows", len(rows), "full-row", fc[key]["served"], fc[key]["printed"], fc[key]["mismatches"], "spot", spot[key]["passed"])
     cats = sorted({r[3] for r in allrows})
     main = [c for c in ("UR/X/OP", "EWS/X/OP", "OBC/X/OP", "SC/X/OP", "ST/X/OP") if c in cats]
     data = {"format": "neet-state.v1", "state": "MP", "year": 2025, "rank_label": "AIR",
@@ -120,7 +118,8 @@ if __name__ == "__main__":
                        "url": "https://dme.mponline.gov.in/", "label": "Official DME MP (dme.mponline.gov.in)", "files": files},
             "domicile": {"text": "", "source": "https://dme.mponline.gov.in/", "note": "DME MP's official 2025 counselling rules"},
             "legend": "Category/class as printed: category / sub-category (X = none, FF, PH, SN, GS ...) / OP or F",
-            "info": "Mop-up report kuch seat groups do lines me chhaapti hai (fresh / upgrade alag nahi likha) - yahan dono milake: closing = bada rank, total = jod",
+            "info": "Mop-up report kuch seat groups do lines me chhaapti hai (fresh / upgrade alag nahi likha) - dono values jaise chhapi hain waise dikhti hain; fit band bada closing rank leta hai",
+            "printed_ranks": PRINTED, "printed_rows": TWO,
             "quotas": sorted({r[2] for r in allrows}), "rows": allrows,
             "colleges": {c: {"official": n, "id": None, "mcc": None} for c, n in names.items()},
             "categories": main + [c for c in cats if c not in main],
