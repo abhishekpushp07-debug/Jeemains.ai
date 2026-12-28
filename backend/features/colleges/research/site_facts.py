@@ -198,11 +198,17 @@ def _run(coro):
 
 
 async def _ask(text: str):
-    from emergentintegrations.llm.chat import LlmChat, UserMessage
-    chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=f"site-facts-{dt.datetime.now().timestamp()}",
-                   system_message="You copy facts from web pages into a fixed JSON schema. Reply with JSON only.").with_model(*MODEL)
-    r = await chat.send_message_with_tools(UserMessage(text=text))
-    return r.content or "", r.usage
+    from features.llm import provider as llm
+    system = "You copy facts from web pages into a fixed JSON schema. Reply with JSON only."
+
+    async def emergent():  # the exact Emergent LlmChat call (owner task: the automatic fallback)
+        from emergentintegrations.llm.chat import LlmChat, UserMessage
+        chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=f"site-facts-{dt.datetime.now().timestamp()}",
+                       system_message="You copy facts from web pages into a fixed JSON schema. Reply with JSON only.").with_model(*MODEL)
+        r = await chat.send_message_with_tools(UserMessage(text=text))
+        return r.content or "", r.usage
+    out, usage = await llm.complete(MODEL[1], system, [llm.user_message(text)], fallback=emergent, with_usage=True)
+    return out or "", usage
 
 
 def parse(text: str) -> list:

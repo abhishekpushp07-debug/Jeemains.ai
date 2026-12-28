@@ -559,14 +559,18 @@ class Run:
 
 
 async def _chat(provider, model, system, prompt, images, params=None):
-    from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
-    chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=f"wc-{time.time_ns()}", system_message=system).with_model(provider, model)
-    if params:
-        chat = chat.with_params(**params)
-    r = await chat.send_message_with_tools(UserMessage(text=prompt, file_contents=[ImageContent(image_base64=i) for i in images] if images else None))
-    u = r.usage
+    from features.llm import provider as llm
+
+    async def emergent():  # the exact Emergent LlmChat call (owner task: the automatic fallback)
+        from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
+        chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=f"wc-{time.time_ns()}", system_message=system).with_model(provider, model)
+        if params:
+            chat = chat.with_params(**params)
+        r = await chat.send_message_with_tools(UserMessage(text=prompt, file_contents=[ImageContent(image_base64=i) for i in images] if images else None))
+        return r.content, r.usage
+    content, u = await llm.complete(model, system, [llm.user_message(prompt, images)], fallback=emergent, with_usage=True, params=params)
     _probe_cache(model, u)
-    return r.content or "", int(getattr(u, "input_tokens", 0) or 0), int(getattr(u, "output_tokens", 0) or 0)
+    return content or "", int(getattr(u, "input_tokens", 0) or 0), int(getattr(u, "output_tokens", 0) or 0)
 
 
 def _probe_cache(model, u):

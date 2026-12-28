@@ -68,7 +68,8 @@ def test_dev_paths_404_in_production(prod):
     async def go():
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
             return {p: (await c.get(p)).status_code for p in ("/api/docs", "/api/openapi.json", "/api/redoc", "/api/fast",
-                                                               "/api/telemetry/loop", "/api/telemetry/stalls", "/api/perf/v1/sessions")}
+                                                               "/api/telemetry/loop", "/api/telemetry/stalls", "/api/perf/v1/sessions",
+                                                               "/api/llm/provider-check")}  # owner task: Anthropic provider check
     codes = asyncio.run(go())
     assert set(codes.values()) == {404}, codes
 

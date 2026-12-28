@@ -275,6 +275,8 @@ from features.rank.neet_state import router as neet_state_router  # noqa: E402  
 app.include_router(neet_state_router, prefix="/api")
 from features.rank.neet_chances import router as neet_chances_router  # noqa: E402  Phase 131: NEET "Meri chances"
 app.include_router(neet_chances_router, prefix="/api")
+from features.llm.router import router as llm_router  # noqa: E402  owner task: Anthropic-first provider check (dev route, 404 in production)
+app.include_router(llm_router, prefix="/api")
 app.include_router(colleges_router, prefix="/api")
 app.include_router(art_router, prefix="/api")
 app.include_router(telemetry.router, prefix="/api")

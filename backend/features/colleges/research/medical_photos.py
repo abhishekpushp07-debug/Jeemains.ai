@@ -71,9 +71,14 @@ def slot_check(key: str, raw_fn, cid: str) -> dict | None:
     import os
 
     async def ask(b64):
-        chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id="vision-slot", system_message="You label photos. Reply with JSON only.").with_model(*V.MODEL)
-        r = await chat.send_message_with_tools(UserMessage(text=PROMPT, file_contents=[ImageContent(image_base64=b64)]))
-        return r.content or "", r.usage
+        from features.llm import provider as llm
+
+        async def emergent():  # the exact Emergent LlmChat call (owner task: the automatic fallback)
+            chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id="vision-slot", system_message="You label photos. Reply with JSON only.").with_model(*V.MODEL)
+            r = await chat.send_message_with_tools(UserMessage(text=PROMPT, file_contents=[ImageContent(image_base64=b64)]))
+            return r.content or "", r.usage
+        text, usage = await llm.complete(V.MODEL[1], "You label photos. Reply with JSON only.", [llm.user_message(PROMPT, [b64])], fallback=emergent, with_usage=True)
+        return text or "", usage
     try:
         text, usage = V._run(ask(V._small(raw_fn())))
     except Exception as x:
