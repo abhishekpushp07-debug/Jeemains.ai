@@ -67,5 +67,6 @@ print("hints", len(rows), "states", sorted({r["state"] for r in rows}))
 bad = 0
 for p in ("register.json", "register.md"):
     t = open(f"{D}/{p}").read()
-    bad += len(re.findall(r"\broll\s*(no|number)\s*[:\-]?\s*\d{5,}|(?<![/\-\w])\d{9,12}(?![\w.])", t))  # file names (…/2025061472.pdf) are not ids
+    shas = {f["sha256"][:12] for f in reg["files"] if f.get("sha256")}  # an all-digit sha256 prefix is a file hash, not an id (P127)
+    bad += len([m for m in re.finditer(r"\broll\s*(no|number)\s*[:\-]?\s*\d{5,}|(?<![/\-\w])\d{9,12}(?![\w.])", t) if m.group(0) not in shas])  # file names (…/2025061472.pdf) are not ids
 print("privacy hits", bad)

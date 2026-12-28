@@ -148,8 +148,8 @@ function StateRows({ v, rank: air, cat, setCat, link }: { v: Extract<View_, { st
 }
 
 // Main seat types first (the list's own codes), then the women / hilly-area / defence / PwD variants - never a hidden OPEN.
-const MAIN = ["SM", "EZ", "MU", "OPEN", "OBC", "SEBC", "SC", "ST", "EWS", "VJA", "NTB", "NTC", "NTD", "OPEN (W)", "OBC (W)", "SC (W)", "ST (W)",
-  "UR · GENERAL", "BC · GENERAL", "EBC · GENERAL", "SC · GENERAL", "ST · GENERAL", "EWS · GENERAL", "UR · FEMALE"]; // + Bihar (category · seat type, as printed)
+const MAIN = ["SM", "EZ", "MU", "OPEN", "UR", "OBC-A (Non-Creamy Layer)", "OBC-B (Non-Creamy Layer)", "OBC", "SEBC", "SC", "ST", "EWS", "VJA", "NTB", "NTC", "NTD", "OPEN (W)", "OBC (W)", "SC (W)", "ST (W)",
+  "UR · GENERAL", "BC · GENERAL", "EBC · GENERAL", "SC · GENERAL", "ST · GENERAL", "EWS · GENERAL", "UR · FEMALE"]; // + Bihar (category · seat type, as printed); UR / OBC-A / OBC-B = West Bengal (P127)
 function seatOrder(cats: string[]) {
   const main = MAIN.filter((c) => cats.includes(c));
   return [...main, ...cats.filter((c) => !main.includes(c))];

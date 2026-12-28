@@ -5,10 +5,10 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | State | Mili (fetched) | Ruki (failed / OCR) | Reject / duplicate | Kya bacha hai: owner kya dhoondhe |
 |---|---|---|---|---|
 | Bihar (BCECEB) | 6 PDF (allotment, cutoff, notice) + 1 page | 0 | 1 | bceceboard.bihar.gov.in → UGMAC25 → R1+R2 SOCRANK / TOCRANK / SVR mil gaye; Round 3 / Mop-up 'OCRANK' PDF bacha. |
-| Gujarat (ACPUGMEC) | 0 PDF (-) + 1 page | 4 | 1 | medadmgujarat.org → UG 2025 → 'Round 1..6 Last Merit Rank (MOP-wise)' PDF (r1_last_merit_mopwise.pdf …) aur 'Institute-wise admission' PDF. ncode.in host pod/crawl dono se nahi khula. |
+| Gujarat (ACPUGMEC) | 0 PDF (-) + 1 page | 8 | 1 | medadmgujarat.org → UG 2025 → 'Round 1..6 Last Merit Rank (MOP-wise)' PDF (r1_last_merit_mopwise.pdf …) aur 'Institute-wise admission' PDF. ncode.in host pod/crawl dono se nahi khula. |
 | Karnataka (KEA) | 0 PDF (-) + 1 page | 8 | 3 | cetonline.karnataka.gov.in → UGNEET 2025 → 'UGNEET-2025 Medical Round 1/2/3 Cut-off ranks' (English) ya 'Final Seat Allotment List' PDFs. Pod se KEA timeout hota hai; owner ki upload chahiye. |
 | Kerala (CEE) | 10 PDF (allotment, cutoff, rank_list) + 1 page | 0 | 0 | cee.kerala.gov.in/keam2025 → 'MBBS Last Rank (Phase 1/2/3)' mil gaye; Phase 4 / stray ka 'Last Rank' PDF bacha. |
-| Maharashtra (CET Cell / DMER) | 3 PDF (allotment, rank_list, seat_matrix) + 1 page | 1 | 4 | cetcell.mahacet.org / medical2025.mahacet.org → 'NEET UG 2025 State Quota CAP Round 1–4 Selection List + Cut-off' PDFs (R1 SellList + merit mil gaye; R2–R4 bache). |
+| Maharashtra (CET Cell / DMER) | 15 PDF (allotment, notice, rank_list, seat_matrix) + 2 page | 0 | 4 | cetcell.mahacet.org / medical2025.mahacet.org → 'NEET UG 2025 State Quota CAP Round 1–4 Selection List + Cut-off' PDFs (R1 SellList + merit mil gaye; R2–R4 bache). |
 | Madhya Pradesh (DME) | 1 PDF (allotment) + 1 page | 0 | 2 | dme.mponline.gov.in → DME UG Counselling 2025 → 'Round 1 Allotment Result' aur 'Opening/Closing rank' PDF (Final result PDF mil gaya hai; cut-off list nahi). |
 | Punjab (BFUHS) | 0 PDF (-) + 1 page | 0 | 0 | bfuhs.ac.in → MBBS/BDS 2025 → 'Round 1 Result / Cut-off (state quota)' PDF. Sirf home page mila. |
 | Rajasthan | 0 PDF (-) + 1 page | 0 | 0 | rajmedical.org / medicaleducation.rajasthan.gov.in → 'NEET UG 2025 State Quota Round 1 Allotment / Cut-off' PDF. Abhi kuch nahi mila. |
@@ -28,7 +28,7 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | BR | fetched | cutoff | - | 4 | - | fd35497a39dc | https://bceceboard.bihar.gov.in/pdf_Web/REV_UGMAC25_TOCRANK.pdf |
 | BR | fetched | cutoff | - | 4 | - | 51ed34176281 | https://bceceboard.bihar.gov.in/pdf_Web/UGMAC25_SOCRANK.pdf |
 | BR | fetched | cutoff | - | 1 | - | 9abe0f40b35b | https://bceceboard.bihar.gov.in/pdf_Web/UGMAC25_SVR_OCRANK.pdf |
-| MH | needs_ocr | notice | - | 16 | - | bb4b5f9c9026 | https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2025/06/2025061472.pdf · image-only PDF: no text layer, so the 2025 cycle cannot be confirmed from its own text yet (URL path says 2025/06); stored, held for OCR |
+| MH | fetched | notice | - | 16 | - | bb4b5f9c9026 | https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2025/06/2025061472.pdf |
 | WB | fetched | allotment | round-1 | 484 | - | 43c839d208e5 | https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2025/08/20250823903698405.pdf |
 | WB | fetched | allotment | round-2 | 509 | - | 29ade7edb3dc | https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2025/09/20250924721220176.pdf |
 | WB | fetched | allotment | round-3 | 551 | - | c8a7162270fd | https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2025/11/20251105778681818.pdf |
@@ -59,8 +59,8 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | MH | fetched | allotment | round 1 | 1106 | AIR | f40b0a296ef2 | https://dmer.maharashtra.gov.in/wp-content/uploads/2025/08/SellList-R1-MBBS-BDS.pdf |
 | GJ | rejected | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2024/R1AYUS/r1_last_merit_mopwise.PDF · 2024 cycle (from the official URL path); not 2025 |
 | GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R5/final_instwiseadm_311225.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: host not reachable (proxy tunnel error) |
-| GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R5/r5_last_merit_mopwise.pdf?v=1 · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED |
-| GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R6/R6_last_merit_mopwise.pdf?v=1 · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: host not reachable (proxy tunnel error) |
+| GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R5/r5_last_merit_mopwise.pdf?v=1 · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
+| GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R6/R6_last_merit_mopwise.pdf?v=1 · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
 | TN | fetched | allotment | - | 672 | - | 96d5a62367b6 | https://tnmedicalselection.net/news/03112025085045.pdf |
 | TN | fetched | allotment | - | 20 | - | e41bf8fe0674 | https://tnmedicalselection.net/news/17112025002649.pdf |
 | TN | fetched | allotment | - | 155 | - | 806132a2dbff | https://tnmedicalselection.net/news/18082025015708.pdf |
@@ -113,3 +113,19 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
       i | - | state_merit | 804e8b59d586 | https://upneet.gov.in/Newsandevent2.aspx · cycle 2026 in the page text (not 2025) |
 | PB | fetched | index_page | - | - | - | 6843227d9447 | https://bfuhs.ac.in |
 | MH | duplicate | - | - | - | - | - | https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2025/06/20250 · a truncated copy (line break) of a URL in the owner text; the full URL is its own row |
+| MH | fetched | index_page | - | - | - | 510053903574 | https://medicalug2025.mahacet.org/NEET-UG-2025/login |
+| MH | fetched | allotment | round 2 | 927 | AIR | 2577090363b8 | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R2-MBBS-BDS.pdf |
+| MH | fetched | allotment | round 3 | 873 | AIR | fe327e403564 | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+3-MBBS-BDS.pdf.pdf |
+| MH | fetched | allotment | round 1 | 649 | AIR | e9ff169a1884 | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R4-MBBS-BDS.pdf |
+| MH | fetched | allotment | round 2 | 1 | AIR | 81f3e1989f56 | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R5-MBBS-BDS.pdf |
+| MH | fetched | seat_matrix | - | 12 | - | 477603dfebf9 | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SeatMatrix-MBBSBDS-R2.pdf |
+| MH | fetched | seat_matrix | - | 12 | - | e8feb532c505 | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SeatMatrix-MBBSBDS-R3.pdf |
+| MH | fetched | seat_matrix | - | 14 | - | 0fa3c929134f | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SeatMatrix-MBBSBDS-R4.pdf.pdf |
+| MH | fetched | allotment | round 1 | 1 | AIR | 1c19d5cc5d0f | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SelectionList+R7.pdf |
+| MH | fetched | allotment | round 2 | 1 | AIR | a416f8fc1a13 | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R8-BDS_ISS2.pdf |
+| MH | fetched | allotment | round 3 | 1 | AIR | 8927efde3e1c | https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R9-BDS_ISS3.pdf |
+| MH | fetched | allotment | round 3 | 1 | AIR | 7abf83276496 | https://medicalug2025.mahacet.org/NEET-UG-2025/instructions-downloadFile/SelectionList%20R6-Web.pdf |
+| GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R1/r1_last_merit_mopwise.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
+| GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R2/r2_last_merit_mopwise.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
+| GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R3/r3_last_merit_mopwise.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
+| GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R4/ROUND4_last_merit_mopwise.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |

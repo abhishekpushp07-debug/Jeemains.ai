@@ -22,12 +22,26 @@ def p126_on() -> bool:
     return p.exists() and json.loads(p.read_text()).get("on") is True
 
 
+def p127_on() -> bool:
+    """P127 release flag (root): Maharashtra's later rounds + West Bengal ON stay OFF until the full-row check + independent test."""
+    p = DIR / "release_p127.json"
+    if p.exists() and json.loads(p.read_text()).get("on") is True:
+        return True
+    # preview-only test window for the independent test before the flip: a /tmp marker outside the repo (Deploy never ships it)
+    # and never honoured in production
+    from features.colleges.mode import production
+    return not production() and Path("/tmp/wit_p127_preview_on").exists()
+
+
 @lru_cache(maxsize=1)
 def index() -> dict:  # the flag is read at start-up (a restart applies a flip)
     ix = json.loads((DIR / "index.json").read_text())
     if p126_on():
         have = {s["code"] for s in ix["states"]}
         ix["states"] += [s for s in json.loads((DIR / "index_p126.json").read_text()) if s["code"] not in have]
+    if p127_on():  # P127: replaces a state's entry (West Bengal ON, Gujarat's reason)
+        over = {s["code"]: s for s in json.loads((DIR / "index_p127.json").read_text())}
+        ix["states"] = [over.get(s["code"], s) for s in ix["states"]]
     return ix
 
 
@@ -36,6 +50,8 @@ def state_data(code: str) -> dict | None:
     p = DIR / f"{code}.json.gz"
     if code == "BR" and p126_on():  # Bihar every round (P126)
         p = DIR / "BR_p126.json.gz"
+    if code == "MH" and p127_on():  # Maharashtra every proven round (P127)
+        p = DIR / "MH_p127.json.gz"
     if not p.exists():
         return None
     d = json.loads(gzip.open(p, "rt", encoding="utf-8").read())
@@ -83,13 +99,23 @@ async def state_quota(state: str = Query(...), course: str = "MBBS", quota: str 
     rounds = [r["key"] for r in d["rounds"]]
     if round and round not in rounds:
         return _not_published(s, f"{round} ka data official file me published nahi hai.")
+    if p127_on():  # P127: only the rounds that have this course (MH's BDS-only special strays never show for MBBS)
+        has = {r[4] for r in d["rows"] if r[1] == course}
+        d = {**d, "rounds": [r for r in d["rounds"] if r["key"] in has] or d["rounds"]}
+        if d.get("final_round") and d["final_round"] not in has and has:
+            d["final_round"] = [r["key"] for r in d["rounds"]][-1]
+        rounds = [r["key"] for r in d["rounds"]]
+        if round and round not in rounds:
+            return _not_published(s, f"{round} ka data official file me published nahi hai.")
     rows = [r for r in d["rows"] if r[1] == course and (not quota or r[2] == quota) and (not category or r[3] == category) and (not round or r[4] == round)]
+    if p127_on() and not category and not round and d.get("final_round"):  # REQ-12714: the no-seat-type answer only seeds the picker
+        rows = [r for r in rows if r[4] == d["final_round"]]  # -> the latest round's rows (MH every round would be 79 KB gz)
     if category and not rows:
         return _not_published(s, f"'{category}' ke liye official file me koi allotment nahi hai.")
     used = {r[0] for r in rows}
     return {"status": "ok", "state": s["code"], "name": s["name"], "body": s["body"], "year": d["year"], "label": f"State quota 85 % · {s['body']} · {d['year']}",
             "rank_label": d["rank_label"], "rule": d["rule"], "rounds": d["rounds"], "source": d["source"], "domicile": d["domicile"],
-            **({k: d[k] for k in ("final_round", "legend", "lookup") if d.get(k)} if d.get("final_round") else {}),  # P126 (additive; a P111 one-round state like MH answers byte-for-byte as before)
+            **({k: d[k] for k in ("final_round", "legend", "lookup", "close_label") if d.get(k)} if d.get("final_round") else {}),  # P126 (additive; a P111 one-round state like MH answers byte-for-byte as before)
             "quotas": d["quotas"], "categories": d["categories"], "cols": ["college", "course", "quota", "category", "round", "close", "open", "allotted"],
             "rows": rows, "colleges": {k: v for k, v in d["colleges"].items() if k in used}}
 

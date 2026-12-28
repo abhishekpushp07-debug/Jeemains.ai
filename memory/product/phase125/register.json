@@ -270,8 +270,8 @@
    "tries": {
     "pod": "ok"
    },
-   "outcome": "needs_ocr",
-   "reason": "image-only PDF: no text layer, so the 2025 cycle cannot be confirmed from its own text yet (URL path says 2025/06); stored, held for OCR",
+   "outcome": "fetched",
+   "reason": null,
    "via": "pod",
    "wayback_ts": null,
    "bytes": 4457401,
@@ -282,7 +282,7 @@
    "stored": true,
    "fetched_at": "2026-12-27T23:11:42+00:00",
    "doc_type": "notice",
-   "cycle": null,
+   "cycle": "2025",
    "year_hits": {
     "2024": 0,
     "2025": 0,
@@ -293,7 +293,13 @@
    "course": [],
    "round": null,
    "candidate_wise": false,
-   "aggregate_only": false
+   "aggregate_only": false,
+   "ocr": {
+    "tool": "tesseract 5 (local, $0), 200 dpi greyscale, 16/16 pages",
+    "cycle": "2025",
+    "what": "NTA press release 14 June 2025: NEET (UG) 2025 result / NTA scores declared (national)",
+    "use": "rejected as a state-quota source: no Maharashtra college, seat type or closing rank in it (confirmed 2025 cycle)"
+   }
   },
   {
    "url": "https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2025/08/20250823903698405.pdf",
@@ -1138,10 +1144,11 @@
    "tries": {
     "pod": "ConnectTimeout: timed out",
     "wayback": "no Wayback capture",
-    "crawl": "crawl tool: ERR_TUNNEL_CONNECTION_FAILED"
+    "crawl": "crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)"
    },
    "outcome": "failed",
-   "reason": "pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED"
+   "reason": "pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)",
+   "phase": "p127"
   },
   {
    "url": "https://medadmgujarat.ncode.in/web/UG2025/R6/R6_last_merit_mopwise.pdf?v=1",
@@ -1150,10 +1157,11 @@
    "tries": {
     "pod": "ConnectTimeout: timed out",
     "wayback": "no Wayback capture",
-    "crawl": "crawl tool: host not reachable (proxy tunnel error)"
+    "crawl": "crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)"
    },
    "outcome": "failed",
-   "reason": "pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: host not reachable (proxy tunnel error)"
+   "reason": "pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)",
+   "phase": "p127"
   },
   {
    "url": "https://tnmedicalselection.net/news/03112025085045.pdf",
@@ -2210,6 +2218,542 @@
    },
    "outcome": "duplicate",
    "reason": "a truncated copy (line break) of a URL in the owner text; the full URL is its own row"
+  },
+  {
+   "url": "https://medicalug2025.mahacet.org/NEET-UG-2025/login",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 100806,
+   "pages": null,
+   "sha256": "5100539035747b71a1ab8f2614b6f09d2f9eaaddf194daf1edd47c2eba6a11b9",
+   "pdf": false,
+   "object": "state-quota-2025/MH/510053903574-login",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:01+00:00",
+   "doc_type": "index_page",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 7,
+    "2026": 1
+   },
+   "rank_type_printed": [],
+   "language": [
+    "english",
+    "hindi"
+   ],
+   "course": [
+    "MBBS",
+    "BDS",
+    "BAMS",
+    "BHMS",
+    "BUMS"
+   ],
+   "round": null,
+   "candidate_wise": false,
+   "aggregate_only": false,
+   "phase": "p127"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R2-MBBS-BDS.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 3679688,
+   "pages": 927,
+   "sha256": "2577090363b8a6dc65953f99d1ae78d373a916f6690d81e8631e4f569584da42",
+   "pdf": true,
+   "object": "state-quota-2025/MH/2577090363b8-SellList_R2-MBBS-BDS.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:05+00:00",
+   "doc_type": "allotment",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 25,
+    "2026": 5
+   },
+   "rank_type_printed": [
+    "AIR"
+   ],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "MBBS",
+    "BDS"
+   ],
+   "round": "round 2",
+   "candidate_wise": true,
+   "aggregate_only": true,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+3-MBBS-BDS.pdf.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 3515247,
+   "pages": 873,
+   "sha256": "fe327e4035645f86d42268fa6c931648b8b813fe7b30feadb649d3ffcd487835",
+   "pdf": true,
+   "object": "state-quota-2025/MH/fe327e403564-SellList_3-MBBS-BDS.pdf.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:10+00:00",
+   "doc_type": "allotment",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 25,
+    "2026": 5
+   },
+   "rank_type_printed": [
+    "AIR"
+   ],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "MBBS",
+    "BDS"
+   ],
+   "round": "round 3",
+   "candidate_wise": true,
+   "aggregate_only": true,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R4-MBBS-BDS.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 2712383,
+   "pages": 649,
+   "sha256": "e9ff169a18842744eb5d5706e829f4d58592a01639db4535ed04238ed923afff",
+   "pdf": true,
+   "object": "state-quota-2025/MH/e9ff169a1884-SellList_R4-MBBS-BDS.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:14+00:00",
+   "doc_type": "allotment",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 30,
+    "2026": 5
+   },
+   "rank_type_printed": [
+    "AIR"
+   ],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "MBBS",
+    "BDS"
+   ],
+   "round": "round 1",
+   "candidate_wise": true,
+   "aggregate_only": true,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R5-MBBS-BDS.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 72422,
+   "pages": 1,
+   "sha256": "81f3e1989f5608ebd000e02a302fd10b496978b9f6fbf402f406a2d2240efa3d",
+   "pdf": true,
+   "object": "state-quota-2025/MH/81f3e1989f56-SellList_R5-MBBS-BDS.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:16+00:00",
+   "doc_type": "allotment",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 5,
+    "2026": 1
+   },
+   "rank_type_printed": [
+    "AIR"
+   ],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "MBBS",
+    "BDS"
+   ],
+   "round": "round 2",
+   "candidate_wise": true,
+   "aggregate_only": true,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SeatMatrix-MBBSBDS-R2.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 32247,
+   "pages": 12,
+   "sha256": "477603dfebf9c57d7db0d1b35da976d9540dc7cd09e8b92b53051a3c9109a55d",
+   "pdf": true,
+   "object": "state-quota-2025/MH/477603dfebf9-SeatMatrix-MBBSBDS-R2.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:19+00:00",
+   "doc_type": "seat_matrix",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 10,
+    "2026": 5
+   },
+   "rank_type_printed": [],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "MBBS",
+    "BDS"
+   ],
+   "round": null,
+   "candidate_wise": false,
+   "aggregate_only": false,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SeatMatrix-MBBSBDS-R3.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 31277,
+   "pages": 12,
+   "sha256": "e8feb532c5050f065fa6439535bf633eb3659daca42591d8a229cf3aed3c539c",
+   "pdf": true,
+   "object": "state-quota-2025/MH/e8feb532c505-SeatMatrix-MBBSBDS-R3.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:21+00:00",
+   "doc_type": "seat_matrix",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 10,
+    "2026": 5
+   },
+   "rank_type_printed": [],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "MBBS",
+    "BDS"
+   ],
+   "round": null,
+   "candidate_wise": false,
+   "aggregate_only": false,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SeatMatrix-MBBSBDS-R4.pdf.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 33763,
+   "pages": 14,
+   "sha256": "0fa3c929134f2702b91f5f5f4f5ca0c6408bb33ffaa5ebe6bdb8bf4eb5c4eaef",
+   "pdf": true,
+   "object": "state-quota-2025/MH/0fa3c929134f-SeatMatrix-MBBSBDS-R4.pdf.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:23+00:00",
+   "doc_type": "seat_matrix",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 10,
+    "2026": 5
+   },
+   "rank_type_printed": [],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "MBBS",
+    "BDS"
+   ],
+   "round": null,
+   "candidate_wise": false,
+   "aggregate_only": false,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SelectionList+R7.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 21858,
+   "pages": 1,
+   "sha256": "1c19d5cc5d0fa6068558fb36e3f6b0d12157c323866ed5727cfa4c7d62985e8c",
+   "pdf": true,
+   "object": "state-quota-2025/MH/1c19d5cc5d0f-SelectionList_R7.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:25+00:00",
+   "doc_type": "allotment",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 5,
+    "2026": 1
+   },
+   "rank_type_printed": [
+    "AIR"
+   ],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "BDS"
+   ],
+   "round": "round 1",
+   "candidate_wise": true,
+   "aggregate_only": true,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R8-BDS_ISS2.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 64278,
+   "pages": 1,
+   "sha256": "a416f8fc1a138dc2f938263bf99cf46e957e822162e24c5bd886a441d6f2b95c",
+   "pdf": true,
+   "object": "state-quota-2025/MH/a416f8fc1a13-SellList_R8-BDS_ISS2.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:27+00:00",
+   "doc_type": "allotment",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 2,
+    "2026": 4
+   },
+   "rank_type_printed": [
+    "AIR"
+   ],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "BDS"
+   ],
+   "round": "round 2",
+   "candidate_wise": true,
+   "aggregate_only": true,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://statecetcell.s3.ap-south-1.amazonaws.com/Notifications_UG25/SellList+R9-BDS_ISS3.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 21444,
+   "pages": 1,
+   "sha256": "8927efde3e1c20e9ac481b9f6a02359fc31bdf9679d2371a8494c91bee291d11",
+   "pdf": true,
+   "object": "state-quota-2025/MH/8927efde3e1c-SellList_R9-BDS_ISS3.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:29+00:00",
+   "doc_type": "allotment",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 2,
+    "2026": 4
+   },
+   "rank_type_printed": [
+    "AIR"
+   ],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "BDS"
+   ],
+   "round": "round 3",
+   "candidate_wise": true,
+   "aggregate_only": true,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://medicalug2025.mahacet.org/NEET-UG-2025/instructions-downloadFile/SelectionList%20R6-Web.pdf",
+   "state": "MH",
+   "official": true,
+   "tries": {
+    "pod": "ok"
+   },
+   "outcome": "fetched",
+   "reason": null,
+   "via": "pod",
+   "wayback_ts": null,
+   "bytes": 22174,
+   "pages": 1,
+   "sha256": "7abf832764966afe9b9c4c9c1e6c88f5422bb898e02efb7ae6816c1c3465956a",
+   "pdf": true,
+   "object": "state-quota-2025/MH/7abf83276496-SelectionList_20R6-Web.pdf",
+   "stored": true,
+   "fetched_at": "2026-12-28T01:34:31+00:00",
+   "doc_type": "allotment",
+   "cycle": "2025",
+   "year_hits": {
+    "2024": 0,
+    "2025": 5,
+    "2026": 1
+   },
+   "rank_type_printed": [
+    "AIR"
+   ],
+   "language": [
+    "english"
+   ],
+   "course": [
+    "MBBS",
+    "BDS"
+   ],
+   "round": "round 3",
+   "candidate_wise": true,
+   "aggregate_only": true,
+   "phase": "p127",
+   "linked_from": "https://medicalug2025.mahacet.org/NEET-UG-2025/login"
+  },
+  {
+   "url": "https://medadmgujarat.ncode.in/web/UG2025/R1/r1_last_merit_mopwise.pdf",
+   "state": "GJ",
+   "official": true,
+   "tries": {
+    "pod": "ConnectTimeout: timed out",
+    "wayback": "no Wayback capture",
+    "crawl": "crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)"
+   },
+   "outcome": "failed",
+   "reason": "pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)",
+   "phase": "p127"
+  },
+  {
+   "url": "https://medadmgujarat.ncode.in/web/UG2025/R2/r2_last_merit_mopwise.pdf",
+   "state": "GJ",
+   "official": true,
+   "tries": {
+    "pod": "ConnectTimeout: timed out",
+    "wayback": "no Wayback capture",
+    "crawl": "crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)"
+   },
+   "outcome": "failed",
+   "reason": "pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)",
+   "phase": "p127"
+  },
+  {
+   "url": "https://medadmgujarat.ncode.in/web/UG2025/R3/r3_last_merit_mopwise.pdf",
+   "state": "GJ",
+   "official": true,
+   "tries": {
+    "pod": "ConnectTimeout: timed out",
+    "wayback": "no Wayback capture",
+    "crawl": "crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)"
+   },
+   "outcome": "failed",
+   "reason": "pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)",
+   "phase": "p127"
+  },
+  {
+   "url": "https://medadmgujarat.ncode.in/web/UG2025/R4/ROUND4_last_merit_mopwise.pdf",
+   "state": "GJ",
+   "official": true,
+   "tries": {
+    "pod": "ConnectTimeout: timed out",
+    "wayback": "no Wayback capture",
+    "crawl": "crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)"
+   },
+   "outcome": "failed",
+   "reason": "pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable)",
+   "phase": "p127"
   }
  ]
 }

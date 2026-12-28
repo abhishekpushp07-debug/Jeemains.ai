@@ -34,8 +34,8 @@ def test_no_aggregator_is_a_source():  # REQ-12504, JRN-12504
     hosts = {re.sub(r"^www\.", "", u.split("/")[2]) for u in AGG}
     for f in REG:
         h = re.sub(r"^www\.", "", f["url"].split("/")[2])
-        if f["outcome"] == "fetched":
-            assert f["official"] and h not in hosts
+        if f["outcome"] == "fetched":  # P127: a file on a host an aggregator also cites counts only when an official portal page links it
+            assert f["official"] and (h not in hosts or str(f.get("linked_from", "")).startswith("https://medicalug2025.mahacet.org/")), f["url"]
 
 
 def test_rejected_years_are_not_2025():
@@ -57,7 +57,8 @@ def test_stored_originals_hash_back():  # JRN-12502: 5 random fetched PDFs come 
 def test_privacy_no_names_or_roll_numbers_in_derivatives():  # Q-12502
     for p in ("register.json", "register.md"):
         t = open(f"{D}/{p}").read()
-        assert not re.search(r"\broll\s*(no|number)\s*[:\-]?\s*\d{5,}|(?<![/\-\w])\d{9,12}(?![\w.])", t)
+        shas = {f["sha256"][:12] for f in REG if f.get("sha256")}  # an all-digit sha256 prefix is a file hash, not an id (P127)
+        assert not [m for m in re.finditer(r"\broll\s*(no|number)\s*[:\-]?\s*\d{5,}|(?<![/\-\w])\d{9,12}(?![\w.])", t) if m.group(0) not in shas]
         assert not re.search(r"candidate'?s? name\s*[:\-]\s*[A-Z][a-z]+", t)
 
 

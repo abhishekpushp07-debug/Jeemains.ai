@@ -3,6 +3,7 @@ reader, 0 mismatches required. Each reader takes its column order / positions fr
     cd /app/backend && nice -n 10 python3 /app/memory/product/phase127/fullcheck127.py [BR KL MH WB]
 Output: /app/memory/product/phase127/fullcheck.json (counts + the first mismatches; no names / roll numbers ever)."""
 import gzip
+import html
 import json
 import re
 import subprocess
@@ -165,33 +166,48 @@ def br():
 
 # ---------- Maharashtra R1: State CET Cell selection list, poppler layout text, the Quota / Code columns from the header ----------
 def mh():
-    d = load("MH")
-    MARK = re.compile(r"\s*\((EMD|EMR)\)")
-    agg = defaultdict(lambda: [0, 10 ** 9, 0])
-    q = c = None
-    pdf = f"{P127}/MH_f40b0a296ef2-SellList-R1-MBBS-BDS.pdf"
-    n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout).group(1))
-    for f in range(1, n + 1, 50):
-        for ln in layout(pdf, f, min(n, f + 49)).splitlines():
-            if "Quota" in ln and "Code" in ln:
-                q, c = ln.index("Quota"), ln.index("Code")
-                continue
-            m = re.match(r"^\s*(\d+)\s+(\d+)\s+\d{10}\s", ln)
-            if not m or q is None:
-                continue
-            cm = re.search(r"(\d{4}):", ln[c - 3:])
-            if not cm:
-                continue  # Choice Not Available
-            i = q - 2
-            while i > 0 and ln[i - 1] != " ":  # a long code (PWD-ST PH) starts left of the "Quota" label: take the whole token
-                i -= 1
-            seat = re.sub(r"\s+", " ", MARK.sub("", ln[i: c - 3 + cm.start()])).strip()
-            k = (cm.group(1), seat)
-            air = int(m.group(2))
-            a = agg[k]
-            a[0], a[1], a[2] = max(a[0], air), min(a[1], air), a[2] + 1
-    served = {(r[0], r[3]): (r[5], r[6], r[7]) for r in d["rows"]}
-    return {"R1": compare(served, {k: tuple(v) for k, v in agg.items()})}
+    sys.path.insert(0, "/app/memory/product/phase127")
+    from mh127 import ROUNDS, seat_of
+    have127 = subprocess.run(["test", "-f", f"{DATA}/MH_p127.json.gz"]).returncode == 0
+    d = load("MH_p127" if have127 else "MH")
+    files = [("R1", f"{P127}/MH_f40b0a296ef2-SellList-R1-MBBS-BDS.pdf")] + ([(k, f"{P127}/" + pj.replace("parsed_", "").replace(".json", "") + ".pdf") for k, _, _, pj, _, _ in ROUNDS] if have127 else [])
+    res = {}
+    for key, pdf in files:
+        if not subprocess.run(["test", "-f", pdf]).returncode == 0:
+            pdf = pdf.replace(".pdf", ".pdf.pdf")
+        agg = defaultdict(lambda: [0, 10 ** 9, 0])
+        n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout).group(1))
+        W = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="[\d.]+" yMax="[\d.]+">([^<]*)</word>')
+        for f in range(1, n + 1, 25):
+            # poppler's own word boxes (pdftotext -bbox): a reader independent of pdfplumber; x bands from each page's header words
+            out = subprocess.run(["pdftotext", "-bbox", "-f", str(f), "-l", str(min(n, f + 24)), pdf, "-"], capture_output=True, text=True).stdout
+            for page in out.split("<page ")[1:]:
+                ws = [(float(x), float(y), html.unescape(t)) for x, y, t in W.findall(page)]
+                q = min((x for x, y, t in ws if t == "Quota" and x > 300), default=None)
+                c = next((x for x, y, t in ws if t == "Code" and y < 200), None)
+                if q is None or c is None:
+                    continue
+                groups, y0 = [], None
+                for x, y, t in sorted(ws, key=lambda w: w[1]):  # one printed line = words within 2 pt of its first word's top
+                    if y0 is None or y - y0 > 2:
+                        groups.append([])
+                        y0 = y
+                    groups[-1].append((x, t))
+                for L in groups:
+                    L = sorted(L)
+                    if len(L) < 4 or not L[0][1].isdigit() or L[0][0] > 110 or not L[1][1].isdigit():
+                        continue
+                    coll = " ".join(t for x, t in L if x >= c - 2)
+                    cm = re.match(r"^(\d{4}):", coll)
+                    if not cm:
+                        continue  # Choice Not Available
+                    seat = seat_of(" ".join(t for x, t in L if q - 2 <= x < c - 2))
+                    a = agg[(cm.group(1), seat)]
+                    air = int(L[1][1])
+                    a[0], a[1], a[2] = max(a[0], air), min(a[1], air), a[2] + 1
+        served = {(r[0], r[3]): (r[5], r[6], r[7]) for r in d["rows"] if r[4] == key}
+        res[key] = compare(served, {k: tuple(v) for k, v in agg.items()})
+    return res
 
 
 # ---------- West Bengal R1-R3: WBMCC allotment results, poppler layout text, column bands from the header row ----------
