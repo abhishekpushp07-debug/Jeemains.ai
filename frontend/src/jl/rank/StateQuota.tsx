@@ -13,7 +13,8 @@ import { storage } from "@/src/utils/storage";
 const BASE = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api/rank/neet/state`;
 export type StateMeta = { year: number; label: string; other_link: string; states: { code: string; name: string; body: string; link: string; on: boolean; reason?: string }[] };
 type Row = [string, string, string, string, string, number, number, number];
-type View_ = { status: "ok"; state: string; name: string; body: string; label: string; rank_label: string; rule: string; rounds: { key: string; label: string; source?: string; title?: string; dated?: string; line?: string }[]; final_round?: string; close_label?: string; legend?: string | null; lookup?: { from: string; to: string } | null;
+type View_ = { status: "ok"; state: string; name: string; body: string; label: string; rank_label: string; rule: string; rounds: { key: string; label: string; source?: string; title?: string; dated?: string; line?: string }[]; final_round?: string; close_label?: string; info?: string;
+  quota_groups?: QGroup[]; printed_ranks?: Record<string, [string, string]>; legend?: string | null; lookup?: { from: string; to: string } | null;
   source: { title: string; url: string; printed_on?: string }; domicile: { text: string; source: string; note?: string }; categories: string[]; rows: Row[];
   colleges: Record<string, { official: string; id: string | null; course: string }> } | { status: "not_published"; state: string | null; name?: string; body?: string; link: string; note: string };
 
@@ -92,8 +93,11 @@ function StateRows({ v, rank: air, cat, setCat, link }: { v: Extract<View_, { st
   const [allSeats, setAllSeats] = useState(false);
   // P126 (REQ-12611): the latest published round by default, a switch listing only the published rounds
   const [pick, setRound0] = useState(PICKED.get(v.state));
-  const keys = v.rounds.map((r) => r.key);
-  const round = pick && keys.includes(pick) ? pick : v.final_round ?? keys[keys.length - 1]; // never a round this state doesn't have (iteration 108)
+  const [gk, setGk0] = useState(GROUP.get(v.state) ?? v.quota_groups?.[0]?.key ?? ""); // kept across seat-type reloads (iteration 113)
+  const setGk = (k: string) => { GROUP.set(v.state, k); setGk0(k); };
+  const G = v.quota_groups?.find((g) => g.key === gk);
+  const keys = v.rounds.map((r) => r.key).filter((k) => !G || G.rounds.includes(k));
+  const round = pick && keys.includes(pick) ? pick : v.final_round && keys.includes(v.final_round) ? v.final_round : keys[keys.length - 1]; // per group (P128) // never a round this state doesn't have (iteration 108)
   const strip = React.useRef<React.ElementRef<typeof ScrollView>>(null); // the selected round chip is scrolled into view (iteration 109)
   useEffect(() => {
     const i = keys.indexOf(round ?? "");
@@ -103,42 +107,57 @@ function StateRows({ v, rank: air, cat, setCat, link }: { v: Extract<View_, { st
   const setRound = (r: string) => { PICKED.set(v.state, r); setRound0(r); }; // kept across seat-type reloads (iteration 107)
   const isAir = /AIR/.test(v.rank_label);
   const own = useStateRank(isAir ? null : v.state, air, !!v.lookup); // REQ-12607..12610: a typed state rank wins; else the exact official lookup
-  const rank = isAir ? air : own.rank;
-  const rows = v.rows.filter((r) => !round || r[4] === round).sort((a, b) => a[5] - b[5]);
+  const sameScale = !G || G.typed_rank; // a typed TN merit rank is a GQ rank: never compared with 7.5 % / MQ ranks (root, P128)
+  const rank = !sameScale ? null : isAir ? air : own.rank;
+  const rankLabel = G?.rank_label ?? v.rank_label;
+  const rows = v.rows.filter((r) => (!round || r[4] === round) && (!G || r[2].startsWith(G.label))).sort((a, b) => a[5] - b[5]);
   const fits = rank ? rows.filter((r) => r[5] >= rank) : rows;
-  const shownCats = seatOrder(v.categories).filter((c, i, all) => allSeats || MAIN.includes(c) || c === cat || !all.some((x) => MAIN.includes(x)));
+  const shownCats = seatOrder(G ? v.categories.filter((c) => G.categories.includes(c)) : v.categories).filter((c, i, all) => allSeats || MAIN.includes(c) || c === cat || !all.some((x) => MAIN.includes(x)));
   const catStrip = React.useRef<React.ElementRef<typeof ScrollView>>(null); // the selected seat type stays in view (iteration 110)
   useEffect(() => {
     const i = shownCats.indexOf(cat);
     const t = setTimeout(() => catStrip.current?.scrollTo({ x: Math.max(0, i * 96 - 16), animated: false }), 0);
     return () => clearTimeout(t);
   }, [cat]); // eslint-disable-line react-hooks/exhaustive-deps
-  const rs = v.rounds.find((r) => r.key === round); // the selected round's own document (iteration 132)
+  const rs0 = v.rounds.find((r) => r.key === round); // the selected round's own document (iteration 132)
+  const gs = G && round ? G.sources[round] : undefined;
+  const rs = rs0 && G ? { ...rs0, source: gs?.url ?? rs0.source, title: gs?.title ?? rs0.title, dated: gs?.dated ?? rs0.dated, line: G.line.replace("{cat}", cat).replace("{round}", rs0.label) } : rs0;
+  const pickGroup = (g: QGroup) => { // the group's main seat type first (MQ: "Management Quota", iteration 114)
+    setGk(g.key);
+    const d = g.categories.includes("Management Quota") ? "Management Quota" : seatOrder(g.categories)[0];
+    if (!g.categories.includes(cat) && d) setCat(d);
+  };
   const close = v.close_label ?? `Closing ${v.rank_label}`; // P127: allotment-derived rounds say "Last rank allotted"
   return <View style={styles.gap} testID="neet-state-results">
-    <T testID="neet-state-label" size={13} w="medium">{v.label}</T>
+    <T testID="neet-state-label" size={13} w="medium">{v.label}{G ? ` · ${G.label}` : ""}</T>
+    {v.quota_groups ? <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="neet-state-groups">
+      {v.quota_groups.map((g) => <Press key={g.key} testID={`neet-state-group-${g.key}`} accessibilityState={{ selected: g.key === gk }} hitSlop={4} onPress={() => pickGroup(g)}
+        style={[styles.chip, { borderColor: g.key === gk ? colors.brand : colors.border }]}><T size={12.5} color={g.key === gk ? colors.onSurface : colors.muted}>{g.label}</T></Press>)}
+    </ScrollView> : null}
     <ScrollView ref={catStrip} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="neet-state-categories">
-      {shownCats.map((c) => <Press key={c} testID={`neet-state-cat-${c.replace(/\W+/g, "-")}`} hitSlop={4} onPress={() => setCat(c)}
+      {shownCats.map((c) => <Press key={c} testID={`neet-state-cat-${c.replace(/\W+/g, "-")}`} accessibilityState={{ selected: c === cat }} hitSlop={4} onPress={() => setCat(c)}
         style={[styles.chip, { borderColor: c === cat ? colors.brand : colors.border }]}><T size={12.5} color={c === cat ? colors.onSurface : colors.muted}>{c}</T></Press>)}
       {!allSeats && v.categories.some((c) => !MAIN.includes(c)) ? <Press testID="neet-state-cat-more" hitSlop={4} onPress={() => setAllSeats(true)} style={[styles.chip, { borderColor: colors.border }]}><T size={12.5} color={colors.info}>More seat types</T></Press> : null}
     </ScrollView>
-    {v.rounds.length > 1 ? <ScrollView ref={strip} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="neet-state-rounds">
-      {v.rounds.map((r) => <Press key={r.key} testID={`neet-state-round-${r.key}`} accessibilityState={{ selected: r.key === round }} hitSlop={4} onPress={() => setRound(r.key)}
+    {keys.length > 1 ? <ScrollView ref={strip} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="neet-state-rounds">
+      {v.rounds.filter((r) => keys.includes(r.key)).map((r) => <Press key={r.key} testID={`neet-state-round-${r.key}`} accessibilityState={{ selected: r.key === round }} hitSlop={4} onPress={() => setRound(r.key)}
         style={[styles.chip, { borderColor: r.key === round ? colors.brand : colors.border }]}><T size={12.5} color={r.key === round ? colors.onSurface : colors.muted}>{r.label}</T></Press>)}
     </ScrollView> : null}
-    {!isAir ? <StateRankBox v={v} own={own} /> : null}
-    {v.legend ? <T testID="neet-state-legend" size={11.5} color={colors.muted}>{v.legend}</T> : null}
+    {!isAir && sameScale ? <StateRankBox v={v} own={own} /> : null}
+    {G && !sameScale ? <T testID="neet-state-group-scale" size={12} color={colors.muted}>{`${G.label}: rank = ${G.rank_label} (alag rank list) · tumhara TN merit rank yahan compare nahi hota`}</T> : null}
+    {G?.community_based && v.info ? <T testID="neet-state-info" size={12} color={colors.muted}>{v.info}</T> : null}
+    {v.legend && (!G || G.community_based) ? <T testID="neet-state-legend" size={11.5} color={colors.muted}>{v.legend}</T> : null}
     {!rows.length ? <NotPublished testID="neet-state-round-empty" note={`${cat || "Is seat type"} · ${rs?.label ?? round}: official file me koi allotment nahi hai.`} link={link} /> : null}
-    {rows.length ? <T size={12} color={colors.muted}>{rank ? `Tumhara ${v.rank_label} ${fmtRank(rank)} · ${fits.length} college(s) jinka ${v.close_label ? `last allotted ${v.rank_label}` : `closing ${v.rank_label}`} isse upar tha` : `${close} (${v.rounds.map((r) => r.label).join(", ")}) · apna rank daalo to apne colleges dikhenge`}</T> : null}
+    {rows.length ? <T size={12} color={colors.muted}>{rank ? `Tumhara ${rankLabel} ${fmtRank(rank)} · ${fits.length} college(s) jinka ${v.close_label ? `last allotted ${rankLabel}` : `closing ${rankLabel}`} isse upar tha` : `${close} (${v.rounds.filter((r) => keys.includes(r.key)).map((r) => r.label).join(", ")})${sameScale ? " · apna rank daalo to apne colleges dikhenge" : ""}`}</T> : null}
     {(rank ? fits : rows).slice(0, more ? undefined : 40).map((r) => {
       const c = v.colleges[r[0]];
       return <View key={`${r[0]}-${r[2]}-${r[3]}-${r[4]}`} testID={`neet-state-row-${r[0]}`} style={[styles.row, { borderColor: colors.border }]}>
-        <View style={styles.flex}><T size={13.5} w="medium" numberOfLines={2}>{c?.official ?? r[0]}</T><T size={11.5} color={colors.muted}>{r[1]} · {r[2]} · {r[3]} · {r[4]}</T></View>
-        <View style={styles.right}><T size={11} color={colors.muted}>{close}</T><T testID={`neet-state-close-${r[0]}`} size={14} w="bold">{fmtRank(r[5])}</T></View>
+        <View style={styles.flex}><T size={13.5} w="medium" numberOfLines={2}>{c?.official ?? r[0]}</T><T size={11.5} color={colors.muted}>{r[1]} · {r[2]} · {r[3]} · {v.rounds.find((x) => x.key === r[4])?.label ?? r[4]}</T></View>
+        <View style={styles.right}><T size={11} color={colors.muted}>{close}</T><T testID={`neet-state-close-${r[0]}`} size={14} w="bold">{v.printed_ranks?.[r.slice(0, 5).join("|")]?.[0] ?? fmtRank(r[5])}</T></View>
       </View>;
     })}
     {!more && (rank ? fits : rows).length > 40 ? <Press testID="neet-state-more" onPress={() => setMore(true)} style={styles.retry}><T size={13} color={colors.info}>Sab {(rank ? fits : rows).length} dikhao</T></Press> : null}
-    {rank && rows.length > 0 && !fits.length ? <T testID="neet-state-none" size={13} color={colors.muted}>Is round aur seat type me koi closing {v.rank_label} tumhare rank tak nahi gaya.</T> : null}
+    {rank && rows.length > 0 && !fits.length ? <T testID="neet-state-none" size={13} color={colors.muted}>Is round aur seat type me koi closing {rankLabel} tumhare rank tak nahi gaya.</T> : null}
     <T size={11} color={colors.muted}>{v.rule}</T>
     {rs?.line ? <T testID="neet-state-round-line" size={11.5} color={colors.muted}>{rs.line}</T> : null}
     {v.domicile.text ? <T size={11} color={colors.muted}>Domicile: “{v.domicile.text}”</T>
@@ -147,10 +166,14 @@ function StateRows({ v, rank: air, cat, setCat, link }: { v: Extract<View_, { st
   </View>;
 }
 
-const DEFAULT_CAT: Record<string, string> = { MH: "OPEN", BR: "UR · GENERAL", KL: "SM", WB: "UR" }; // = seatOrder()[0] for these states
+const GROUP = new Map<string, string>(); // P128: the TN quota group picked per state (survives the StateRows remount on a seat-type change)
+const DEFAULT_CAT: Record<string, string> = { MH: "OPEN", BR: "UR · GENERAL", KL: "SM", WB: "UR", TN: "OC" };
+// P128 Tamil Nadu: GQ / 7.5 % / MQ are separate groups, each ranked on its own list (never compared across scales)
+type QGroup = { key: string; label: string; rank_label: string; community_based: boolean; typed_rank: boolean; line: string; rounds: string[]; categories: string[];
+  sources: Record<string, { url: string; title: string; dated: string }> }; // = seatOrder()[0] for these states
 
 // Main seat types first (the list's own codes), then the women / hilly-area / defence / PwD variants - never a hidden OPEN.
-const MAIN = ["SM", "EZ", "MU", "OPEN", "UR", "OBC-A (Non-Creamy Layer)", "OBC-B (Non-Creamy Layer)", "OBC", "SEBC", "SC", "ST", "EWS", "VJA", "NTB", "NTC", "NTD", "OPEN (W)", "OBC (W)", "SC (W)", "ST (W)",
+const MAIN = ["SM", "EZ", "MU", "OPEN", "OC", "BC", "BCM", "MBC&DNC", "UR", "OBC-A (Non-Creamy Layer)", "OBC-B (Non-Creamy Layer)", "OBC", "SEBC", "SC", "SCA", "ST", "EWS", "VJA", "NTB", "NTC", "NTD", "OPEN (W)", "OBC (W)", "SC (W)", "ST (W)",
   "UR · GENERAL", "BC · GENERAL", "EBC · GENERAL", "SC · GENERAL", "ST · GENERAL", "EWS · GENERAL", "UR · FEMALE"]; // + Bihar (category · seat type, as printed); UR / OBC-A / OBC-B = West Bengal (P127)
 function seatOrder(cats: string[]) {
   const main = MAIN.filter((c) => cats.includes(c));
@@ -202,7 +225,7 @@ function useStateRank(state: string | null, air: number | null, hasLookup: boole
     return () => { live = false; };
   }, [state, air, hasLookup]);
   const setTyped = (n: number | null) => { setT(n); void storage.setItem(key, n); };
-  return { rank: typed ?? look?.rank ?? null, typed, line: typed ? null : look?.line ?? null, setTyped, short: state === "KL" ? "KEAM rank" : "state rank" };
+  return { rank: typed ?? look?.rank ?? null, typed, line: typed ? null : look?.line ?? null, setTyped, short: state === "KL" ? "KEAM rank" : state === "TN" ? "TN merit rank" : "state rank" };
 }
 
 function StateRankBox({ v, own }: { v: Extract<View_, { status: "ok" }>; own: Own }) {

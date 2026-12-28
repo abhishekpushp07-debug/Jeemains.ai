@@ -33,6 +33,15 @@ def p127_on() -> bool:
     return not production() and Path("/tmp/wit_p127_preview_on").exists()
 
 
+def p128_on() -> bool:
+    """P128 release flag: Tamil Nadu ON (TN.json.gz) + Karnataka's exact reason (index_p128.json). Preview-only test window as P127."""
+    p = DIR / "release_p128.json"
+    if p.exists() and json.loads(p.read_text()).get("on") is True:
+        return True
+    from features.colleges.mode import production
+    return not production() and Path("/tmp/wit_p128_preview_on").exists()
+
+
 @lru_cache(maxsize=1)
 def index() -> dict:  # the flag is read at start-up (a restart applies a flip)
     ix = json.loads((DIR / "index.json").read_text())
@@ -41,6 +50,9 @@ def index() -> dict:  # the flag is read at start-up (a restart applies a flip)
         ix["states"] += [s for s in json.loads((DIR / "index_p126.json").read_text()) if s["code"] not in have]
     if p127_on():  # P127: replaces a state's entry (West Bengal ON, Gujarat's reason)
         over = {s["code"]: s for s in json.loads((DIR / "index_p127.json").read_text())}
+        ix["states"] = [over.get(s["code"], s) for s in ix["states"]]
+    if p128_on():  # P128: Tamil Nadu ON, Karnataka's reason
+        over = {s["code"]: s for s in json.loads((DIR / "index_p128.json").read_text())}
         ix["states"] = [over.get(s["code"], s) for s in ix["states"]]
     return ix
 
@@ -118,9 +130,17 @@ async def state_quota(state: str = Query(...), course: str = "MBBS", quota: str 
     used = {r[0] for r in rows}
     return {"status": "ok", "state": s["code"], "name": s["name"], "body": s["body"], "year": d["year"], "label": f"State quota 85 % · {s['body']} · {d['year']}",
             "rank_label": d["rank_label"], "rule": d["rule"], "rounds": d["rounds"], "source": d["source"], "domicile": d["domicile"],
-            **({k: d[k] for k in ("final_round", "legend", "lookup", "close_label") if d.get(k)} if d.get("final_round") else {}),  # P126 (additive; a P111 one-round state like MH answers byte-for-byte as before)
+            **({k: d[k] for k in ("final_round", "legend", "lookup", "close_label", "quota_groups", "info") if d.get(k)} if d.get("final_round") else {}),  # P126 (additive; a P111 one-round state like MH answers byte-for-byte as before)
             "quotas": d["quotas"], "categories": d["categories"], "cols": ["college", "course", "quota", "category", "round", "close", "open", "allotted"],
-            "rows": rows, "colleges": {k: v for k, v in d["colleges"].items() if k in used}}
+            "rows": rows, "colleges": {k: v for k, v in d["colleges"].items() if k in used},
+            **({"printed_ranks": pr} if (pr := _printed(d, rows)) else {})}  # P128: a tie rank as printed (701A)
+
+
+def _printed(d: dict, rows: list) -> dict:
+    if not d.get("printed_ranks"):
+        return {}
+    keys = {"|".join(map(str, r[:5])) for r in rows}
+    return {k: v for k, v in d["printed_ranks"].items() if k in keys}
 
 
 @lru_cache(maxsize=4)

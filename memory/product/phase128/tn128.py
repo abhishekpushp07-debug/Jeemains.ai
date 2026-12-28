@@ -27,6 +27,15 @@ FILES = [
 NAMES = ["SNO", "GRANK", "ARNO", "NAME", "COMMUNITY", "T.MARK", "ALLOTTED FROM", "ALLOTTED TO", "CATEGORY", "STATUS"]
 
 
+RANK = re.compile(r"^(\d+)([A-Z]?)$")
+
+
+def rkey(r: str):
+    """'701A' sorts after '701' and before '702' (the list's tie order)."""
+    m = RANK.match(r)
+    return (int(m.group(1)), m.group(2))
+
+
 def norm(s):
     return re.sub(r"\s+", " ", (s or "").replace("\n", " ")).strip()
 
@@ -66,7 +75,7 @@ def parse(key, fn):
                         continue
                     c = [x for x in r]
                     # the table's cells line up with the header names (NAME / ARNO cells are read past, never kept)
-                    if len(c) != len(cols) or not (norm(c[0]).isdigit() and norm(c[1]).isdigit()):
+                    if len(c) != len(cols) or not (norm(c[0]).isdigit() and RANK.match(norm(c[1]))):  # tie ranks print a suffix: 701A (iteration 113)
                         st["skipped"] += 1
                         continue
                     v = dict(zip(cols, c))
@@ -80,15 +89,15 @@ def parse(key, fn):
                     comm = norm(v.get("COMMUNITY")) or "-"
                     cat = norm(v.get("CATEGORY")) or "-"
                     st["category"][cat] = st["category"].get(cat, 0) + 1
-                    rank = int(norm(v["GRANK"]))
+                    rank = norm(v["GRANK"])
                     k = "\t".join([college, course, ctype, code, comm, cat])
                     a = st["agg"].get(k)
                     if a is None:
                         st["agg"][k] = [rank, i + 1, rank, 1]
                     else:
-                        if rank > a[0]:
+                        if rkey(rank) > rkey(a[0]):
                             a[0], a[1] = rank, i + 1
-                        a[2] = min(a[2], rank)
+                        a[2] = min(a[2], rank, key=rkey)
                         a[3] += 1
                     st["rows"] += 1
             pg.flush_cache()

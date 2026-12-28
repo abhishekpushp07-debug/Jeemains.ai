@@ -21,7 +21,7 @@ def test_state_meta_lists_9_states_with_mh_br_on():
     st = {s["code"]: s for s in r.json()["states"]}
     assert len(st) == 12, list(st)  # P126 REQ-12615: 12 plan states
     assert st["MH"]["on"] is True and st["BR"]["on"] is True
-    for c in ("UP", "KA", "TN", "RJ", "PB", "DL", "MP"):
+    for c in ("UP", "KA", "RJ", "PB", "DL", "MP"):  # TN ON since P128
         assert st[c]["on"] is False, c
         assert st[c].get("reason"), c
         assert st[c]["link"].startswith("http"), c

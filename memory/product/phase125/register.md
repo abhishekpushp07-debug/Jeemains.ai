@@ -6,7 +6,7 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 |---|---|---|---|---|
 | Bihar (BCECEB) | 7 PDF (allotment, cutoff, notice) + 1 page | 0 | 1 | bceceboard.bihar.gov.in → UGMAC25 → R1+R2 SOCRANK / TOCRANK / SVR mil gaye; Round 3 / Mop-up 'OCRANK' PDF bacha. |
 | Gujarat (ACPUGMEC) | 0 PDF (-) + 1 page | 8 | 1 | medadmgujarat.org → UG 2025 → 'Round 1..6 Last Merit Rank (MOP-wise)' PDF (r1_last_merit_mopwise.pdf …) aur 'Institute-wise admission' PDF. ncode.in host pod/crawl dono se nahi khula. |
-| Karnataka (KEA) | 0 PDF (-) + 1 page | 8 | 3 | cetonline.karnataka.gov.in → UGNEET 2025 → 'UGNEET-2025 Medical Round 1/2/3 Cut-off ranks' (English) ya 'Final Seat Allotment List' PDFs. Pod se KEA timeout hota hai; owner ki upload chahiye. |
+| Karnataka (KEA) | 1 PDF (notice) + 1 page | 9 | 4 | cetonline.karnataka.gov.in → UGNEET 2025 → 'UGNEET-2025 Medical Round 1/2/3 Cut-off ranks' (English) ya 'Final Seat Allotment List' PDFs. Pod se KEA timeout hota hai; owner ki upload chahiye. |
 | Kerala (CEE) | 10 PDF (allotment, cutoff, rank_list) + 1 page | 0 | 0 | cee.kerala.gov.in/keam2025 → 'MBBS Last Rank (Phase 1/2/3)' mil gaye; Phase 4 / stray ka 'Last Rank' PDF bacha. |
 | Maharashtra (CET Cell / DMER) | 15 PDF (allotment, notice, rank_list, seat_matrix) + 2 page | 0 | 4 | cetcell.mahacet.org / medical2025.mahacet.org → 'NEET UG 2025 State Quota CAP Round 1–4 Selection List + Cut-off' PDFs (R1 SellList + merit mil gaye; R2–R4 bache). |
 | Madhya Pradesh (DME) | 1 PDF (allotment) + 1 page | 0 | 2 | dme.mponline.gov.in → DME UG Counselling 2025 → 'Round 1 Allotment Result' aur 'Opening/Closing rank' PDF (Final result PDF mil gaya hai; cut-off list nahi). |
@@ -130,3 +130,6 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R3/r3_last_merit_mopwise.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
 | GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R4/ROUND4_last_merit_mopwise.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
 | BR | fetched | allotment | round-1 | 81 | - | 3a71343865e7 | https://bceceboard.bihar.gov.in/pdf_Result/UGMAC25_FALT.pdf |
+| KA | fetched | notice | - | 2 | - | 6603bee2c822 | https://cetonline.karnataka.gov.in/keawebentry456/ugneet2025/20250714193053kannada.pdf |
+| KA | rejected | - | - | - | - | - | https://kea.kar.nic.in/ · 133-byte redirect stub, no KEA document |
+| KA | failed | - | - | - | - | - | https://cetonline.karnataka.gov.in/kea/ugneet2025 |

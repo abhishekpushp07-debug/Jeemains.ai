@@ -73,4 +73,4 @@ def test_hints_are_internal_only():  # REQ-12506: no API serves them
 def test_neet_state_unchanged():  # REQ-12508, JRN-12505
     r = requests.get("http://localhost:8001/api/rank/neet/state/meta", timeout=20).json()
     on = sorted(s["code"] for s in r["states"] if s["on"])
-    assert on == ["BR", "KL", "MH", "WB"]  # P127 added West Bengal  # P126 added Kerala after 20/20 (P125 itself changed nothing)
+    assert on == ["BR", "KL", "MH", "TN", "WB"]  # P128 added Tamil Nadu  # P127 added West Bengal  # P126 added Kerala after 20/20 (P125 itself changed nothing)

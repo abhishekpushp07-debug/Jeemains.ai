@@ -63,7 +63,7 @@ def test_exam_tags(src):  # REQ-117, REQ-117b, JRN-75
             assert wc["exams"] == [wc["exam"]]
         if not wc["served"] and not str(c.get("provenance") or "").startswith("Witcircle"):  # a Witcircle card is unserved while in review, not as a duplicate
             assert wc.get("held") or (wc["exam"] == "NEET" and wc["duplicate_of"] and wc["links"] == []) \
-                or str((wc.get("removed") or {}).get("reason") or "").startswith(("p110 quarantine", "p114-", "p115-"))  # P116 triage: + the P114/P115 quarantines  # a duplicate, on the source hold list, or quarantined (Phase 110)
+                or str((wc.get("removed") or {}).get("reason") or "").startswith(("p110 quarantine", "p114-", "p115-", "p133 orphan fix"))  # P133: copies of P114-quarantined cards  # P116 triage: + the P114/P115 quarantines  # a duplicate, on the source hold list, or quarantined (Phase 110)
 
 
 def test_duplicates_are_same_question():

@@ -16,7 +16,7 @@ def test_meta():
     assert r.status_code == 200
     m = r.json()
     assert [s["code"] for s in m["states"]] == ["UP", "MH", "KA", "TN", "RJ", "BR", "PB", "DL", "MP", "KL", "GJ", "WB"]  # P126 REQ-12615: 12 plan states
-    assert [s["code"] for s in m["states"] if s["on"]] == ["MH", "BR", "KL", "WB"]  # WB since P127 (full-row 0)  # KL since P126 (20/20)  # BR since the P113 state retry (archived official capture)
+    assert [s["code"] for s in m["states"] if s["on"]] == ["MH", "TN", "BR", "KL", "WB"]  # TN since P128 (full-row 0)  # WB since P127 (full-row 0)  # KL since P126 (20/20)  # BR since the P113 state retry (archived official capture)
     for s in m["states"]:
         assert s["link"].startswith("https://")
         if not s["on"]:
