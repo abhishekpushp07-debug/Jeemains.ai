@@ -21,6 +21,7 @@ import { StoryRail } from "@/src/chapterstories/Rail";
 import { FlamePill } from "@/src/chapterstories/Flame";
 
 export const SOON_CARDS = "Wit Cards jald aa rahe hain";
+export const LOADING_CARDS = "Wit Cards load ho rahe hain…";
 export const OFFLINE_CARDS = "Connect once to load this chapter";
 
 export function findChapter(syl: Awaited<ReturnType<typeof loadSyllabus>>, id: string): Chapter | undefined {
@@ -46,11 +47,13 @@ export default function ChapterPage() {
   const [glyphs, setGlyphs] = useState<Glyphs>({});
   const [next, setNext] = useState<Chapter | null>(null);
   const [offline, setOffline] = useState(false);
+  const [loaded, setLoaded] = useState(false); // P124 (root): before the cards arrive the page says "loading", never "Soon"
   const [noLine, setNoLine] = useState(false); // Phase 109 (REQ-10902): the syllabus did not load - an error card with Retry, not "not found"
   const [tick, setTick] = useState(0);
   useEffect(() => {
     void loadSyllabus(exam).then((s) => { setNoLine(!s); setChapter(s ? findChapter(s, id ?? "") ?? null : null); setNext(s ? nextChapter(s, id ?? "") : null); });
-    void loadChapterCards(id ?? "").then((r) => { setOffline(r === null); setCards(r?.cards ?? []); setGlyphs(r?.glyphs ?? {}); });
+    setLoaded(false);
+    void loadChapterCards(id ?? "").then((r) => { setOffline(r === null); setCards(r?.cards ?? []); setGlyphs(r?.glyphs ?? {}); setLoaded(true); });
   }, [id, exam, tick]);
   // Phase 34f: the topic stories (rings with cards only); remembered so a ring opens its story from memory.
   const rings = useMemo(() => (chapter ? ringsOf(chapter, cards).filter((r) => r.cards.length) : []), [chapter, cards]);
@@ -63,14 +66,14 @@ export default function ChapterPage() {
   const starred = fav_chapters.includes(chapter.id);
   const hue = hues[subjectHueKey(chapter.group ?? chapter.subject)];
   // Phase 34f: "Start Wit Cards" opens the first unseen card's topic story; a topic row opens its own story.
-  const open = (sub?: string) => (cards.length ? router.push({ pathname: "/chapter-stories/[id]", params: sub ? { id: chapter.id, sub } : { id: chapter.id } }) : note(offline ? OFFLINE_CARDS : SOON_CARDS));
+  const open = (sub?: string) => (!loaded ? undefined : cards.length ? router.push({ pathname: "/chapter-stories/[id]", params: sub ? { id: chapter.id, sub } : { id: chapter.id } }) : note(offline ? OFFLINE_CARDS : SOON_CARDS));
 
   return (
     <Page wash="water" testID="chapter-page" title={chapter.name} subtitle={`${chapter.subject}${chapter.group ? ` · ${chapter.group}` : ""} · ${chapter.class}`}
       right={<IconAction testID="chapter-star" icon="star" label={starred ? "Remove chapter from favourites" : "Add chapter to favourites"} on={starred} onPress={() => toggleChapter(chapter.id)} />}>
       {rings.length ? <StoryRail rings={rings} seen={seen} glyphs={glyphs} hue={hue} onOpen={(r) => open(r.key)} lead={<FlamePill streak={streak} />} leadW={96 + 8} /> : null}
       <GlassCard testID="chapter-start-card" style={styles.start} tint={wHue}>
-        <T testID="chapter-seen" variant="callout" tone="secondary">{offline ? OFFLINE_CARDS : cards.length ? `Seen ${seenHere} / ${cards.length}` : SOON_CARDS}</T>
+        <T testID="chapter-seen" variant="callout" tone="secondary">{!loaded ? LOADING_CARDS : offline ? OFFLINE_CARDS : cards.length ? `Seen ${seenHere} / ${cards.length}` : SOON_CARDS}</T>
         <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} arrow glow accent={soft(ex)} />
         <PressScale testID="chapter-rapid-fire" accessibilityRole="button" style={[styles.rapid, { borderColor: colors.hairline }]}
           onPress={() => router.push({ pathname: "/rapid/session", params: { exam, picks: encodePicks([{ subject: chapter.subject, chapter: chapter.id }]), n: "30", r: uuid() } })}>
@@ -83,11 +86,11 @@ export default function ChapterPage() {
         const key = s.id.split("-").pop() ?? "";
         const n = perSub[key] ?? 0;
         return (
-          <PressScale key={s.id} testID={`subtopic-${key}`} accessibilityRole="button" accessibilityLabel={s.name} onPress={() => (n ? open(key) : note(offline ? OFFLINE_CARDS : SOON_CARDS))}>
+          <PressScale key={s.id} testID={`subtopic-${key}`} accessibilityRole="button" accessibilityLabel={s.name} onPress={() => (!loaded ? undefined : n ? open(key) : note(offline ? OFFLINE_CARDS : SOON_CARDS))}>
             <View style={[styles.sub, { borderBottomColor: colors.hairline }]}>
               <T variant="caption" tone="tertiary" style={[styles.num, scheme === "light" && { color: hue.ink }]}>{s.section ?? "•"}</T>
               <T variant="label" style={{ flex: 1 }}>{s.name}</T>
-              <T variant="caption" tone="secondary">{offline ? "—" : n ? `${n}` : "Soon"}</T>
+              <T variant="caption" tone="secondary">{!loaded ? "…" : offline ? "—" : n ? `${n}` : "Soon"}</T>
               <Icon name="chevronRight" size={14} color={colors.textSecondary} />
             </View>
           </PressScale>
