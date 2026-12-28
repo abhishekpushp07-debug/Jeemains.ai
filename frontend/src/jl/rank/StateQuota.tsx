@@ -13,7 +13,7 @@ import { storage } from "@/src/utils/storage";
 const BASE = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api/rank/neet/state`;
 export type StateMeta = { year: number; label: string; other_link: string; states: { code: string; name: string; body: string; link: string; on: boolean; reason?: string }[] };
 type Row = [string, string, string, string, string, number, number, number];
-type View_ = { status: "ok"; state: string; name: string; body: string; label: string; rank_label: string; rule: string; rounds: { key: string; label: string }[]; final_round?: string; legend?: string | null; lookup?: { from: string; to: string } | null;
+type View_ = { status: "ok"; state: string; name: string; body: string; label: string; rank_label: string; rule: string; rounds: { key: string; label: string; source?: string; title?: string; dated?: string; line?: string }[]; final_round?: string; close_label?: string; legend?: string | null; lookup?: { from: string; to: string } | null;
   source: { title: string; url: string; printed_on?: string }; domicile: { text: string; source: string; note?: string }; categories: string[]; rows: Row[];
   colleges: Record<string, { official: string; id: string | null; course: string }> } | { status: "not_published"; state: string | null; name?: string; body?: string; link: string; note: string };
 
@@ -81,13 +81,13 @@ export function StateQuotaSection() {
       <T size={13} color={colors.muted}>Internet nahi mil raha. Retry dabao.</T></Press> : null}
     {st && !v && !err ? <ActivityIndicator testID="neet-state-loading" color={colors.brand} /> : null}
     {v && v.status === "not_published" ? <NotPublished testID="neet-state-not-published" note={v.note} link={v.link} head={s ? `${s.name} · ${s.body}` : undefined} /> : null}
-    {v && v.status === "ok" ? <StateRows key={v.state} v={v} rank={rank} cat={cat} setCat={setCat} /> : null}
+    {v && v.status === "ok" ? <StateRows key={v.state} v={v} rank={rank} cat={cat} setCat={setCat} link={s?.link ?? v.source.url} /> : null}
   </View>;
 }
 
 const PICKED = new Map<string, string>(); // the round a student picked, per state
 
-function StateRows({ v, rank: air, cat, setCat }: { v: Extract<View_, { status: "ok" }>; rank: number | null; cat: string; setCat: (c: string) => void }) {
+function StateRows({ v, rank: air, cat, setCat, link }: { v: Extract<View_, { status: "ok" }>; rank: number | null; cat: string; setCat: (c: string) => void; link: string }) {
   const [more, setMore] = useState(false);
   const [allSeats, setAllSeats] = useState(false);
   // P126 (REQ-12611): the latest published round by default, a switch listing only the published rounds
@@ -106,10 +106,19 @@ function StateRows({ v, rank: air, cat, setCat }: { v: Extract<View_, { status: 
   const rank = isAir ? air : own.rank;
   const rows = v.rows.filter((r) => !round || r[4] === round).sort((a, b) => a[5] - b[5]);
   const fits = rank ? rows.filter((r) => r[5] >= rank) : rows;
+  const shownCats = seatOrder(v.categories).filter((c, i, all) => allSeats || MAIN.includes(c) || c === cat || !all.some((x) => MAIN.includes(x)));
+  const catStrip = React.useRef<React.ElementRef<typeof ScrollView>>(null); // the selected seat type stays in view (iteration 110)
+  useEffect(() => {
+    const i = shownCats.indexOf(cat);
+    const t = setTimeout(() => catStrip.current?.scrollTo({ x: Math.max(0, i * 96 - 16), animated: false }), 0);
+    return () => clearTimeout(t);
+  }, [cat]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rs = v.rounds.find((r) => r.key === round); // the selected round's own document (iteration 132)
+  const close = v.close_label ?? `Closing ${v.rank_label}`; // P127: allotment-derived rounds say "Last rank allotted"
   return <View style={styles.gap} testID="neet-state-results">
     <T testID="neet-state-label" size={13} w="medium">{v.label}</T>
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="neet-state-categories">
-      {seatOrder(v.categories).filter((c, i, all) => allSeats || MAIN.includes(c) || c === cat || !all.some((x) => MAIN.includes(x))).map((c) => <Press key={c} testID={`neet-state-cat-${c.replace(/\W+/g, "-")}`} hitSlop={4} onPress={() => setCat(c)}
+    <ScrollView ref={catStrip} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="neet-state-categories">
+      {shownCats.map((c) => <Press key={c} testID={`neet-state-cat-${c.replace(/\W+/g, "-")}`} hitSlop={4} onPress={() => setCat(c)}
         style={[styles.chip, { borderColor: c === cat ? colors.brand : colors.border }]}><T size={12.5} color={c === cat ? colors.onSurface : colors.muted}>{c}</T></Press>)}
       {!allSeats && v.categories.some((c) => !MAIN.includes(c)) ? <Press testID="neet-state-cat-more" hitSlop={4} onPress={() => setAllSeats(true)} style={[styles.chip, { borderColor: colors.border }]}><T size={12.5} color={colors.info}>More seat types</T></Press> : null}
     </ScrollView>
@@ -119,19 +128,22 @@ function StateRows({ v, rank: air, cat, setCat }: { v: Extract<View_, { status: 
     </ScrollView> : null}
     {!isAir ? <StateRankBox v={v} own={own} /> : null}
     {v.legend ? <T testID="neet-state-legend" size={11.5} color={colors.muted}>{v.legend}</T> : null}
-    <T size={12} color={colors.muted}>{rank ? `Tumhara ${v.rank_label} ${fmtRank(rank)} · ${fits.length} college(s) jinka closing ${v.rank_label} isse upar tha` : `Closing ${v.rank_label} (${v.rounds.map((r) => r.label).join(", ")}) · apna rank daalo to apne colleges dikhenge`}</T>
+    {!rows.length ? <NotPublished testID="neet-state-round-empty" note={`${cat || "Is seat type"} · ${rs?.label ?? round}: official file me koi allotment nahi hai.`} link={link} /> : null}
+    {rows.length ? <T size={12} color={colors.muted}>{rank ? `Tumhara ${v.rank_label} ${fmtRank(rank)} · ${fits.length} college(s) jinka closing ${v.rank_label} isse upar tha` : `Closing ${v.rank_label} (${v.rounds.map((r) => r.label).join(", ")}) · apna rank daalo to apne colleges dikhenge`}</T> : null}
     {(rank ? fits : rows).slice(0, more ? undefined : 40).map((r) => {
       const c = v.colleges[r[0]];
       return <View key={`${r[0]}-${r[3]}-${r[4]}`} testID={`neet-state-row-${r[0]}`} style={[styles.row, { borderColor: colors.border }]}>
         <View style={styles.flex}><T size={13.5} w="medium" numberOfLines={2}>{c?.official ?? r[0]}</T><T size={11.5} color={colors.muted}>{r[1]} · {r[2]} · {r[3]} · {r[4]}</T></View>
-        <View style={styles.right}><T size={11} color={colors.muted}>Closing {v.rank_label}</T><T testID={`neet-state-close-${r[0]}`} size={14} w="bold">{fmtRank(r[5])}</T></View>
+        <View style={styles.right}><T size={11} color={colors.muted}>{close}</T><T testID={`neet-state-close-${r[0]}`} size={14} w="bold">{fmtRank(r[5])}</T></View>
       </View>;
     })}
     {!more && (rank ? fits : rows).length > 40 ? <Press testID="neet-state-more" onPress={() => setMore(true)} style={styles.retry}><T size={13} color={colors.info}>Sab {(rank ? fits : rows).length} dikhao</T></Press> : null}
-    {rank && !fits.length ? <T testID="neet-state-none" size={13} color={colors.muted}>Is round aur seat type me koi closing {v.rank_label} tumhare rank tak nahi gaya.</T> : null}
+    {rank && rows.length > 0 && !fits.length ? <T testID="neet-state-none" size={13} color={colors.muted}>Is round aur seat type me koi closing {v.rank_label} tumhare rank tak nahi gaya.</T> : null}
     <T size={11} color={colors.muted}>{v.rule}</T>
-    <T size={11} color={colors.muted}>Domicile: “{v.domicile.text}”</T>
-    <Press testID="neet-state-source" accessibilityRole="link" onPress={() => void Linking.openURL(v.source.url)}><T size={11} color={colors.info}>Source: {v.source.title}{v.source.printed_on ? ` (${v.source.printed_on})` : ""}</T></Press>
+    {rs?.line ? <T testID="neet-state-round-line" size={11.5} color={colors.muted}>{rs.line}</T> : null}
+    {v.domicile.text ? <T size={11} color={colors.muted}>Domicile: “{v.domicile.text}”</T>
+      : <Press testID="neet-state-domicile-link" accessibilityRole="link" onPress={() => void Linking.openURL(v.domicile.source)}><T size={11} color={colors.info}>Domicile rules: {v.domicile.note ?? "official site"}</T></Press>}
+    <Press testID="neet-state-source" accessibilityRole="link" onPress={() => void Linking.openURL(rs?.source ?? v.source.url)}><T size={11} color={colors.info}>Source: {rs?.title ?? v.source.title}{(rs?.title ? rs.dated : v.source.printed_on) ? ` (${rs?.title ? rs.dated : v.source.printed_on})` : ""}</T></Press>
   </View>;
 }
 

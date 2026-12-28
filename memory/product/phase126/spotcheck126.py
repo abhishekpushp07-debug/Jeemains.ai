@@ -39,11 +39,14 @@ for st in ("BR", "KL"):
                 cat, seat = r[3].split(" · ")
                 hit = any(re.sub(r"\s+", " ", ln).strip().startswith(re.sub(r"\s+", " ", name)[:30]) and re.search(rf"{re.escape(INV[r[1]])}\s+{seat.title()}\s+{cat}\s+{r[6]}\s+{r[5]}\b", ln) for ln in t.splitlines())
             else:
-                hit = False
+                hit, hdr = False, None
                 for ln in t.splitlines():
+                    if re.search(r"\bType\s+SM\b", ln):  # iteration 132: the category order from this table's own header
+                        hdr = ln.split("Type")[1].split("Other")[0].split()
+                        continue
                     m = re.match(rf"^\s*{r[0]}\s+.*?\s([GS])\s+((?:[\d-]+\s+){{12}}[\d-]+)", ln)
                     if m and {"G": "Government", "S": "Self-financing"}[m.group(1)] == r[2]:
-                        hit = m.group(2).split()[COLS.index(r[3])] == str(r[5])
+                        hit = m.group(2).split()[hdr.index(r[3])] == str(r[5])
                         break
             ok += hit
             if not hit:

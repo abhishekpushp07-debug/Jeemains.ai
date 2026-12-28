@@ -1,10 +1,6 @@
 {
  "on": true,
  "note": "P126 release flag: Kerala ON, Gujarat + West Bengal picker entries, Bihar rounds R2/R3/STRAY. Flip to true in one commit after 20/20 + the independent test.",
- "hidden_rounds": {
-  "KL": [
-   "P3"
-  ]
- },
- "hidden_note": "KL P3 withdrawn (iteration 132: P3 prints BH before LA DV VK; parser assumed P1 order). Re-enable only after a full-row header-driven compare = 0 mismatches."
+ "hidden_rounds": {},
+ "hidden_note": "KL P3 re-enabled after the parser read each table's own header and a full-row compare (2 header-driven readers + the tester's) = 0 mismatches on P1/P2/P3 (phase127/fullcheck.json)."
 }

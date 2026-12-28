@@ -100,3 +100,22 @@ def test_flag_off_serves_exactly_the_old_picker_and_bihar():  # root: nothing st
     assert [s["code"] for s in m["states"]] == ["UP", "MH", "KA", "TN", "RJ", "BR", "PB", "DL", "MP"]
     assert {r[4] for r in requests.get(f"{B}?state=BR&course=MBBS", timeout=20).json()["rows"]} == {"R1"}
     assert requests.get(f"{B}?state=KL&course=MBBS", timeout=20).json()["status"] == "not_published"
+
+
+def test_iter132_kl_p3_header_order_and_full_row_zero():
+    """Iteration 132: Kerala P3 prints BH before LA DV VK - every value must follow each table's own header."""
+    d = json.loads(gzip.open(f"{DIR}/KL.json.gz", "rt").read())
+    alp = {r[3]: r[5] for r in d["rows"] if r[0] == "ALP" and r[4] == "P3" and r[2] == "Government" and r[1] == "MBBS"}
+    assert (alp["BH"], alp["LA"], alp["DV"], alp["VK"]) == (1242, 2103, 5062, 1392)
+    fc = json.load(open("/app/memory/product/phase127/fullcheck.json"))
+    for st in ("KL", "BR", "MH"):
+        for rnd, v in fc[st].items():
+            assert v["mismatches"] == 0 and v["served"] == v["printed"] > 0, (st, rnd, v)
+    assert fc["KL"]["P3"]["header_orders"] == ["SM EZ MU BH LA DV VK BX KN KU SC ST EW"]
+
+
+def test_iter132_rounds_name_their_own_document():
+    d = json.loads(gzip.open(f"{DIR}/BR_p126.json.gz", "rt").read())
+    t = {r["key"]: r["title"] for r in d["rounds"]}
+    assert "FALT" in t["R1"] and "SOCRANK" in t["R2"] and "REV_UGMAC25_TOCRANK" in t["R3"] and "SVR_OCRANK" in t["STRAY"]
+    assert all(r.get("dated") for r in d["rounds"])
