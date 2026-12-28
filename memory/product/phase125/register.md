@@ -4,7 +4,7 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 
 | State | Mili (fetched) | Ruki (failed / OCR) | Reject / duplicate | Kya bacha hai: owner kya dhoondhe |
 |---|---|---|---|---|
-| Bihar (BCECEB) | 6 PDF (allotment, cutoff, notice) + 1 page | 0 | 1 | bceceboard.bihar.gov.in → UGMAC25 → R1+R2 SOCRANK / TOCRANK / SVR mil gaye; Round 3 / Mop-up 'OCRANK' PDF bacha. |
+| Bihar (BCECEB) | 7 PDF (allotment, cutoff, notice) + 1 page | 0 | 1 | bceceboard.bihar.gov.in → UGMAC25 → R1+R2 SOCRANK / TOCRANK / SVR mil gaye; Round 3 / Mop-up 'OCRANK' PDF bacha. |
 | Gujarat (ACPUGMEC) | 0 PDF (-) + 1 page | 8 | 1 | medadmgujarat.org → UG 2025 → 'Round 1..6 Last Merit Rank (MOP-wise)' PDF (r1_last_merit_mopwise.pdf …) aur 'Institute-wise admission' PDF. ncode.in host pod/crawl dono se nahi khula. |
 | Karnataka (KEA) | 0 PDF (-) + 1 page | 8 | 3 | cetonline.karnataka.gov.in → UGNEET 2025 → 'UGNEET-2025 Medical Round 1/2/3 Cut-off ranks' (English) ya 'Final Seat Allotment List' PDFs. Pod se KEA timeout hota hai; owner ki upload chahiye. |
 | Kerala (CEE) | 10 PDF (allotment, cutoff, rank_list) + 1 page | 0 | 0 | cee.kerala.gov.in/keam2025 → 'MBBS Last Rank (Phase 1/2/3)' mil gaye; Phase 4 / stray ka 'Last Rank' PDF bacha. |
@@ -129,3 +129,4 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R2/r2_last_merit_mopwise.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
 | GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R3/r3_last_merit_mopwise.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
 | GJ | failed | - | - | - | - | - | https://medadmgujarat.ncode.in/web/UG2025/R4/ROUND4_last_merit_mopwise.pdf · pod: ConnectTimeout: timed out; wayback: no Wayback capture; crawl: crawl tool: ERR_TUNNEL_CONNECTION_FAILED (host medadmgujarat.ncode.in not reachable) |
+| BR | fetched | allotment | round-1 | 81 | - | 3a71343865e7 | https://bceceboard.bihar.gov.in/pdf_Result/UGMAC25_FALT.pdf |
