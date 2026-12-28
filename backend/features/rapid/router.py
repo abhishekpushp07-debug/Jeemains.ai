@@ -156,10 +156,24 @@ def normalise(picks: List[Pick], exam: str) -> list[dict]:
     return out
 
 
+def _legacy_picks(picks, chs: dict) -> list[dict] | None:
+    """Replay (P120b): rows from older app versions may hold picks without "chapter", a chapter that no longer exists or
+    junk. Keep {subject, chapter|None} for each usable pick (no chapter = the whole subject); None when nothing is usable."""
+    subjects = {v["subject"] for v in chs.values()}
+    out = []
+    for p in picks if isinstance(picks, list) else []:
+        if not isinstance(p, dict) or p.get("subject") not in subjects:
+            continue
+        ch = p.get("chapter")
+        out.append({"subject": p["subject"], "chapter": ch if ch in chs else None})
+    return out or None
+
+
 def label_of(picks: list[dict], exam: str) -> str:
     """'Solo Sprint · {chapter or Mixed}' in Battles (REQ-229)."""
-    if len(picks) == 1 and picks[0]["chapter"]:
-        return chapters_for(exam)[picks[0]["chapter"]]["name"]
+    ch = picks[0].get("chapter") if len(picks) == 1 else None
+    if ch and ch in chapters_for(exam):
+        return chapters_for(exam)[ch]["name"]
     return "Mixed"
 
 
@@ -168,7 +182,7 @@ def choose(groups: dict, picks: list[dict], chs: dict, count: int, avoid: set) -
     inside a chapter the cards in `avoid` come last. Returns [(card id, chapter id)]."""
     seen, lanes = set(), []
     for p in picks:
-        keys = [p["chapter"]] if p["chapter"] else [k for k, v in chs.items() if v["subject"] == p["subject"]]
+        keys = [p["chapter"]] if p.get("chapter") else [k for k, v in chs.items() if v["subject"] == p.get("subject")]  # a legacy pick may lack "chapter"
         keys = [k for k in keys if groups.get(k)]
         random.shuffle(keys)
         lanes.append({"keys": keys, "turn": 0, "left": {}})
@@ -300,19 +314,24 @@ async def create(body: SessionIn, authorization: Optional[str] = Header(None), x
         replay = await db["rf_sessions"].find_one({"id": body.replay_of, "user_id": uid, "exam": body.exam, "status": "completed"}, {"_id": 0, "card_ids": 1, "mode": 1, "picks": 1, "label": 1})
         if not replay:  # a finished RF duel / match room of yours: its cards, as a solo practice round
             d = await db["rf_duels"].find_one({"id": body.replay_of, "players.uid": uid, "exam": body.exam, "status": "finished"}, {"_id": 0, "card_ids": 1, "label": 1})
-            replay = d and {"card_ids": d["card_ids"], "mode": "fresh", "picks": None, "label": d.get("label") or "Match replay"}
+            replay = d and {"card_ids": d.get("card_ids") or [], "mode": "fresh", "picks": None, "label": d.get("label") or "Match replay"}
         if not replay:
             raise HTTPException(404, "No such round")
-        ids = replay["card_ids"]
+        ids = [i for i in replay.get("card_ids") or [] if isinstance(i, str)][:MAX_ROUND]
+        if not ids:
+            raise HTTPException(404, "This round can't be replayed")
         docs = await db["content_cards"].find({"id": {"$in": ids}, "wc.served": True}, {"_id": 0, "id": 1, "wc.links": 1}).to_list(MAX_ROUND)
         links = {d["id"]: next((x for x in d["wc"]["links"] if x in chs), None) for d in docs}
         picked = [(i, links[i]) for i in ids if links.get(i)]
         if len(picked) < len(ids):  # a card was taken off since: this chapter's current live cards fill its place
             have = {i for i, _ in picked}
-            fill = choose(groups, replay["picks"], chs, len(ids) - len(picked), set(ids)) if replay.get("picks") else []
+            lp = _legacy_picks(replay.get("picks"), chs)
+            fill = choose(groups, lp, chs, len(ids) - len(picked), set(ids)) if lp else []
             picked += [x for x in fill if x[0] not in have][:len(ids) - len(picked)]
             note = "Kuch cards update hue the, unki jagah is chapter ke current cards hain."
-        picks, mode = replay.get("picks"), replay.get("mode") or "fresh"
+        picks, mode = _legacy_picks(replay.get("picks"), chs), replay.get("mode") or "fresh"
+        if mode not in ("fresh", "weak", "rival", "revision", "repeat_missed"):
+            mode = "fresh"
     elif body.card_ids:
         ids = list(dict.fromkeys(body.card_ids))
         docs = await db["content_cards"].find({"id": {"$in": ids}, "wc.served": True}, {"_id": 0, "id": 1, "wc.links": 1}).to_list(MAX_ROUND)
