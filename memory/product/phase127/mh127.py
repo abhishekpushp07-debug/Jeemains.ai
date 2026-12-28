@@ -36,7 +36,9 @@ def seat_of(s):
 if __name__ == "__main__":
     d = json.loads(gzip.open(f"{DATA}/MH.json.gz", "rt", encoding="utf-8").read())
     r1_rows = [list(r) for r in d["rows"]]
-    d["rounds"][0].update(title="State CET Cell · " + d["source"]["title"].split(" (NEET")[0], dated=f"printed {d['source']['printed_on'][8:10]}/{d['source']['printed_on'][5:7]}/{d['source']['printed_on'][:4]}")
+    d["rounds"][0].update(title="State CET Cell · " + d["source"]["title"].split(" (NEET")[0], dated=f"printed {d['source']['printed_on'][8:10]}/{d['source']['printed_on'][5:7]}/{d['source']['printed_on'][:4]}",
+                        line="Last rank allotted · CAP Round 1 · official selection list")
+    d["close_label"] = "Last rank allotted"  # every MH round is the last AIR allotted in an official selection list
     files, val = [], {}
     for key, label, url, pj, title, dated in ROUNDS:
         p = json.load(open(f"{D}/{pj}"))

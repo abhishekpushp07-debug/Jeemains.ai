@@ -46,3 +46,19 @@ Status: built behind `data/rank/neet_state/release_p127.json` (`on: false`). Not
   - MH: 0 new matches for the 3 colleges new after R1.
   - The rule is now symmetric (a city name alone never matches). The rest show under the official name. The catalog gap is P130 pocket work.
 - **Hint flags (REQ-12712, internal only):** WB has 2 flags. Both are numbers for CNMC / Jalpaiguri on a three-college hint line that the matcher tied to Burdwan; Burdwan's own hint is within 15 %. The official values were kept. MH has 0 flags.
+
+## Independent tests and the flip (REQ-12713)
+- **Iteration 111** (preview-only `/tmp` marker; the flag stayed off): the data passed. The tester re-derived every WB and MH row from the PDFs with their own header-driven parser: 0 mismatches. Four UI issues were found and fixed:
+  - Seat types are now listed per course, and a known-but-empty seat type answers ok with no rows, so the strips stay and the round shows "Not published".
+  - One request per state pick, with the state's default seat type.
+  - MH CAP Round 1 has its round line, and every MH row says "Last rank allotted".
+  - The doubled "Domicile rules:" text is gone.
+  The tester also fixed a duplicate row key (WB repeats the same college, category and round across quotas).
+- **Iteration 112:** all four fixes pass. State pick → rows painted at 4× CPU on the web preview: WB median 580 ms, MH median 516 ms (≤ 600 ms).
+- **Flip:** `release_p127.json` set `on: true`, in one commit. Older assertions superseded by P127 were updated (13 in total):
+  - WB is now in the on-state lists.
+  - MH has 6 MBBS rounds, with S1 as the default.
+  - Old not-published probes for MH round R2/R3 now use R9.
+  - The unknown-vs-empty seat-type rule changed.
+- **Snapshot (Q-12703):** before the re-baseline, `snap126.py diff` showed exactly 2 diffs, MH MBBS and MH BDS (intended: new rounds). MCC, JEE and the rest showed 0. BR and KL are byte-stable (their files are unchanged in P127; test_phase126 / p132 pass). The baseline was then re-saved for later phases.
+- **Full suite after the flip:** 2009 passed, 49 skipped, 1 failed. The failure was test_phase3 lock: a real bug. After ~33 repeat strikes inside 24 h, the PIN-lock backoff overflowed a timedelta and returned a 500. The exponent is now capped in features/accounts/limits.py; the re-run passed. bundlecheck118 ALL EQUAL.

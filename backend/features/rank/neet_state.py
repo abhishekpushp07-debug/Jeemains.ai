@@ -108,10 +108,13 @@ async def state_quota(state: str = Query(...), course: str = "MBBS", quota: str 
         if round and round not in rounds:
             return _not_published(s, f"{round} ka data official file me published nahi hai.")
     rows = [r for r in d["rows"] if r[1] == course and (not quota or r[2] == quota) and (not category or r[3] == category) and (not round or r[4] == round)]
-    if p127_on() and not category and not round and d.get("final_round"):  # REQ-12714: the no-seat-type answer only seeds the picker
-        rows = [r for r in rows if r[4] == d["final_round"]]  # -> the latest round's rows (MH every round would be 79 KB gz)
-    if category and not rows:
+    if p127_on() and not category and not round and d.get("final_round") and len(rows) > 3000:  # REQ-12714: only MH's every-round answer
+        rows = [r for r in rows if r[4] == d["final_round"]]  # (79 KB gz) is trimmed to the latest round; every other state answers as before
+    if category and not rows and (not p127_on() or category not in d["categories"]):  # P127: unknown -> not_published; known but empty -> ok []
         return _not_published(s, f"'{category}' ke liye official file me koi allotment nahi hai.")
+    if p127_on():  # iteration 111: only this course's seat types; an empty seat type answers ok + no rows (the strips stay, "Not published" per round)
+        cs = {r[3] for r in d["rows"] if r[1] == course}
+        d = {**d, "categories": [c for c in d["categories"] if c in cs]}
     used = {r[0] for r in rows}
     return {"status": "ok", "state": s["code"], "name": s["name"], "body": s["body"], "year": d["year"], "label": f"State quota 85 % · {s['body']} · {d['year']}",
             "rank_label": d["rank_label"], "rule": d["rule"], "rounds": d["rounds"], "source": d["source"], "domicile": d["domicile"],

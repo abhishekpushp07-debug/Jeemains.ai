@@ -16,7 +16,7 @@ def test_meta():
     assert r.status_code == 200
     m = r.json()
     assert [s["code"] for s in m["states"]] == ["UP", "MH", "KA", "TN", "RJ", "BR", "PB", "DL", "MP", "KL", "GJ", "WB"]  # P126 REQ-12615: 12 plan states
-    assert [s["code"] for s in m["states"] if s["on"]] == ["MH", "BR", "KL"]  # KL since P126 (20/20)  # BR since the P113 state retry (archived official capture)
+    assert [s["code"] for s in m["states"] if s["on"]] == ["MH", "BR", "KL", "WB"]  # WB since P127 (full-row 0)  # KL since P126 (20/20)  # BR since the P113 state retry (archived official capture)
     for s in m["states"]:
         assert s["link"].startswith("https://")
         if not s["on"]:
@@ -61,7 +61,7 @@ def test_mh_unfiltered_size():
 
 # Not-published paths
 def test_mh_r2_not_published():
-    v = requests.get(BASE, params={"state": "MH", "round": "R2"}, timeout=30).json()
+    v = requests.get(BASE, params={"state": "MH", "round": "R9"}, timeout=30).json()
     assert v["status"] == "not_published" and v["link"].startswith("https://") and v["state"] == "MH"
 
 

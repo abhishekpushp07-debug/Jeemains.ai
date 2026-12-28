@@ -55,7 +55,7 @@ async def used_up(db, kind: str, subject: str) -> int:
         return 0
     if kind in ESCALATE and not doc.get("lock_s"):  # this wrong try filled the slots: the lock starts now, doubled on repeats
         strikes = 1 if not doc.get("struck_at") or _aware(doc["struck_at"]) < now - timedelta(hours=24) else int(doc.get("strikes") or 0) + 1
-        lock = min(WINDOW * (2 ** (strikes - 1)), MAX_LOCK)
+        lock = min(WINDOW * (2 ** min(strikes - 1, 16)), MAX_LOCK)  # capped exponent: many repeat strikes overflowed timedelta (500)
         await col.update_one({"key": key}, {"$set": {"lock_s": int(lock.total_seconds()), "since": now, "strikes": strikes, "struck_at": now}})
         return int(lock.total_seconds())
     span = timedelta(seconds=doc["lock_s"]) if doc.get("lock_s") else WINDOWS.get(kind, WINDOW)

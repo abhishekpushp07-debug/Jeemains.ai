@@ -57,7 +57,7 @@ export function StateQuotaSection() {
   const [tries, setTries] = useState(0);
   useEffect(() => { void stateMeta().then(setM).catch(() => setErr(true)); }, []);
   const st = p.state && p.state !== "OTHER" ? p.state : "";
-  const cat = cats[st] ?? "";
+  const cat = cats[st] ?? DEFAULT_CAT[st] ?? ""; // iteration 111: the usual default up front -> one request
   const setCat = (c: string) => setCats((x) => ({ ...x, [st]: c }));
   useEffect(() => {
     if (!st) { setV(null); return; }
@@ -65,7 +65,7 @@ export function StateQuotaSection() {
     setV(null); setErr(false);
     void stateView(st, p.course || "MBBS", cat).then((r) => {
       if (!live) return;
-      if (!cat && r.status === "ok") { const d = seatOrder(r.categories)[0]; if (d) { setCats((x) => ({ ...x, [st]: d })); return; } } // first answer: the state's default, then ask for it
+      if (r.status === "ok" && !r.categories.includes(cat)) { const d = seatOrder(r.categories)[0]; if (d && d !== cat) { setCats((x) => ({ ...x, [st]: d })); return; } } // none yet / not this course's seat type -> its default
       setV(r);
     }).catch(() => { if (live) setErr(true); });
     return () => { live = false; };
@@ -129,10 +129,10 @@ function StateRows({ v, rank: air, cat, setCat, link }: { v: Extract<View_, { st
     {!isAir ? <StateRankBox v={v} own={own} /> : null}
     {v.legend ? <T testID="neet-state-legend" size={11.5} color={colors.muted}>{v.legend}</T> : null}
     {!rows.length ? <NotPublished testID="neet-state-round-empty" note={`${cat || "Is seat type"} · ${rs?.label ?? round}: official file me koi allotment nahi hai.`} link={link} /> : null}
-    {rows.length ? <T size={12} color={colors.muted}>{rank ? `Tumhara ${v.rank_label} ${fmtRank(rank)} · ${fits.length} college(s) jinka closing ${v.rank_label} isse upar tha` : `Closing ${v.rank_label} (${v.rounds.map((r) => r.label).join(", ")}) · apna rank daalo to apne colleges dikhenge`}</T> : null}
+    {rows.length ? <T size={12} color={colors.muted}>{rank ? `Tumhara ${v.rank_label} ${fmtRank(rank)} · ${fits.length} college(s) jinka ${v.close_label ? `last allotted ${v.rank_label}` : `closing ${v.rank_label}`} isse upar tha` : `${close} (${v.rounds.map((r) => r.label).join(", ")}) · apna rank daalo to apne colleges dikhenge`}</T> : null}
     {(rank ? fits : rows).slice(0, more ? undefined : 40).map((r) => {
       const c = v.colleges[r[0]];
-      return <View key={`${r[0]}-${r[3]}-${r[4]}`} testID={`neet-state-row-${r[0]}`} style={[styles.row, { borderColor: colors.border }]}>
+      return <View key={`${r[0]}-${r[2]}-${r[3]}-${r[4]}`} testID={`neet-state-row-${r[0]}`} style={[styles.row, { borderColor: colors.border }]}>
         <View style={styles.flex}><T size={13.5} w="medium" numberOfLines={2}>{c?.official ?? r[0]}</T><T size={11.5} color={colors.muted}>{r[1]} · {r[2]} · {r[3]} · {r[4]}</T></View>
         <View style={styles.right}><T size={11} color={colors.muted}>{close}</T><T testID={`neet-state-close-${r[0]}`} size={14} w="bold">{fmtRank(r[5])}</T></View>
       </View>;
@@ -146,6 +146,8 @@ function StateRows({ v, rank: air, cat, setCat, link }: { v: Extract<View_, { st
     <Press testID="neet-state-source" accessibilityRole="link" onPress={() => void Linking.openURL(rs?.source ?? v.source.url)}><T size={11} color={colors.info}>Source: {rs?.title ?? v.source.title}{(rs?.title ? rs.dated : v.source.printed_on) ? ` (${rs?.title ? rs.dated : v.source.printed_on})` : ""}</T></Press>
   </View>;
 }
+
+const DEFAULT_CAT: Record<string, string> = { MH: "OPEN", BR: "UR · GENERAL", KL: "SM", WB: "UR" }; // = seatOrder()[0] for these states
 
 // Main seat types first (the list's own codes), then the women / hilly-area / defence / PwD variants - never a hidden OPEN.
 const MAIN = ["SM", "EZ", "MU", "OPEN", "UR", "OBC-A (Non-Creamy Layer)", "OBC-B (Non-Creamy Layer)", "OBC", "SEBC", "SC", "ST", "EWS", "VJA", "NTB", "NTC", "NTD", "OPEN (W)", "OBC (W)", "SC (W)", "ST (W)",

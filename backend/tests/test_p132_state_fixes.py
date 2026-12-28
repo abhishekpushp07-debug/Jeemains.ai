@@ -68,4 +68,4 @@ def test_br_ur_female_no_stray_rows():
 def test_mh_unchanged():
     d = get(state="MH", course="MBBS", category="OPEN")
     assert d["status"] == "ok" and len(d["rows"]) > 0
-    assert len(d["rounds"]) == 1 and "final_round" not in d
+    assert d["rounds"][0]["key"] == "R1" and d["final_round"] == "S1"  # P127: every proven MH round

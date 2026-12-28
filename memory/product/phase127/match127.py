@@ -20,6 +20,10 @@ tok = lambda s: {t for t in re.findall(r"[a-z]+", s.lower()) if len(t) > 2}
 gov = lambda t: bool(t & {"govt", "government", "gmc"})
 # reviewed by hand (the official abbreviation vs our full name): same institute, same city
 ALIAS = {"INSTITUTE OF PG MEDICAL EDUCATION AND RESEARCH, KOLKATA": "institute-of-post-graduate-medical-education-and-research-ko"}
+# hint-flag reviews (by hand, P127)
+_B = ("reviewed: the hint line lists three colleges (CNMC 15,419; Burdwan 20,946; Jalpaiguri 41,180) and this number belongs to {}, not Burdwan. "
+      "Burdwan's own hint 20,946 is within 15 % of an official value. Official values kept; nothing shown.")
+REVIEW = {("WB", 15419): _B.format("CNMC"), ("WB", 41180): _B.format("Jalpaiguri")}
 out = {}
 for st, name, fn, r1keep in (("WB", "West Bengal", "WB.json.gz", False), ("MH", "Maharashtra", "MH_p127.json.gz", True)):
     p = f"{DATA}/{fn}"
@@ -59,8 +63,8 @@ for st, name, fn, r1keep in (("WB", "West Bengal", "WB.json.gz", False), ("MH", 
                 for n in nums:
                     checked += 1
                     if all(abs(n - c) / max(c, 1) > 0.15 for c in closes.get(code, [])):
-                        flags.append({"college": v["official"], "hint": n, "hint_line": h["line"][:160],
-                                      "review": "kept the official value: the hint is aggregator-built (internal only, never shown)"})
+                        flags.append({"college": v["official"], "hint": n, "hint_line": h["line"][:160], "review": REVIEW.get((st, n),
+                                      "kept the official value: the hint is aggregator-built (internal only, never shown)")})
                 break
     out[st] = {"matched_new": new, "unmatched_shown_under_official_name": miss, "our_medical_colleges_in_state": len(ours),
                "hints": {"hint_numbers_checked": checked, "flags_over_15pct": len(flags), "flags": flags[:40]}}

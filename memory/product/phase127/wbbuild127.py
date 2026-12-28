@@ -73,7 +73,7 @@ data = {"format": "neet-state.v1", "state": "WB", "year": 2025, "rank_label": "A
         "final_round": "R3",
         "source": {"title": "WBMCC · UG Medical & Dental Counselling 2025 · Provisional Seat Allotment Results (Round 1, 2, 3)",
                    "url": "https://wbmcc.nic.in/ug-medical-dental-counselling/ugmedical-archive-2025/", "label": "Official WBMCC (wbmcc.nic.in)", "files": files},
-        "domicile": {"text": "", "source": "https://wbmcc.nic.in/ug-medical-dental-counselling/", "note": "Domicile rules: WBMCC's official 2025 information bulletin."},
+        "domicile": {"text": "", "source": "https://wbmcc.nic.in/ug-medical-dental-counselling/", "note": "WBMCC's official 2025 information bulletin"},
         "legend": "UR = Unreserved · EWS · OBC-A / OBC-B (Non-Creamy Layer) · SC · ST · PwD (as printed by WBMCC)",
         "quotas": [q for q in ("State Quota", "Private Management Quota", "NRI Quota") if any(r[2] == q for r in rows)],
         "rows": rows, "colleges": {c: {"official": n, "id": None, "mcc": None} for n, c in codes.items()},

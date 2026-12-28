@@ -36,7 +36,7 @@ def test_mh_view_and_not_published_paths():
     assert v["status"] == "ok" and v["rank_label"] == "AIR" and v["label"] == "State quota 85 % · State CET Cell · 2025"
     assert v["rows"] and all(r[3] == "OPEN" and r[1] == "MBBS" for r in v["rows"])
     assert len(json.dumps(v)) < 60_000
-    assert httpx.get(B, params={"state": "MH", "round": "R3"}, timeout=30).json()["status"] == "not_published"
+    assert httpx.get(B, params={"state": "MH", "round": "R9"}, timeout=30).json()["status"] == "not_published"
     up = httpx.get(B, params={"state": "UP"}, timeout=30).json()
     assert up["status"] == "not_published" and up["link"].startswith("https://")
     assert httpx.get(B, params={"state": "XX"}, timeout=30).json()["status"] == "not_published"

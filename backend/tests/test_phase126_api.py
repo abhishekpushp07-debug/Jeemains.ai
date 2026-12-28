@@ -17,7 +17,7 @@ def test_meta_12_states():
     assert codes == ["UP", "MH", "KA", "TN", "RJ", "BR", "PB", "DL", "MP", "KL", "GJ", "WB"], codes
     on = {s['code'] for s in j['states'] if s['on']}
     assert {"KL", "MH", "BR"} <= on
-    for c in ("GJ", "WB"):
+    for c in ("GJ",):  # WB ON since P127
         s = next(x for x in j['states'] if x['code'] == c)
         assert not s['on'] and s.get('reason') and s['link'].startswith('http')
     print("ON:", on)
@@ -59,13 +59,12 @@ def test_lookup_edges():
 
 def test_mh_unchanged():
     j = requests.get(B, params={"state": "MH", "course": "MBBS"}, timeout=30).json()
-    assert j['status'] == 'ok'
-    for k in ("final_round", "legend", "lookup"):
-        assert k not in j
+    assert j['status'] == 'ok'  # P127 (REQ-12707): MH now has every proven round; R1 stays byte-equal (test_phase127)
+    assert [r['key'] for r in j['rounds']][0] == 'R1' and j['final_round'] == 'S1' and "lookup" not in j
 
 
 def test_gj_wb_not_published():
-    for c in ("GJ", "WB"):
+    for c in ("GJ",):  # WB ON since P127
         j = requests.get(B, params={"state": c, "course": "MBBS"}, timeout=30).json()
         assert j['status'] == 'not_published' and j['link'].startswith('http') and j['note']
 

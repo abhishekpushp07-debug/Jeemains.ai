@@ -84,7 +84,8 @@ def test_picker_12_states(on):  # REQ-12615
     by = {s["code"]: s for s in m["states"]}
     assert set(by) == {"UP", "MH", "KA", "TN", "RJ", "BR", "PB", "DL", "MP", "KL", "GJ", "WB"}
     assert by["KL"]["on"] and by["MH"]["on"] and by["BR"]["on"]
-    for c in ("GJ", "WB"):
+    assert by["WB"]["on"]  # P127
+    for c in ("GJ",):
         assert not by[c]["on"] and by[c]["link"].startswith("https://") and by[c]["reason"]
 
 
