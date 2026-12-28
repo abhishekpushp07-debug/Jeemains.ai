@@ -52,3 +52,4 @@ The 2025 GQ Round 1 list was not stored in P125. The live site now lists only th
 - **Full suite after the flip:** 2038 passed, 49 skipped. Two failures, both resolved:
   - test_phase2 exam_tags did not yet allow the 4 'p133 orphan fix' quarantines (iteration 133). The allow-list was updated and the test passes.
   - test_phase118_public PIN-reset flow: the daily PIN-reset cap (10 per network per day) was used up by repeated suite and tester runs today. This is the cap working as designed, not a regression; it passed in the earlier runs today.
+- **AIR→TN lookup (root, iteration 134):** both TN rank lists (25072025065324 GQ, 25072025064121 7.5 %) print only RANK, APPNO, NEET roll, NAME, community, NEET MARK and community rank. No NEET AIR is printed on any row, so there is no exact 'Official TN list: AIR a → TN rank k' lookup; the typed TN merit rank stays the only input.

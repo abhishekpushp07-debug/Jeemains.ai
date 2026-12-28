@@ -42,6 +42,15 @@ def p128_on() -> bool:
     return not production() and Path("/tmp/wit_p128_preview_on").exists()
 
 
+def p129_on() -> bool:
+    """P129 release flag: Madhya Pradesh ON (MP.json.gz) + RJ / UP / PB reasons (index_p129.json). Preview-only test window as P127."""
+    p = DIR / "release_p129.json"
+    if p.exists() and json.loads(p.read_text()).get("on") is True:
+        return True
+    from features.colleges.mode import production
+    return not production() and Path("/tmp/wit_p129_preview_on").exists()
+
+
 @lru_cache(maxsize=1)
 def index() -> dict:  # the flag is read at start-up (a restart applies a flip)
     ix = json.loads((DIR / "index.json").read_text())
@@ -53,6 +62,9 @@ def index() -> dict:  # the flag is read at start-up (a restart applies a flip)
         ix["states"] = [over.get(s["code"], s) for s in ix["states"]]
     if p128_on():  # P128: Tamil Nadu ON, Karnataka's reason
         over = {s["code"]: s for s in json.loads((DIR / "index_p128.json").read_text())}
+        ix["states"] = [over.get(s["code"], s) for s in ix["states"]]
+    if p129_on():  # P129: Madhya Pradesh ON; Rajasthan / Uttar Pradesh / Punjab reasons
+        over = {s["code"]: s for s in json.loads((DIR / "index_p129.json").read_text())}
         ix["states"] = [over.get(s["code"], s) for s in ix["states"]]
     return ix
 

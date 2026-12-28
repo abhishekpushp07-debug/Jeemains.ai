@@ -145,7 +145,7 @@ function StateRows({ v, rank: air, cat, setCat, link }: { v: Extract<View_, { st
     </ScrollView> : null}
     {!isAir && sameScale ? <StateRankBox v={v} own={own} /> : null}
     {G && !sameScale ? <T testID="neet-state-group-scale" size={12} color={colors.muted}>{`${G.label}: rank = ${G.rank_label} (alag rank list) · tumhara TN merit rank yahan compare nahi hota`}</T> : null}
-    {G?.community_based && v.info ? <T testID="neet-state-info" size={12} color={colors.muted}>{v.info}</T> : null}
+    {(G ? G.community_based : true) && v.info ? <T testID="neet-state-info" size={12} color={colors.muted}>{v.info}</T> : null}
     {v.legend && (!G || G.community_based) ? <T testID="neet-state-legend" size={11.5} color={colors.muted}>{v.legend}</T> : null}
     {!rows.length ? <NotPublished testID="neet-state-round-empty" note={`${cat || "Is seat type"} · ${rs?.label ?? round}: official file me koi allotment nahi hai.`} link={link} /> : null}
     {rows.length ? <T size={12} color={colors.muted}>{rank ? `Tumhara ${rankLabel} ${fmtRank(rank)} · ${fits.length} college(s) jinka ${v.close_label ? `last allotted ${rankLabel}` : `closing ${rankLabel}`} isse upar tha` : `${close} (${v.rounds.filter((r) => keys.includes(r.key)).map((r) => r.label).join(", ")})${sameScale ? " · apna rank daalo to apne colleges dikhenge" : ""}`}</T> : null}
@@ -167,13 +167,13 @@ function StateRows({ v, rank: air, cat, setCat, link }: { v: Extract<View_, { st
 }
 
 const GROUP = new Map<string, string>(); // P128: the TN quota group picked per state (survives the StateRows remount on a seat-type change)
-const DEFAULT_CAT: Record<string, string> = { MH: "OPEN", BR: "UR · GENERAL", KL: "SM", WB: "UR", TN: "OC" };
+const DEFAULT_CAT: Record<string, string> = { MH: "OPEN", BR: "UR · GENERAL", KL: "SM", WB: "UR", TN: "OC", MP: "UR/X/OP", PB: "Open" }; // MP's main seat types lead MAIN (iteration 116)
 // P128 Tamil Nadu: GQ / 7.5 % / MQ are separate groups, each ranked on its own list (never compared across scales)
 type QGroup = { key: string; label: string; rank_label: string; community_based: boolean; typed_rank: boolean; line: string; rounds: string[]; categories: string[];
   sources: Record<string, { url: string; title: string; dated: string }> }; // = seatOrder()[0] for these states
 
 // Main seat types first (the list's own codes), then the women / hilly-area / defence / PwD variants - never a hidden OPEN.
-const MAIN = ["SM", "EZ", "MU", "OPEN", "OC", "BC", "BCM", "MBC&DNC", "UR", "OBC-A (Non-Creamy Layer)", "OBC-B (Non-Creamy Layer)", "OBC", "SEBC", "SC", "SCA", "ST", "EWS", "VJA", "NTB", "NTC", "NTD", "OPEN (W)", "OBC (W)", "SC (W)", "ST (W)",
+const MAIN = ["UR/X/OP", "EWS/X/OP", "OBC/X/OP", "SC/X/OP", "ST/X/OP", "Open", "Backward Classes", "Scheduled Caste", "SM", "EZ", "MU", "OPEN", "OC", "BC", "BCM", "MBC&DNC", "UR", "OBC-A (Non-Creamy Layer)", "OBC-B (Non-Creamy Layer)", "OBC", "SEBC", "SC", "SCA", "ST", "EWS", "VJA", "NTB", "NTC", "NTD", "OPEN (W)", "OBC (W)", "SC (W)", "ST (W)",
   "UR · GENERAL", "BC · GENERAL", "EBC · GENERAL", "SC · GENERAL", "ST · GENERAL", "EWS · GENERAL", "UR · FEMALE"]; // + Bihar (category · seat type, as printed); UR / OBC-A / OBC-B = West Bengal (P127)
 function seatOrder(cats: string[]) {
   const main = MAIN.filter((c) => cats.includes(c));

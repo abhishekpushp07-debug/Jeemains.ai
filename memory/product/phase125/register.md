@@ -9,11 +9,11 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | Karnataka (KEA) | 1 PDF (notice) + 1 page | 9 | 4 | cetonline.karnataka.gov.in → UGNEET 2025 → 'UGNEET-2025 Medical Round 1/2/3 Cut-off ranks' (English) ya 'Final Seat Allotment List' PDFs. Pod se KEA timeout hota hai; owner ki upload chahiye. |
 | Kerala (CEE) | 10 PDF (allotment, cutoff, rank_list) + 1 page | 0 | 0 | cee.kerala.gov.in/keam2025 → 'MBBS Last Rank (Phase 1/2/3)' mil gaye; Phase 4 / stray ka 'Last Rank' PDF bacha. |
 | Maharashtra (CET Cell / DMER) | 15 PDF (allotment, notice, rank_list, seat_matrix) + 2 page | 0 | 4 | cetcell.mahacet.org / medical2025.mahacet.org → 'NEET UG 2025 State Quota CAP Round 1–4 Selection List + Cut-off' PDFs (R1 SellList + merit mil gaye; R2–R4 bache). |
-| Madhya Pradesh (DME) | 1 PDF (allotment) + 1 page | 0 | 2 | dme.mponline.gov.in → DME UG Counselling 2025 → 'Round 1 Allotment Result' aur 'Opening/Closing rank' PDF (Final result PDF mil gaya hai; cut-off list nahi). |
+| Madhya Pradesh (DME) | 6 PDF (allotment, cutoff) + 1 page | 0 | 2 | dme.mponline.gov.in → DME UG Counselling 2025 → 'Round 1 Allotment Result' aur 'Opening/Closing rank' PDF (Final result PDF mil gaya hai; cut-off list nahi). |
 | Punjab (BFUHS) | 0 PDF (-) + 1 page | 0 | 0 | bfuhs.ac.in → MBBS/BDS 2025 → 'Round 1 Result / Cut-off (state quota)' PDF. Sirf home page mila. |
-| Rajasthan | 0 PDF (-) + 1 page | 0 | 0 | rajmedical.org / medicaleducation.rajasthan.gov.in → 'NEET UG 2025 State Quota Round 1 Allotment / Cut-off' PDF. Abhi kuch nahi mila. |
+| Rajasthan | 0 PDF (-) + 1 page | 0 | 3 | rajmedical.org / medicaleducation.rajasthan.gov.in → 'NEET UG 2025 State Quota Round 1 Allotment / Cut-off' PDF. Abhi kuch nahi mila. |
 | Tamil Nadu (Selection Committee) | 8 PDF (allotment, rank_list) + 1 page | 0 | 0 | tnmedicalselection.net → 2025-26 → 'Government Quota Round 1/2/3 Allotment (MBBS/BDS)' PDFs mil gaye; 'Cut-off marks / rank (category-wise)' PDF bacha. |
-| Uttar Pradesh (DGME) | 0 PDF (-) | 0 | 4 | upneet.gov.in → UG 2025 → 'Round 1 Seat Allotment Result / Cut-off (MBBS/BDS)' PDF. Abhi sirf web pages mile, aur unme 2026 cycle dikhta hai. |
+| Uttar Pradesh (DGME) | 0 PDF (-) | 4 | 5 | upneet.gov.in → UG 2025 → 'Round 1 Seat Allotment Result / Cut-off (MBBS/BDS)' PDF. Abhi sirf web pages mile, aur unme 2026 cycle dikhta hai. |
 | West Bengal (WBMCC) | 3 PDF (allotment) + 5 page | 0 | 3 | wbmcc.nic.in → UG Medical Archive 2025 → 'State Quota Round 1/2/3 Provisional Allotment Result' PDF (3 rounds mil gaye; 'Mop-up / Stray' bacha). |
 | non-official | 0 PDF (-) | 0 | 2 | - |
 
@@ -133,3 +133,28 @@ Har official URL teen tareeke se try hua: pod → server crawl tool → Wayback 
 | KA | fetched | notice | - | 2 | - | 6603bee2c822 | https://cetonline.karnataka.gov.in/keawebentry456/ugneet2025/20250714193053kannada.pdf |
 | KA | rejected | - | - | - | - | - | https://kea.kar.nic.in/ · 133-byte redirect stub, no KEA document |
 | KA | failed | - | - | - | - | - | https://cetonline.karnataka.gov.in/kea/ugneet2025 |
+| MP | fetched | cutoff | - | 12 | marks | 6185511c35f4 | https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/2025_DME_UG_%20Revised%20First%20Round%20Allotment%20Opening%20Closing%20_FR_V002_34.pdf |
+| MP | fetched | cutoff | - | 8 | marks | 4dfb9ba85977 | https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/2025_DME_UG__DISPLAY%20OPENING_CLOSING_FR_V001_30.pdf |
+| MP | fetched | cutoff | - | 15 | marks | f583d2edc228 | https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/Display%20Second%20Round%20Allotment%20Opening%20Closing%202025_DME_UG_SR_REPORT_65.pdf |
+| MP | fetched | cutoff | - | 15 | marks | 108b52bc9fa5 | https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/DISPLAY_OPENING_CLOSING%20MOPUP%20ROUND%20V2_93.pdf |
+| MP | fetched | allotment | - | 2 | marks | bc700bded884 | https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/Display%20allotment%20_GURUGOBIND_COLLEGE_110.pdf |
+| UP | failed | - | - | - | - | - | https://upneet.gov.in/PDFFile/2580.PDF · pod: HTTP 404; wayback: no Wayback capture |
+| UP | failed | - | - | - | - | - | https://upneet.gov.in/PDFFile/REGISTRATIONDATA_NEETUG2025_ROUND3.PDF · pod: HTTP 404; wayback: no Wayback capture |
+| UP | failed | - | - | - | - | - | https://upneet.gov.in/PDFFile/REGISTRATIONDATA_NEETUG2025_ROUNDTWO.PDF · pod: HTTP 404; wayback: no Wayback capture |
+| UP | failed | - | - | - | - | - | https://upneet.gov.in/PDFFile/NEWMERTIT_UG_2025_R1_250811_163635.PDF · pod: HTTP 404; wayback: no Wayback capture |
+| UP | rejected | index_page | round
+                                                 
+     
+                     
+                    
+                    
+                 
+		  
+			 
+                     
+ 
+      
+                                                    i | - | state_merit | 04b5b4b68338 | https://upneet.gov.in/Newsandevent1.aspx · cycle 2026 (not 2025) in the file's own text |
+| RJ | rejected | - | - | - | - | - | https://rajugneet2025.in/docs_upd/allottment%20list_r4_17112025%20for%20web.pdf · rajugneet2025.in is not a government domain and no official Rajasthan government page naming it as the 2025 counselling site could be stored (medicaleducation.rajasthan.gov.in / rajmedical.org captures unreachable or silent) - REQ-12902 |
+| RJ | rejected | - | - | - | - | - | https://rajugneet2025.in/docs_upd/allotted_list_web_r5_16122025.pdf · rajugneet2025.in is not a government domain and no official Rajasthan government page naming it as the 2025 counselling site could be stored (medicaleducation.rajasthan.gov.in / rajmedical.org captures unreachable or silent) - REQ-12902 |
+| RJ | rejected | - | - | - | - | - | https://rajugneet2025.in/docs_upd/allotted_list_web_r6_26122025.pdf · rajugneet2025.in is not a government domain and no official Rajasthan government page naming it as the 2025 counselling site could be stored (medicaleducation.rajasthan.gov.in / rajmedical.org captures unreachable or silent) - REQ-12902 |

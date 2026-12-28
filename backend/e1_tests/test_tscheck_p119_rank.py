@@ -9,7 +9,7 @@ def test_neet_state_quota():
     assert m["label"]=="State quota 85 %"
     on={s["code"]:s for s in m["states"]}
     assert on["MH"]["on"] and on["BR"]["on"] and not on["UP"]["on"] and on["UP"]["link"].startswith("https://")
-    assert sum(s["on"] for s in m["states"])==5  # MH, BR (P111-113) + KL (P126) + WB (P127) + TN (P128)
+    assert sum(s["on"] for s in m["states"])==7  # MH, BR (P111-113) + KL (P126) + WB (P127) + TN (P128) + MP, PB (P129)
     for st in ("MH","BR"):
         d=cl.get("/rank/neet/state",params={"state":st,"rank":5000}).json()
         assert d["status"]=="ok" and "State quota 85 %" in d["label"] and d["rounds"][0]["source"].startswith("http"), d
