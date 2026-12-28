@@ -82,6 +82,8 @@ def _cell(c: dict, code: str | None, cats: list[str]) -> dict:
            "sites": c["sites"], "chip": CHIP, "tap": TAP.format(sites=sites), "rules": c["rules"]}
     if "air_low" in c:
         out.update(air_low=c["air_low"], air_high=c["air_high"], air_label=TN_AIR)
+    if any(r.startswith("one value") for r in c["rules"]):  # root (iteration 136): one printed value, no rule -> "≈ value", never an invented low
+        out.update(single=True, single_text=f"≈ {c['high']:,} · andaza (ek hi value mili)")
     return out
 
 
@@ -136,4 +138,5 @@ def marks_table() -> dict:
               "tap": TAP.format(sites="NTA press release via admission.aglasem.com, cee.kerala.gov.in, justgetadmission.com")} for m, lo, hi in DOC_MARKS if m not in have]
     return {"label": "NEET 2025 marks → AIR (2025 paper only)", "rule": off["rule"], "source": off["source"], "coverage_note": off["coverage_note"],
             "andaza_note": "Andaza rows: owner ki research (section 3) se, sirf un marks ke liye jinka official point nahi hai.",
+            "top_note": f"Official point {max(have)} marks tak hai; upar andaza",
             "rows": sorted(rows, key=lambda r: -r["marks"])}

@@ -18,10 +18,23 @@ export function StateQuotaRows({ id }: { id: string }) {
     {states.map((s) => <View key={s.state} style={styles.gap}>
       <T variant="headline">{s.label}</T>
       <T variant="caption" tone="tertiary">{s.official_name} · closing {s.rank_label} · {s.rounds.map((r) => r.label).join(", ")}</T>
-      {s.rows.filter((r) => MAIN.includes(r[3])).sort((a, b) => MAIN.indexOf(a[3]) - MAIN.indexOf(b[3])).map((r) => <View key={`${r[1]}-${r[3]}-${r[4]}`} style={styles.row} testID={`college-state-row-${s.state}-${r[3].replace(/\W+/g, "-")}`}>
-        <T variant="callout" style={styles.flex}>{r[1]} · {r[3]}</T>
-        <T variant="callout" style={styles.num} testID={`college-state-close-${s.state}-${r[3].replace(/\W+/g, "-")}`}>{fmtRank(r[5])}</T>
-      </View>)}
+      {(() => {
+        // iteration 120/121: TN has GQ / 7.5 % / MQ and several rounds -> quota + round in the key and the label; MH keeps its main seat
+        // types (121 printed), other states show every printed category; a repeated testID gets the quota + round suffix (the first keeps the old id)
+        const multi = new Set(s.rows.map((x) => `${x[2]}|${x[4]}`)).size > 1;
+        const rows = s.state === "MH" ? s.rows.filter((r) => MAIN.includes(r[3])).sort((a, b) => MAIN.indexOf(a[3]) - MAIN.indexOf(b[3])) : s.rows;
+        const seen = new Set<string>();
+        return rows.map((r) => {
+        const base = r[3].replace(/\W+/g, "-");
+        const sfx = seen.has(base) ? `-${r[2]}-${r[4]}`.replace(/\W+/g, "-") : "";
+        seen.add(base);
+        const rl = s.rounds.find((x) => x.key === r[4])?.label ?? r[4];
+        return <View key={`${r[1]}-${r[2]}-${r[3]}-${r[4]}`} style={styles.row} testID={`college-state-row-${s.state}-${r[3].replace(/\W+/g, "-")}${sfx}`}>
+          <T variant="callout" style={styles.flex}>{multi ? `${r[1]} · ${r[2]} · ${r[3]} · ${rl}` : `${r[1]} · ${r[3]}`}</T>
+          <T variant="callout" style={styles.num} testID={`college-state-close-${s.state}-${r[3].replace(/\W+/g, "-")}${sfx}`}>{fmtRank(r[5])}</T>
+        </View>;
+        });
+      })()}
     </View>)}
   </View>;
 }

@@ -11,7 +11,7 @@ CALLS = ["/rank/neet/state?state=MH&course=MBBS", "/rank/neet/state?state=MH&cou
          "/rank/predict?exam=NEET&rank=25000", "/rank/predict?exam=JEE&rank=15000", "/rank/predict?exam=JEE_MAIN&rank=15000&category=OPEN",
          "/rank/x/NEET/meta", "/rank/colleges?exam=NEET&limit=50", "/rank/colleges?exam=JEE&limit=50"]
 P = "/app/memory/product/phase126/snap_before.json"
-P130_KEYS = {"rank_type", "category_map", "source_kind", "rank_ask", "andaza"}
+P130_KEYS = {"rank_type", "category_map", "source_kind", "rank_ask", "andaza", "pages"}
 
 
 def snap():

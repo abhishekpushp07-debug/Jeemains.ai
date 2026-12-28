@@ -7,7 +7,7 @@ import { ActivityIndicator, Linking, ScrollView, StyleSheet, View } from "react-
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Header, Press, T } from "@/src/jl/components/ui";
-import { rankColors as colors } from "@/src/jl/theme";
+import { PaletteContext, rankColors as colors } from "@/src/jl/theme";
 import { fmtRank } from "./neetApi";
 
 type Row = [string, string, string, string, string, number, number | null, number];
@@ -15,6 +15,7 @@ type Page = { id: string; name: string; state: string; city: string | null; type
   states: { state: string; name: string; label: string; rank_label: string; official_name: string; rows: Row[]; rounds: { key: string; label: string; source?: string; title?: string; dated?: string }[];
     source: { title: string; url: string } }[] };
 const BASE = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api/rank/neet/state`;
+const PAGE = { ...colors, surfaceSecondary: colors.custom_cardRaised }; // iteration 121: the header's back circle on the dark page
 
 export function NamesOnlyCollege({ id }: { id: string }) {
   const insets = useSafeAreaInsets();
@@ -25,7 +26,8 @@ export function NamesOnlyCollege({ id }: { id: string }) {
     fetch(`${BASE}/catalog/${encodeURIComponent(id)}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => { if (live) setP(j); }).catch(() => { if (live) setErr(true); });
     return () => { live = false; };
   }, [id]);
-  return <View style={[styles.root, { backgroundColor: colors.surface, paddingTop: insets.top + 8 }]} testID="med-names-page">
+  // iteration 120: the route sits outside the Rank tab's palette provider -> provide the same (dark rank) palette here
+  return <PaletteContext.Provider value={PAGE}><View style={[styles.root, { backgroundColor: colors.surface, paddingTop: insets.top + 8 }]} testID="med-names-page">
     <Header title={p?.name ?? "College"} eyebrow="State quota · names-only page" onBack={() => (router.canGoBack() ? router.back() : router.replace("/rank"))} testID="med-names-header" backTestID="med-names-back" />
     {!p && !err ? <ActivityIndicator testID="med-names-loading" color={colors.brand} /> : null}
     {err ? <T testID="med-names-error" size={14} color={colors.muted} style={styles.pad}>Yeh page nahi mila.</T> : null}
@@ -38,8 +40,8 @@ export function NamesOnlyCollege({ id }: { id: string }) {
         <T size={12} color={colors.muted}>{s.official_name} · {s.rank_label}</T>
         {s.rounds.filter((r) => s.rows.some((x) => x[4] === r.key)).map((r) => <View key={r.key} style={styles.gap}>
           <T size={13} w="medium">{r.label}</T>
-          {s.rows.filter((x) => x[4] === r.key).sort((a, b) => a[5] - b[5]).map((x) => <View key={`${x[1]}-${x[2]}-${x[3]}`} style={[styles.row, { borderColor: colors.border }]} testID={`med-names-row-${s.state}-${r.key}-${x[3].replace(/\W+/g, "-")}`}>
-            <T size={12.5} style={styles.flex}>{x[1]} · {x[2]} · {x[3]}</T>
+          {s.rows.filter((x) => x[4] === r.key).sort((a, b) => a[5] - b[5]).map((x) => <View key={`${x[1]}-${x[2]}-${x[3]}`} style={[styles.row, { borderColor: colors.border }]} testID={`med-names-row-${s.state}-${r.key}-${x[2].replace(/\W+/g, "-")}-${x[3].replace(/\W+/g, "-")}`}>
+            <T size={12.5} style={styles.flex} color={colors.onSurface}>{x[1]} · {x[2]} · {x[3]}</T>
             <T size={13.5} w="bold">{fmtRank(x[5])}</T>
           </View>)}
           <Press testID={`med-names-source-${s.state}-${r.key}`} accessibilityRole="link" onPress={() => void Linking.openURL(r.source ?? s.source.url)}>
@@ -48,7 +50,7 @@ export function NamesOnlyCollege({ id }: { id: string }) {
         </View>)}
       </View>)}
     </ScrollView> : null}
-  </View>;
+  </View></PaletteContext.Provider>;
 }
 
 const styles = StyleSheet.create({

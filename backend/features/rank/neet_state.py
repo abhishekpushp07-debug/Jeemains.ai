@@ -13,6 +13,7 @@ from pathlib import Path
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import JSONResponse, Response
 
+from features.rank import neet_catalog as cat
 from features.rank import neet_state_engine as eng
 
 DIR = Path(__file__).resolve().parents[2] / "data" / "rank" / "neet_state"
@@ -186,6 +187,8 @@ async def state_quota(state: str = Query(...), course: str = "MBBS", quota: str 
         az = [c for c in _andaza(state) if c["course"] == course and (not category or category in c["cats"])]
         if az:
             out["andaza"] = az
+    if out.get("status") == "ok" and (pg := cat.pages_for(state)):  # P130 catalog (REQ-13016): every served row opens its college page
+        out["pages"] = {r[0]: pg[r[0]] for r in out["rows"] if r[0] in pg}
     return _etag(request, out)
 
 
@@ -263,6 +266,26 @@ async def lookup(state: str = Query(...), air: int = Query(..., ge=1, le=3_000_0
             if state == "KL" else f"Official list: AIR {a:,} → {k:,}"}
 
 
+@router.get("/catalog")
+async def catalog_summary():
+    """P130 REQ-13015..13019: coverage of the names-only medical college pages (every served state-row college has a page)."""
+    if not cat.on():
+        return {"status": "off"}
+    c = cat.catalog()
+    return {"status": "ok", "coverage": c["coverage"], "joins": c["stats"]}
+
+
+@router.get("/catalog/{page_id}")
+async def catalog_page(page_id: str):
+    """P130 REQ-13015 / 13017: one names-only page - official name as printed, state, city / govt-private where printed, no logo or
+    photo - and its state quota rows by round, quota and category with each round's own source line."""
+    from fastapi import HTTPException
+    pg = cat.page(page_id)
+    if not pg:
+        raise HTTPException(404, "not a names-only college page")
+    return {**pg, **(await for_college(page_id))}
+
+
 @router.get("/college/{college_id}")
 async def for_college(college_id: str):
     """REQ-11204/11207: every ON state's rows for one of our medical colleges (college page + Compare)."""
@@ -271,7 +294,7 @@ async def for_college(college_id: str):
         d = state_data(s["code"]) if s["on"] else None
         if not d:
             continue
-        keys = {k for k, v in d["colleges"].items() if v.get("id") == college_id}
+        keys = {k for k, v in d["colleges"].items() if v.get("id") == college_id} | {c for st, c in cat.codes_for(college_id) if st == s["code"]}  # P130 catalog
         rows = [r for r in d["rows"] if r[0] in keys]
         if rows:
             out.append({"state": s["code"], "name": s["name"], "label": f"State quota 85 % · {s['body']} · {d['year']}", "rank_label": d["rank_label"],

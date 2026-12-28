@@ -177,3 +177,59 @@ def test_marks_table_official_first():
     assert all(x["chip"] == "Andaza · official nahi" for x in az) and "2025 paper only" in j["label"]
     m = json.loads(gzip.open(f"{DIR}/marks_air_p130.json.gz", "rt", encoding="utf-8").read())
     assert m["full_row_check"]["mismatches"] == 0 and m["full_row_check"]["order_conflicts"] == 0
+
+
+# ---- P130 part 2: names-only medical college catalog (REQ-13015..13019, Q-13003 / Q-13004 / Q-13007) ----
+def _cat(on):
+    import features.rank.neet_catalog as nc
+    nc.on = (lambda: True) if on else (lambda: False)
+    return nc
+
+
+def test_catalog_every_served_college_has_a_page():
+    c = json.load(open(f"{DIR}/catalog_p130.json"))
+    assert c["coverage"] == {"served_colleges": 439, "with_page": 439, "silent_unmatched": 0}
+    served = set()
+    for st, f in {"MH": "MH_p127", "BR": "BR_p126", "KL": "KL", "WB": "WB", "TN": "TN", "MP": "MP", "PB": "PB", "DL": "DL_p130", "RJ": "RJ_p130b"}.items():
+        d = json.loads(gzip.open(f"{DIR}/{f}.json.gz", "rt", encoding="utf-8").read())
+        served |= {f"{st}|{r[0]}" for r in d["rows"]}
+    assert served <= set(c["colleges"]) and all(c["colleges"][k]["page"] for k in served)
+    pages = {}
+    for k, v in c["colleges"].items():
+        pages.setdefault(v["page"], []).append(k)
+    assert all(len(ks) == 1 for ks in pages.values()), [ks for ks in pages.values() if len(ks) > 1]  # REQ-13018: never two names on one page
+
+
+def test_catalog_fuzzy_all_reviewed_and_existing_untouched():
+    r = json.load(open("/app/memory/product/phase130/catalog_review130.json"))
+    c = json.load(open(f"{DIR}/catalog_p130.json"))
+    assert not c["open_candidates"] and len(r["accept"]) + len(r["reject"]) == 15
+    assert all(c["colleges"][k]["page"] == v and c["colleges"][k]["how"] == "reviewed fuzzy match" for k, v in r["accept"].items())
+    assert all(c["colleges"][k]["kind"] == "names_only" for k in r["reject"])
+    import subprocess
+    out = subprocess.run(["python3", "/app/memory/product/phase126/snap126.py", "diff"], capture_output=True, text=True, timeout=120).stdout
+    assert "diffs 0" in out  # MCC / JEE / existing MH college answers byte-equal
+
+
+def test_catalog_page_and_links():
+    old = _cat(True).on
+    try:
+        a, b, c, d = call(["/rank/neet/state/catalog", "/rank/neet/state/catalog/sq-mp-101", "/rank/neet/state?state=MP&course=MBBS", "/rank/neet/state/catalog/madras-medical-college-and-government-general-hospital-chenn"])
+        assert a.json()["coverage"]["silent_unmatched"] == 0
+        p = b.json()
+        assert p["name"] == "GANDHI MEDICAL COLLEGE BHOPAL" and p["state"] == "Madhya Pradesh" and p["logo"] is None and p["photo"] is None
+        assert p["states"][0]["rows"] and all(r[0] == "101" for r in p["states"][0]["rows"]) and p["states"][0]["rounds"]
+        assert c.json()["pages"]["101"] == "sq-mp-101" and d.status_code == 404  # an existing page is never a names-only page
+    finally:
+        _cat(False)
+    _cat(False)
+    a, c = call(["/rank/neet/state/catalog", "/rank/neet/state?state=MP&course=MBBS"])
+    assert a.json() == {"status": "off"} and "pages" not in c.json()
+
+
+def test_root_rulings_iteration_136():
+    """One printed value + no rule -> '≈ value · andaza (ek hi value mili)', no invented low; marks note above the top official point."""
+    ka, mk = call(["/rank/neet/state?state=KA&course=MBBS", "/rank/neet/state/marks"])
+    single = [c for c in ka.json()["andaza"] if c.get("single")]
+    assert len(single) == 4 and all(c["single_text"].startswith("≈ ") and c["single_text"].endswith("· andaza (ek hi value mili)") for c in single)
+    assert mk.json()["top_note"] == "Official point 643 marks tak hai; upar andaza"

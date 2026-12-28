@@ -11,7 +11,7 @@ import { fmtRank } from "./neetApi";
 
 export type Andaza = { kind: "andaza"; college: string; code: string | null; course: string; quota: string; round: string; category: string; cats: string[];
   low: number; high: number; rank_type: string; rank_label: string; tier: string; conf: string; sites: string[]; chip: string; tap: string;
-  air_low?: number; air_high?: number; air_label?: string };
+  air_low?: number; air_high?: number; air_label?: string; single?: boolean };
 
 const band = (rank: number | null, lo: number, hi: number) => (!rank ? null : rank < lo ? "Safe" : rank <= hi ? "Possible" : "Reach");
 const CONF: Record<string, string> = { H: "High", M: "Medium", L: "Low" };
@@ -34,7 +34,7 @@ export function AndazaRows({ cells, air, tn, testID = "neet-andaza" }: { cells: 
     {sorted.slice(0, more ? undefined : 30).map((c, i) => {
       const id = `${i}`;
       const own = c.rank_type === "TN_MERIT" ? tn : c.rank_type === "AIR" ? air : null;
-      const b = band(own, c.low, c.high);
+      const b = c.single ? (!own ? null : own <= c.high ? "Possible" : "Reach") : band(own, c.low, c.high); // one value: no invented low -> no "Safe"
       const b2 = c.air_low && c.air_high ? band(air, c.air_low, c.air_high) : null;
       return <View key={`${c.college}-${c.category}-${c.round}-${i}`} testID={`neet-andaza-row-${i}`} style={[styles.row, { borderColor: colors.border }]}>
         <View style={styles.top}>
@@ -44,7 +44,7 @@ export function AndazaRows({ cells, air, tn, testID = "neet-andaza" }: { cells: 
           </View>
           <View style={styles.right}>
             <T size={11} color={colors.muted}>{c.rank_label}</T>
-            <T testID={`neet-andaza-range-${i}`} size={14} w="bold">{c.low === c.high ? fmtRank(c.low) : `${fmtRank(c.low)} – ${fmtRank(c.high)}`}</T>
+            <T testID={`neet-andaza-range-${i}`} size={14} w="bold">{c.single ? `≈ ${fmtRank(c.high)} · andaza (ek hi value mili)` : c.low === c.high ? fmtRank(c.low) : `${fmtRank(c.low)} – ${fmtRank(c.high)}`}</T>
           </View>
         </View>
         {c.air_low && c.air_high ? <T testID={`neet-andaza-air-${i}`} size={12} color={colors.muted}>{`${c.air_label}: ${fmtRank(c.air_low)} – ${fmtRank(c.air_high)}`}</T> : null}
@@ -58,7 +58,7 @@ export function AndazaRows({ cells, air, tn, testID = "neet-andaza" }: { cells: 
   </View>;
 }
 
-type Marks = { label: string; source: { title: string; url: string }; coverage_note: string; andaza_note: string;
+type Marks = { label: string; source: { title: string; url: string }; coverage_note: string; andaza_note: string; top_note?: string;
   rows: { marks: number; low: number; high: number; kind: "official" | "andaza"; chip?: string; tap?: string }[] };
 let marksP: Promise<Marks> | null = null;
 const BASE = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api/rank/neet/state`;
@@ -76,6 +76,7 @@ export function MarksTable() {
     {open && !m ? <ActivityIndicator testID="neet-marks-loading" color={colors.brand} /> : null}
     {open && m ? <>
       <T size={12} color={colors.muted}>{m.label} · {m.coverage_note}</T>
+      {m.top_note ? <T testID="neet-marks-top-note" size={12} color={colors.warning}>{m.top_note}</T> : null}
       {rows.map((r) => <View key={`${r.kind}-${r.marks}`} testID={`neet-marks-${r.kind}-${r.marks}`} style={[styles.mwrap, r.kind === "andaza" ? styles.dashed : null, { borderColor: colors.border }]}>
         <View style={styles.mrow}>
           <T size={13} w="medium" style={styles.marks}>{r.marks}</T>
