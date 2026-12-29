@@ -93,3 +93,25 @@ Budget buckets (ledger guard on each, `features/witcards/engine/core.py` LAUNCH_
   - 19 cards re-filed to NEET subtopics.
   - 10 story slides hidden.
 - **Tests:** iteration_126, 127, 128 PASS. integrity118 0 drift on every release, including the p124 ones. bundlecheck118 ALL EQUAL.
+
+## Root follow-ups 2 (after acceptance, iteration_138)
+1. **NEET-own first** (`rapid.router`):
+   - Pool rows carry `own` = a verified NEET-own question in the NEET pool. `choose()` deals inside every tier: fresh own → fresh other verified → fresh pending → seen own → … (the recent-seen rule kept).
+   - Applies to everything that deals through `choose()`: solo sprints/practice, the Battles Replay fill, duels and rooms (one deck, so both players get identical cards).
+   - Daily / All India are unchanged (own seeded per-subject draw, not per-chapter `choose`). JEE pool rows never carry `own` (test).
+   - The phone's offline deal (bank parts `o: 1`, `src/rapid/bank.ts`) follows the same rule.
+   - Measured: Biomolecules / Atoms / Oscillations NEET 30-card rounds for a new player deal 30/30 NEET-own (before: 1–3).
+   - Tests: `test_phase124::test_neet_own_first_in_thin_chapter_rounds` (≥ 20 own when ≥ 20 exist), `test_jee_pool_has_no_own_flag`. Goldens pass.
+2. **Card slips** (release `p124-cardslips`, `content_build/cardslips124.py`): 10 NCERT fixes on the 7 source Wit Cards behind the hidden slides.
+   - Old values are kept in `text_history` and in the log. Formulas re-typeset to SVG. Revert/re-apply run once (exact).
+   - The list is in `phase110/releases/p124-cardslips.md`.
+   - Mg combustion formula → 2Mg + O₂ → 2MgO.
+   - Group 13 formula → the ΔiH₁ order B > Tl > Ga > Al > In.
+   - Werner formula → [Co(NH₃)₄Cl₂]Cl primary 3, secondary 6.
+   - mₒ → mₖ (core, gist).
+   - Mid-point title → "The Average of the Endpoints".
+   - Magnet gist → "along Earth's magnetic field, approximately the geographic north-south".
+   - Big Bang core / gist / shortcut → NCERT's ~20 billion years (modern 13.8 noted).
+3. **PinLock flake:**
+   - The class picked its phone from the shared 60000002xx pool at collection time. `test_p117_t1_public` runs earlier, draws from the same pool and created that account first → 409 → the wrong-PIN cascade.
+   - Fix in the test only: its own 6071xxxxxx range via `phones.free_phone`, picked when the class runs. Production rate limits unchanged.

@@ -77,6 +77,11 @@ for name in ("r110-1", "p114-rf-jee", "p114-rf-jee-pic", "p115-rf-neet", "p124-b
                  "quarantine_in_place": qok, "quarantine_drifted": qdrift, "held_not_applied": len(r["held"]),
                  "restored": len(drift) if RESTORE else 0}
 
+# 1c. P124 card slips: each NCERT fix still in place
+if (REL / "p124-cardslips.json").exists():
+    ed = json.loads((REL / "p124-cardslips.json").read_text())["edits"]
+    ok = sum(1 for e in ed if (db["witcards"].find_one({"id": e["id"]}, {"_id": 0, e["field"]: 1}) or {}).get(e["field"]) == e["after"])
+    out["p124-cardslips"] = {"edits_expected": len(ed), "edits_in_place": ok, "edits_drifted": len(ed) - ok}
 # 1b. P124 neet-rf-gap: every new question of the release served + verified; every p124 quarantine kept unserved (never deleted)
 if (REL / "p124-neet-rf-gap.json").exists():
     on = json.loads((REL / "p124-neet-rf-gap.json").read_text())["on"]

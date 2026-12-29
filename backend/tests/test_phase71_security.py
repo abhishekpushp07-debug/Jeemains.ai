@@ -55,8 +55,19 @@ def expire_lock(phone):
 
 # ---------- REQ-7101 PIN lock escalation ----------
 class TestPinLock:
-    phone = next(p for p in (f"60000002{n:02d}" for n in random.sample(range(100), 100))
-                 if not DB["accounts"].find_one({"phone": p}) and not DB["auth_limits"].find_one({"key": f"pin:{p}"}))
+    # P124 (root): the number used to be picked from the shared 60000002xx pool at collection time, so in the full run
+    # test_p117_t1_public (which runs earlier and draws from the same pool) could take it first -> 409 / wrong-PIN cascade.
+    # Now: this class's own wide range (6071xxxxxx, phones.free_phone), picked when the class first runs. Production limits unchanged.
+    _phone = None
+
+    @property
+    def phone(self):
+        if TestPinLock._phone is None:
+            import sys
+            sys.path.insert(0, os.path.dirname(__file__))
+            from phones import free_phone  # as in test_phase109
+            TestPinLock._phone = next(p for p in iter(lambda: free_phone("6071"), None) if not DB["auth_limits"].find_one({"key": f"pin:{p}"}))
+        return TestPinLock._phone
 
     def test_01_create(self):
         r = post("/account/create", {"name": "Phase Tester", "phone": self.phone, "pin": "4826", "pin2": "4826", "exam": "JEE"}, ip(1))

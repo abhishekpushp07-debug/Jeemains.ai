@@ -78,12 +78,15 @@ RF_MIN = 20
 VERIFIED_FIRST = os.environ.get("RF_VERIFIED_FIRST", "1") != "0"
 
 
-def _pool_groups(docs: list, chs: dict) -> dict:
+def _pool_groups(docs: list, chs: dict, exam: str = "") -> dict:
+    """rows: [id, prompt fingerprint, verified, own]; own = a verified NEET-own question in the NEET pool (P124: NEET-own first)"""
     groups: dict = {}
     for c in docs:
+        v = c.get("verified") == 1
+        own = v and exam == "NEET" and c["wc"].get("exam") == "NEET"
         for link in c["wc"]["links"]:
             if link in chs:
-                groups.setdefault(link, []).append([c["id"], fingerprint(c["prompt"]), c.get("verified") == 1])
+                groups.setdefault(link, []).append([c["id"], fingerprint(c["prompt"]), v, own])
     return groups
 
 
@@ -96,8 +99,8 @@ async def pool(exam: str) -> dict:
         if hit and time.monotonic() - hit[0] < POOL_TTL:
             return hit[1]
         chs = chapters_for(exam)
-        docs = [c async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0, "id": 1, "prompt": 1, "wc.links": 1, "verified": 1}).batch_size(4000)]
-        groups = await asyncio.to_thread(_pool_groups, docs, chs)
+        docs = [c async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0, "id": 1, "prompt": 1, "wc.links": 1, "wc.exam": 1, "verified": 1}).batch_size(4000)]
+        groups = await asyncio.to_thread(_pool_groups, docs, chs, exam)
         _pools[exam] = (time.monotonic(), groups)
         return groups
 
@@ -224,6 +227,8 @@ def choose(groups: dict, picks: list[dict], chs: dict, count: int, avoid: set) -
             tiers = (fresh, seen_)
             if VERIFIED_FIRST and sum(1 for r in rows if len(r) > 2 and r[2]) >= RF_MIN:
                 tiers = tuple([r for r in t if r[2] == v] for t in (fresh, seen_) for v in (True, False))  # fresh verified, fresh pending, seen ...
+            if any(len(r) > 3 and r[3] for r in rows):  # P124 (root): NEET deals NEET-own verified first inside each tier, then the shared/JEE pool
+                tiers = tuple(x for t in tiers for x in ([r for r in t if r[3]], [r for r in t if not r[3]]))
             left = lane["left"][key] = tiers
         for rows in left:
             if rows:
@@ -598,6 +603,8 @@ def _build_parts(docs: list, chs: dict) -> dict:
         card = public_card(c, link, chs)
         if c.get("verified") == 1:
             card["v"] = 1  # Phase 114 (REQ-11405): the phone's own deal is verified-first too
+            if c["wc"].get("exam") == "NEET" and any(x.startswith("neet-") for x in chs):
+                card["o"] = 1  # P124: ... and NEET-own first (NEET bank only)
         by.setdefault(card["subject"], []).append(card)
     built = {}
     for subject, cards in by.items():

@@ -86,6 +86,8 @@ export function choose(pools: Record<string, Map<string, RfCard[]>>, picks: Pick
       left = [rows.filter((c) => !avoid.has(c.id)), rows.filter((c) => avoid.has(c.id))] as RfCard[][];
       // Phase 114 (REQ-11405), the server's rule: a chapter with >= RF_MIN verified cards deals fresh verified, fresh pending, seen verified, seen pending
       if (rows.filter((c) => c.v === 1).length >= RF_MIN) left = left.flatMap((t) => [t.filter((c) => c.v === 1), t.filter((c) => c.v !== 1)]);
+      // P124, the server's rule: in the NEET bank, NEET-own verified cards (o) come first inside each tier, then the shared pool
+      if (rows.some((c) => c.o === 1)) left = left.flatMap((t) => [t.filter((c) => c.o === 1), t.filter((c) => c.o !== 1)]);
       lane.left.set(k, left);
     }
     for (const rows of left) if (rows.length) { const i = Math.floor(Math.random() * rows.length); [rows[i], rows[rows.length - 1]] = [rows[rows.length - 1], rows[i]]; return rows.pop()!; }

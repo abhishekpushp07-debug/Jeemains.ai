@@ -93,6 +93,9 @@ def test_five_wrong_pins_lock_then_backoff_doubles(acct):
 
 def test_missing_number_also_locks_identically():
     missing = free_phone()
+    # P124 (root): the 60000002xx pool repeats across tests and runs; a wrong-PIN count another test left on this number made the
+    # 4th try lock early (full-run-only failure). Start this number clean (test data only; production limits unchanged).
+    M["auth_limits"].delete_one({"key": f"pin:{missing}"})
     codes = [requests.post(f"{L}/account/signin", headers={"X-Real-IP": ip()}, json={"phone": missing, "pin": "0001"}) for _ in range(5)]
     assert [c.status_code for c in codes] == [401] * 4 + [429]
     M["auth_limits"].update_one({"key": f"pin:{missing}"}, {"$set": {"count": 0}, "$unset": {"lock_s": ""}})

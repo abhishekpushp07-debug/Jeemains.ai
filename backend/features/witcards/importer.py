@@ -243,7 +243,9 @@ async def _chapter_payload_db(chapter_id: str):
     db = get_db()
     # Phase 61: a retired card is hidden (kept, never deleted); its id lives on as an alias of the card that replaced it
     docs = await db["witcards"].find({"links": chapter_id, "hidden": {"$ne": True}}, {"_id": 0, "created_at": 0, "links": 0, "formula": 0, "format": 0, "hidden": 0,
-                                                                                       "figure_history": 0, "figure_ai_retired": 0, "webimg_tried": 0, "example_prev": 0}).to_list(None)
+                                                                                       "figure_history": 0, "figure_ai_retired": 0, "webimg_tried": 0, "example_prev": 0,
+                                                                                       # iteration_129: audit trails stay on the server (old values, e.g. pre-fix text)
+                                                                                       "text_history": 0, "numfix_prev": 0, "relabel_history": 0, "figure_prev": 0}).to_list(None)
     blocked = await _blocked(db)  # owner (17 Dec): takedown kill switch, per image and per domain, no app update needed
     order = {t["id"].rsplit("-", 1)[1]: i for i, t in enumerate(chapter_index()[chapter_id]["subtopics"])}
     docs.sort(key=lambda d: (order.get((d.get("subtopic_for") or {}).get(chapter_id) or d["subtopic_id"].rsplit("-", 1)[1], 99), d["id"]))

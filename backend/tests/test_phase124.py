@@ -58,3 +58,22 @@ def test_quarantine_kept_and_never_dealt():
         assert r.status_code == 200, r.text[:200]
         ids = [c["id"] for c in r.json()["cards"]]
         assert ids and len(ids) == len(set(ids)) and not (set(ids) & q)
+
+
+def test_neet_own_first_in_thin_chapter_rounds():  # P124 root follow-up: NEET-own verified first, then the shared/JEE pool
+    for t in TARGETS[:6]:
+        own = {d["id"] for d in DB.content_cards.find({"wc.served": True, "wc.exam": "NEET", "verified": 1, "wc.links": t["id"]}, {"_id": 0, "id": 1})}
+        if len(own) < 20:
+            continue
+        body = {"exam": "NEET", "picks": [{"subject": t["subject"], "chapter": t["id"]}], "count": 30, "request_id": uuid.uuid4().hex}
+        r = requests.post(f"{BASE_URL}/api/rf/sessions", json=body, headers={"X-Guest-Id": "TEST_p124own_" + uuid.uuid4().hex[:10]}, timeout=60)
+        ids = [c["id"] for c in r.json()["cards"]]
+        assert len(ids) == 30 and len(set(ids)) == 30
+        assert sum(1 for i in ids if i in own) >= min(20, len(own)), (t["id"], sum(1 for i in ids if i in own))
+
+
+def test_jee_pool_has_no_own_flag():
+    import asyncio
+    from features.rapid import router
+    rows = asyncio.run(router.pool("JEE"))
+    assert not any(len(r) > 3 and r[3] for g in list(rows.values())[:40] for r in g)

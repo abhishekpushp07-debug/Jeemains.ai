@@ -132,6 +132,8 @@ def test_rf_bank_parts_and_pool_byte_identical():
                 card = R.public_card(c, link, chs)
                 if c.get("verified") == 1:
                     card["v"] = 1  # P114 (REQ-11405): the bank marks verified cards
+                    if c["wc"].get("exam") == "NEET" and exam == "NEET":
+                        card["o"] = 1  # P124: ... and NEET-own ones in the NEET bank
                 by.setdefault(card["subject"], []).append(card)
             old = {}
             for subject, cards in by.items():
