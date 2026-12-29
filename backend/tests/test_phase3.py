@@ -88,14 +88,18 @@ def test_lock_after_5_and_parallel_burst():  # JRN-82, Q-24
 
 def test_forgot_pin_simple():  # Revision 2: JRN-111..113
     other = sign_in(T1[0], T1[1]).json()["token"]
-    r = post("/account/forgot-pin", {"phone": T1[0], "pin": "9753", "pin2": "9753"})
+    # P124 (root): resets are capped per network (10/day) and per number (3/day); every run reset T1 from 127.0.0.1, so a few
+    # runs a day hit the cap (full-run-only 429). Own test network + a clean T1 reset count (test data only).
+    net = {"X-Real-IP": f"10.103.{uuid.uuid4().int % 256}.{uuid.uuid4().int % 254 + 1}"}
+    db.auth_limits.delete_one({"key": f"reset:{T1[0]}"})
+    r = httpx.post(API + "/account/forgot-pin", json={"phone": T1[0], "pin": "9753", "pin2": "9753"}, headers=net, timeout=20)
     SECRETS.add("9753")
     assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117: one answer either way
     assert sign_in(T1[0], T1[1]).status_code == 401 and sign_in(T1[0], "9753").status_code == 200
     me = httpx.get(API + "/me", headers={"Authorization": f"Bearer {other}"})  # P118 REQ-11808: stays signed in, told
     assert me.status_code == 200 and me.json()["pin_reset_notice"] is True
     ghost = "69" + str(uuid.uuid4().int)[:8]  # P116 triage (env): a fixed fake number spent its 3-a-day reset budget across runs
-    r = post("/account/forgot-pin", {"phone": ghost, "pin": "1111", "pin2": "1111"})
+    r = httpx.post(API + "/account/forgot-pin", json={"phone": ghost, "pin": "1111", "pin2": "1111"}, headers=net, timeout=20)
     assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117 REQ-11701: no account-exists leak
     assert post("/account/forgot-pin", {"phone": T1[0], "pin": "1111", "pin2": "1112"}).json()["detail"] == "PINs don't match"
 

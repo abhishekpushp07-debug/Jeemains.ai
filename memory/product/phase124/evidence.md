@@ -115,3 +115,8 @@ Budget buckets (ledger guard on each, `features/witcards/engine/core.py` LAUNCH_
 3. **PinLock flake:**
    - The class picked its phone from the shared 60000002xx pool at collection time. `test_p117_t1_public` runs earlier, draws from the same pool and created that account first → 409 → the wrong-PIN cascade.
    - Fix in the test only: its own 6071xxxxxx range via `phones.free_phone`, picked when the class runs. Production rate limits unchanged.
+4. **Reset-cap flakes** (found on the next full run): forgot-pin is capped at 10 a network and 3 a number per day.
+   - `test_phase118_public::TestPinReset`, `test_iter11_quick::test_forgot_pin` and `test_phase3::test_forgot_pin_simple` all reset from the pod's shared address, and every run reset the same fixed test numbers. So a few runs a day used up the cap → 429, but only in the full run.
+   - Fix in the tests only: own test networks (X-Real-IP, which is read on local calls only) and a clean reset count for their numbers. Production limits unchanged.
+   - Also: the public chapter payload no longer carries the audit trails (`text_history`, `numfix_prev`, `relabel_history`, `figure_prev`). Two card figures drawn from the old text were rebuilt at $0 (iteration_129).
+   - **FULL suite: 2,210 passed, 53 skipped, 0 failed (24 m 18 s).**

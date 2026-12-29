@@ -78,11 +78,16 @@ def test_forgot_pin():
     load_dotenv("/app/backend/.env")
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
     free = next(p for p in (f"600000{random.randint(1000, 9999)}" for _ in range(500)) if not db.accounts.find_one({"phone": p}))
-    r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": free, "pin": "1111", "pin2": "1111"})
+    # P124 (root): resets are capped per network (10/day) and per number (3/day); through the pod's shared address other tests
+    # used the cap up -> full-run-only 429. Reset from an own test network (X-Real-IP is read on local calls only), clean numbers.
+    net = {"X-Real-IP": f"10.111.{random.randint(0, 255)}.{random.randint(1, 254)}"}
+    db.auth_limits.delete_many({"key": {"$in": [f"reset:{free}", f"reset:{T.phone(3)}"]}})
+    LOC = "http://localhost:8001/api"
+    r = requests.post(f"{LOC}/account/forgot-pin", headers=net, json={"phone": free, "pin": "1111", "pin2": "1111"})
     assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117 REQ-11701: no account-exists leak
-    r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": T.phone(3), "pin": "1111", "pin2": "2222"})
+    r = requests.post(f"{LOC}/account/forgot-pin", headers=net, json={"phone": T.phone(3), "pin": "1111", "pin2": "2222"})
     assert r.status_code == 400
-    r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": T.phone(3), "pin": "4321", "pin2": "4321"})
+    r = requests.post(f"{LOC}/account/forgot-pin", headers=net, json={"phone": T.phone(3), "pin": "4321", "pin2": "4321"})
     assert r.status_code == 200 and r.json()["message"].startswith("If this number has an account")  # P117: one answer either way
     assert requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": "4321"}).status_code == 200
     subprocess.run(["python3", "-m", "features.accounts.seed_test"], cwd="/app/backend", env=seed_env(), check=True, capture_output=True)

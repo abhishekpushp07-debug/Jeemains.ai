@@ -35,13 +35,17 @@ def acct():
 # PIN reset mitigations REQ-11808
 class TestPinReset:
     def test_flow(self, acct):
+        # P124 (root): forgot-pin is capped at 10 a network a day; in the full run other tests' resets from the same pod IP used
+        # the cap up (429 here only). This test now resets from its own test network (X-Real-IP is read on local calls only) and starts its number clean (test-only).
+        net = {"X-Real-IP": f"10.124.{random.randint(0, 255)}.{random.randint(1, 254)}"}
+        M.auth_limits.delete_one({"key": f"reset:{acct['phone']}"})
         old = H(acct["old"])
         me = requests.get(f"{BASE}/me", headers=old)
         assert me.status_code == 200 and me.json()["pin_reset_notice"] is False
-        f = requests.post(f"{BASE}/account/forgot-pin", json={"phone": acct["phone"], "pin": "1593", "pin2": "1593"})
+        f = requests.post("http://localhost:8001/api/account/forgot-pin", headers=net, json={"phone": acct["phone"], "pin": "1593", "pin2": "1593"})
         assert f.status_code == 200, f.text
         known = f.json()
-        u = requests.post(f"{BASE}/account/forgot-pin", json={"phone": "6000000299" if acct["phone"] != "6000000299" else "6000000298", "pin": "1593", "pin2": "1593"})
+        u = requests.post("http://localhost:8001/api/account/forgot-pin", headers=net, json={"phone": "6000000299" if acct["phone"] != "6000000299" else "6000000298", "pin": "1593", "pin2": "1593"})
         if not M.accounts.find_one({"phone": "6000000299", "deleted_at": None}):
             assert u.status_code == 200 and u.json() == known, (u.status_code, u.text, known)
         me = requests.get(f"{BASE}/me", headers=old)
