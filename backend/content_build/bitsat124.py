@@ -54,8 +54,7 @@ def apply(release: str) -> dict:
     out = v.apply("BITSAT", release)
     log = json.loads((LOGS / f"{release}.json").read_text())
     at = datetime.now(timezone.utc).isoformat()
-    for f in log["fixes"]:
-        db()["content_cards"].update_one({"id": f["id"]}, {"$set": {"wc.synced.at": at}})
+    db()["content_cards"].update_many({"id": {"$in": [f["id"] for f in log["fixes"]]}}, {"$set": {"wc.synced.at": at}})
     out["diff"] = {n: {k: len(x) for k, x in dd.items()} for n, dd in export(release).items()}
     return out
 
@@ -66,8 +65,7 @@ def revert(release: str) -> dict:
     r = qrevert(release)
     log = json.loads((LOGS / f"{release}.json").read_text())
     at = datetime.now(timezone.utc).isoformat()
-    for f in log["fixes"]:
-        db()["content_cards"].update_one({"id": f["id"]}, {"$set": {"wc.synced.at": at}, "$push": {"wc.history": {"at": at, "event": f"{release} revert"}}})
+    db()["content_cards"].update_many({"id": {"$in": [f["id"] for f in log["fixes"]]}}, {"$set": {"wc.synced.at": at}, "$push": {"wc.history": {"at": at, "event": f"{release} revert"}}})
     r["diff"] = {n: {k: len(x) for k, x in dd.items()} for n, dd in export(release + "-revert", "revert").items()}
     return r
 

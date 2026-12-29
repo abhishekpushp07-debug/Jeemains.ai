@@ -42,7 +42,7 @@ def key(col):
 
 
 # 1. the four content releases: every fix value and every quarantine still in place
-for name in ("r110-1", "p114-rf-jee", "p114-rf-jee-pic", "p115-rf-neet"):
+for name in ("r110-1", "p114-rf-jee", "p114-rf-jee-pic", "p115-rf-neet", "p124-bitsat", "p124-giveaway"):
     r = json.loads((REL / f"{name}.json").read_text())
     ok = bad = skipped = 0
     drift = []
@@ -61,10 +61,10 @@ for name in ("r110-1", "p114-rf-jee", "p114-rf-jee-pic", "p115-rf-neet"):
     for q in r["quarantine"]:
         d = db[q["col"]].find_one({"id": q["id"]}, {"_id": 0, "hidden": 1, "hidden_reason": 1, "wc": 1})
         if q["col"] == "witcards":
-            good = bool(d and d.get("hidden") and str(d.get("hidden_reason", "")).startswith("p11"))
+            good = bool(d and d.get("hidden") and str(d.get("hidden_reason", "")).startswith(("p11", "p12")))
         else:
             wc = (d or {}).get("wc") or {}
-            good = bool(d) and wc.get("served") is False and bool(re.match(r"p11\d\S* quarantine", str((wc.get("removed") or {}).get("reason") or "")))
+            good = bool(d) and wc.get("served") is False and bool(re.match(r"p1[12]\d\S* quarantine", str((wc.get("removed") or {}).get("reason") or "")))
         qok += good
         qbad += not good
         if not good:
