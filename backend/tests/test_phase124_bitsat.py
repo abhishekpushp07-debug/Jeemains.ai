@@ -13,7 +13,7 @@ REL = json.load(open("/app/memory/product/phase110/releases/p124-bitsat.json"))
 def test_no_pending_bitsat_left_and_counts():
     q = {"wc.exam": "BITSAT", "wc.served": True}
     assert DB.content_cards.count_documents({**q, "verified": {"$ne": 1}}) == 0
-    assert DB.content_cards.count_documents({**q, "verified": 1}) == 5372
+    assert DB.content_cards.count_documents({**q, "verified": 1}) == 5371  # 5,372 after p124-bitsat; p124-followups (a) quarantined c3bf200d
     assert len(REL["fixes"]) == 3044 and len(REL["quarantine"]) == 50 and not REL["held"]
 
 

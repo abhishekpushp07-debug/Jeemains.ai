@@ -74,6 +74,11 @@ export default function ChapterPage() {
       {rings.length ? <StoryRail rings={rings} seen={seen} glyphs={glyphs} hue={hue} onOpen={(r) => open(r.key)} lead={<FlamePill streak={streak} />} leadW={96 + 8} /> : null}
       <GlassCard testID="chapter-start-card" style={styles.start} tint={wHue}>
         <T testID="chapter-seen" variant="callout" tone="secondary">{!loaded ? LOADING_CARDS : offline ? OFFLINE_CARDS : cards.length ? `Seen ${seenHere} / ${cards.length}` : SOON_CARDS}</T>
+        {loaded && offline ? (  /* P124 (root b): the card fetch timed out - try again here, no need to leave the page */
+          <PressScale testID="chapter-cards-retry" accessibilityRole="button" accessibilityLabel="Retry loading the cards" style={[styles.retry, { borderColor: colors.hairline }]} onPress={() => setTick((t) => t + 1)}>
+            <T variant="label">Retry</T>
+          </PressScale>
+        ) : null}
         <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} arrow glow accent={soft(ex)} />
         <PressScale testID="chapter-rapid-fire" accessibilityRole="button" style={[styles.rapid, { borderColor: colors.hairline }]}
           onPress={() => router.push({ pathname: "/rapid/session", params: { exam, picks: encodePicks([{ subject: chapter.subject, chapter: chapter.id }]), n: "30", r: uuid() } })}>
@@ -103,6 +108,7 @@ export default function ChapterPage() {
 const styles = StyleSheet.create({
   start: { padding: 16, gap: 12 },
   rapid: { minHeight: 48, borderRadius: 24, borderWidth: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
+  retry: { minHeight: 44, borderRadius: 22, borderWidth: 1, alignSelf: "flex-start", paddingHorizontal: 20, alignItems: "center", justifyContent: "center" },
   sub: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 48, borderBottomWidth: StyleSheet.hairlineWidth },
   num: { width: 34 },
 });

@@ -309,7 +309,7 @@ def _doc(r: dict, at: str) -> dict:
     return {"id": r["id"], "exam": "NEET", "syllabus": "NEET UG", "subject": r["subject"], "chapter": r["chapter"], "topic": r["chapter"],
             "prompt": r["prompt"], "options": r["options"], "answer": r["answer"], "explain": r["explain"], "formula": "",
             "source_card_id": r["card_id"], "source_quote": r["quote"], "source_label": "From a verified Wit Card",
-            "provenance": f"P124: written only from verified NEET Wit Card {r['card_id']}; checked with the calibrated source checker.",
+            "provenance": f"Witcircle P124: written only from verified NEET Wit Card {r['card_id']}; checked with the calibrated source checker.",  # Witcircle's own, not the reference copy
             "review_status": "p124_checked", "verified": 0,
             "wc": {"exam": "NEET", "exams": ["NEET"], "chapter_id": r["chapter_id"], "links": [r["chapter_id"]], "served": False, "duplicate_of": None,
                    "source": SRC, "also_in": [], "brand_fields": [], "staged": "p124-neet-rf-gap", "synced": {"at": at},

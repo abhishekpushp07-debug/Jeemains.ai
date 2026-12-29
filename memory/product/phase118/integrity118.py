@@ -42,7 +42,7 @@ def key(col):
 
 
 # 1. the four content releases: every fix value and every quarantine still in place
-for name in ("r110-1", "p114-rf-jee", "p114-rf-jee-pic", "p115-rf-neet", "p124-bitsat", "p124-giveaway"):
+for name in ("r110-1", "p114-rf-jee", "p114-rf-jee-pic", "p115-rf-neet", "p124-bitsat", "p124-giveaway", "p124-followups"):
     r = json.loads((REL / f"{name}.json").read_text())
     ok = bad = skipped = 0
     drift = []

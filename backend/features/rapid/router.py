@@ -121,7 +121,23 @@ def gives_away(c: dict) -> bool:
     def loose(s) -> str:
         return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", str(s or "")).casefold().replace("−", "-"))
     la, lf = loose(opts[a]) if 0 <= a < len(opts) else "", loose(c.get("formula"))
-    return len(la) >= 3 and la in lf and not any(la in loose(o) or loose(o) in lf for i, o in enumerate(opts) if i != a and len(loose(o)) >= 3)
+    if len(la) >= 3 and la in lf and not any(la in loose(o) or loose(o) in lf for i, o in enumerate(opts) if i != a and len(loose(o)) >= 3):
+        return True
+    return letter_map_gives(c)
+
+
+def letter_map_gives(c: dict) -> bool:
+    """P124 (c): a letter→number map in the formula ("E=5, J=10, O=15, …") over a key made of those letters in that order ("E, J, O, T, Y")."""
+    opts, a = c.get("options") or [], int(c.get("answer", -1))
+    pairs = re.findall(r"\b([A-Z])\s*=\s*\d+", str(c.get("formula") or ""))
+    if len(pairs) < 3 or not 0 <= a < len(opts):
+        return False
+
+    def letters(o) -> list:
+        t = re.findall(r"\b[A-Z]\b", str(o))
+        return t if len(t) >= 2 and len(t) * 2 >= len(re.sub(r"[\W_]", "", str(o))) else []
+    k, seq = letters(opts[a]), "".join(pairs)
+    return bool(k) and "".join(k) in seq and not any(letters(o) and "".join(letters(o)) in seq for i, o in enumerate(opts) if i != a)
 
 
 def public_card(c: dict, chapter_id: str, chs: dict) -> dict:

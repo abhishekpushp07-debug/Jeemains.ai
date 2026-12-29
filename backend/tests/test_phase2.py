@@ -48,7 +48,7 @@ def test_copy_complete_and_unchanged(src):  # JRN-61, JRN-67, Q-18, Q-19
         # every copied field unchanged; later pipelines may ADD fields (picture, review_status), never alter the copied ones
         # P116 triage (stale): since P114/P115 (root-approved) the verification releases own `verified` and `review_status`
         # (revertible release logs; the source values stay in the reference copy this test reads)
-        own = {"verified", "review_status"} if str(doc.get("review_status") or "").startswith(("p114-", "p115-")) else set()
+        own = {"verified", "review_status"} if str(doc.get("review_status") or "").startswith(("p114-", "p115-", "p124-")) else set()  # P124: p124-bitsat releases own them too
         assert {k: doc.get(k) for k in src[cid] if k not in own} == {k: v for k, v in src[cid].items() if k not in own}, cid
 
 
@@ -63,7 +63,7 @@ def test_exam_tags(src):  # REQ-117, REQ-117b, JRN-75
             assert wc["exams"] == [wc["exam"]]
         if not wc["served"] and not str(c.get("provenance") or "").startswith("Witcircle"):  # a Witcircle card is unserved while in review, not as a duplicate
             assert wc.get("held") or (wc["exam"] == "NEET" and wc["duplicate_of"] and wc["links"] == []) \
-                or str((wc.get("removed") or {}).get("reason") or "").startswith(("p110 quarantine", "p114-", "p115-", "p133 orphan fix"))  # P133: copies of P114-quarantined cards  # P116 triage: + the P114/P115 quarantines  # a duplicate, on the source hold list, or quarantined (Phase 110)
+                or str((wc.get("removed") or {}).get("reason") or "").startswith(("p110 quarantine", "p114-", "p115-", "p133 orphan fix", "p124"))  # P133: copies of P114-quarantined cards  # P116 triage: + the P114/P115 quarantines  # a duplicate, on the source hold list, or quarantined (Phase 110)
 
 
 def test_duplicates_are_same_question():

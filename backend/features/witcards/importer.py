@@ -246,10 +246,10 @@ async def _chapter_payload_db(chapter_id: str):
                                                                                        "figure_history": 0, "figure_ai_retired": 0, "webimg_tried": 0, "example_prev": 0}).to_list(None)
     blocked = await _blocked(db)  # owner (17 Dec): takedown kill switch, per image and per domain, no app update needed
     order = {t["id"].rsplit("-", 1)[1]: i for i, t in enumerate(chapter_index()[chapter_id]["subtopics"])}
-    docs.sort(key=lambda d: (order.get(d["subtopic_id"].rsplit("-", 1)[1], 99), d["id"]))
+    docs.sort(key=lambda d: (order.get((d.get("subtopic_for") or {}).get(chapter_id) or d["subtopic_id"].rsplit("-", 1)[1], 99), d["id"]))
     glyphs: dict = {}
     for d in docs:
-        d["subtopic_key"] = d["subtopic_id"].rsplit("-", 1)[1]
+        d["subtopic_key"] = (d.pop("subtopic_for", None) or {}).get(chapter_id) or d["subtopic_id"].rsplit("-", 1)[1]  # P124 (d): per-chapter subtopic
         fig, prev = d.get("figure"), d.pop("figure_prev", None)
         while fig and _is_blocked(fig, blocked):  # the next-best figure (the one it replaced), else none
             fig, prev = prev, (prev or {}).get("_prev")
