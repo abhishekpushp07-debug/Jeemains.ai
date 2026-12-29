@@ -120,3 +120,9 @@ Budget buckets (ledger guard on each, `features/witcards/engine/core.py` LAUNCH_
    - Fix in the tests only: own test networks (X-Real-IP, which is read on local calls only) and a clean reset count for their numbers. Production limits unchanged.
    - Also: the public chapter payload no longer carries the audit trails (`text_history`, `numfix_prev`, `relabel_history`, `figure_prev`). Two card figures drawn from the old text were rebuilt at $0 (iteration_129).
    - **FULL suite: 2,210 passed, 53 skipped, 0 failed (24 m 18 s).**
+5. **Security check (root): X-Real-IP is test-only.**
+   - The X-Real-IP branch of `accounts.client_ip` dates from P117 (40aade58), not from 96661d05; that commit only changed tests.
+   - Now it is honoured only when `colleges.mode.dev_routes()` is true: NOT production AND DEV_ROUTES=1, the preview's supervisor test flag. Anywhere else the address comes from X-Forwarded-For (read from the right, edge/private hops skipped) or the socket, exactly as before P117.
+   - Preview public path measured: a spoofed X-Real-IP through the ingress was already ignored (key = the real egress address).
+   - Tests: `tests/test_p124_client_ip.py`. In production mode (even with a stray DEV_ROUTES) a spoofed X-Real-IP on a local call gives the socket address, and the real `forgot_pin` handler books `reset_ip:<socket>`, never the spoofed key.
+   - Dev gates + all PIN/reset/create test files: 119 passed, 5 skipped, 0 failed.

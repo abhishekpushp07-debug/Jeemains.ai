@@ -141,13 +141,21 @@ def _proxy(h: str) -> bool:
     return any(a in n for n in _PROXIES if n.version == a.version)
 
 
+def _test_real_ip() -> bool:
+    from features.colleges.mode import dev_routes
+    return dev_routes()
+
+
 def client_ip(request: Request) -> str:
     """REQ-203 / Phase 71: the real student address. A client can put anything at the LEFT of X-Forwarded-For, so read from the
     right: the Google load balancer appends its own address last, then skip our edge (Cloudflare) and private hops; the first
     other address is the one the edge actually saw. (A single hop - local calls and tests - is taken as is.)"""
     hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
     real = (request.headers.get("x-real-ip") or "").strip()
-    if real and len(hops) <= 1:  # P117: X-Real-IP only off the public path (local calls, tests); through the edge it could be forged
+    # P117 let tests name their network with X-Real-IP on a local call. Root (P124 security check): test-only now - honoured only
+    # when NOT production AND the explicit preview test flag DEV_ROUTES=1 is set (colleges.mode.dev_routes). Anywhere else the
+    # header is ignored and the address comes from X-Forwarded-For / the socket exactly as before P117.
+    if real and len(hops) <= 1 and _test_real_ip():
         return real
     if len(hops) <= 1:
         return hops[0] if hops else (request.client.host if request.client else "unknown")
