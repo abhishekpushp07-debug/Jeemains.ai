@@ -49,7 +49,7 @@ def now() -> str:
 
 
 def spent() -> float:
-    return round(sum(r["usd"] for r in db()[SPEND].find({"bucket": BUCKET}, {"usd": 1})), 4)
+    return round(float(sum(r["usd"] for r in db()[SPEND].find({"bucket": BUCKET}, {"usd": 1}))), 4)
 
 
 def status(**kw) -> dict:
