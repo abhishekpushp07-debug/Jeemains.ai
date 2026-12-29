@@ -1,0 +1,99 @@
+# Phase 134b: the NEET Match writer pipeline on a MOCKED Anthropic client (no network, no spend), in a scratch database.
+import asyncio
+import json
+import os
+from types import SimpleNamespace
+
+import pytest
+from pymongo import MongoClient
+
+from features.llm import provider
+from features.match import neet134b as W
+
+CH = "neet-bio-11-cell-the-unit-of-life"
+
+
+@pytest.fixture()
+def scratch(monkeypatch, tmp_path):
+    real = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    name = os.environ["DB_NAME"] + "_pytest_p134b"
+    MongoClient(os.environ["MONGO_URL"]).drop_database(name)
+    d = MongoClient(os.environ["MONGO_URL"])[name]
+    cs = [c for c in W.cards(real, CH)][:3]
+    assert len(cs) == 3
+    d["witcards"].insert_many([dict(c) for c in cs])
+    monkeypatch.setattr(W, "db", lambda: d)
+    monkeypatch.setattr(W, "WORK", tmp_path)
+    monkeypatch.setattr(W, "chapters", lambda: {CH: "Botany"})
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-not-real")
+    monkeypatch.setattr(provider, "complete", lambda *a, **k: (_ for _ in ()).throw(AssertionError("Emergent path must never run")))
+    yield d, cs
+    MongoClient(os.environ["MONGO_URL"]).drop_database(name)
+
+
+def _quote(c, n=6):
+    for k in ("gist", "core", "shortcut", "insight"):
+        if c.get(k) and len(c[k].split()) >= n:
+            return " ".join(c[k].split()[:n])
+    raise AssertionError("card without text")
+
+
+def test_pauses_without_a_key_and_books_nothing(scratch, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    with pytest.raises(W.Paused):
+        W.ask(W.HAIKU, "x", 10, "t")
+    st = W.status()
+    assert st["state"] == "paused" and "key missing" in st["reason"] and st["spent"] == 0 and st["emergent_usd"] == 0
+
+
+def test_run_refuses_before_calibration(scratch):
+    assert W.run()["state"] == "blocked"
+
+
+def test_out_of_credit_pauses_cleanly(scratch, monkeypatch):
+    async def broke(*a, **k):
+        raise RuntimeError("Error code: 400 - Your credit balance is too low to access the Anthropic API")
+    monkeypatch.setattr(W, "call", broke)
+    with pytest.raises(W.Paused):
+        W.ask(W.HAIKU, "x", 10, "t")
+    assert "credit khatam" in W.status()["reason"]
+
+
+def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
+    d, cs = scratch
+    a, b, c = cs
+    writer = {"anchors": ["Alpha organelle", "Beta organelle"], "sets": [
+        {"anchor": "Alpha organelle", "kind": "structure", "card_id": a["id"], "level": "easy", "level_reason": "direct line",
+         "facts": [{"tile": "Contains its own circular DNA", "source_quote": _quote(a)}, {"tile": "Produces 2 ATP net per glucose", "source_quote": _quote(a, 5)},
+                   {"tile": "is like a light bulb", "source_quote": _quote(a)}], "learned_line": "Alpha organelle has DNA."},
+        {"anchor": "Criteria", "kind": "concept", "card_id": b["id"], "level": "easy", "level_reason": "x",
+         "facts": [{"tile": "Two membranes enclose the lumen", "source_quote": _quote(b)}, {"tile": "Ribosomes are 70S type here", "source_quote": "NOT IN THE CARD"}]}]}
+    calls = []
+
+    async def fake(model, system, messages, max_tokens, *, with_usage=False, temperature=None):
+        p = messages[0]["content"][-1]["text"]
+        calls.append(model)
+        if "content designer" in p:
+            out = json.dumps(writer)
+        else:
+            sets = json.loads(p.split("SETS:\n", 1)[1])
+            out = json.dumps({"verdicts": [{"set": s["set"], "anchor_ok": "yes", "facts": [dict(i=f["i"], correct="yes", grounded="yes", only_here="yes",
+                              standalone="yes", no_giveaway="yes", also_fits=None, why="ok") for f in s["facts"]]} for s in sets]})
+        return out, SimpleNamespace(input_tokens=1000, output_tokens=500)
+    monkeypatch.setattr(W, "call", fake)
+    (W.WORK / f"calibration_{W.HAIKU}.json").write_text(json.dumps({"pass": True}))
+    st = W.run([CH])
+    assert st["state"] == "done" and st["chapters_done"] == 1 and st["emergent_usd"] == 0
+    live = list(d["match_v1_sets"].find({"chapter_id": CH, "status": "published"}, {"_id": 0}))
+    assert [x["set_id"] for x in live] == ["mf-neetw-" + a["id"]] and live[0]["exams"] == ["NEET"]
+    assert [f["text"] for f in live[0]["fact_pool"]] == ["Contains its own circular DNA", "Produces 2 ATP net per glucose"]
+    assert all(f["verify"]["ok"] and f["fact_id"].startswith("mf-neetw-") for f in live[0]["fact_pool"])
+    g = [q for r in d[W.SIDE].find({"guard_quarantine": {"$exists": True}}) for q in r["guard_quarantine"]]
+    assert any("guard tile" in q["why"] for q in g) and any("guard anchor" in q["why"] for q in g)  # fragment + generic anchor
+    assert calls[0] == W.SONNET and W.HAIKU in calls  # writer Sonnet; checker Haiku first
+    sp = list(d[W.SPEND].find({}, {"_id": 0}))
+    assert sp and abs(sum(r["usd"] for r in sp) - sum((1000 * W.PRICE[r["model"]][0] + 500 * W.PRICE[r["model"]][1]) / 1e6 for r in sp)) < 1e-9
+    assert W._flip("retired", "published") == 1 and d["match_v1_sets"].count_documents({"chapter_id": CH, "status": "published"}) == 0
+    assert W._flip("published", "retired") == 1
+    n = len(calls)
+    assert W.run([CH])["chapters_done"] == 1 and len(calls) == n  # checkpointed: a re-run calls nothing new

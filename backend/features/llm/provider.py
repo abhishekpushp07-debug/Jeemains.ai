@@ -30,6 +30,8 @@ _MEDIA = (("/9j/", "image/jpeg"), ("iVBOR", "image/png"), ("UklGR", "image/webp"
 
 
 def anthropic_model(model: str) -> str:
+    if model in (DEFAULT_MODEL, HAIKU):  # P134b: an Anthropic id passed directly is used as is (was: every unknown name -> Sonnet)
+        return model
     return ANTHROPIC_MODEL_MAP.get(model, DEFAULT_MODEL)
 
 
@@ -71,8 +73,10 @@ async def _anthropic(model: str, system: str, messages: list[dict], max_tokens: 
                                  cache_read_input_tokens=int(getattr(u, "cache_read_input_tokens", 0) or 0), provider="anthropic")
 
 
-async def anthropic_text(model: str, system: str, messages: list[dict], max_tokens: int = 2048) -> str:
-    return (await _anthropic(model, system, messages, max_tokens))[0]
+async def anthropic_text(model: str, system: str, messages: list[dict], max_tokens: int = 2048, *, with_usage: bool = False, temperature=None):
+    """Anthropic only, no fallback (P134b's owner-funded writer). with_usage -> (text, usage) for the caller's own ledger."""
+    text, usage = await _anthropic(model, system, messages, max_tokens, temperature)
+    return (text, usage) if with_usage else text
 
 
 last = {"provider": None, "error": None}  # the last call's provider + sanitised Anthropic error (read by /api/llm/provider-check)

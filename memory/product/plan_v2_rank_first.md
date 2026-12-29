@@ -254,6 +254,17 @@ NEET RF gap for the 42 chapters (from verified Wit Cards only, $21.63), BITSAT v
 24. evidence.md.
 25. Independent test.
 
+## P133c · S1b (deferred option C, root 29 Dec): web route split, done right
+P133a measured Expo SDK 58 granular chunking (`experiments.chunking.mode = "granular"`, web only; Android bundle the same except
+the embedded config string) plus web-only root shims. Production exports, 4x CPU:
+- JS before Home paints 699 -> 509 KB br (Must 560 met), Home paint 5.74 -> 5.31 s (fresh cache, 9 Mbps / 150 ms);
+- but Speed Score (p106, same hour) 75 -> 72: S1 3324 -> 3639, S2 1343 -> 1722, S4 929 -> 985, S6 201 -> 243, because 48 scripts
+  load before Home instead of 6 (per-request + per-script cost on the lab's HTTP/1.1 server outweighs the bytes);
+- tap -> paint: Rank -25 %, Subject -6 %, Quiz -6 %, but Me +7 %, Stories +10 %, Match setup (deep link) +12 %, Meri chances (deep link) +20 %.
+Reverted (root chose B). To do it right: merge Home's shared chunks into a few files (server-side serializer step or a custom
+chunk grouping), keep the idle route prefetch (src/boot/roots.web.tsx pattern), and measure on HTTP/2 as well as the HTTP/1.1 lab.
+Musts as P133a: Q-13301 <= 560 KB br, Speed Score not lower, no screen slower, no visible change.
+
 ## P134 · N1: NEET Match content (portal stays OFF)
 1. A NEET subject/chapter map for Match (Physics, Chemistry, Botany, Zoology).
 2. A fact pool from verified NEET Wit Cards only.

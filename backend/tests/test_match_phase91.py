@@ -236,7 +236,7 @@ def test_module_boundary():
     root = pathlib.Path("/app/backend")
     # The W1 paid pilot builders are offline tools (closed buckets) that read the witcards generation engine; the runtime
     # (router, api_v1, store, importer, engine, identity, ...) may never import them, and only identity.py crosses to the app.
-    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py", "repair2.py", "w10.py", "w12.py", "neet134.py"}  # neet134.py: P134 offline NEET Match builder  # w12.py: P113 offline audit tool, like w10  # w10.py: 99 offline QA/audit tool; factory.py, regate.py: W3 offline content builders (lane-run); factory2.py, repair2.py: W4
+    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py", "repair2.py", "w10.py", "w12.py", "neet134.py", "neet134b.py"}  # neet134.py: P134 offline NEET Match builder  # w12.py: P113 offline audit tool, like w10  # w10.py: 99 offline QA/audit tool; factory.py, regate.py: W3 offline content builders (lane-run); factory2.py, repair2.py: W4
     bad = []
     for f in (root / "features/match").rglob("*.py"):
         for node in ast.walk(ast.parse(f.read_text())):
