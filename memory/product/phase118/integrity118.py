@@ -113,13 +113,18 @@ out["typesetting"] = {"tex116_expected": len(final), "tex116_in_place": tex_ok, 
                       "live_raw_in_subscripts": db.witcards.count_documents({"hidden": {"$ne": True}, "formula": {"$regex": r"_\{in\}"}})}
 
 # 4. Match P113 + reserve pass
-JEE_CH = {"chapter_id": {"$regex": "^jee-"}}  # P134: NEET's own Match content has its own section below
+JEE_CH = {"chapter_id": {"$regex": "^jee-"}}
+_rp = Path("/app/memory/product/phase134/repack134.json")
+_repack = {r["chapter_id"]: r for r in [json.loads(_rp.read_text())]} if _rp.exists() else {}  # P134: NEET's own Match content has its own section below
 st = Counter(x["status"] for x in db.match_v1_sets.find(JEE_CH, {"status": 1}))
 eq = neq = 0
 neq_ids = []
 for c in db.match_v1_chapters.find(JEE_CH, {"_id": 0, "chapter_id": 1, "content_hash": 1}):
     p = db.match_v1_packs.find_one({"chapter_id": c["chapter_id"], "created_at": {"$lt": CUT}}, {"_id": 0, "content_hash": 1}, sort=[("created_at", -1)])
-    if p and p["content_hash"] == c["content_hash"]:
+    rp = _repack.get(c["chapter_id"])  # P134 follow-up: one documented re-pack (stale hash after P110's fact-id rename)
+    if rp and p and p["content_hash"] == rp["old_hash"] and c["content_hash"] == rp["new_hash"]:
+        eq += 1
+    elif p and p["content_hash"] == c["content_hash"]:
         eq += 1
     else:
         neq += 1

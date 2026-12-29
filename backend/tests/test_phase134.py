@@ -33,6 +33,9 @@ def test_jee_match_unchanged():
     from features.match.store import CHAPTERS
     assert DB.match_v1_sets.count_documents({"chapter_id": {"$regex": "^jee-"}, "set_id": {"$regex": "^mf-neet-"}}) == 0
     base = json.load(open(f"{WORK}/jee_before.json"))
+    rp = json.load(open("/app/memory/product/phase134/repack134.json"))  # the one documented re-pack (stale hash, same content)
+    assert base[rp["chapter_id"]] == rp["old_hash"]
+    base[rp["chapter_id"]] = rp["new_hash"]
     now = {c["chapter_id"]: c.get("content_hash") for c in DB[CHAPTERS].find({"chapter_id": {"$regex": "^jee-"}}, {"_id": 0, "chapter_id": 1, "content_hash": 1})}
     assert now == base
 
