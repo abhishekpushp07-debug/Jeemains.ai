@@ -69,3 +69,26 @@ def test_neet_content_hidden_off_preview_and_sets_are_neets_own(monkeypatch):
         return await api_v1._chapter(ch["chapter_id"]), await api_v1._chapter("jee-phy-11-laws-of-motion")
     neet, jee = asyncio.run(go())
     assert neet is None and jee and jee["exam"] == "JEE"
+
+
+def test_p134_fix_every_live_neet_tile_passes_the_guards_and_the_chapter_wide_pro_pass():
+    """root iteration_139 (9/40 faulty): $0 tile/anchor guards on ALL live facts + chapter-wide Pro two-fit (pro2/pro3) + final4."""
+    from features.match.neet134 import anchor_fault, tile_fault
+    live = list(DB.match_v1_sets.find({"chapter_id": {"$regex": "^neet-"}, "status": "published"}, {"_id": 0}))
+    assert live
+    for x in live:
+        assert not anchor_fault(x["anchor"]["text"], ""), x["anchor"]["text"]
+        assert len(x["fact_pool"]) >= 2
+        for f in x["fact_pool"]:
+            assert not tile_fault(f["text"]), f["text"]
+            assert f["verify"]["pro2"]["ok"] is True or f["verify"]["pro2"]["ok"] is False  # judged chapter-wide (pro3 may clear a fragment flag)
+            assert f["verify"]["final4"]["ok"] is True
+
+
+def test_p134_fix_budget_and_root_examples_quarantined():
+    from features.witcards.engine import core
+    assert core.LAUNCH_BUCKETS["launch-neet-match-2"] == 6.0 and core.Run.spent_bucket("launch-neet-match-2") <= 6.0
+    bad = ["tlw-v3-031", "mboi-v3-191", "pihp-v3-055", "bpap-v3-043", "lam-v3-010", "akaca-v3-121", "ce-v3-023", "w-v3-128", "roaoi-v3-113"]
+    for b in bad:
+        xs = list(DB.match_v1_sets.find({"set_id": {"$regex": f"^mf-neet-.*-{b}$"}}, {"status": 1}))
+        assert xs and all(x["status"] != "published" for x in xs), b

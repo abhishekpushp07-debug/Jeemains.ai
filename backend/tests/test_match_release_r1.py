@@ -39,7 +39,7 @@ def test_load_is_idempotent_never_deletes_and_keeps_old_packs(db):
     man0 = json.loads((R.DIR / "manifest.json").read_text())
     first = R.load(db)
     n_ch = man0["files"]["chapters"]["count"]  # 75 JEE (+ 82 NEET since P134)
-    assert first["packs_inserted"] == man0["files"]["packs"]["count"] == n_ch and first["chapters_replaced"] == n_ch
+    assert first["packs_inserted"] == man0["files"]["packs"]["count"] <= n_ch and first["chapters_replaced"] == n_ch  # empty NEET chapters share one pack
     assert first["sets_replaced"] == man0["files"]["sets"]["count"] and db["match_v1_sets"].count_documents({"chapter_id": {"$regex": "^jee-"}}) == 4442
     assert first["portal"]["flags"] == {"JEE": True, "NEET": False} and db["match_flags_log"].count_documents({}) == 2
     again = R.load(db)

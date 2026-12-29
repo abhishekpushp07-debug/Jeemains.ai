@@ -99,6 +99,9 @@ LAUNCH_BUCKETS.update({"launch-rf-jee": 16.57, "launch-rf-neet": 21.80, "launch-
 # root (P134, 29 Dec): NEET Match gets its own bucket `neet-match` $12 from the P124 leftovers: neet-rf-gap 21.63 -> 13.41 (spent 13.39)
 # and bitsat 10 -> 6.22 (spent 5.05). The parent cap stays $100 and the reserve is untouched.
 LAUNCH_BUCKETS.update({"launch-neet-rf-gap": 13.41, "launch-bitsat": 6.22, "launch-neet-match": 12.0})
+# P134 fix (root): +$6 neet-match-2 for the chapter-wide Pro two-fit pass, carved from unallocated P124 leftovers:
+# launch-copy 7.00 -> 1.18 (spent 1.171), launch-bitsat 6.22 -> 6.04 (spent 5.051). Parent $100 and the reserve unchanged.
+LAUNCH_BUCKETS.update({"launch-copy": 1.18, "launch-bitsat": 6.04, "launch-neet-match-2": 6.0})
 LAUNCH_CAP = 100.0
 BUCKETS.update(LAUNCH_BUCKETS)
 assert abs(sum(LAUNCH_BUCKETS.values()) - LAUNCH_CAP) < 1e-9

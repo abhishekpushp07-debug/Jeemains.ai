@@ -384,6 +384,404 @@ def guard() -> dict:
 SNAP = WORK / "chapters_published.json"
 
 
+# --- P134 fix (root, iteration_139: 9/40 faulty): $0 tile/anchor guards + a chapter-wide Pro two-fit pass -------------------
+LEAD = re.compile(r"^(is|are|was|were|be|been|has|have|had|can|could|may|might|must|should|will|would|does|do|did|fails?|explains?|where|"
+                  r"which|who|whom|whose|what|when|while|whereas|that|this|these|those|it|its|they|them|their|there|here|the first|the second|"
+                  r"the same|the other|the rest|like|and|or|but|so|because|since|as|than|then|also|only|both|either|neither|not|no|unlike|"
+                  r"shows?|gives?|makes?|results?|remains?|becomes?|depends?|occurs?|means?|refers?|helps?|allows?|causes?|leads?|"
+                  r"involves?|uses?|acts?|works?|takes?|requires?|contains?|consists?|includes?|produces?|converts?|increases?|decreases?|"
+                  r"stays?|keeps?|lies|lie|goes|go|comes?|gets?|turns?|moves?|happens?|applies|apply|holds?|stands?|plays?|differs?|"
+                  r"varies|vary|depending|due|based|used|called|known|found|seen|given|made|formed|taken|via|from|into|onto|in|on|at|by|"
+                  r"for|of|to|with|without|about|after|before|during|under|over|between|among|against|per|first|second|third|finally|next|now|"
+                  r"conversely|however|thus|hence|therefore|instead|similarly|likewise|meanwhile|otherwise|together|yet|still|even|just|"
+                  r"always|never|often|usually|typically|generally|mostly|one|two|three|four|some|many|most|all|each|every|another|other|"
+                  r"such|same|more|less|much|very|too|simply|basically|essentially|i\.e|e\.g|ok|yes)\b", re.I)
+ANALOGY = re.compile(r"\b(is|are)?\s*like\b|\bresembl\w*|\banalog\w*|\bjust as\b|\bthink of\b", re.I)
+GENERIC = set("""criteria synthesis separation distribution classification structure function functions types type properties property process
+processes mechanism definition definitions examples example applications application uses use importance significance characteristics
+features advantages disadvantages limitations factors causes effects steps stages phases methods method measurement comparison difference
+differences summary overview introduction conclusion formation production preparation reactions reaction regulation control transport
+conservation exceptions exception trends trend rules rule laws law theory model concept basics key note tips case analysis variation
+variations composition origin evolution development growth nature role location occurrence isolation purification extraction identification
+detection estimation calculation derivation graph graphs units unit dimensions equation equations formula formulae principle principles
+interpretation nomenclature naming isomerism stability energy relation relationship relationships diagram cycle components parts
+organisation organization mode modes pathway pathways interaction interactions response responses behaviour behavior sources source
+products product requirements conditions condition limits range scale order level levels categories category groups group forms form
+modification modifications adaptation adaptations""".split())
+CW_STOP = set("the a an of to in on at by for and or with from as is are was were be been it its this that these those which who than then "
+              "into onto per via not no only also both each such can may".split())
+
+
+def _content_words(t: str) -> list:
+    return [w for w in re.findall(r"[A-Za-z][A-Za-z'-]{2,}", t) if w.lower() not in CW_STOP]
+
+
+def tile_fault(t: str) -> str:
+    t0 = t.strip().lstrip("'\"“‘(")
+    first = (t0.split() or [""])[0]
+    if LEAD.match(t0):
+        return "starts with a verb/connective/pronoun"
+    if first[:1].islower() and not re.search(r"[A-Z0-9=+→⁺⁻₀-₉^/·()]", first):
+        return "no subject noun (lowercase lead word)"
+    m = ANALOGY.search(t0)
+    if m and len(_content_words(t0[:m.start()])) < 2:
+        return "analogy fragment without what is compared"
+    formula = bool(re.search(r"[=∝→⇌]", t0))
+    if len(_content_words(t0)) < (1 if formula else 3):
+        return "too few content words"
+    return ""
+
+
+def anchor_fault(a: str, chapter_title: str) -> str:
+    ws = re.findall(r"[A-Za-z]+", a)
+    if len(ws) == 1 and ws[0].lower() in GENERIC:
+        return "generic single-word anchor"
+    if ws and all(w.lower() in GENERIC or w.lower() in CW_STOP for w in ws):
+        return "generic anchor"
+    return ""
+
+
+def _quarantine(d, x: dict, why: str, at: str, log: dict):
+    x.update(status="quarantined", quarantine={"at": at, "release": REL, "why": [why]})
+    d[SETS].replace_one({"set_id": x["set_id"]}, x)
+    if x["set_id"] in log["published"]:
+        log["published"].remove(x["set_id"])
+        log["quarantined"].append(x["set_id"])
+
+
+def _drop_facts(d, x: dict, drop: list, why_of) -> None:
+    d[SIDE].update_one({"set_id": x["set_id"]}, {"$push": {"quarantined_facts": {"$each": [
+        {"fact_id": f["fact_id"], "text": f["text"], "why": why_of(f)} for f in drop]}}})
+    ids = {f["fact_id"] for f in drop}
+    keep = [f for f in x["fact_pool"] if f["fact_id"] not in ids]
+    for i, f in enumerate(keep):
+        f["fact_id"] = f"{x['set_id']}.f{i + 1}"
+    x["fact_pool"] = keep
+
+
+def _live(d, log) -> dict:
+    by: dict = {}
+    for x in d[SETS].find({"set_id": {"$in": log["published"]}, "status": "published"}, {"_id": 0}):
+        by.setdefault(x["chapter_id"], []).append(x)
+    return by
+
+
+def guard2() -> dict:
+    """$0 guards on ALL live NEET facts/anchors (root's list). Failures are quarantined (side log), sets < 2 facts quarantined."""
+    d = db()
+    log = json.loads((WORK / "release.json").read_text())
+    at, out, titles = datetime.now(timezone.utc).isoformat(), Counter(), {k: v.get("title", "") for k, v in syllabus_chapters().items()}
+    for ch, xs in _live(d, log).items():
+        for x in xs:
+            af = anchor_fault(x["anchor"]["text"], titles.get(ch, ""))
+            if af:
+                _quarantine(d, x, f"guard2 anchor: {af}", at, log)
+                out["sets_vague_anchor"] += 1
+                continue
+            bad = {f["fact_id"]: tile_fault(f["text"]) for f in x["fact_pool"]}
+            drop = [f for f in x["fact_pool"] if bad[f["fact_id"]]]
+            for f in drop:
+                out["fact: " + bad[f["fact_id"]]] += 1
+            if drop:
+                _drop_facts(d, x, drop, lambda f: "guard2 tile: " + bad[f["fact_id"]])
+            if len(x["fact_pool"]) < 2:
+                _quarantine(d, x, "guard2: under 2 facts", at, log)
+                out["sets_under_2"] += 1
+            else:
+                d[SETS].replace_one({"set_id": x["set_id"]}, x)
+        refresh_chapter(d, ch)
+    log["guard2"] = dict(out, at=at)
+    (WORK / "release.json").write_text(json.dumps(log, indent=1))
+    return dict(out)
+
+
+BUCKET2 = "launch-neet-match-2"
+CHECK2 = """You are the final reviewer of NEET UG "Match" sets. In a round, the tiles of SEVERAL sets of the same chapter are mixed and the
+student must drag each fact tile onto the ONE anchor it belongs to. Be strict: a NEET student must never meet an unfair or wrong tile.
+For EVERY fact return ok=false with a fault when ANY of these holds:
+- "two_fit": a well-prepared student could reasonably match it to ANY other anchor in the ALL ANCHORS list (name that anchor in why);
+- "fragment": it does not read as a complete, self-contained statement (missing subject, dangling clause, needs the card to make sense);
+- "wrong": false, imprecise or weakly phrased science versus NCERT, or not supported by its source card;
+- "wrong_pair": it does not belong to its own anchor;
+- "notation": broken symbols/units.
+Also judge each ANCHOR: anchor_ok=false when it is vague/generic (e.g. "Criteria", "Synthesis") or would not identify one clear idea.
+Return JSON: {"sets": [{"set_id": "...", "anchor_ok": true|false, "facts": [{"fact_id": "...", "ok": true|false, "fault": "", "why": "<= 15 words"}]}]}
+
+ALL ANCHORS IN THIS CHAPTER (every set that can share a round): %s
+
+SETS:
+%s"""
+
+
+def judge2(run: Run, sets: list, anchors: list, cm: dict) -> list:
+    body = [{"set_id": x["set_id"], "anchor": x["anchor"]["text"], "facts": [{"fact_id": f["fact_id"], "text": f["text"]} for f in x["fact_pool"]],
+             "source_card": ctext(cm[x["source_card_ids"][0]]) if x["source_card_ids"] and x["source_card_ids"][0] in cm else ""}
+            for x in sets]
+    raw = run.ai("text", *MODEL["pro"], "Reply with JSON only.", CHECK2 % (json.dumps(anchors, ensure_ascii=False), json.dumps(body, ensure_ascii=False)),
+                 est=round(0.012 * len(sets), 4))
+    rows, want = [], {x["set_id"]: {f["fact_id"] for f in x["fact_pool"]} for x in sets}
+    for s in (_json(raw) or {}).get("sets") or []:
+        if not isinstance(s, dict) or s.get("set_id") not in want or not isinstance(s.get("anchor_ok"), bool):
+            continue
+        fs = {str(f.get("fact_id")): f for f in s.get("facts") or [] if isinstance(f, dict) and isinstance(f.get("ok"), bool)}
+        if set(fs) != want[s["set_id"]]:
+            continue  # partial answer: the set stays unchecked
+        rows.append({"set_id": s["set_id"], "anchor_ok": s["anchor_ok"], "model": MODEL["pro"][1],
+                     "facts": [{"fact_id": k, "ok": v["ok"], "fault": v.get("fault") or "", "why": v.get("why") or ""} for k, v in fs.items()]})
+    return rows
+
+
+def pro2(wk: int = 0, nw: int = 1, cap: float = 1.45, batch: int = 6) -> int:
+    """chapter-wide Pro two-fit pass over every live NEET set (root: +$6 bucket neet-match-2). Rows: work/pro2.<wk>.jsonl per set."""
+    d, run, n = db(), Run(f"{BUCKET2}:pro2-{wk}", cap, BUCKET2), 0
+    log = json.loads((WORK / "release.json").read_text())
+    have = {r["set_id"] for f in WORK.glob("pro2*.jsonl") for r in map(json.loads, f.read_text().splitlines()) if r}
+    for i, (ch, xs) in enumerate(sorted(_live(d, log).items())):
+        if i % nw != wk:
+            continue
+        anchors = sorted(x["anchor"]["text"] for x in xs)
+        todo = [x for x in xs if x["set_id"] not in have]
+        cm = _cm(d, todo)
+        for j in range(0, len(todo), batch):
+            try:
+                rows = judge2(run, todo[j:j + batch], anchors, cm)
+            except Exception as e:  # noqa: BLE001
+                print("stopped:" if "cap" in str(e).lower() else "skipped:", str(e)[:140], flush=True)
+                if "cap" in str(e).lower():
+                    return n
+                continue
+            with open(WORK / f"pro2.{wk}.jsonl", "a") as fh:
+                fh.writelines(json.dumps(r) + "\n" for r in rows)
+            n += len(rows)
+    return n
+
+
+def apply2() -> dict:
+    """apply the chapter-wide Pro verdicts: failed facts quarantined, vague anchors / sets < 2 facts quarantined, and any live set
+    without a complete Pro verdict quarantined (root: never serve unchecked)."""
+    d = db()
+    log = json.loads((WORK / "release.json").read_text())
+    pr = {r["set_id"]: r for f in sorted(WORK.glob("pro2*.jsonl")) for r in map(json.loads, f.read_text().splitlines()) if r}
+    for f3 in sorted(WORK.glob("pro3*.jsonl")):  # the calibrated fragment re-check overrides pro2's fragment verdicts
+        for r3 in map(json.loads, f3.read_text().splitlines()):
+            if r3 and r3["set_id"] in pr:
+                v3 = {f["fact_id"]: f for f in r3["facts"]}
+                pr[r3["set_id"]]["facts"] = [v3.get(f["fact_id"], f) if f["fault"] == "fragment" else f for f in pr[r3["set_id"]]["facts"]]
+    at, out = datetime.now(timezone.utc).isoformat(), Counter()
+    for ch, xs in _live(d, log).items():
+        for x in xs:
+            r = pr.get(x["set_id"])
+            ids = {f["fact_id"] for f in x["fact_pool"]}
+            if not r or {f["fact_id"] for f in r["facts"]} != ids:
+                _quarantine(d, x, "pro2: unchecked (no complete chapter-wide verdict)", at, log)
+                out["sets_unchecked"] += 1
+                continue
+            if not r["anchor_ok"]:
+                _quarantine(d, x, "pro2 anchor: vague/generic", at, log)
+                out["sets_vague_anchor"] += 1
+                continue
+            v = {f["fact_id"]: f for f in r["facts"]}
+            drop = [f for f in x["fact_pool"] if not v[f["fact_id"]]["ok"]]
+            for f in drop:
+                out["fact: " + (v[f["fact_id"]]["fault"] or "fail")] += 1
+            for f in x["fact_pool"]:
+                f["verify"] = dict(f.get("verify") or {}, pro2={"ok": v[f["fact_id"]]["ok"], "model": r["model"], "at": at})
+            if drop:
+                _drop_facts(d, x, drop, lambda f: f"pro2 {v[f['fact_id']]['fault']}: {v[f['fact_id']]['why']}")
+            if len(x["fact_pool"]) < 2:
+                _quarantine(d, x, "pro2: under 2 facts", at, log)
+                out["sets_under_2"] += 1
+            else:
+                d[SETS].replace_one({"set_id": x["set_id"]}, x)
+                out["sets_kept"] += 1
+        refresh_chapter(d, ch)
+    log["pro2"] = dict(out, at=at)
+    (WORK / "release.json").write_text(json.dumps(log, indent=1))
+    return dict(out)
+
+
+FRAG2 = """You re-check "fragment" flags on NEET UG Match tiles. Match tiles are deliberately SHORT. These forms are COMPLETE and fine:
+"Term = meaning", "X → Y", "A: B", a formula or equation with its symbols, a short clause with its own subject ("Mitochondria make ATP").
+Mark fault "fragment" ONLY when the tile has no subject of its own (it starts mid-sentence: "is like a light bulb", "has the same carbon
+count", "where it is and how it is governed", "are 'different' families"), dangles unfinished, or cannot be understood without its card.
+Also mark "two_fit" if a well-prepared student could match it to ANY other anchor in ALL ANCHORS, "wrong" if false/imprecise vs NCERT
+or its card, "wrong_pair" if it does not belong to its anchor. Otherwise ok=true.
+Return JSON: {"sets": [{"set_id": "...", "facts": [{"fact_id": "...", "ok": true|false, "fault": "", "why": "<= 15 words"}]}]}
+
+ALL ANCHORS IN THIS CHAPTER: %s
+
+SETS:
+%s"""
+CAL3 = {"good": ["Autosomes = 22 pairs", "1 Newton = 10⁵ dynes", "mRNA = Message (Code)", "Half barb = 1 electron", "Vessels = Perforated plates",
+                 "Electron gainer = negative ion", "R = V / I", "Glycolysis occurs in the cytoplasm"],
+        "bad": ["is like a light bulb", "has the same carbon count", "where it is and how it is governed", "are 'different' families"]}
+
+
+def judge3(run: Run, sets: list, anchors: list, cm: dict) -> list:
+    body = [{"set_id": x["set_id"], "anchor": x["anchor"]["text"], "facts": [{"fact_id": f["fact_id"], "text": f["text"]} for f in x["fact_pool"]],
+             "source_card": ctext(cm[x["source_card_ids"][0]]) if x["source_card_ids"] and x["source_card_ids"][0] in cm else ""}
+            for x in sets]
+    raw = run.ai("text", *MODEL["pro"], "Reply with JSON only.", FRAG2 % (json.dumps(anchors, ensure_ascii=False), json.dumps(body, ensure_ascii=False)),
+                 est=round(0.012 * len(sets), 4))
+    want = {x["set_id"]: {f["fact_id"] for f in x["fact_pool"]} for x in sets}
+    out = {}
+    for s in (_json(raw) or {}).get("sets") or []:
+        if isinstance(s, dict) and s.get("set_id") in want:
+            fs = {str(f.get("fact_id")): f for f in s.get("facts") or [] if isinstance(f, dict) and isinstance(f.get("ok"), bool)}
+            if set(fs) == want[s["set_id"]]:
+                out[s["set_id"]] = fs
+    return out
+
+
+def calibrate3() -> dict:
+    """the re-check prompt must flag root's 4 fragments and pass 8 well-formed short tiles before it judges anything."""
+    run = Run(f"{BUCKET2}:cal3", 0.2, BUCKET2)
+    fp = [{"fact_id": f"g{i}", "text": t} for i, t in enumerate(CAL3["good"])] + [{"fact_id": f"b{i}", "text": t} for i, t in enumerate(CAL3["bad"])]
+    x = {"set_id": "cal3", "anchor": {"text": "Mixed NEET terms (calibration)"}, "fact_pool": fp, "source_card_ids": []}
+    r = judge3(run, [x], ["Mixed NEET terms (calibration)"], {}).get("cal3") or {}
+    res = {"good_passed": sum(1 for i in range(8) if r.get(f"g{i}", {}).get("ok") or r.get(f"g{i}", {}).get("fault") in ("two_fit", "wrong_pair")),
+           "bad_flagged": sum(1 for i in range(4) if r.get(f"b{i}", {}).get("ok") is False), "rows": r}
+    (WORK / "cal3.json").write_text(json.dumps(res, indent=1, default=str))
+    return {k: v for k, v in res.items() if k != "rows"}
+
+
+def pro3(wk: int = 0, nw: int = 1, cap: float = 0.7, batch: int = 6) -> int:
+    """re-judge only the sets with a pro2 "fragment" flag (the pro2 prompt also failed well-formed short tiles such as equations)."""
+    d, run, n = db(), Run(f"{BUCKET2}:pro3-{wk}", cap, BUCKET2), 0
+    log = json.loads((WORK / "release.json").read_text())
+    pr = {r["set_id"]: r for f in sorted(WORK.glob("pro2*.jsonl")) for r in map(json.loads, f.read_text().splitlines()) if r}
+    have = {r["set_id"] for f in WORK.glob("pro3*.jsonl") for r in map(json.loads, f.read_text().splitlines()) if r}
+    for i, (ch, xs) in enumerate(sorted(_live(d, log).items())):
+        if i % nw != wk:
+            continue
+        anchors = sorted(x["anchor"]["text"] for x in xs)
+        todo = []
+        for x in xs:
+            r = pr.get(x["set_id"])
+            if not r or not r["anchor_ok"] or x["set_id"] in have:
+                continue
+            frag = [f["fact_id"] for f in r["facts"] if not f["ok"] and f["fault"] == "fragment"]
+            if frag and sum(1 for f in r["facts"] if f["ok"] or f["fault"] == "fragment") >= 2:
+                todo.append(dict(x, fact_pool=[f for f in x["fact_pool"] if f["fact_id"] in frag]))
+        cm = _cm(d, todo)
+        for j in range(0, len(todo), batch):
+            try:
+                got = judge3(run, todo[j:j + batch], anchors, cm)
+            except Exception as e:  # noqa: BLE001
+                print("stopped:" if "cap" in str(e).lower() else "skipped:", str(e)[:140], flush=True)
+                if "cap" in str(e).lower():
+                    return n
+                continue
+            with open(WORK / f"pro3.{wk}.jsonl", "a") as fh:
+                fh.writelines(json.dumps({"set_id": k, "model": MODEL["pro"][1], "facts": [
+                    {"fact_id": a, "ok": b["ok"], "fault": b.get("fault") or "", "why": b.get("why") or ""} for a, b in v.items()]}) + "\n" for k, v in got.items())
+            n += len(got)
+    return n
+
+
+FINAL = """You are a strict NEET UG content reviewer sampling live "Match" sets. In a round, tiles of several sets of this chapter are
+mixed and each tile must be dragged onto its ONE anchor. Fail a FACT when: it also fits another anchor in ALL ANCHORS ("two_fit"); it is
+a subject-less or context-dependent fragment a student cannot understand alone ("fragment"); it is vague, weak or imprecise science
+("weak"); it is false versus NCERT or its card ("wrong"); it does not belong to its anchor ("wrong_pair"). Fail the ANCHOR when it is
+vague or generic. Short "Term = meaning" tiles and formulas are fine when they are precise and specific to their anchor.
+Return JSON: {"sets": [{"set_id": "...", "anchor_ok": true|false, "facts": [{"fact_id": "...", "ok": true|false, "fault": "", "why": "<= 12 words"}]}]}
+
+ALL ANCHORS IN THIS CHAPTER: %s
+
+SETS:
+%s"""
+
+
+def final4(wk: int = 0, nw: int = 1, cap: float = 0.5, batch: int = 8) -> int:
+    """last reviewer-style pass over the sets still live after apply2; apply with apply4 (unchecked -> quarantined)."""
+    global CHECK2
+    d, run, n = db(), Run(f"{BUCKET2}:final4-{wk}", cap, BUCKET2), 0
+    log = json.loads((WORK / "release.json").read_text())
+    have = {r["set_id"] for f in WORK.glob("final4*.jsonl") for r in map(json.loads, f.read_text().splitlines()) if r}
+    keep, CHECK2 = CHECK2, FINAL
+    try:
+        for i, (ch, xs) in enumerate(sorted(_live(d, log).items())):
+            if i % nw != wk:
+                continue
+            anchors = sorted(x["anchor"]["text"] for x in xs)
+            todo = [x for x in xs if x["set_id"] not in have]
+            cm = _cm(d, todo)
+            for j in range(0, len(todo), batch):
+                try:
+                    rows = judge2(run, todo[j:j + batch], anchors, cm)
+                except Exception as e:  # noqa: BLE001
+                    print("stopped:" if "cap" in str(e).lower() else "skipped:", str(e)[:140], flush=True)
+                    if "cap" in str(e).lower():
+                        return n
+                    continue
+                with open(WORK / f"final4.{wk}.jsonl", "a") as fh:
+                    fh.writelines(json.dumps(r) + "\n" for r in rows)
+                n += len(rows)
+    finally:
+        CHECK2 = keep
+    return n
+
+
+def apply4() -> dict:
+    d = db()
+    log = json.loads((WORK / "release.json").read_text())
+    pr = {r["set_id"]: r for f in sorted(WORK.glob("final4*.jsonl")) for r in map(json.loads, f.read_text().splitlines()) if r}
+    at, out = datetime.now(timezone.utc).isoformat(), Counter()
+    for ch, xs in _live(d, log).items():
+        for x in xs:
+            r = pr.get(x["set_id"])
+            if not r or {f["fact_id"] for f in r["facts"]} != {f["fact_id"] for f in x["fact_pool"]}:
+                _quarantine(d, x, "final4: unchecked", at, log)
+                out["sets_unchecked"] += 1
+                continue
+            if not r["anchor_ok"]:
+                _quarantine(d, x, "final4 anchor: vague/generic", at, log)
+                out["sets_vague_anchor"] += 1
+                continue
+            v = {f["fact_id"]: f for f in r["facts"]}
+            drop = [f for f in x["fact_pool"] if not v[f["fact_id"]]["ok"]]
+            for f in drop:
+                out["fact: " + (v[f["fact_id"]]["fault"] or "fail")] += 1
+            for f in x["fact_pool"]:
+                f["verify"] = dict(f.get("verify") or {}, final4={"ok": v[f["fact_id"]]["ok"], "model": r["model"], "at": at})
+            if drop:
+                _drop_facts(d, x, drop, lambda f: f"final4 {v[f['fact_id']]['fault']}: {v[f['fact_id']]['why']}")
+            if len(x["fact_pool"]) < 2:
+                _quarantine(d, x, "final4: under 2 facts", at, log)
+                out["sets_under_2"] += 1
+            else:
+                d[SETS].replace_one({"set_id": x["set_id"]}, x)
+                out["sets_kept"] += 1
+        refresh_chapter(d, ch)
+    log["final4"] = dict(out, at=at)
+    (WORK / "release.json").write_text(json.dumps(log, indent=1))
+    return dict(out)
+
+
+def coverage() -> str:
+    """phase134/coverage.md: live NEET sets per level band per chapter; "Coming soon" below the round minimum (cap_for(1) x 3 = 9,
+    the W12 playable minimum; P134's coverage target counts chapters with >= 6)."""
+    from features.match.ceiling import MIN_SETS_PER_CAP
+    from features.match.engine.core import cap_for
+    d, need = db(), cap_for(1) * MIN_SETS_PER_CAP
+    rows, soon, six = [], 0, 0
+    for ch, subj in sorted(chapters().items(), key=lambda kv: (kv[1], kv[0])):
+        lv = [x["level"] for x in d[SETS].find({"chapter_id": ch, "status": "published"}, {"level": 1})]
+        c = d[CHAPTERS].find_one({"chapter_id": ch}, {"content_ceiling": 1}) or {}
+        b = [sum(1 for v in lv if lo <= v <= hi) for lo, hi in ((1, 30), (31, 70), (71, 100))]
+        soon += len(lv) < need
+        six += len(lv) >= 6
+        rows.append(f"| {subj} | {ch} | {len(lv)} | {b[0]} | {b[1]} | {b[2]} | {c.get('content_ceiling') or '-'} | "
+                    f"{'Coming soon' if len(lv) < need else 'playable'} |")
+    head = (f"# Phase 134 NEET Match coverage (generated by `python -m features.match.neet134 coverage`)\n\n"
+            f"Round minimum = cap_for(1) x MIN_SETS_PER_CAP = {need} live sets (below it the chapter is marked Coming soon). "
+            f"Chapters with >= 6 live sets: {six}/{len(rows)} ({round(100 * six / len(rows), 1)} %). "
+            f"Chapters at/above the round minimum: {len(rows) - soon}/{len(rows)}. Portal OFF: students see none of this yet.\n\n"
+            "| Subject | Chapter | Live sets | L1-30 | L31-70 | L71-100 | Content ceiling | Status |\n|---|---|---|---|---|---|---|---|\n")
+    (WORK.parent / "coverage.md").write_text(head + "\n".join(rows) + "\n")
+    return f"{six}/{len(rows)} >=6, {len(rows) - soon} playable"
+
+
 def _flip(to: str, frm: str) -> int:
     """revert / reapply. The published-state chapter docs are snapshotted on revert; on reapply a chapter whose rebuilt hash equals
     its snapshot gets the snapshot doc back (same updated_at), so revert -> reapply leaves the release files ALL EQUAL."""
@@ -407,12 +805,13 @@ def stats() -> dict:
     by = Counter(chs[c] for c in chs if live[c] >= 6)
     return {"chapters": len(chs), "with_6_sets": sum(by.values()), "coverage_pct": round(100 * sum(by.values()) / len(chs), 1), "by_subject": dict(by),
             "sets_live": sum(live.values()), "quarantined": d[SETS].count_documents({"chapter_id": {"$in": list(chs)}, "status": "quarantined"}),
-            "spent": round(Run.spent_bucket(BUCKET), 4)}
+            "spent": round(Run.spent_bucket(BUCKET), 4), "spent_2": round(Run.spent_bucket(BUCKET2), 4)}
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     w = (int(a[a.index("--worker") + 1]), int(a[a.index("--of") + 1])) if "--worker" in a else (0, 1)
-    f = {"draft": draft, "calibrate": calibrate, "check": lambda: check(*w), "pro": lambda: pro(*w), "stage": stage, "guard": guard, "stats": stats,
+    f = {"draft": draft, "calibrate": calibrate, "check": lambda: check(*w), "pro": lambda: pro(*w), "stage": stage, "guard": guard, "guard2": guard2, "apply2": apply2,
+         "pro2": lambda: pro2(*w), "coverage": coverage, "calibrate3": calibrate3, "final4": lambda: final4(*w), "apply4": apply4, "pro3": lambda: pro3(*w), "stats": stats,
          "revert": lambda: _flip("retired", "published"), "reapply": lambda: _flip("published", "retired")}[a[0]]
     print(json.dumps(f(), default=str))

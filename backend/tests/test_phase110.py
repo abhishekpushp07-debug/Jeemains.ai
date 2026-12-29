@@ -16,15 +16,15 @@ def test_launch_bucket_and_parent_caps_stop_a_job():
     col = core.db()["wc_spend"]
     try:
         # P124: launch-copy now carries real spend (the Stories check), so the test fills it up to $6.99 from what is spent
-        col.insert_one({"chapter": tag, "bucket": "launch-copy", "kind": "text", "usd": round(6.99 - core.Run.spent_bucket("launch-copy"), 6), "tag": tag, "at": "2026-12-26T00:00:00"})
+        col.insert_one({"chapter": tag, "bucket": "launch-copy", "kind": "text", "usd": round(core.LAUNCH_BUCKETS["launch-copy"] - 0.01 - core.Run.spent_bucket("launch-copy"), 6), "tag": tag, "at": "2026-12-26T00:00:00"})
         run = core.Run(tag, cap=50.0, bucket="launch-copy")
-        run.guard("text", 0.001)  # 6.991 <= 7: allowed
+        run.guard("text", 0.001)  # cap - 0.009: allowed (P134 carved launch-copy 7.00 -> 1.18)
         run._release()
         with pytest.raises(core.CapReached):
-            run.guard("text", 0.05)  # 7.04 > 7: the bucket stops it
+            run.guard("text", 0.05)  # cap + 0.04: the bucket stops it
         with pytest.raises(core.CapReached):
             core.Run(tag, cap=50.0, bucket="launch-reserve").guard("text", 1.0)  # reserve: only root's approved amount ($4.80 on 26 Dec, $4.32 spent)
-        col.insert_one({"chapter": tag, "bucket": "launch-rf-jee", "kind": "text", "usd": 93.5, "tag": tag, "at": "2026-12-26T00:00:00"})
+        col.insert_one({"chapter": tag, "bucket": "launch-rf-jee", "kind": "text", "usd": round(100.0 - core.LAUNCH_BUCKETS["launch-copy"] + 0.005, 6), "tag": tag, "at": "2026-12-26T00:00:00"})
         with pytest.raises(core.CapReached):
             core.Run(tag, cap=50.0, bucket="launch-bitsat").guard("text", 0.01)  # 6.99 + 93.5 + 0.01 > 100: the parent stops it
     finally:

@@ -35,4 +35,4 @@ def test_older_versions_kept_and_budget():
     rel = json.load(open("/app/memory/product/phase110/releases/p124-stories.json"))
     for x in rel["rings"]:
         assert db()["story_rings"].count_documents({"id": x["ring"]}) >= x["to_version"]  # never deleted
-    assert core.Run.spent_bucket("launch-copy") <= 7.0
+    assert core.Run.spent_bucket("launch-copy") <= core.LAUNCH_BUCKETS["launch-copy"]
