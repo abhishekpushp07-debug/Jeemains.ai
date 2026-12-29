@@ -13,7 +13,6 @@ import json
 import random
 import re
 import sys
-import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 
@@ -54,6 +53,8 @@ def code() -> dict:
     cards = {c["id"]: c for c in d["witcards"].find({"id": {"$in": [s["card_id"] for _, s in slides if s.get("card_id")]}}, {"_id": 0, "id": 1, "hidden": 1})}
     served = {}
     bad = []
+    import requests
+    http = requests.Session()
     for rid, s in slides:
         why = []
         if not norm(s.get("title")) or not norm(s.get("text")):
@@ -76,7 +77,7 @@ def code() -> dict:
                     why.append(f"svg {look} not in the store list")
                 if n not in served:
                     try:
-                        b = urllib.request.urlopen(f"http://127.0.0.1:8001/api/stories/svg/{n}", timeout=30).read()
+                        b = http.get(f"http://127.0.0.1:8001/api/stories/svg/{n}", timeout=30).content  # one keep-alive session
                         served[n] = b.lstrip().startswith(b"<svg")
                     except Exception:  # noqa: BLE001
                         served[n] = False
@@ -256,5 +257,8 @@ if __name__ == "__main__":
         print(json.dumps(calibrate(a[1])))
     elif a[0] == "facts":
         print(json.dumps(facts(a[1], cap)))
+    elif a[0] == "hide":  # the reviewed decisions: hide the listed slides, keep the NCERT-matching ones (reasons in the file)
+        dec = json.load(open(WORK / "stories_decisions.json"))
+        print(json.dumps(hide(a[1], list(dec["hide"].items())), default=str))
     elif a[0] == "revert":
         print(json.dumps(revert(a[1]), default=str))

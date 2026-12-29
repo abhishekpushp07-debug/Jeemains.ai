@@ -78,3 +78,7 @@ Spent in P107–P112: **$0** (the quality gate and the state-quota parsing are m
 
 ## P130 + P130b + P131 + P132 (28 Dec): $0 spent (no AI calls). Reserve unchanged at $5.68; P124 earmark $21.63 unchanged.
 - Release ledger, rank track close (P132): state data release manifest `backend/data/rank/neet_state/release_manifest_p132.json`; backup `research-cache/backups/rank_p132/20261228T085447Z.tar.gz` (sha256 12a5b950c9c4…, read back + verified); rollback note `phase132/rollback.md`.
+
+## P124 content perfection (28-29 Dec): $19.61 spent, all through provider.complete (Emergent fallback, tokens booked)
+- neet-rf-gap (launch-neet-rf-gap, cap $21.63 carved from the rf-jee/rf-neet leftovers): $13.39. bitsat (launch-bitsat $10): $5.05. stories-copy (launch-copy $7): $1.17.
+- Reserve unchanged at $5.68 (spent $4.3243 of $10). Launch parent cap $100 unchanged.
