@@ -14,6 +14,8 @@ def test_formula_rhs_in_key_waits():
     c = DB.content_cards.find_one({"id": "8a7d5bfe-d90a-449d-b87a-2b57b51b4a3c"})
     assert gives_away(c)
     assert gives_away({"formula": "E = ρd/3ε₀", "options": ["Uniform, ρd/3ε₀", "Zero", "Radial", "ρr/3ε₀ radial"], "answer": 0})
+    assert gives_away({"formula": "ΔL = FL/(AY)", "options": ["FL/AY", "AY/FL", "F/AY", "FY/AL"], "answer": 0})  # iteration_127
+    assert gives_away({"formula": "dis + appear", "options": ["disappear", "unappear", "misappear", "inappear"], "answer": 0})
     assert not gives_away({"formula": "v = u + at", "options": ["10 m/s", "20 m/s", "5 m/s", "0"], "answer": 0})
 
 

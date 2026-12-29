@@ -11,6 +11,7 @@ import random
 import re
 import time
 import uuid
+import unicodedata
 from datetime import datetime, timezone
 from typing import List, Literal, Optional
 
@@ -114,7 +115,13 @@ def gives_away(c: dict) -> bool:
         return True
     # P124 (root): the formula's right-hand side written inside the key and in no other option ("E = ρd/3ε₀" over "Uniform, ρd/3ε₀ …")
     rhs = squash(str(c.get("formula") or "").split("=")[-1])
-    return len(rhs) >= 3 and rhs in ans and not any(rhs in squash(str(o)) for i, o in enumerate(opts) if i != a)
+    if len(rhs) >= 3 and rhs in ans and not any(rhs in squash(str(o)) for i, o in enumerate(opts) if i != a):
+        return True
+    # iteration_127: brackets, spaces, + and the minus sign differ ("ΔL = FL/(AY)" over "FL/AY", "dis + appear" over "disappear")
+    def loose(s) -> str:
+        return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", str(s or "")).casefold().replace("−", "-"))
+    la, lf = loose(opts[a]) if 0 <= a < len(opts) else "", loose(c.get("formula"))
+    return len(la) >= 3 and la in lf and not any(la in loose(o) or loose(o) in lf for i, o in enumerate(opts) if i != a and len(loose(o)) >= 3)
 
 
 def public_card(c: dict, chapter_id: str, chs: dict) -> dict:
