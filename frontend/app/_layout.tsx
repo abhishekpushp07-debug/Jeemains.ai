@@ -17,7 +17,7 @@ import { installBusy, whenCalm } from "@/src/motion/busy";
 import { premountSawPath } from "@/src/nav/premount";
 import { registerStaticCache } from "@/src/boot/sw";
 import { markScreenOpen, markTouch, startPerfMeter } from "@/src/perf/meter";
-import { installErrorHandlers, OfflineBanner, RouteError, ScreenTracker } from "@/src/boot/Stability";
+import { installErrorHandlers, OfflineBanner, RouteError, ScreenTracker, UpdateBanner } from "@/src/boot/Stability";
 import { MarksProvider } from "@/src/witcards/data";
 import { MotionProvider } from "@/src/motion/MotionProvider";
 import { NoteProvider } from "@/src/note/Note";
@@ -109,26 +109,27 @@ function ThemedRoot() {
       <Backdrop live />
       <ThemeProvider value={NAV_THEME}>
       <NoteProvider>
-        <Stack screenLayout={({ route, children }) => <StackTheme name={route.name}>{children}</StackTheme>} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "transparent" }, animation: "fade", animationDuration: 220 /* Phase 106 (REQ-10611): native transitions ≤ 220 ms (iOS honours it; Android uses its own short system animation) */ }}>
+        <Stack screenLayout={({ route, children }) => <StackTheme name={route.name}>{children}</StackTheme>} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "transparent" }, animation: "fade", animationDuration: 150 /* Phase 133b (REQ-13337): every screen transition is a 150 ms fade (iOS honours it; Android uses its own short system fade) */ }}>
           <Stack.Screen name="index" options={{ animation: "none" }} />
           <Stack.Screen name="choose" />
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="me" options={{ animation: "slide_from_right" }} />
-          <Stack.Screen name="subject/[subject]" options={{ animation: "slide_from_right" }} />
-          <Stack.Screen name="rapid/revision" options={{ animation: "slide_from_right" }} />
-          <Stack.Screen name="rapid/session" options={{ animation: "slide_from_bottom", gestureEnabled: false }} />
-          <Stack.Screen name="colleges/index" options={{ animation: "slide_from_right" }} />
-          <Stack.Screen name="colleges/[id]" options={{ animation: "slide_from_right" }} />
-          <Stack.Screen name="colleges/read/[id]" options={{ animation: "fade_from_bottom", presentation: "fullScreenModal" }} />
+          <Stack.Screen name="me" options={{ animation: "fade" }} />
+          <Stack.Screen name="subject/[subject]" options={{ animation: "fade" }} />
+          <Stack.Screen name="rapid/revision" options={{ animation: "fade" }} />
+          <Stack.Screen name="rapid/session" options={{ animation: "fade", gestureEnabled: false }} />
+          <Stack.Screen name="colleges/index" options={{ animation: "fade" }} />
+          <Stack.Screen name="colleges/[id]" options={{ animation: "fade" }} />
+          <Stack.Screen name="colleges/read/[id]" options={{ animation: "fade", presentation: "fullScreenModal" }} />
           <Stack.Screen name="colleges/story/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="chapter-stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           {["chapter/[id]", "cards/[id]", "cards/important", "cards/credits/[id]", "favourites/[subject]", "entry", "recovery-code", "forgot-pin", "change-pin", "new-code", "delete-account", "privacy", "formula", "settings"].map((name) => (
-            <Stack.Screen key={name} name={name} options={{ animation: "slide_from_right", gestureEnabled: name !== "recovery-code" }} />
+            <Stack.Screen key={name} name={name} options={{ animation: "fade", gestureEnabled: name !== "recovery-code" }} />
           ))}
         </Stack>
         <InviteHost />
         <OfflineBanner />
+        <UpdateBanner />
         <TrialGate />
       </NoteProvider>
       </ThemeProvider>

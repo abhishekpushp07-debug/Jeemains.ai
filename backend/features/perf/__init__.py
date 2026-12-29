@@ -84,7 +84,35 @@ def clean(body: dict) -> dict | None:
                    "scroll_fps": _nums((body.get("frames") or {}).get("scroll_fps"), 50)} if isinstance(body.get("frames"), dict) else None,
         "longest": _num(body.get("longest")),
         "api": _nums(body.get("api")),
+        "screens": _screens(body.get("screens")),
     }
+
+
+def _screens(xs) -> list:
+    """Phase 133b (REQ-13322): per screen open - the route's first segment, open ms, API wait ms, API KB. Nothing else."""
+    out = []
+    for x in (xs if isinstance(xs, list) else [])[:50]:
+        if not isinstance(x, dict) or not isinstance(x.get("s"), str) or not x["s"].startswith("/"):
+            continue
+        name = x["s"][:40]
+        if not all(c.isalnum() or c in "/-_()[]" for c in name):
+            continue
+        ms, net, kb = _num(x.get("ms"), 0, 60_000), _num(x.get("net"), 0, 60_000), _num(x.get("kb"), 0, 100_000)
+        if ms is not None:
+            out.append({"s": name, "ms": ms, "net": net or 0.0, "kb": kb or 0.0})
+    return out
+
+
+def screen_table(docs: list) -> list:
+    """per screen: opens, median open ms, median API wait, median render (open - API wait, floored at 0), median KB"""
+    by: dict = {}
+    for d in docs:
+        for x in d.get("screens") or []:
+            by.setdefault(x["s"], []).append(x)
+    med = lambda v: sorted(v)[len(v) // 2] if v else None  # noqa: E731
+    rows = [{"screen": k, "opens": len(v), "open_ms": med([x["ms"] for x in v]), "net_ms": med([x["net"] for x in v]),
+             "render_ms": med([max(0.0, x["ms"] - x["net"]) for x in v]), "kb": med([x["kb"] for x in v])} for k, v in by.items()]
+    return sorted(rows, key=lambda r: -(r["open_ms"] or 0))[:30]
 
 
 async def _ensure_index(db):
@@ -234,7 +262,8 @@ async def owner_sessions(request: Request, hours: int = 72):
     for surf in ("web", "native"):
         ss = [r["speed_score"] for r in rows if r["surface"] == surf and r["speed_score"] is not None]
         by_surface[surf] = {"sessions": totals.get(surf, 0), "listed": len([r for r in rows if r["surface"] == surf]), "median_speed_score": sorted(ss)[len(ss) // 2] if ss else None}
-    return {"sessions": rows, "count": len(rows), "by_surface": by_surface}
+    docs = await get_db()[COL].find({"at": {"$gte": since}, "screens.0": {"$exists": True}}, {"_id": 0, "screens": 1}).to_list(5000)
+    return {"sessions": rows, "count": len(rows), "by_surface": by_surface, "screens": screen_table(docs)}
 
 
 @router.get("/owner/errors")

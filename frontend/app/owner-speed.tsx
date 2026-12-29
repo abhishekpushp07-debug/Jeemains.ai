@@ -8,7 +8,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/src/theme";
 
 type Row = { surface: string; channel: string; build?: string; last: string; speed_score: number | null; scores: Record<string, number | null>; metrics: Record<string, number | null> };
-type Data = { sessions: Row[]; count: number; by_surface: Record<string, { sessions: number; listed: number; median_speed_score: number | null }> };
+type ScreenRow = { screen: string; opens: number; open_ms: number | null; net_ms: number | null; render_ms: number | null; kb: number | null };
+type Data = { sessions: Row[]; count: number; by_surface: Record<string, { sessions: number; listed: number; median_speed_score: number | null }>; screens?: ScreenRow[] };
 type Err = { day: string; name: string; screen: string; surface: string; build: string; count: number };
 
 const BASE = process.env.EXPO_PUBLIC_BACKEND_URL;
@@ -54,6 +55,12 @@ export default function OwnerSpeed() {
                 <Text style={s2}>{v.sessions} sessions (latest {v.listed} scored) · Speed Score {v.median_speed_score ?? "—"}</Text>
               </View>
             ))}
+            {data.screens?.length ? (
+              <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]} testID="owner-speed-screens">
+                <Text style={[styles.h2, t]}>Screen-wise (median): open · network · render · KB</Text>
+                {data.screens.map((r) => <Text key={r.screen} style={s2}>{r.screen} ×{r.opens}: {r.open_ms ?? "—"} ms · {r.net_ms ?? "—"} · {r.render_ms ?? "—"} · {r.kb ?? "—"} KB</Text>)}
+              </View>
+            ) : null}
             {data.sessions.slice(0, 40).map((r, i) => (
               <View key={i} style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]} testID={`owner-speed-session-${i}`}>
                 <Text style={[styles.h2, t]}>{r.speed_score ?? "—"} · {r.surface} · {r.channel} · {r.build ?? ""}</Text>

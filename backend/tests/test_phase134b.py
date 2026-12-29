@@ -1,4 +1,5 @@
-# Phase 134b: the NEET Match writer pipeline on a MOCKED Anthropic client (no network, no spend), in a scratch database.
+# Phase 134b: the NEET Match writer pipeline (Emergent key since the owner's 29 Dec change) on a MOCKED client (no network, no spend),
+# in a scratch database.
 import asyncio
 import json
 import os
@@ -25,8 +26,13 @@ def scratch(monkeypatch, tmp_path):
     monkeypatch.setattr(W, "db", lambda: d)
     monkeypatch.setattr(W, "WORK", tmp_path)
     monkeypatch.setattr(W, "chapters", lambda: {CH: "Botany"})
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-not-real")
-    monkeypatch.setattr(provider, "complete", lambda *a, **k: (_ for _ in ()).throw(AssertionError("Emergent path must never run")))
+    monkeypatch.setenv("EMERGENT_LLM_KEY", "sk-emergent-test-not-real")
+
+    async def no_network(*a, **k):
+        raise AssertionError("a test must never reach the network")
+    monkeypatch.setattr(W, "call", no_network)
+    for f in ("complete", "anthropic_text"):  # owner change: Emergent directly, never via the Anthropic-first router
+        monkeypatch.setattr(provider, f, lambda *a, **k: (_ for _ in ()).throw(AssertionError("Anthropic/router path must never run")))
     yield d, cs
     MongoClient(os.environ["MONGO_URL"]).drop_database(name)
 
@@ -39,11 +45,11 @@ def _quote(c, n=6):
 
 
 def test_pauses_without_a_key_and_books_nothing(scratch, monkeypatch):
-    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    monkeypatch.delenv("EMERGENT_LLM_KEY")
     with pytest.raises(W.Paused):
         W.ask(W.HAIKU, "x", 10, "t")
     st = W.status()
-    assert st["state"] == "paused" and "key missing" in st["reason"] and st["spent"] == 0 and st["emergent_usd"] == 0
+    assert st["state"] == "paused" and "not set" in st["reason"] and st["spent"] == 0 and st["anthropic_usd"] == 0
 
 
 def test_run_refuses_before_calibration(scratch):
@@ -52,11 +58,11 @@ def test_run_refuses_before_calibration(scratch):
 
 def test_out_of_credit_pauses_cleanly(scratch, monkeypatch):
     async def broke(*a, **k):
-        raise RuntimeError("Error code: 400 - Your credit balance is too low to access the Anthropic API")
+        raise RuntimeError("Error code: 400 - Budget has been exceeded! Current cost: 12.3, Max budget: 12.0")
     monkeypatch.setattr(W, "call", broke)
     with pytest.raises(W.Paused):
         W.ask(W.HAIKU, "x", 10, "t")
-    assert "credit khatam" in W.status()["reason"]
+    assert "balance khatam" in W.status()["reason"]
 
 
 def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
@@ -75,6 +81,8 @@ def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
         calls.append(model)
         if "content designer" in p:
             out = json.dumps(writer)
+        elif "You fix Match tiles" in p:  # rescue pass: the fragment "is like a light bulb" is form-only -> no faithful rewrite
+            out = json.dumps({"tiles": []})
         else:
             sets = json.loads(p.split("SETS:\n", 1)[1])
             out = json.dumps({"verdicts": [{"set": s["set"], "anchor_ok": "yes", "facts": [dict(i=f["i"], correct="yes", grounded="yes", only_here="yes",
@@ -83,7 +91,7 @@ def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
     monkeypatch.setattr(W, "call", fake)
     (W.WORK / f"calibration_{W.HAIKU}.json").write_text(json.dumps({"pass": True}))
     st = W.run([CH])
-    assert st["state"] == "done" and st["chapters_done"] == 1 and st["emergent_usd"] == 0
+    assert st["state"] == "done" and st["chapters_done"] == 1 and st["anthropic_usd"] == 0 and st["emergent_usd"] == st["spent"] > 0
     live = list(d["match_v1_sets"].find({"chapter_id": CH, "status": "published"}, {"_id": 0}))
     assert [x["set_id"] for x in live] == ["mf-neetw-" + a["id"]] and live[0]["exams"] == ["NEET"]
     assert [f["text"] for f in live[0]["fact_pool"]] == ["Contains its own circular DNA", "Produces 2 ATP net per glucose"]
@@ -121,3 +129,28 @@ def test_breadth_order_spreads_chunk_one_across_subtopics_in_proportion():
     head = [x["subtopic_id"] for x in o[:W.CHUNK]]
     assert sorted(x["id"] for x in o) == sorted(x["id"] for x in cs) and len(head) == 40
     assert {k: head.count(k) for k in ("s1", "s2", "s3", "s4")} == {"s1": 24, "s2": 12, "s3": 3, "s4": 1}
+
+
+def test_calls_emergent_directly_with_claude_and_no_temperature(scratch, monkeypatch):
+    import emergentintegrations.llm.chat as E
+    seen = {}
+
+    class Chat:
+        def __init__(self, api_key, session_id, system_message):
+            seen["key_is_emergent"] = api_key == "sk-emergent-test-not-real"
+
+        def with_model(self, prov, model):
+            seen["model"] = (prov, model)
+            return self
+
+        def with_params(self, **p):
+            seen["params"] = p
+            return self
+
+        async def send_message_with_tools(self, m):
+            return SimpleNamespace(content='{"ok": true}', usage=SimpleNamespace(input_tokens=1000, output_tokens=100))
+    monkeypatch.setattr(E, "LlmChat", Chat)
+    monkeypatch.setattr(W, "call", W.emergent_text)
+    assert W.ask(W.HAIKU, "x", 10, "t") == '{"ok": true}'
+    assert seen == {"key_is_emergent": True, "model": ("anthropic", "claude-haiku-5-5"), "params": {"max_tokens": 10, "extra_body": {"thinking": {"type": "disabled"}}}}
+    assert W.spent() == round((1000 * 1.0 + 100 * 5.0) / 1e6, 4) and W.BUCKET == "neet-match-emergent"

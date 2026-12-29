@@ -12,7 +12,7 @@ import { EXAM_COPY } from "@/src/exam/examCopy";
 import { GlassCard, PressScale } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
-import { useMotion } from "@/src/motion/MotionProvider";
+import { LOOPS, useMotion } from "@/src/motion/MotionProvider";
 import { Exam, usePrefs } from "@/src/prefs/PrefsProvider";
 import { T } from "@/src/type/Text";
 import { WaterWash } from "@/src/tint/water";
@@ -33,7 +33,7 @@ export default function Choose() {
   const compact = height < 760 || width < 370;
 
   const pick = (e: Exam) => { setExam(e); router.replace("/home"); };
-  const enter = (i: number) => (animate ? FadeInDown.duration(460).delay(80 + i * 70) : undefined);
+  const enter = (i: number) => (animate && LOOPS ? FadeInDown.duration(460).delay(80 + i * 70) : undefined); // P133b: no entrance stagger
 
   return (
     <Screen testID="chooser-screen" opaque>

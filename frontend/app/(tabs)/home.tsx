@@ -22,7 +22,7 @@ import { useHomeConfig } from "@/src/home/homeConfig";
 import { Reveal } from "@/src/home/Reveal";
 import { StoriesRow } from "@/src/home/StoriesRow";
 import { Screen } from "@/src/layout/Screen";
-import { useMotion } from "@/src/motion/MotionProvider";
+import { LOOPS, useMotion } from "@/src/motion/MotionProvider";
 import { useTabContentPad } from "@/src/nav/tabSpace";
 import { GlassDial, GlassStack, GlassTarget } from "@/src/objects/GlassObjects";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
@@ -89,7 +89,7 @@ export default function Home() {
   const colW = wide ? Math.min(width - 48, shelf ? 1000 : width >= 1000 ? 840 : 720) : width;
   const side = wide ? 24 : compact ? 18 : 20;
   const inner = colW - side * 2;
-  const enter = (i: number) => (animate ? FadeInDown.duration(420).delay(i * 60) : undefined);
+  const enter = (i: number) => (animate && LOOPS ? FadeInDown.duration(420).delay(i * 60) : undefined); // P133b: no entrance stagger
 
   return (
     <Screen testID="home-screen">

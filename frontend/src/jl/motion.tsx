@@ -35,9 +35,11 @@ export const useScreenInFront = () => useContext(InFront);
 /** True when a celebration or a pop-in takes its calm form (the one made for Reduce Motion): Reduce Motion is on, or
  *  this phone cannot move anything smoothly (Smooth Mode's lowest level, src/analysis/smooth.ts). */
 export function useLowMotion() {
-  const reduced = useReducedMotion();
-  const level = useShineLevel();
-  return !!reduced || level === STILL;
+  // Phase 133b owner decision (REQ-13336): one look for every device - Rapid Fire's endless loops always rest at their
+  // static picture (the still tier), whatever the phone. Hooks stay called in the same order.
+  useReducedMotion();
+  useShineLevel();
+  return true;
 }
 
 /** True when endless motion must rest: the screen is covered, Reduce Motion is on, or this phone cannot keep up. */

@@ -3,6 +3,9 @@ import { storage } from "@/src/utils/storage";
 import { resources } from "@/src/jl/resourceCache";
 
 // Stale-while-revalidate: paint last known data instantly, refresh in background.
+// Phase 133b (REQ-13327): the device copy paints the screen for up to 7 days (was 10 minutes), always followed by the network
+// refresh; it only paints while the network has not answered, so fresh data is never replaced by an older copy.
+const PAINT_MAX_AGE = 7 * 24 * 3600 * 1000;
 resources.setPersistence((key, raw, at) => {
   void Promise.resolve(storage.setItem("cache." + key, `{"v":2,"at":${at},"data":${raw}}`)).catch(() => {});
 });
@@ -39,7 +42,7 @@ export function useCached<T>(key: string | null, fetcher: (signal: AbortSignal) 
           if (!raw || !alive || fresh) return;
           try {
             const v = JSON.parse(raw);
-            if (v?.v !== 2 || !Number.isFinite(v.at) || Date.now() - v.at > 10 * 60 * 1000) return;
+            if (v?.v !== 2 || !Number.isFinite(v.at) || Date.now() - v.at > PAINT_MAX_AGE) return;
             setData(v.data);
             setLoading(false);
           } catch {}

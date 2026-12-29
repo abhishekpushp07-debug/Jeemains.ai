@@ -9,7 +9,7 @@ import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue, withDe
 
 import { tapFeedback } from "@/src/glass/Glass";
 import { Icon, IconName } from "@/src/icons/Icon";
-import { useMotion } from "@/src/motion/MotionProvider";
+import { LOOPS, useMotion } from "@/src/motion/MotionProvider";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 
@@ -66,7 +66,7 @@ export function Skeleton({ rows = 4, height = 56, testID = "skeleton" }: { rows?
   const { colors } = useTheme();
   const { animate } = useMotion();
   const x = useSharedValue(0);
-  useEffect(() => { if (animate) x.value = withRepeat(withTiming(1, { duration: 1300, easing: Easing.inOut(Easing.quad) }), -1, false); }, [animate, x]);
+  useEffect(() => { if (animate && LOOPS) x.value = withRepeat(withTiming(1, { duration: 1300, easing: Easing.inOut(Easing.quad) }), -1, false); }, [animate, x]); // P133b: no shimmer
   const sweep = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(x.value, [0, 1], [-220, 520]) }] }));
   return (
     <View testID={testID} accessibilityLabel="Loading" style={{ gap: 10 }}>

@@ -56,7 +56,7 @@ export function GlassSheet({ open, onClose, testID, scrimTestID, scrimLabel, chi
     <Modal visible={open} transparent animationType={animate ? "fade" : "none"} onRequestClose={onClose} statusBarTranslucent>
       <Pressable testID={scrimTestID} accessibilityRole="button" accessibilityLabel={scrimLabel ?? "Close"} onPress={onClose} style={[StyleSheet.absoluteFill, { backgroundColor: water.scrim[scheme === "light" ? "light" : "dark"] }]} />
       <View pointerEvents="box-none" style={styles.wrap}>
-        <Animated.View entering={animate ? SlideInDown.duration(260).easing(Easing.out(Easing.cubic)) : undefined}>
+        <Animated.View entering={animate ? SlideInDown.duration(150).easing(Easing.out(Easing.cubic)) : undefined}>
           <RNAnimated.View style={{ transform: [{ translateY: dy }] }}>
             <View style={[styles.base, { backgroundColor: colors.surface }]}>
               <GlassCard testID={testID} radius={SHEET_R} tint={hue} style={[styles.sheet, { paddingBottom: insets.bottom + 16 }, style]}>

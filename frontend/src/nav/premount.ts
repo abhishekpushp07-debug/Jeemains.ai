@@ -59,6 +59,9 @@ function stopOnInput() {
 /** Home calls this while it is focused: pre-build these, one per idle moment (starting after `delay` ms). */
 export function premount(hrefs: string[], delay = 1500) {
   if (Platform.OS !== "web") return; // phones: not until it has been timed on a device (react-native-screens preloads)
+  // Phase 133b (REQ-13328): no background downloads when the phone asks to save data or is offline
+  const n = typeof navigator !== "undefined" ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }) : undefined;
+  if (n && (n.onLine === false || n.connection?.saveData || /(^|-)2g$/.test(n.connection?.effectiveType ?? ""))) return;
   stopOnInput();
   queue = hrefs.filter((h) => !built.has(base(h)) || !isBuilt(h));
   // never in the first 4 s after launch: that is the start's own tail (art, images, first scrolls)

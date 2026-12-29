@@ -65,7 +65,7 @@ export default function Battles() {
   const [filter, setFilter] = useState<Filter>("all");
   const [busy, setBusy] = useState(false);
   const [offline, setOffline] = useState(false); // Phase 37c: no line on the first load is not "no battles yet"
-  const lastSig = useRef("");
+  const lastSig = useRef<string | null>(null); // null: an empty first answer ("") must still leave the skeleton
   const load = useCallback(async () => {
     if (!token && !guestId) return;
     const who = { token, guestId }, ex = exam ?? "JEE";

@@ -5,7 +5,7 @@ import * as Haptics from "expo-haptics";
 import { LinearGradient } from "@/src/kit/Gradient";
 import { createContext, memo, useContext, useEffect, useRef, useState } from "react";
 import { Platform, Pressable, PressableProps, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
-import Animated, { SharedValue, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import Animated, { Easing, SharedValue, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import Svg, { Defs, LinearGradient as SvgGradient, Rect, Stop } from "react-native-svg";
 
 import { Icon, IconName } from "@/src/icons/Icon";
@@ -146,7 +146,7 @@ export function useLensSlide(index: number, step: number, pop?: SharedValue<numb
     const target = index * step;
     const firstLayout = prevStep.current !== step;
     prevStep.current = step;
-    x.value = animate && !firstLayout ? withSpring(target, { damping: 24, stiffness: 280, mass: 0.8 }) : target;
+    x.value = animate && !firstLayout ? withTiming(target, { duration: 150, easing: Easing.out(Easing.cubic) }) : target; // P133b: <= 150 ms
   }, [index, step, animate, x]);
   return useAnimatedStyle(() => {
     const p = pop ? pop.value : 1;

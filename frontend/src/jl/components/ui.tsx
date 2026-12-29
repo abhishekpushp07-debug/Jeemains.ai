@@ -7,6 +7,7 @@ import { Mdi } from "./mdi";
 import * as Haptics from "expo-haptics";
 import { fonts, foregroundOn, makeStyles, radius, space, useTheme } from "@/src/jl/theme";
 import { Glyph } from "./Glyph";
+import { LOOPS } from "@/src/motion/MotionProvider";
 
 export const Icon = Mdi; // Phase 106 part 2: lazy on the web (mdi.web.tsx)
 export type IconName = React.ComponentProps<typeof MaterialDesignIcons>["name"];
@@ -169,11 +170,11 @@ export function Skeleton({ h = 80, style }: { h?: number; style?: StyleProp<View
   const { colors } = useTheme();
   const o = useSharedValue(0.5);
   useEffect(() => {
-    if (WEB_LOOP) return; // web: CSS keyframes
+    if (WEB_LOOP || !LOOPS) return; // web: CSS keyframes; P133b: no breathing
     o.value = withRepeat(withTiming(1, { duration: 700 }), -1, true);
   }, [o]);
   const a = useAnimatedStyle(() => ({ opacity: o.value }));
-  return <Animated.View style={[{ height: h, borderRadius: radius.lg, backgroundColor: colors.border }, WEB_LOOP ? SKELETON_WEB : a, style]} />;
+  return <Animated.View style={[{ height: h, borderRadius: radius.lg, backgroundColor: colors.border }, LOOPS && WEB_LOOP ? SKELETON_WEB : a, style]} />;
 }
 
 export function Header({ title, eyebrow, onBack, right, color, testID, backTestID }: { title: string; eyebrow?: string; onBack?: () => void; right?: React.ReactNode; color?: string; testID?: string; backTestID?: string }) {

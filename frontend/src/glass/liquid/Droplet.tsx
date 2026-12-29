@@ -5,15 +5,13 @@
 import { LinearGradient } from "@/src/kit/Gradient";
 import { memo, useEffect, useRef } from "react";
 import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
-import { ReduceMotion, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
+import { Easing, ReduceMotion, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 
 import { useMotion } from "@/src/motion/MotionProvider";
 import { lab, liquidOf, useTheme } from "@/src/theme";
 import { useLiquidFlags } from "./flags";
 import { Specular } from "./Material";
 
-const LEAD = { damping: 34, stiffness: 520, mass: 0.7 };
-const TRAIL = { damping: 22, stiffness: 280, mass: 0.8 };
 const MAX_STRETCH = 1.42;
 
 /** Animated style for a lens of width `width` (default `step`) sitting at `index * step` (add your own left / top /
@@ -35,8 +33,8 @@ export function useDroplet(index: number, step: number, width = step) {
       fade.set(withSequence(withTiming(0.35, { duration: 0, reduceMotion: ReduceMotion.Never }), withTiming(1, { duration: 180, reduceMotion: ReduceMotion.Never })));
       return;
     }
-    lead.set(withSpring(target, LEAD));
-    trail.set(withSpring(target, TRAIL));
+    lead.set(withTiming(target, { duration: 120, easing: Easing.out(Easing.cubic) })); // P133b: functional motion <= 150 ms
+    trail.set(withTiming(target, { duration: 150, easing: Easing.out(Easing.cubic) }));
   }, [index, step, animate, lead, trail, fade]);
   return useAnimatedStyle(() => {
     const a = lead.get(), b = trail.get();

@@ -6,6 +6,7 @@
 //   reported once. The rest of the app (other tabs, back) stays usable.
 // - OfflineBanner (REQ-10204): a thin pill above the tab bar while the device is offline; cached screens stay readable; it hides by
 //   itself when the connection is back.
+import { onUpdateReady } from "@/src/boot/sw";
 import { recordCrash } from "@/src/perf/meter";
 import NetInfo from "@react-native-community/netinfo";
 import Constants from "expo-constants";
@@ -103,7 +104,23 @@ export function OfflineBanner() {
   );
 }
 
+/** Phase 133b (REQ-13330): a new version is on the server (the web worker said so): one line, Refresh on tap. Never automatic. */
+export function UpdateBanner() {
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const [show, setShow] = useState(false);
+  useEffect(() => onUpdateReady(() => setShow(true)), []);
+  if (!show) return null;
+  return (
+    <Pressable testID="update-banner" accessibilityRole="button" accessibilityLabel="Naya version aa gaya, refresh" onPress={() => { if (typeof location !== "undefined") location.reload(); }}
+      style={[styles.banner, styles.update, { top: insets.top + 12, backgroundColor: colors.surfaceInverse, borderColor: colors.hairline }]}>
+      <T variant="caption" style={{ color: colors.onSurfaceInverse }}>Naya version aa gaya · Refresh</T>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  update: { minHeight: 44, justifyContent: "center", paddingHorizontal: 18 },
   wrap: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 24, gap: 12 },
   center: { textAlign: "center" },
   btn: { marginTop: 12, minHeight: 48, minWidth: 160, borderRadius: 24, alignItems: "center", justifyContent: "center", paddingHorizontal: 24 },

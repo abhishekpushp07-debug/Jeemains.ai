@@ -12,7 +12,7 @@ import Animated, {
 } from "react-native-reanimated";
 import Svg, { Defs, LinearGradient as SvgGradient, Path, Stop } from "react-native-svg";
 
-import { useMotion } from "@/src/motion/MotionProvider";
+import { LOOPS, useMotion } from "@/src/motion/MotionProvider";
 import { liquidOf, useTheme } from "@/src/theme";
 import { useLiquidFlags } from "./flags";
 
@@ -97,8 +97,8 @@ export const LiquidOrb = memo(function LiquidOrb({ size: S, tone, color, level =
   const light = scheme === "light";
   const toneSet = TONES[tone];
   const [top, deep] = color ?? (light ? toneSet.light : toneSet.dark);
-  const [box, onScreen] = useOnScreen(!!autoPause && animate && appOn && !paused);
-  const run = animate && appOn && !paused && onScreen;
+  const [box, onScreen] = useOnScreen(!!autoPause && animate && LOOPS && appOn && !paused);
+  const run = animate && LOOPS && appOn && !paused && onScreen; // P133b: the orb rests at its still picture
   const gid = `orb${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
 
   const t = useSharedValue(0); // wave clock, 0..1 (loops seamlessly: integer wave multiples)
@@ -182,6 +182,8 @@ export const LiquidOrb = memo(function LiquidOrb({ size: S, tone, color, level =
         <View style={[StyleSheet.absoluteFill, { borderRadius: S / 2, boxShadow: `inset 0 ${-S * 0.08}px ${S * 0.16}px rgba(0,0,0,${light ? 0.22 : 0.45}), inset 0 ${S * 0.04}px ${S * 0.1}px rgba(255,255,255,${light ? 0.55 : 0.25})` }]} />
         <View style={[styles.arc, { top: S * 0.08, left: S * 0.12, width: S * 0.56, height: S * 0.5, borderTopLeftRadius: S * 0.5, borderTopWidth: Math.max(1.5, S * 0.045), borderLeftWidth: Math.max(1, S * 0.025) }]} />
         <View style={[styles.glint, { top: S * 0.17, left: S * 0.26, width: S * 0.12, height: S * 0.07, borderRadius: S * 0.05 }]} />
+        {/* P133b (root nit): the still orb's top-left specular bloom, so the static liquid keeps its wet depth in dark */}
+        <View style={[StyleSheet.absoluteFill, { borderRadius: S / 2 }, css(`radial-gradient(circle at 30% 24%, rgba(255,255,255,${light ? 0.32 : 0.26}) 0%, rgba(255,255,255,0) 34%)`)]} />
       </View>
       <View style={[StyleSheet.absoluteFill, { borderRadius: S / 2, borderWidth: 1, borderColor: light ? "rgba(255,255,255,0.9)" : "rgba(220,230,255,0.45)", boxShadow: `${light ? "0 0 0 0.5px rgba(28,44,96,0.18)" : "0 0 0 0.5px rgba(0,0,0,0.5)"}${tone === "ruby" ? `, 0 0 ${S * 0.2}px rgba(${toneSet.glow},${light ? 0.45 : 0.75}), 0 0 ${S * 0.55}px rgba(${toneSet.glow},${light ? 0.22 : 0.4})` : ""}` }]} />
       {/* the icon floats a little low, in the liquid, so a white line icon stays crisp in the light look too */}
@@ -204,7 +206,8 @@ function Bubble({ i, S, level, run, speed, spark, phase }: { i: number; S: numbe
   const st = useAnimatedStyle(() => {
     const v = p.get();
     const y = S * 0.92 - v * S * (level + 0.02);
-    return { opacity: run ? Math.sin(v * Math.PI) * (spark ? 0.95 : 0.75) : 0, transform: [{ translateY: y }, { translateX: Math.sin(v * 6 + i) * S * 0.02 }] };
+    // P133b: at rest each bubble keeps its best frame (part-way up, lit), so the still orb reads as liquid, not a flat fill
+    return { opacity: Math.sin(v * Math.PI) * (spark ? 0.95 : 0.75), transform: [{ translateY: y }, { translateX: Math.sin(v * 6 + i) * S * 0.02 }] };
   }, [run]);
   const look = { left: x, width: r * 2, height: r * 2, borderRadius: r, backgroundColor: spark ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.7)", boxShadow: spark ? "0 0 4px rgba(200,240,255,0.9)" : undefined };
   if (WEB) return <View style={[styles.bubble, look, webBubble(S, level, i, phase, run, speed, spark)]} />;
@@ -259,7 +262,7 @@ function webBubble(S: number, level: number, i: number, phase: number, run: bool
   const p0 = (i * 0.37 + phase) % 1;
   const at = (v: number) => ({ opacity: run ? Math.sin(v * Math.PI) * (spark ? 0.95 : 0.75) : 0, transform: `translateY(${S * 0.92 - v * S * (level + 0.02)}px) translateX(${Math.sin(v * 6 + i) * S * 0.02}px)` });
   const still = at(p0);
-  if (!run) return { opacity: 0, transform: [{ translateY: S * 0.92 - p0 * S * (level + 0.02) }, { translateX: Math.sin(p0 * 6 + i) * S * 0.02 }] };
+  if (!run) return { opacity: Math.sin(p0 * Math.PI) * (spark ? 0.95 : 0.75), transform: [{ translateY: S * 0.92 - p0 * S * (level + 0.02) }, { translateX: Math.sin(p0 * 6 + i) * S * 0.02 }] }; // P133b: the still orb keeps its lit bubbles
   const dur = (spark ? 1800 : 3200 + i * 700) / speed;
   return [{ opacity: still.opacity, transform: [{ translateY: S * 0.92 - p0 * S * (level + 0.02) }, { translateX: Math.sin(p0 * 6 + i) * S * 0.02 }] },
     kf(`wb${S}|${level}|${i}|${phase}|${!!spark}`, () => ({ animationKeyframes: [frames(16, (u) => at(p0 + (1 - p0) * u))], animationTimingFunction: "linear", animationIterationCount: "infinite" })),

@@ -10,7 +10,7 @@ import { SOON_NOTE } from "@/src/exam/examCopy";
 import { GlassCard, GlassPill, PressScale, RoundButton } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
-import { useMotion } from "@/src/motion/MotionProvider";
+import { LOOPS, useMotion } from "@/src/motion/MotionProvider";
 import { useTabContentPad } from "@/src/nav/tabSpace";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
@@ -44,7 +44,7 @@ export function SoonScreen({ id, title, subtitle, art, mode = "tab", note = SOON
         {eyebrow ? <T testID={`${id}-eyebrow`} variant="eyebrow" tone="tertiary" style={styles.eyebrow}>{eyebrow.toUpperCase()}</T> : null}
         <T testID={`${id}-title`} variant="display" accessibilityRole="header">{title}</T>
         {subtitle ? <T testID={`${id}-subtitle`} variant="callout" tone="secondary" style={styles.sub}>{subtitle}</T> : <View style={styles.subGap} />}
-        <Animated.View entering={animate ? FadeInDown.duration(380) : undefined}>
+        <Animated.View entering={animate && LOOPS ? FadeInDown.duration(380) : undefined}>
           <GlassCard testID={`${id}-soon-card`} tint={water ? hue : undefined} style={[styles.card, compact && styles.cardCompact]}>
             {art(compact ? 132 : 168)}
             <GlassPill testID={`${id}-soon-note`} style={styles.pill}>

@@ -9,6 +9,7 @@ import { Platform } from "react-native";
 
 import { DEV_ROUTES } from "@/src/devRoutes";
 import { storage } from "@/src/utils/storage";
+import { bootPart } from "@/src/net/bootstrap";
 
 export type PortalExam = "JEE" | "NEET";
 export type PortalSubject = "physics" | "chemistry" | "maths" | "botany" | "zoology";
@@ -27,9 +28,10 @@ let inflight: Promise<{ snap: Snap | null; live: boolean }> | null = null;
 async function fetchSnap(): Promise<{ snap: Snap | null; live: boolean }> {
   const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 6000);
   try {
-    const r = await fetch(`${ROOT}/catalog`, { signal: ctrl.signal });
-    if (!r.ok) throw new Error(String(r.status));
-    const j = await r.json() as { features?: { portal?: Partial<Record<PortalExam, unknown>> }; exams?: { exam: string; subjects?: { subject: string; set_count?: number }[] }[] };
+    const boot = await bootPart<object>("catalog"); // P133b: the first read comes from the one bootstrap call
+    const r = boot ? null : await fetch(`${ROOT}/catalog`, { signal: ctrl.signal });
+    if (r && !r.ok) throw new Error(String(r.status));
+    const j = (boot ?? await r!.json()) as { features?: { portal?: Partial<Record<PortalExam, unknown>> }; exams?: { exam: string; subjects?: { subject: string; set_count?: number }[] }[] };
     const p = j.features?.portal ?? {};
     const snap: Snap = { portal: { JEE: p.JEE === true, NEET: p.NEET === true }, sets: {}, at: Date.now() };
     for (const e of j.exams ?? []) {

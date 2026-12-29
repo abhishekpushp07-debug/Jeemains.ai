@@ -14,11 +14,12 @@ import { Icon } from "@/src/icons/Icon";
 import { SERIF } from "@/src/jl/rank/tones";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { bootPart } from "@/src/net/bootstrap";
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const PKG: string = Constants.expoConfig?.android?.package || require("../../app.json").expo.android.package; // web has no android config at runtime
 let cfgP: Promise<{ play_store_url: string | null }> | null = null;
-const appConfig = () => (cfgP ??= fetch(`${process.env.EXPO_PUBLIC_BACKEND_URL}/api/app/config`).then((r) => r.json()).catch((e) => { cfgP = null; throw e; }));
+const appConfig = () => (cfgP ??= bootPart<{ play_store_url: string | null }>("config").then((b) => b ?? fetch(`${process.env.EXPO_PUBLIC_BACKEND_URL}/api/app/config`).then((r) => r.json())).catch((e) => { cfgP = null; throw e; })); // P133b: bootstrap first
 
 export function FounderCard() {
   const { colors, scheme } = useTheme();

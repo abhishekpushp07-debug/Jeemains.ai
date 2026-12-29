@@ -6,6 +6,11 @@ import hashlib
 PATHS = ("/api/rank/meta", "/api/rank/neet/meta", "/api/rank/neet/state", "/api/rank/x/", "/api/match/v1/catalog")
 
 
+
+def _weak(t: bytes) -> bytes:
+    t = t.strip()
+    return t[2:] if t.startswith(b"W/") else t
+
 class ETagMiddleware:
     def __init__(self, app):
         self.app = app
@@ -37,7 +42,7 @@ class ETagMiddleware:
                 if b"cache-control" not in names:
                     hdrs.append((b"cache-control", b"no-cache"))  # always revalidate: a 304 costs a round trip, never stale data
                 inm = dict((k.lower(), v) for k, v in scope["headers"]).get(b"if-none-match")
-                if inm and tag in [t.strip() for t in inm.split(b",")]:
+                if inm and _weak(tag) in [_weak(t) for t in inm.split(b",")]:  # an edge may hand back W/"tag" (weak comparison, RFC 9110)
                     hdrs = [(k, v) for k, v in hdrs if k.lower() not in (b"content-length", b"content-type")] + [(b"content-length", b"0")]
                     await send({"type": "http.response.start", "status": 304, "headers": hdrs})
                     await send({"type": "http.response.body", "body": b""})

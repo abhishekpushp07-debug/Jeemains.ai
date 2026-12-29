@@ -3,7 +3,7 @@
 import { usePathname } from "expo-router";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import Animated, { FadeInDown, FadeOut } from "react-native-reanimated";
+import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 
 import { GlassCard, GlassSurface } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
@@ -56,7 +56,7 @@ function Note({ text, instant }: { text: string; instant: boolean }) {
   );
   return (
     <View pointerEvents="none" style={[styles.wrap, { bottom }]}>
-      <Animated.View entering={animate ? FadeInDown.springify().damping(16).stiffness(220) : undefined} exiting={animate && !instant ? FadeOut.duration(180) : undefined}>
+      <Animated.View entering={animate ? FadeIn.duration(150) : undefined} exiting={animate && !instant ? FadeOut.duration(150) : undefined}>
         {rapid ? <GlassSurface testID="note-toast" style={styles.pill}>{row}</GlassSurface>
           : <GlassCard testID="note-toast" radius={23} tint={hue} style={styles.pill}>{row}</GlassCard>}
       </Animated.View>

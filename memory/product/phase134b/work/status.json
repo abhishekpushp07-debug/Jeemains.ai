@@ -1,12 +1,12 @@
 {
- "state": "idle",
- "spent": 0.0,
+ "state": "running",
+ "spent": 25.2589,
  "cap": 40.0,
- "chapters_done": 0,
+ "chapters_done": 17,
  "chapters_total": 82,
- "emergent_usd": 0.0,
- "updated_at": "2026-12-29T12:43:42.571959+00:00",
- "line": "idle: $0.00 / $40, chapters 0/82",
+ "emergent_usd": 25.2589,
+ "updated_at": "2026-12-29T21:42:01.144133+00:00",
+ "line": "running: $25.26 / $40, chapters 17/82",
  "estimate": {
   "chapters": 82,
   "cards": 10832,
@@ -19,5 +19,24 @@
   "all_chunks_usd": 81.56,
   "at": "2026-12-29T12:43:42.568601+00:00",
   "note": "estimate only, no model called; round 1 = run() writes chunk 1 (breadth sample) per chapter (max_chunks=1)"
+ },
+ "anthropic_usd": 0.0,
+ "calibration": {
+  "bar": {
+   "caught": 95.0,
+   "good_flagged": 40.0
+  },
+  "pipeline": {
+   "caught_pct": 97.7,
+   "good_flagged_pct": 36.0,
+   "pass": true
+  },
+  "pass": true
+ },
+ "reason": "next chapter in a fresh process",
+ "probe": {
+  "n": 560,
+  "miss": 170,
+  "escalated": true
  }
 }

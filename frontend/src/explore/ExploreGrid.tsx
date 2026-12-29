@@ -90,7 +90,7 @@ export function ExploreGrid({ exam, compact, width, wideShelf = false }: { exam:
           {row.map((t, i) => {
             const k = r * L.cols + i;
             return k < 4 ? <Tile key={t.id} t={t} compact={compact} index={k} art={art} w={L.w} h={L.h} />
-              : <View key={t.id} style={{ width: L.w, height: L.h }}>{late || art ? <Animated.View entering={animate ? FadeIn.duration(200) : undefined}><Tile t={t} compact={compact} index={k} art={art} w={L.w} h={L.h} /></Animated.View> : null}</View>;
+              : <View key={t.id} style={{ width: L.w, height: L.h }}>{late || art ? <Animated.View entering={animate ? FadeIn.duration(150) : undefined}><Tile t={t} compact={compact} index={k} art={art} w={L.w} h={L.h} /></Animated.View> : null}</View>;
           })}
         </View>
       ))}

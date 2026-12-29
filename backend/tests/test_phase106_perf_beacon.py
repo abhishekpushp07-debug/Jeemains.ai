@@ -53,7 +53,7 @@ class TestBeacon:
         db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
         doc = db["perf_beacons"].find_one({"session": SID}, {"_id": 0})
         assert doc is not None
-        assert set(doc.keys()) <= {"session", "surface", "channel", "build", "device", "start", "taps", "opens", "frames", "longest", "api", "at"}
+        assert set(doc.keys()) <= {"session", "surface", "channel", "build", "device", "start", "taps", "opens", "frames", "longest", "api", "at", "screens"}  # P133b: per-screen rows (route segment + timings only)
 
     @pytest.mark.parametrize("raw,ct", [
         (b"not json", "application/json"), (b"[1,2,3]", "application/json"), (b"null", "application/json"),

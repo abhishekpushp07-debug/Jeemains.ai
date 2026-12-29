@@ -2,13 +2,14 @@
 
 Wit Cards runs on its own server and database and makes no outbound calls to any other app's server.
 """
+import json
 import asyncio
 import logging
 import logging.handlers
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
 from starlette.middleware.cors import CORSMiddleware
 from core.gzip_mw import ThreadedGZipMiddleware
 
@@ -209,6 +210,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+from core.cache_policy import CachePolicy  # noqa: E402
+app.add_middleware(CachePolicy, root=app)  # Phase 133b (REQ-13325): public GETs -> public + s-maxage + ETag/304; personal -> private, no-store
 from core.etag_mw import ETagMiddleware  # noqa: E402
 app.add_middleware(ETagMiddleware)  # Phase 113b (REQ-11352): inside gzip - strong ETag + revalidation on the large indexes
 app.add_middleware(ThreadedGZipMiddleware, minimum_size=1024, compresslevel=5)  # Phase 102 p2: big bodies compressed off the loop (core/gzip_mw.py);  # Phase 102: level 9 (the default) cost ~3× the CPU for ~2% smaller bodies; 0.25-CPU load test
@@ -252,6 +255,24 @@ async def content_health():
     from features.match import release as match_release
     return {**content_bootstrap.state, "mode": mode.mode(), "match_release": match_release.state}
 app.include_router(home_router, prefix="/api")
+
+
+@app.get("/api/app/bootstrap", tags=["home"])
+async def app_bootstrap(response: Response):
+    """Phase 133b (REQ-13324): Home's public data in ONE round trip - the Stories row config (/app/home), the app config
+    (/app/config) and the Match catalog (/match/v1/catalog), each exactly as its own endpoint returns it. Public: the cache policy
+    adds s-maxage + ETag. Personal data stays on its own private calls after the first paint. Here in server.py because only
+    server.py may import Match (test_match_phase91 module boundary)."""
+    from features.home.service import get_home
+    from features.match import api_v1 as match_api
+    from features.trial.router import app_config
+
+    class _NoTag:  # the catalog's own ETag check: always answer in full inside the bundle
+        headers: dict = {}
+    home = await get_home()
+    cat = await match_api.catalog(_NoTag())  # type: ignore[arg-type]
+    response.headers["Cache-Control"] = "public, max-age=30"
+    return {"home": home.model_dump(mode="json") if hasattr(home, "model_dump") else home, "config": await app_config(), "catalog": json.loads(cat.body)}
 app.include_router(content_router, prefix="/api")
 app.include_router(accounts_router, prefix="/api")
 app.include_router(witcards_router, prefix="/api")

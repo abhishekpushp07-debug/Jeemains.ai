@@ -17,7 +17,7 @@ import { Icon } from "@/src/icons/Icon";
 import { faceSpec } from "@/src/keyfact/fit";
 import { KeyFactFace } from "@/src/keyfact/KeyFactFace";
 import { Shine } from "@/src/jl/analysis/Shine";
-import { useMotion } from "@/src/motion/MotionProvider";
+import { LOOPS, useMotion } from "@/src/motion/MotionProvider";
 import { radius, space, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { SUBJECT_ICON, type Look, type Slide } from "./api";
@@ -46,7 +46,7 @@ export const SlideCard = React.memo(function SlideCard({ slide, look, subject, f
   return (
     <View testID={testID} style={[styles.body, { paddingTop: insets.top + 72, paddingBottom: insets.bottom + 144 }]}>
       <View style={styles.room} onLayout={(e) => setSpace(Math.floor(e.nativeEvent.layout.height))}>
-      <Animated.View key={front ? "front" : "side"} testID="story-jewel" entering={!animate || !front ? undefined : RISE} style={[styles.wrap, fit < 1 && { transform: [{ scale: fit }] }]}
+      <Animated.View key={front ? "front" : "side"} testID="story-jewel" entering={!animate || !front || !LOOPS ? undefined : RISE} style={[styles.wrap, fit < 1 && { transform: [{ scale: fit }] }]}
         onLayout={(e) => setCardH(Math.ceil(e.nativeEvent.layout.height))}>
         <Shine radius={28} ring={2} gloss={GLOSS} glint={GLINT} band={56} part={34} corner face={[styles.face, compact && styles.faceCompact]}
           backdrop={<LinearGradient pointerEvents="none" colors={[colors.lensTop, colors.lensBottom]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />}>

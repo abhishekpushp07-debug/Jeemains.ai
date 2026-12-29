@@ -22,7 +22,7 @@ def test_every_live_neet_set_is_neet_own_and_from_verified_neet_cards():
     ids = {i for x in sets for i in x["source_card_ids"]}
     cards = {c["id"]: c for c in DB.witcards.find({"id": {"$in": list(ids)}}, {"_id": 0, "id": 1, "links": 1, "exams": 1, "hidden": 1})}
     for x in sets:
-        assert x["set_id"].startswith("mf-neet-") and x["exams"] == ["NEET"] and x["chapter_id"].startswith("neet-")
+        assert x["set_id"].startswith(("mf-neet-", "mf-neetw-")) and x["exams"] == ["NEET"] and x["chapter_id"].startswith("neet-")  # mf-neetw- = P134b writer
         for i in x["source_card_ids"]:
             c = cards[i]
             assert x["chapter_id"] in c["links"] and "NEET" in c["exams"] and not c.get("hidden")
@@ -74,15 +74,20 @@ def test_neet_content_hidden_off_preview_and_sets_are_neets_own(monkeypatch):
 def test_p134_fix_every_live_neet_tile_passes_the_guards_and_the_chapter_wide_pro_pass():
     """root iteration_139 (9/40 faulty): $0 tile/anchor guards on ALL live facts + chapter-wide Pro two-fit (pro2/pro3) + final4."""
     from features.match.neet134 import anchor_fault, tile_fault
+    from features.match.neet134b import ROOT_LEAD
     live = list(DB.match_v1_sets.find({"chapter_id": {"$regex": "^neet-"}, "status": "published"}, {"_id": 0}))
     assert live
     for x in live:
         assert not anchor_fault(x["anchor"]["text"], ""), x["anchor"]["text"]
         assert len(x["fact_pool"]) >= 2
         for f in x["fact_pool"]:
-            assert not tile_fault(f["text"]), f["text"]
-            assert f["verify"]["pro2"]["ok"] is True or f["verify"]["pro2"]["ok"] is False  # judged chapter-wide (pro3 may clear a fragment flag)
-            assert f["verify"]["final4"]["ok"] is True
+            # P134b writer sets use root's approved lead rule (capitalised verb-led tiles about the anchor allowed)
+            assert not tile_fault(f["text"], ROOT_LEAD if x["set_id"].startswith("mf-neetw-") else None), f["text"]
+            if x["set_id"].startswith("mf-neetw-"):  # P134b: passed the tiered checker (Haiku, or Sonnet on flags/probe)
+                assert f["verify"]["ok"] is True and f["verify"]["by"] in ("claude-haiku-5-5", "claude-sonnet-5-5"), f
+            else:
+                assert f["verify"]["pro2"]["ok"] is True or f["verify"]["pro2"]["ok"] is False  # judged chapter-wide (pro3 may clear a fragment flag)
+                assert f["verify"]["final4"]["ok"] is True
 
 
 def test_p134_fix_budget_and_root_examples_quarantined():

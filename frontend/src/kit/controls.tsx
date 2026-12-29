@@ -105,7 +105,7 @@ export function GlassSearch({ value, onChange, placeholder, testID }: { value: s
       <TextInput allowFontScaling={false} testID={testID} value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={colors.textTertiary}
         style={[type.callout, styles.input, { color: colors.inputText }]} returnKeyType="search" autoCorrect={false} />
       {value ? (
-        <Animated.View entering={animate ? FadeIn.springify().damping(14) : undefined} exiting={animate ? FadeOut.duration(200) : undefined}>
+        <Animated.View entering={animate ? FadeIn.duration(150) : undefined} exiting={animate ? FadeOut.duration(150) : undefined}>
           <Pressable testID={`${testID}-clear`} accessibilityLabel="Clear search" hitSlop={10} onPress={() => onChange("")}><Icon name="close" size={16} color={colors.textSecondary} /></Pressable>
         </Animated.View>
       ) : null}

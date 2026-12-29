@@ -2,6 +2,8 @@
 
 Version: phase-134b (29 Dec 2026). Owner (29 Dec): "Anthropic api tum prompt likho mai krwata hu … Pura bnana hai world best." Root reading: the owner funds the NEET Match writer through his own ANTHROPIC_API_KEY (the provider module from the LLM task). Root writes the prompts ([writer_prompt.md](writer_prompt.md)). The Emergent $100 launch budget is not used for this. It builds on P134: the $0 guards, the chapter-wide two-fit check and the portal gate stay, and the 111 live sets stay unless the new pass beats them.
 
+**Change (29 Dec, owner): "Tum banao 40 dollar ke emergent api se neet ka match. Best banana."** The Anthropic account has no credit, so the writer and checkers now run on the **Emergent LLM key** (Claude models through emergentintegrations), with a new owner-approved **$40 Emergent bucket `neet-match-emergent`** on top of the $100 launch budget. This supersedes REQ-13451, REQ-13452 and Q-13454/Q-13455 below: the writer calls Emergent directly (no Anthropic attempt first), and the hard cap is $40 on the Emergent ledger. The prompts, calibration bars, checks, quarantine rules and portal-OFF release are unchanged.
+
 ## Functional requirements
 - REQ-13451 [always] The system shall run the NEET Match writer and checkers only through Anthropic directly (provider.anthropic_text), never falling back to Emergent, and pause with a clear status when the key is missing or out of credit (interpreted: owner-funded).
 - REQ-13452 [always] The system shall keep an Anthropic spend ledger bucket `neet-match-anthropic` using token counts × the published Anthropic prices, with a hard cap of $40 (interpreted) and a live status line (spent / cap / chapters done).

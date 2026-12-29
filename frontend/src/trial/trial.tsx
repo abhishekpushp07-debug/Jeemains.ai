@@ -18,6 +18,7 @@ import { Icon } from "@/src/icons/Icon";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { storage } from "@/src/utils/storage";
+import { bootPart } from "@/src/net/bootstrap";
 
 const API = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api`;
 const TICK_MS = 5000, BEAT_EVERY_S = 15;
@@ -47,7 +48,7 @@ function useTrial(guestId: string | null, signedIn: boolean) {
     if (!on) return;
     let alive = true;
     usedRef.current = 0; pending.current = 0; last.current = mono(); setUsed(0); // a new guest id starts from its own count
-    const cfg = () => fetch(`${API}/app/config`).then((r) => r.json()).then((c) => { if (alive) setLimit(c.guest_trial_minutes > 0 ? c.guest_trial_minutes * 60 : 0); }).catch(() => {});
+    const cfg = () => bootPart<{ guest_trial_minutes: number }>("config").then((b) => b ?? fetch(`${API}/app/config`).then((r) => r.json())).then((c) => { /* P133b: bootstrap first */ if (alive) setLimit(c.guest_trial_minutes > 0 ? c.guest_trial_minutes * 60 : 0); }).catch(() => {});
     const merge = (n: number) => { if (alive && n > usedRef.current) { usedRef.current = n; setUsed(n); void storage.setItem(key(guestId!), n); } };
     void storage.getItem<number>(key(guestId!), 0).then((n) => merge(Number(n) || 0));
     fetch(`${API}/guest/trial`, { headers: { "X-Guest-Id": guestId! } }).then((r) => r.json()).then((t) => merge(t.used_s ?? 0)).catch(() => {});

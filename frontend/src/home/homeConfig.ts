@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { getJson } from "@/src/net/api";
 import { storage } from "@/src/utils/storage";
+import { bootPart } from "@/src/net/bootstrap";
 
 export type StoryState = "soon" | "live" | "hidden";
 export type StorySubject = "Physics" | "Chemistry" | "Maths" | "Botany" | "Zoology";
@@ -104,7 +105,7 @@ export function useHomeConfig() {
       if (!alive || fromServer || typeof cached !== "string") return;
       try { const raw = JSON.parse(cached); setCfg((p) => apply(p, raw)); } catch { /* keep built-in */ }
     });
-    getJson("/app/home").then((data) => {
+    bootPart("home").then((b) => b ?? getJson("/app/home")).then((data) => { // P133b: from the one bootstrap call
       if (!alive || !parseStories(data)) return;
       fromServer = true;
       setCfg((p) => apply(p, data));

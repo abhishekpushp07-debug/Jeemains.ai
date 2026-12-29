@@ -1,5 +1,8 @@
-"""Phase 134b: the NEET Match writer on the owner's Anthropic key (portal OFF). Root's prompts: memory/product/phase134b/writer_prompt.md.
-Anthropic only (provider.anthropic_text, never Emergent); its own ledger (tokens x list price, hard cap $40, collection p134b_spend);
+"""Phase 134b: the NEET Match writer (portal OFF). Root's prompts: memory/product/phase134b/writer_prompt.md.
+Owner change (29 Dec): "Tum banao 40 dollar ke emergent api se neet ka match" - writer + checkers call the EMERGENT LLM key directly
+(emergentintegrations LlmChat with Claude: claude-sonnet-5-5 / claude-haiku-5-5, the names the witcards engine already uses successfully
+on Emergent), no Anthropic attempt; its own ledger bucket neet-match-emergent (tokens x price, hard cap $40 checked before every call,
+collection p134b_spend), on top of the $100 launch parent;
 status file work/status.json. Per chapter, checkpointed in work/ch/<chapter>.json:
   write (Sonnet, <= 40 cards per call, the chapter's full anchor list) -> map to set_schema_v1 (mf-neetw-<card> on neet-<chapter>)
   -> $0 guards (P134 guard2 tile/anchor rules, invisible chars, verbatim source_quote in the card, giveaway, names-another-anchor)
@@ -19,19 +22,70 @@ from content_build.quality import db
 from features.llm import provider
 from features.match import factory as v1, importer, lint
 from features.match import factory2 as f2
-from features.match.neet134 import INVIS, _tok, anchor_fault, cards, chapters, short_term, tile_fault
+from features.match.neet134 import CW_STOP, INVIS, _tok, anchor_fault, cards, chapters, short_term, tile_fault
 from features.match.store import CHAPTERS, SETS, refresh_chapter, syllabus_chapters
 
 WORK = Path("/app/memory/product/phase134b/work")
-REL, OWNER, BUCKET, CAP = "p134b-neet-writer", "mf", "neet-match-anthropic", 40.0
-SONNET, HAIKU = "claude-sonnet-4-5-20250929", "claude-haiku-4-5-20251001"
-PRICE = {SONNET: (3.0, 15.0), HAIKU: (1.0, 5.0)}  # USD per million input / output tokens (Anthropic list prices)
+REL, OWNER, BUCKET, CAP = "p134b-neet-writer", "mf", "neet-match-emergent", 40.0
+SONNET, HAIKU = "claude-sonnet-5-5", "claude-haiku-5-5"  # Emergent key names (witcards engine: 80 / 5283 successful calls)
+PRICE = {SONNET: (3.0, 15.0), HAIKU: (1.0, 5.0)}  # USD per million input / output tokens (= witcards core.PRICE for these names)
 SPEND, SIDE = "p134b_spend", "match_neet_p134b_log"
 CHUNK, PROBE, PROBE_MISS_MAX = 40, 0.15, 0.05
+# root (29 Dec, decision b): the approved P134b bar - caught >= 95 %, two-fit >= 9/10, goods flagged <= 40 % (strict Sonnet flags on
+# borderline two-fit are correct behaviour). writer_prompt.md section 3's original bar was 90 % / 9/10 / 5 %.
+BAR = {"caught": 95.0, "good_flagged": 40.0}
+MIN_LIVE, AIM_LIVE, CH_CAP = 9, 12, 2.5  # round minimum, aim, and the most one chapter may spend before it is "Coming soon"
+RESCUE_OK = {"standalone", "no_giveaway"}  # checker-only flags a rescue may fix; never correct / grounded / only_here
+RESCUE_GUARD = ("tile too long", "giveaway", "starts with a verb", "no subject noun", "fact flags")
+RESERVE = 0.75  # kept back from the slices: the release re-check / last calls never cross the hard cap
+WRITE_N = 6  # cards per writer call: Sonnet writes ~1,100 output tokens per card (measured), so 40 cards would truncate at 12k
 PROMPTS = (Path("/app/memory/product/phase134b/writer_prompt.md")).read_text()
 WRITER = PROMPTS.split("## 1. WRITER")[1].split("```")[1].strip()
+# the game engine's hard limits, stated to the writer so it writes to the P134 $0 guards instead of losing ~80 % of its tiles to them
+# (measured 29 Dec: 28 of 34 tiles dropped for "too long" / "label tile"). The guards themselves are unchanged.
+WRITER_LIMITS = """
+
+HARD LIMITS OF THE GAME BOARD (a tile that breaks one is thrown away by the engine):
+- Every tile is at most 28 characters including spaces (a phone tile is 2 short lines). Count them. Prefer 15-26.
+- Every tile contains one of these verbs: is, are, has, have, forms, produces, gives, needs, requires, contains, causes,
+  increases, decreases, prevents, provides, makes, shows, remains, depends, converts, follows, lies, results, adds, cannot,
+  never, only, no, not; OR a symbol / number (=, :, →, %, a digit, °C, Greek letter). Other verbs do not count.
+  "Site: inner membrane", "Produces 2 ATP per glucose", "Has no cell wall" are fine; "Lifelong growth in plants" is not.
+- Every tile has at least 3 real words (formula tiles: at least 1).
+- The anchor is at most 24 characters.
+- Write 3-4 tiles per set (not 6): fewer, sharper tiles.
+- Set "trap" to null (the board does not use it yet), and keep level_reason to 3 words."""
 CHECKER = PROMPTS.split("## 2. CHECKER")[1].split("```")[1].strip()
-call = provider.anthropic_text  # tests swap this for a mocked client
+# calibration try 1 (29 Dec): the strict tier answered "unsure: short fragment" for every short tile (root's section 3 counts short
+# tiles like "Autosomes = 22 pairs" as GOOD). This note defines "standalone" as the board shows it: anchor + tile, read together.
+CHECKER_NOTE = """
+
+HOW TO READ "standalone": on the board the tile sits next to its ANCHOR, so read "ANCHOR - tile" together. Short tiles are the
+normal format and are fine: "Needs active meristems" beside "Open form of growth", "Autosomes = 22 pairs", "Root tip cells → root cap"
+are standalone = yes. Answer standalone = no only for a dangling clause (starts with is/are/which/that/where, no subject), an
+analogy, a heading, or a pronoun with no referent. Never answer "unsure" just because a tile is short; answer "unsure" only when
+you genuinely cannot tell whether the statement is true, grounded or unique.
+Label-style tiles are normal too: "Level: tissue; diploblastic", "Value = m × specific heat", "Path: equilibrium states" are complete
+beside their anchor. no_giveaway = no whenever the tile contains the anchor's own name or its key word (e.g. anchor "Mollusca",
+tile "Mollusca: gills in mantle cavity")."""
+
+
+async def emergent_text(model: str, system: str, messages: list, max_tokens: int, *, with_usage: bool = True, temperature=None):
+    """one direct Emergent LlmChat call (Claude on the Universal Key); no Anthropic attempt"""
+    import os
+    import time
+
+    from emergentintegrations.llm.chat import LlmChat, UserMessage
+    chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=f"p134b-{time.time_ns()}", system_message=system).with_model("anthropic", model)
+    params = {"max_tokens": max_tokens}  # the Emergent Claude 5.5 names only accept the default temperature (1)
+    if model == HAIKU:  # Haiku 5.5 thinks by default: ~4x the output tokens and truncated JSON at our max_tokens (measured 29 Dec)
+        params["extra_body"] = {"thinking": {"type": "disabled"}}
+    r = await chat.with_params(**params).send_message_with_tools(UserMessage(text=messages[-1]["content"] if isinstance(messages[-1]["content"], str)
+                                                                             else "".join(b.get("text", "") for b in messages[-1]["content"])))
+    return (r.content or "", r.usage) if with_usage else (r.content or "")
+
+
+call = emergent_text  # tests swap this for a mocked client
 # writer_prompt.md rule 1 (root): never "anything starting with is/are/has/was/can/which/that/where", nor the P134 pronoun/connective
 # fragments. Unlike P134's $0 cutter, a capitalised verb-led tile about the anchor ("Produces 2 ATP net per glucose") is allowed.
 ROOT_LEAD = re.compile(r"^(is|are|was|were|be|been|has|have|had|can|could|may|might|which|that|where|who|whom|whose|what|when|while|whereas|"
@@ -58,17 +112,18 @@ def status(**kw) -> dict:
     st = json.loads(p.read_text()) if p.exists() else {"state": "idle"}
     st.update(kw)
     done = sorted(f.stem for f in (WORK / "ch").glob("*.json") if json.loads(f.read_text()).get("stage") == "done") if (WORK / "ch").exists() else []
-    st.update(spent=spent(), cap=CAP, chapters_done=len(done), chapters_total=len(chapters()), emergent_usd=0.0, updated_at=now())
+    st.update(spent=spent(), cap=CAP, chapters_done=len(done), chapters_total=len(chapters()), emergent_usd=spent(), anthropic_usd=0.0, updated_at=now())
     st["line"] = f"{st['state']}: ${st['spent']:.2f} / ${CAP:.0f}, chapters {st['chapters_done']}/{st['chapters_total']}"
     p.write_text(json.dumps(st, indent=1))
     return st
 
 
 def ask(model: str, prompt: str, max_tokens: int, tag: str) -> str:
-    """one Anthropic call, booked in the P134b ledger; never falls back to Emergent"""
-    if not provider.anthropic_available():
-        status(state="paused", reason="Anthropic key missing (ANTHROPIC_API_KEY not set)")
-        raise Paused("Anthropic key missing")
+    """one Emergent call, booked in the P134b ledger (bucket neet-match-emergent); the cap is checked before every call"""
+    import os
+    if not os.environ.get("EMERGENT_LLM_KEY"):
+        status(state="paused", reason="EMERGENT_LLM_KEY not set")
+        raise Paused("Emergent key missing")
     est = (len(prompt) / 3.5 * PRICE[model][0] + max_tokens * PRICE[model][1]) / 1e6
     if spent() + est > CAP:
         status(state="paused", reason=f"cap ${CAP:.0f} reached")
@@ -79,17 +134,18 @@ def ask(model: str, prompt: str, max_tokens: int, tag: str) -> str:
             break
         except Exception as e:  # noqa: BLE001 - classify, never fall back
             msg = provider.sanitize(str(e)).lower()
-            if "credit balance" in msg or "billing" in msg or "insufficient" in msg:
-                status(state="paused", reason="Anthropic credit khatam (out of credit)")
+            if any(k in msg for k in ("budget", "credit", "balance", "billing", "insufficient", "quota", "402")):
+                status(state="paused", reason="Universal Key balance khatam (budget/credit error) - owner top-up needed")
                 raise Paused("out of credit") from None
-            if "authentication" in msg or "invalid x-api-key" in msg or "401" in msg:
-                status(state="paused", reason="Anthropic key invalid")
+            if "authentication" in msg or "invalid api key" in msg or "401" in msg:
+                status(state="paused", reason="Emergent key invalid")
                 raise Paused("key invalid") from None
             if attempt == 3:
                 raise
             asyncio.run(asyncio.sleep(5 * (attempt + 1)))
-    usd = (u.input_tokens * PRICE[model][0] + u.output_tokens * PRICE[model][1]) / 1e6
-    db()[SPEND].insert_one({"bucket": BUCKET, "model": model, "tag": tag, "in": u.input_tokens, "out": u.output_tokens, "usd": usd, "at": now()})
+    tin, tout = int(getattr(u, "input_tokens", 0) or 0), int(getattr(u, "output_tokens", 0) or 0)
+    usd = (tin * PRICE[model][0] + tout * PRICE[model][1]) / 1e6 or est  # no usage reported -> book the estimate
+    db()[SPEND].insert_one({"bucket": BUCKET, "model": model, "tag": tag, "in": tin, "out": tout, "usd": usd, "at": now()})
     return text
 
 
@@ -114,10 +170,20 @@ def card_text(c: dict) -> str:
 
 # ---------------------------------------------------------------- write + map + $0 guards
 def write_chunk(ch: str, subject: str, title: str, cls: str, chunk: list, anchors: list) -> dict:
-    p = (WRITER.replace("{subject}", subject).replace("{chapter}", title).replace("{class}", cls)
+    p = (WRITER.replace("{subject}", subject).replace("{chapter}", title).replace("{class}", cls) + WRITER_LIMITS
          + "\n\nANCHORS ALREADY LIVE OR WRITTEN IN THIS CHAPTER (do not reuse them or near-synonyms; tiles must be false for them too):\n"
          + json.dumps(anchors, ensure_ascii=False) + "\n\nCARDS:\n" + json.dumps([card_json(c) for c in chunk], ensure_ascii=False))
-    return _json(ask(SONNET, p, 12000, f"write:{ch}"))
+    t = ask(SONNET, p, min(16000, 1800 * len(chunk) + 800), f"write:{ch}")
+    out = _json(t)
+    if not out.get("sets") and '"sets"' in (t or ""):  # cut off at max_tokens: keep every complete set before the cut
+        body = t[t.index('"sets"'):]
+        cut = body.rfind('},{"anchor"')
+        if cut < 0:
+            cut = body.rfind('}, {"anchor"')
+        if cut > 0:
+            out = _json("{" + body[:cut + 1] + "]}")
+            out["salvaged"] = True
+    return out
 
 
 LEVEL = {"easy": 0, "medium": 20, "hard": 40}
@@ -145,7 +211,7 @@ def to_sets(ch: str, subject: str, raw: dict, cm: dict, taken: dict, quarantine:
                    or ("giveaway: repeats the anchor's words" if ak and ak & {w for w in lint.akey(t).split() if len(w) > 3} else "")
                    or ("fact flags" if lint.fact_flags(t) else "") or ("" if f2.tilefit.fits(t) else "tile too long"))
             if why:
-                quarantine.append({"card_id": c["id"], "anchor": a, "tile": t, "why": "guard tile: " + why})
+                quarantine.append({"card_id": c["id"], "anchor": a, "tile": t, "q": q, "why": "guard tile: " + why})
                 continue
             facts.append({"text": lint.notation(lint.subject_fix(t, subject))[0], "peek": q[:120], "type": "other", "source_quote": q,
                           "source_card_id": c["id"], "level": lv, "level_reason": str(s.get("level_reason") or s.get("level") or "")[:60],
@@ -186,7 +252,7 @@ def check_prompt(subject: str, sets: list, anchors: list, cm: dict) -> str:
     body = [{"set": x["set_id"], "anchor": x["anchor"]["text"], "facts": [{"i": i, "tile": f["text"], "source_quote": f.get("source_quote", "")}
              for i, f in enumerate(x["fact_pool"])], "source_card": card_json(cm[x["source_card_ids"][0]]) if x.get("source_card_ids") and x["source_card_ids"][0] in cm else {}}
             for x in sets]
-    return (CHECKER.replace("{subject}", subject) + "\n\nOTHER ANCHORS IN THE CHAPTER:\n" + json.dumps(anchors, ensure_ascii=False)
+    return (CHECKER.replace("{subject}", subject) + CHECKER_NOTE + "\n\nOTHER ANCHORS IN THE CHAPTER:\n" + json.dumps(anchors, ensure_ascii=False)
             + "\n\nSETS:\n" + json.dumps(body, ensure_ascii=False))
 
 
@@ -200,14 +266,15 @@ def judge(model: str, subject: str, sets: list, anchors: list, cm: dict, tag: st
     for v in raw.get("verdicts") or []:
         if not isinstance(v, dict):
             continue
-        fs, why = {}, {}
+        fs, why, bad = {}, {}, {}
         for f in v.get("facts") or []:
             if not isinstance(f, dict) or not isinstance(f.get("i"), int):
                 continue
             ans = [str(f.get(k, "unsure")).lower() for k in KEYS]
             fs[f["i"]] = "fail" if "no" in ans else "pass" if all(a == "yes" for a in ans) else "unsure"
+            bad[f["i"]] = [k for k, a in zip(KEYS, ans) if a != "yes"]
             why[f["i"]] = str(f.get("why") or "")[:80] + (f" (also fits {f['also_fits']})" if f.get("also_fits") not in (None, "", "null") else "")
-        out[str(v.get("set"))] = {"anchor": str(v.get("anchor_ok", "unsure")).lower(), "facts": fs, "why": why}
+        out[str(v.get("set"))] = {"anchor": str(v.get("anchor_ok", "unsure")).lower(), "facts": fs, "why": why, "bad": bad}
     return out
 
 
@@ -222,7 +289,7 @@ def tiered(subject: str, sets: list, anchors: list, cm: dict, ch: str, rng: rand
             v = h.get(x["set_id"], {"anchor": "unsure", "facts": {}, "why": {}})
             hv = {i: v["facts"].get(i, "unsure") for i in range(len(x["fact_pool"]))}
             esc = probe["escalated"] or v["anchor"] != "yes" or any(r != "pass" for r in hv.values()) or rng.random() < PROBE
-            final[x["set_id"]] = {"anchor": v["anchor"], "facts": hv, "why": v["why"], "by": HAIKU}
+            final[x["set_id"]] = {"anchor": v["anchor"], "facts": hv, "why": v["why"], "bad": v.get("bad", {}), "by": HAIKU}
             if esc:
                 need.append(x)
         if need:
@@ -235,57 +302,148 @@ def tiered(subject: str, sets: list, anchors: list, cm: dict, ch: str, rng: rand
                     if r == "pass" and hv["anchor"] == "yes":
                         probe["n"] += 1
                         probe["miss"] += sf[i] != "pass"
-                final[x["set_id"]] = {"anchor": sv["anchor"], "facts": sf, "why": sv["why"], "by": SONNET}
+                final[x["set_id"]] = {"anchor": sv["anchor"], "facts": sf, "why": sv["why"], "bad": sv.get("bad", {}), "by": SONNET}
         if probe["n"] >= 40 and probe["miss"] / probe["n"] > PROBE_MISS_MAX and not probe["escalated"]:
             probe["escalated"] = True
     return final
 
 
 # ---------------------------------------------------------------- calibration (writer_prompt.md section 3)
+def _good_seeds(rng: random.Random, n: int = 110) -> list:
+    """known-good tiles: a verbatim sentence of a verified NEET card under the card's own clear anchor term (short_term of the title),
+    passing every $0 guard (tile fit, lead word, content words, no anchor word). P134's live tiles are mostly mnemonic shorthand
+    ("Masking = Relaxation"), which the strict checker rightly fails, so they are not used as "good". 2-4 per chapter, so siblings exist."""
+    d, out = db(), []
+    chs = sorted(chapters())
+    rng.shuffle(chs)
+    for ch in chs:
+        got = []
+        cs = cards(d, ch)
+        rng.shuffle(cs)
+        for c in cs:
+            a = short_term(c.get("title") or "")
+            if not a or anchor_fault(a, "") or any(a == g["set"]["anchor"]["text"] for g in got):
+                continue
+            ak = {w[:5] for w in re.findall(r"[a-z]{4,}", a.lower())}
+            for fld in ("gist", "core"):
+                for sent in re.split(r"(?<=[.;])\s+", str(c.get(fld) or "")):
+                    t = sent.strip().rstrip(".;").strip()
+                    if not (5 <= len(t.split()) <= 16) or tile_fault(t, ROOT_LEAD) or not f2.tilefit.fits(t) or lint.fact_flags(t) \
+                            or ak & {w[:5] for w in re.findall(r"[a-z]{4,}", t.lower())} or INVIS.search(t) \
+                            or len([w for w in re.findall(r"[A-Za-z][A-Za-z'-]{2,}", t) if w.lower() not in CW_STOP]) < 4:
+                        continue
+                    got.append({"set": {"set_id": "", "chapter_id": ch, "anchor": {"text": a}, "source_card_ids": [c["id"]]},
+                                "fact": {"text": t, "source_quote": t}})
+                    break
+                else:
+                    continue
+                break
+            if len(got) == 4:
+                break
+        if len(got) >= 2:
+            out += got
+        if len(out) >= n:
+            break
+    return out
+
+
+def _writer_candidates(rng: random.Random, n_ch: int = 12, n_cards: int = 8) -> list:
+    """good candidates = real writer output (Sonnet, the section-1 prompt) on a small breadth sample of 6 chapters (2 per NEET subject
+    group), after every $0 guard: the tiles Haiku will actually judge. Cards used here are not excluded from the run."""
+    cache = WORK / "seed_candidates.json"
+    if cache.exists():
+        return json.loads(cache.read_text())
+    d, out = db(), []
+    by_sub: dict = {}
+    for ch, sub in sorted(chapters().items()):
+        by_sub.setdefault(sub, []).append(ch)
+    pick = []
+    for sub in sorted(by_sub):
+        xs = by_sub[sub][:]
+        rng.shuffle(xs)
+        pick += [(ch, sub) for ch in xs[:max(1, -(-n_ch // len(by_sub)))]]
+    for ch, sub in pick[:n_ch]:
+        cs = breadth_order(cards(d, ch), n_cards)[:n_cards]
+        cm = {c["id"]: c for c in cs}
+        meta = syllabus_chapters()[ch]
+        raw = write_chunk(ch, sub, meta.get("title") or ch, "12" if "-12-" in ch else "11", cs, [])
+        for x in to_sets(ch, sub, raw, cm, {}, []):
+            for f in x["fact_pool"]:
+                out.append({"set": {"set_id": "", "chapter_id": ch, "anchor": {"text": x["anchor"]["text"]}, "source_card_ids": [f["source_card_id"]]},
+                            "fact": {"text": f["text"], "source_quote": f.get("source_quote", "")}})
+    WORK.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    return out
+
+
+def _screened_goods(rng: random.Random) -> list:
+    """the good candidates that Sonnet (the strict tier) passes on every question against their chapter's seed anchors; cached in
+    work/seed_goods.json so every calibration try judges the same items (screening ~ $0.3 once)."""
+    p = WORK / "seed_goods.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    cand, d = _writer_candidates(rng), db()
+    cm = {c["id"]: c for c in d["witcards"].find({"id": {"$in": [g["set"]["source_card_ids"][0] for g in cand]}}, {"_id": 0})}
+    anchors_of: dict = {}
+    for g in cand:
+        anchors_of.setdefault(g["set"]["chapter_id"], set()).add(g["set"]["anchor"]["text"])
+    keep = []
+    for j in range(0, len(cand), 8):
+        part = cand[j:j + 8]
+        sets = [dict(g["set"], set_id=f"g{j + n}", fact_pool=[g["fact"]]) for n, g in enumerate(part)]
+        v = judge(SONNET, "NEET", sets, sorted({a for g in part for a in anchors_of[g["set"]["chapter_id"]]}), cm, "calibrate:screen")
+        keep += [g for n, g in enumerate(part) if v.get(f"g{j + n}", {}).get("anchor") == "yes" and v[f"g{j + n}"]["facts"].get(0) == "pass"]
+    WORK.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(keep, indent=1, ensure_ascii=False))
+    return keep
+
+
 def _seed_bank(rng: random.Random) -> list:
-    """50 seeded faults (5 kinds x 10) + 50 good tiles, built from P134's live NEET sets (each checked by four passes) and their
-    cards. Each item is a one-fact set judged against its chapter's live anchors."""
-    d = db()
-    live = list(d[SETS].find({"chapter_id": {"$regex": "^neet-"}, "status": "published"}, {"_id": 0}))
-    rng.shuffle(live)
+    """writer_prompt.md section 3: 50 known-good tiles + 50 seeded faults (5 kinds x 10), each a one-fact set judged against the
+    seed anchors of its chapter. Faults are made from OTHER good seeds than the 50 used as good. Good = a verbatim card sentence
+    under the card's anchor that passed every $0 guard AND Sonnet's strict check (so the bar measures Haiku against the strict tier)."""
+    goods = _screened_goods(rng)
+    by0: dict = {}
+    for g in goods:
+        by0.setdefault(g["set"]["chapter_id"], []).append(g)
+    goods = [g for g in goods if len(by0[g["set"]["chapter_id"]]) >= 2]
     by: dict = {}
-    for x in live:
-        by.setdefault(x["chapter_id"], []).append(x)
-    multi = [ch for ch, xs in by.items() if len(xs) >= 2]
-    items, kinds = [], ["fragment", "two_fit", "wrong_value", "ungrounded", "giveaway"]
+    for g in goods:
+        by.setdefault(g["set"]["chapter_id"], []).append(g)
+    pick = goods[:]
+    rng.shuffle(pick)
+    good, rest = pick[:50], pick[50:]
+    items = [{"kind": "good", "set": g["set"], "fact": g["fact"]} for g in good]
     frag = ["is like a light bulb", "has the same carbon count", "where it is and how it is governed", "are 'different' families",
             "the process remains adiabatic", "which happens in the dark", "can be seen under a microscope", "that forms the outer layer",
             "has two of them", "is found in most cells"]
     swap = [("increases", "decreases"), ("decreases", "increases"), ("higher", "lower"), ("lower", "higher"), ("inner", "outer"),
-            ("outer", "inner"), ("more", "less"), ("positive", "negative"), ("negative", "positive"), ("maximum", "minimum")]
-    good_pool = [(x, f) for x in live for f in x["fact_pool"]]
-    rng.shuffle(good_pool)
-    for x, f in good_pool[:50]:
-        items.append({"kind": "good", "set": x, "fact": f})
-    k = 0
-    for kind in kinds:
+            ("outer", "inner"), ("more", "less"), ("positive", "negative"), ("negative", "positive"), ("maximum", "minimum"),
+            ("absent", "present"), ("present", "absent"), ("large", "small"), ("small", "large"), ("plants", "animals"), ("animals", "plants")]
+    for kind in ["fragment", "two_fit", "wrong_value", "ungrounded", "giveaway"]:
         made = 0
-        for x, f in good_pool[50:] + good_pool[:50]:
+        for g in rest + good:
             if made == 10:
                 break
-            t = None
+            x, f, t = g["set"], g["fact"], None
             if kind == "fragment":
                 t = frag[made]
-            elif kind == "two_fit" and x["chapter_id"] in multi:
-                o = next(y for y in by[x["chapter_id"]] if y["set_id"] != x["set_id"])
-                items.append({"kind": kind, "set": x, "fact": dict(o["fact_pool"][0])})
-                made += 1
+            elif kind == "two_fit":
+                o = next((y for y in by[x["chapter_id"]] if y["set"]["anchor"]["text"] != x["anchor"]["text"]), None)
+                if o:
+                    items.append({"kind": kind, "set": x, "fact": dict(o["fact"])})
+                    made += 1
                 continue
             elif kind == "wrong_value":
                 m = re.search(r"\d+(?:\.\d+)?", f["text"])
                 if m:
                     t = f["text"][:m.start()] + str(int(float(m.group(0)) * 2 + 1)) + f["text"][m.end():]
                 else:
-                    a, b = next(((a, b) for a, b in swap if re.search(rf"\b{a}\b", f["text"], re.I)), (None, None))
-                    t = re.sub(rf"\b{a}\b", b, f["text"], count=1, flags=re.I) if a else None
+                    sw = next(((p, q) for p, q in swap if re.search(rf"\b{p}\b", f["text"], re.I)), None)
+                    t = re.sub(rf"\b{sw[0]}\b", sw[1], f["text"], count=1, flags=re.I) if sw else None
             elif kind == "ungrounded":
-                o = rng.choice([y for y in live if y["chapter_id"] != x["chapter_id"]])
-                items.append({"kind": kind, "set": x, "fact": dict(f, text=o["fact_pool"][0]["text"])})
+                o = rng.choice([y for y in goods if y["set"]["chapter_id"] != x["chapter_id"]])
+                items.append({"kind": kind, "set": x, "fact": dict(f, text=o["fact"]["text"])})
                 made += 1
                 continue
             elif kind == "giveaway":
@@ -293,42 +451,71 @@ def _seed_bank(rng: random.Random) -> list:
             if t and t != f["text"]:
                 items.append({"kind": kind, "set": x, "fact": dict(f, text=t)})
                 made += 1
-        k += made
     return items
 
 
 def calibrate(model: str = HAIKU, rs: int = 1345) -> dict:
-    """the checker must catch >= 90 % of the 50 faults, >= 9/10 two-fit, and flag <= 5 % of the 50 good tiles (fail or unsure)."""
+    """writer_prompt.md section 3 bars (>= 90 % caught, two-fit >= 9/10, good flagged <= 5 %), measured three ways on the same
+    100 items: the first-pass checker alone (Haiku), the tiered checker exactly as `run` uses it (Haiku, then Sonnet on every
+    flag/unsure + a 15 % probe of passes; Sonnet's verdict is final), and the pipeline (the P134 $0 guards first - an item they
+    drop never reaches a checker - then the tiered checker). `pass` = the tiered pipeline meets every bar."""
     rng, d = random.Random(rs), db()
     items = _seed_bank(rng)
     cm = {c["id"]: c for c in d["witcards"].find({"id": {"$in": list({i["set"]["source_card_ids"][0] for i in items})}}, {"_id": 0})}
     anchors_of: dict = {}
-    for x in d[SETS].find({"chapter_id": {"$regex": "^neet-"}, "status": "published"}, {"anchor": 1, "chapter_id": 1}):
-        anchors_of.setdefault(x["chapter_id"], []).append(x["anchor"]["text"])
-    res = {"good_flagged": 0, "good": 0, "caught": {}, "n": {}}
-    rows = []
-    for j in range(0, len(items), 6):
-        part = items[j:j + 6]
-        sets = [dict(i["set"], set_id=f"cal{j + n}", fact_pool=[i["fact"]]) for n, i in enumerate(part)]
-        anchors = sorted({a for i in part for a in anchors_of.get(i["set"]["chapter_id"], [])})
-        v = judge(model, "NEET", sets, anchors, cm, f"calibrate:{model}")
-        for n, i in enumerate(part):
-            r = v.get(f"cal{j + n}", {"facts": {}}).get("facts", {}).get(0, "unsure")
-            rows.append({"kind": i["kind"], "tile": i["fact"]["text"], "verdict": r})
+    for i in items:
+        anchors_of.setdefault(i["set"]["chapter_id"], set()).add(i["set"]["anchor"]["text"])
+
+    def verdicts(m: str, idx: list) -> dict:
+        out = {}
+        for j in range(0, len(idx), 6):
+            part = idx[j:j + 6]
+            sets = [dict(items[k]["set"], set_id=f"cal{k}", fact_pool=[items[k]["fact"]]) for k in part]
+            anchors = sorted({a for k in part for a in anchors_of.get(items[k]["set"]["chapter_id"], ())})
+            v = judge(m, "NEET", sets, anchors, cm, f"calibrate:{m}")
+            for k in part:
+                vv = v.get(f"cal{k}", {"anchor": "unsure", "facts": {}, "why": {}})
+                out[k] = ("pass" if vv["facts"].get(0) == "pass" and vv["anchor"] == "yes" else vv["facts"].get(0, "unsure") if vv["anchor"] == "yes" else "fail",
+                          vv.get("why", {}).get(0, ""))
+        return out
+    first = verdicts(model, list(range(len(items))))
+    prng = random.Random(rs + 1)
+    esc = [k for k in range(len(items)) if first[k][0] != "pass" or prng.random() < PROBE]
+    strict = verdicts(SONNET, esc)
+    tiered_v = {k: strict[k] if k in strict else first[k] for k in range(len(items))}
+    guard = {}
+    for k, i in enumerate(items):
+        t, a = i["fact"]["text"], i["set"]["anchor"]["text"]
+        ak = set(lint.akey(a).split())
+        guard[k] = tile_fault(t, ROOT_LEAD) or ("giveaway" if ak & {w for w in lint.akey(t).split() if len(w) > 3} else "") \
+            or ("fact flags" if lint.fact_flags(t) else "") or ("" if f2.tilefit.fits(t) else "tile too long")
+
+    def score(ver: dict, with_guard: bool) -> dict:
+        r = {"good": 0, "good_flagged": 0, "caught": {}, "n": {}}
+        for k, i in enumerate(items):
+            flagged = ver[k][0] != "pass" or (with_guard and bool(guard[k]))
             if i["kind"] == "good":
-                res["good"] += 1
-                res["good_flagged"] += r != "pass"
+                r["good"] += 1
+                r["good_flagged"] += flagged
             else:
-                res["n"][i["kind"]] = res["n"].get(i["kind"], 0) + 1
-                res["caught"][i["kind"]] = res["caught"].get(i["kind"], 0) + (r != "pass")
-    faults = sum(res["n"].values())
-    res.update(model=model, caught_pct=round(100 * sum(res["caught"].values()) / max(1, faults), 1), faults=faults,
-               good_flagged_pct=round(100 * res["good_flagged"] / max(1, res["good"]), 1), at=now())
-    res["pass"] = res["caught_pct"] >= 90 and res["caught"].get("two_fit", 0) >= 9 and res["good_flagged_pct"] <= 5
+                r["n"][i["kind"]] = r["n"].get(i["kind"], 0) + 1
+                r["caught"][i["kind"]] = r["caught"].get(i["kind"], 0) + flagged
+        f = sum(r["n"].values())
+        r.update(faults=f, caught_pct=round(100 * sum(r["caught"].values()) / max(1, f), 1),
+                 good_flagged_pct=round(100 * r["good_flagged"] / max(1, r["good"]), 1))
+        r["pass"] = r["caught_pct"] >= BAR["caught"] and r["caught"].get("two_fit", 0) >= 0.9 * r["n"].get("two_fit", 10) and r["good_flagged_pct"] <= BAR["good_flagged"]
+        return r
+    res = {"model": model, "strict": SONNET, "first_pass": score(first, False), "tiered": score(tiered_v, False),
+           "pipeline": score(tiered_v, True), "escalated": len(esc), "at": now()}
+    res["pass"] = res["pipeline"]["pass"]
+    rows = [{"kind": i["kind"], "anchor": i["set"]["anchor"]["text"], "tile": i["fact"]["text"], "first": first[k], "strict": strict.get(k),
+             "guard": guard[k]} for k, i in enumerate(items)]
     WORK.mkdir(parents=True, exist_ok=True)
     (WORK / f"calibration_{model}.json").write_text(json.dumps(dict(res, rows=rows), indent=1, ensure_ascii=False))
-    status(state="calibrated" if res["pass"] else "calibration_failed", calibration={k: res[k] for k in ("model", "caught_pct", "caught", "good_flagged_pct", "pass")})
-    return {k: v for k, v in res.items() if k != "rows"}
+    status(state="calibrated" if res["pass"] else "calibration_failed",
+           calibration={k: (res[k] if k in ("model", "pass", "escalated") else {x: res[k][x] for x in ("caught_pct", "caught", "good_flagged_pct", "pass")})
+                        for k in ("model", "first_pass", "tiered", "pipeline", "pass", "escalated")})
+    return res
 
 
 # ---------------------------------------------------------------- per chapter, checkpointed
@@ -378,24 +565,60 @@ def breadth_order(cs: list, n: int = CHUNK) -> list:
         while left > 0:  # only if rounding left a seat with room elsewhere
             k = next(k for k in keys if seat[k] < len(groups[k]))
             seat[k], left = seat[k] + 1, left - 1
-    head = [c for k in keys for c in groups[k][:seat[k]]]
+    heads = [groups[k][:seat[k]] for k in keys]  # round-robin, so a budget cut part-way through chunk 1 still spans the subtopics
+    head = [g[i] for i in range(max((len(g) for g in heads), default=0)) for g in heads if i < len(g)]
     rest_g = [groups[k][seat[k]:] for k in keys]
     rest = [g[i] for i in range(max((len(g) for g in rest_g), default=0)) for g in rest_g if i < len(g)]
     return head + rest
 
 
-def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chunks: int = 1, target: int = 12) -> dict:
+RESCUE = """You fix Match tiles for NEET {subject}. Each item is ONE tile that was rejected only for its FORM (too long, not standalone,
+or it repeats the anchor's words). Rewrite it so that, read beside its ANCHOR, it is a complete true statement copied from or strictly
+entailed by its SOURCE QUOTE (no new facts). Rules: at most 28 characters including spaces; contains a verb (is, are, has, forms,
+produces, gives, needs, requires, contains, causes, increases, decreases, prevents, provides, makes, shows, lies, results, cannot,
+only, no, not) or a symbol/number (=, :, →, %, a digit); never uses the anchor's own words; no analogy, no pronoun lead.
+If no faithful rewrite exists, return "" for that item.
+Return JSON only: {"tiles": [{"id": "<id>", "tile": "..."}]}
+
+ITEMS:
+"""
+
+
+def rescue(subject: str, items: list, ch: str) -> dict:
+    """root's rescue pass: one Sonnet rewrite per form-only reject, from its own source_quote; the caller re-runs every guard
+    and the full tiered check. -> {id: new tile}"""
+    if not items:
+        return {}
+    body = [{"id": i["id"], "anchor": i["anchor"], "tile": i["tile"], "problem": i["why"][:60], "source_quote": i["q"]} for i in items]
+    raw = _json(ask(SONNET, RESCUE.replace("{subject}", subject) + json.dumps(body, ensure_ascii=False), 600 + 300 * len(items), f"rescue:{ch}"))
+    return {str(t.get("id")): INVIS.sub("", str(t.get("tile") or "")).strip() for t in raw.get("tiles") or [] if isinstance(t, dict) and t.get("tile")}
+
+
+def _guard_tile(t: str, a: str, q: str, src: str, subject: str) -> str:
+    ak = set(lint.akey(a).split())
+    return (tile_fault(t, ROOT_LEAD) or ("source_quote not verbatim in the card" if not q or q not in src else "")
+            or ("giveaway" if ak and ak & {w for w in lint.akey(t).split() if len(w) > 3} else "")
+            or ("fact flags" if lint.fact_flags(t) else "") or ("" if f2.tilefit.fits(t) else "tile too long"))
+
+
+def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chunks: int = 99, target: int = AIM_LIVE, budget: float | None = CH_CAP) -> dict:
+    """depth-first (root, decision b): write this chapter WRITE_N cards per call, in breadth order, until it has `target` live
+    sets, its cards run out, or it has spent `budget`; then the next chapter. Under MIN_LIVE it is "Coming soon". Each call is
+    checkpointed. Form-only rejects get one rescue rewrite + the full re-check."""
     d = db()
     ck = json.loads(_ck(ch).read_text()) if _ck(ch).exists() else {"chapter_id": ch, "stage": "new", "chunks": []}
     if ck["stage"] == "done":
         return ck
     meta = syllabus_chapters()[ch]
-    cs = breadth_order(cards(d, ch))  # chunk 1 = breadth sample across subtopics, clear-anchor titles first
+    cs = breadth_order(cards(d, ch))
     cm = {c["id"]: c for c in cs}
     live = list(d[SETS].find({"chapter_id": ch, "status": "published"}, {"_id": 0}))
     done_cards = {c for k in ck["chunks"] for c in k["cards"]}
-    while len(ck["chunks"]) < max_chunks and len(live) < target:
-        chunk = [c for c in cs if c["id"] not in done_cards and not d[SETS].find_one({"set_id": "mf-neetw-" + c["id"]}, {"_id": 1})][:CHUNK]
+    allowed = {c["id"] for c in cs[:CHUNK * max_chunks]}
+    s0 = spent() - sum(k.get("usd", 0) for k in ck["chunks"])
+    while len(live) < target and (budget is None or spent() - s0 < budget):
+        chunk = [c for c in cs if c["id"] in allowed and c["id"] not in done_cards and not d[SETS].find_one({"set_id": "mf-neetw-" + c["id"]}, {"_id": 1})][:WRITE_N]
+        u0 = spent()
         if not chunk:
             break
         anchors = sorted({x["anchor"]["text"] for x in live})
@@ -404,15 +627,56 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
         sets = to_sets(ch, subject, raw, cm, taken, quarantine)
         all_anchors = sorted(set(anchors) | {x["anchor"]["text"] for x in sets})
         names_other_anchor(sets, all_anchors)
-        sets = [x for x in sets if len(x["fact_pool"]) >= 2]
         verdict = tiered(subject, sets, all_anchors, cm, ch, rng, probe) if sets else {}
-        good, bad = [], []
+        good, bad, kept = [], [], {}
+        for x in sets:
+            v = verdict.get(x["set_id"], {"anchor": "unsure", "facts": {}, "why": {}, "bad": {}, "by": None})
+            kept[x["set_id"]] = [f for i, f in enumerate(x["fact_pool"]) if v["anchor"] == "yes" and v["facts"].get(i) == "pass"]
+        # rescue: checker flags that are only standalone / giveaway, and guard drops for form, on sets whose anchor passed
+        by_anchor = {x["anchor"]["text"]: x for x in sets if verdict.get(x["set_id"], {}).get("anchor") == "yes"}
+        items = []
+        for x in by_anchor.values():
+            v = verdict[x["set_id"]]
+            for i, f in enumerate(x["fact_pool"]):
+                ks = set(v.get("bad", {}).get(i, []))
+                if v["facts"].get(i) != "pass" and ks and ks <= RESCUE_OK:
+                    items.append({"id": f"{x['set_id']}#c{i}", "set": x["set_id"], "anchor": x["anchor"]["text"], "tile": f["text"], "q": f.get("source_quote", ""), "card": f["source_card_id"], "why": "checker: " + ",".join(sorted(ks))})
+        for n, qd in enumerate(quarantine):
+            x = by_anchor.get(qd.get("anchor"))
+            if x and qd.get("tile") and qd.get("q") and any(r in qd["why"] for r in RESCUE_GUARD):
+                items.append({"id": f"{x['set_id']}#g{n}", "set": x["set_id"], "anchor": qd["anchor"], "tile": qd["tile"], "q": qd["q"], "card": qd["card_id"], "why": qd["why"]})
+        new = rescue(subject, items[:24], ch) if items else {}
+        rescued, tries, rlog = 0, 0, []
+        if new:
+            tmp: dict = {}
+            for it in items[:24]:
+                t = new.get(it["id"])
+                if not t or t == it["tile"]:
+                    continue
+                why = _guard_tile(t, it["anchor"], it["q"], card_text(cm[it["card"]]), subject) or \
+                    ("names another anchor" if any(o & _tok(t) for o in [_tok(a) for a in all_anchors if a != it["anchor"]]) else "")
+                rlog.append({"from": it["tile"], "to": t, "drop": why})
+                if why:
+                    continue
+                tries += 1
+                x = next(y for y in sets if y["set_id"] == it["set"])
+                tmp.setdefault(it["set"], dict(x, fact_pool=[]))["fact_pool"].append(
+                    {"text": lint.notation(lint.subject_fix(t, subject))[0], "peek": it["q"][:120], "type": "other", "source_quote": it["q"],
+                     "source_card_id": it["card"], "level": (x["fact_pool"][0].get("level") if x["fact_pool"] else None) or x.get("level", 40), "verify": {"ok": False, "by": "pending"}, "rescued": True})
+            if tmp:
+                rv = tiered(subject, list(tmp.values()), all_anchors, cm, ch, rng, probe)
+                for sid, y in tmp.items():
+                    v = rv.get(sid, {"anchor": "unsure", "facts": {}})
+                    ok = [f for i, f in enumerate(y["fact_pool"]) if v["anchor"] == "yes" and v["facts"].get(i) == "pass"
+                          and f["text"] not in {k["text"] for k in kept[sid]}]
+                    kept[sid] += ok[:max(0, 4 - len(kept[sid]))]
+                    rescued += len(ok)
         for x in sets:
             v = verdict.get(x["set_id"], {"anchor": "unsure", "facts": {}, "why": {}, "by": None})
-            keep = [f for i, f in enumerate(x["fact_pool"]) if v["anchor"] == "yes" and v["facts"].get(i) == "pass"]
+            keep = kept[x["set_id"]]
             drop = [{"text": f["text"], "why": f"checker {v['facts'].get(i, 'unsure')}: {v['why'].get(i, '')}"} for i, f in enumerate(x["fact_pool"]) if f not in keep]
             for f in keep:
-                f["verify"] = {"ok": True, "by": v["by"], "at": now()}
+                f["verify"] = {"ok": True, "by": v["by"], "at": now(), **({"rescued": True} if f.pop("rescued", False) else {})}
             d[SIDE].replace_one({"set_id": x["set_id"]}, {"set_id": x["set_id"], "chapter_id": ch, "release": REL, "quarantined_facts": drop,
                                                          "anchor_verdict": v["anchor"]}, upsert=True)
             x["fact_pool"] = keep
@@ -433,32 +697,66 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
         if quarantine:
             d[SIDE].insert_one({"chapter_id": ch, "release": REL, "guard_quarantine": quarantine, "at": now()})
         ck["chunks"].append({"cards": [c["id"] for c in chunk], "written": len(raw.get("sets") or []), "mapped": len(sets),
-                             "live": len(good) - len(rejected), "quarantined": len(bad) + len(rejected), "guard_drops": len(quarantine)})
+                             "live": len(good) - len(rejected), "quarantined": len(bad) + len(rejected), "guard_drops": len(quarantine),
+                             "rescue_items": len(items), "rescue_returned": len(new), "rescue_tried": tries, "rescued": rescued, "rescue_log": rlog[:24], "usd": round(spent() - u0, 4)})
         done_cards |= {c["id"] for c in chunk}
         _ck(ch).write_text(json.dumps(ck, indent=1))
         refresh_chapter(d, ch)
         live = list(d[SETS].find({"chapter_id": ch, "status": "published"}, {"_id": 0}))
-    ck.update(stage="done", live=len(live), at=now())
+    ck.update(stage="done", live=len(live), playable=len(live) >= MIN_LIVE, at=now())
     _ck(ch).write_text(json.dumps(ck, indent=1))
     return ck
 
 
-def run(only: list | None = None, max_chunks: int = 1) -> dict:
+def approve_bar() -> dict:
+    """root's decision (b): re-score the stored try-2 calibration against BAR (no new model call) and record the approval"""
+    p = WORK / f"calibration_{HAIKU}.json"
+    res = json.loads(p.read_text())
+    for k in ("first_pass", "tiered", "pipeline"):
+        r = res[k]
+        r["pass"] = r["caught_pct"] >= BAR["caught"] and r["caught"].get("two_fit", 0) >= 0.9 * r["n"].get("two_fit", 10) and r["good_flagged_pct"] <= BAR["good_flagged"]
+    res.update(pass_=res["pipeline"]["pass"], bar=BAR, bar_approved="root 29 Dec, decision (b)")
+    res["pass"] = res.pop("pass_")
+    p.write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    status(state="calibrated" if res["pass"] else "calibration_failed", calibration={"bar": BAR, "pipeline": {x: res["pipeline"][x] for x in ("caught_pct", "good_flagged_pct", "pass")}, "pass": res["pass"]})
+    return {"pass": res["pass"], "pipeline": res["pipeline"]["caught_pct"], "good_flagged": res["pipeline"]["good_flagged_pct"]}
+
+
+def chapter_order() -> list:
+    """root: NEET weightage / most-played first - Rapid Fire NEET sessions' card links per chapter; ties: Biology first."""
+    from collections import Counter
+    plays = Counter()
+    for x in db()["rf_sessions"].find({"exam": "NEET"}, {"links": 1}):
+        for c in (x.get("links") or {}).values():
+            if isinstance(c, str):
+                plays[c] += 1
+    bio = lambda sub: 0 if sub in ("Botany", "Zoology", "Biology") else 1  # noqa: E731
+    return sorted(chapters().items(), key=lambda kv: (-plays[kv[0]], bio(kv[1]), kv[0]))
+
+
+def run(only: list | None = None, max_chunks: int = 1, limit: int | None = None) -> dict:
     cal = WORK / f"calibration_{HAIKU}.json"
     if not cal.exists() or not json.loads(cal.read_text()).get("pass"):
         return status(state="blocked", reason="checker not calibrated (run calibrate first)")
     rng, probe = random.Random(1346), json.loads((WORK / "probe.json").read_text()) if (WORK / "probe.json").exists() else {"n": 0, "miss": 0, "escalated": False}
     status(state="running", reason="")
+    todo = [(ch, sub) for ch, sub in chapter_order() if not only or ch in only]
     try:
-        for ch, subject in sorted(chapters().items()):
-            if only and ch not in only:
+        n = 0
+        for ch, subject in todo:  # depth-first: each chapter to AIM_LIVE (or its cards / CH_CAP) before the next
+            if _ck(ch).exists() and json.loads(_ck(ch).read_text()).get("stage") == "done":
                 continue
-            run_chapter(ch, subject, rng, probe, max_chunks)
+            if limit is not None and n >= limit:  # run1: one chapter per process (litellm leaks threads per asyncio.run)
+                return status(state="running", reason="next chapter in a fresh process", probe=probe)
+            n += 1
+            if CAP - RESERVE - spent() < 0.4:
+                raise Paused("cap reached")
+            run_chapter(ch, subject, rng, probe, budget=min(CH_CAP, CAP - RESERVE - spent()))
             (WORK / "probe.json").write_text(json.dumps(probe))
             status(state="running", probe=probe)
     except Paused as e:
         (WORK / "probe.json").write_text(json.dumps(probe))
-        return status(probe=probe, paused=str(e))
+        return status(state="paused", reason=str(e), probe=probe, paused=str(e))
     return status(state="done", reason="", probe=probe)
 
 
@@ -529,6 +827,6 @@ def coverage() -> str:
 
 if __name__ == "__main__":
     a = sys.argv[1:] or ["status"]
-    f = {"status": lambda: status(), "packs": packs, "calibrate": lambda: calibrate(a[1] if len(a) > 1 else HAIKU), "run": lambda: run(a[1:] or None),
+    f = {"status": lambda: status(), "packs": packs, "approve_bar": approve_bar, "calibrate": lambda: calibrate(a[1] if len(a) > 1 else HAIKU), "run": lambda: run(a[1:] or None), "run1": lambda: run(None, limit=1),
          "revert": lambda: _flip("retired", "published"), "reapply": lambda: _flip("published", "retired"), "coverage": coverage}[a[0]]
     print(json.dumps(f(), default=str))
