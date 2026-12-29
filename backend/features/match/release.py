@@ -60,10 +60,13 @@ def _write(path: Path, lines: list) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+SHIP_NEET = True  # P134 release flag: NEET's own Match content travels with the code; the NEET portal stays OFF (allow_neet absent)
+
+
 def export(db) -> dict:
-    """preview only (sync pymongo): the current JEE Match content -> data/match_release/"""
+    """preview only (sync pymongo): the current JEE Match content (+ NEET's own content since P134, portal OFF) -> data/match_release/"""
     DIR.mkdir(parents=True, exist_ok=True)
-    chs = sorted(db[CHAPTERS].find({"exam": "JEE"}, {"_id": 0}), key=lambda d: d["chapter_id"])
+    chs = sorted(db[CHAPTERS].find({"exam": {"$in": ["JEE", "NEET"] if SHIP_NEET else ["JEE"]}}, {"_id": 0}), key=lambda d: d["chapter_id"])
     ids, hashes = [c["chapter_id"] for c in chs], sorted({c["content_hash"] for c in chs if c.get("content_hash")})
     packs = sorted(db[PACKS].find({"content_hash": {"$in": hashes}}, {"_id": 0}), key=lambda d: d["content_hash"])
     sets = sorted(db[SETS].find({"chapter_id": {"$in": ids}}, {"_id": 0}), key=lambda d: d["set_id"])
@@ -73,12 +76,16 @@ def export(db) -> dict:
     for name, docs, key in (("chapters", chs, "chapter_id"), ("packs", packs, "content_hash"), ("sets", sets, "set_id"), ("conflicts", conf, "pair_id")):
         files[name] = {"file": f"{name}.jsonl.gz", "key": key, "count": len(docs), "sha256": _write(DIR / f"{name}.jsonl.gz", [_line(d) for d in docs])}
     subjects: dict = {}
+    neet: dict = {}
     for c in chs:
         if c.get("set_count"):
-            subjects[c["subject"]] = subjects.get(c["subject"], 0) + 1
+            tgt = neet if c.get("exam") == "NEET" else subjects
+            tgt[c["subject"]] = tgt.get(c["subject"], 0) + 1
     release = "mr-" + _sha("".join(files[n]["sha256"] for n in sorted(files)))[:12]
     man = {"release": release, "exported_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "exam": "JEE", "files": files,
-           "dealable_chapters": dict(sorted(subjects.items())), "published_sets": sum(1 for s in sets if s.get("status") == "published")}
+           "dealable_chapters": dict(sorted(subjects.items())), "published_sets": sum(1 for s in sets if s.get("status") == "published" and s["chapter_id"].startswith("jee-")),
+           "neet": {"dealable_chapters": dict(sorted(neet.items())), "portal": "off",
+                    "published_sets": sum(1 for s in sets if s.get("status") == "published" and s["chapter_id"].startswith("neet-"))}}
     (DIR / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True) + "\n")
     if not PORTAL.exists():
         PORTAL.write_text(json.dumps({"JEE": True, "NEET": False}) + "\n")

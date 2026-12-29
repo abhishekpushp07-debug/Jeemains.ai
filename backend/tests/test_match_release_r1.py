@@ -27,7 +27,8 @@ def test_release_files_check_and_hold_only_jee():
     man = json.loads((R.DIR / "manifest.json").read_text())
     assert R.check() == {"chapters": True, "packs": True, "sets": True, "conflicts": True}  # phase 99: conflict pairs ship as content
     assert man["dealable_chapters"] == {"Chemistry": 21, "Mathematics": 25, "Physics": 29} and man["exam"] == "JEE"
-    assert all(d["exam"] == "JEE" for _, d in R._docs("chapters", man["files"]["chapters"]))
+    ex = [d["exam"] for _, d in R._docs("chapters", man["files"]["chapters"])]  # P134: NEET's own content ships too, portal OFF
+    assert ex.count("JEE") == 75 and set(ex) <= {"JEE", "NEET"} and (ex.count("NEET") == 0) == (not R.SHIP_NEET)
     assert json.loads(R.PORTAL.read_text()) == {"JEE": True, "NEET": False}
 
 
@@ -35,8 +36,11 @@ def test_load_is_idempotent_never_deletes_and_keeps_old_packs(db):
     db["match_v1_packs"].insert_one({"content_hash": "sha256:old-pack", "sets": []})  # an old round's pack
     db["match_sessions"].insert_one({"session_id": "mr_x", "player_id": "mp_x"})  # player data: never touched
     db["match_v1_sets"].insert_one({"set_id": "zz-not-in-release", "status": "published"})
+    man0 = json.loads((R.DIR / "manifest.json").read_text())
     first = R.load(db)
-    assert first["packs_inserted"] == 75 and first["sets_replaced"] == 4442 and first["chapters_replaced"] == 75
+    n_ch = man0["files"]["chapters"]["count"]  # 75 JEE (+ 82 NEET since P134)
+    assert first["packs_inserted"] == man0["files"]["packs"]["count"] == n_ch and first["chapters_replaced"] == n_ch
+    assert first["sets_replaced"] == man0["files"]["sets"]["count"] and db["match_v1_sets"].count_documents({"chapter_id": {"$regex": "^jee-"}}) == 4442
     assert first["portal"]["flags"] == {"JEE": True, "NEET": False} and db["match_flags_log"].count_documents({}) == 2
     again = R.load(db)
     assert (again["packs_inserted"], again["sets_replaced"], again["chapters_replaced"], again["portal"]["changed"]) == (0, 0, 0, {})

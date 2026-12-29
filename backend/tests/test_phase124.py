@@ -25,7 +25,7 @@ def sq(s):
 
 def test_budget_buckets():
     from features.witcards.engine import core
-    assert core.LAUNCH_BUCKETS["launch-neet-rf-gap"] == 21.63 and sum(core.LAUNCH_BUCKETS.values()) == 100.0
+    assert core.LAUNCH_BUCKETS["launch-neet-rf-gap"] == 13.41 and sum(core.LAUNCH_BUCKETS.values()) == 100.0
     assert core.Run.spent_bucket("launch-neet-rf-gap") <= 21.63
     assert core.LAUNCH_BUCKETS["launch-reserve"] == 10.0
 

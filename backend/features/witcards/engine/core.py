@@ -96,6 +96,9 @@ LAUNCH_BUCKETS = {"launch-match-w12": 13.0, "launch-rf-jee": 30.0, "launch-rf-ne
 # root (P124, 28 Dec): the unspent RF leftovers become their own bucket `neet-rf-gap` $21.63 = rf-jee $13.43 + rf-neet $8.20 (closed at spend);
 # bitsat = launch-bitsat $10; stories-copy = launch-copy $7. The parent cap stays $100 and the reserve is untouched.
 LAUNCH_BUCKETS.update({"launch-rf-jee": 16.57, "launch-rf-neet": 21.80, "launch-neet-rf-gap": 21.63})
+# root (P134, 29 Dec): NEET Match gets its own bucket `neet-match` $12 from the P124 leftovers: neet-rf-gap 21.63 -> 13.41 (spent 13.39)
+# and bitsat 10 -> 6.22 (spent 5.05). The parent cap stays $100 and the reserve is untouched.
+LAUNCH_BUCKETS.update({"launch-neet-rf-gap": 13.41, "launch-bitsat": 6.22, "launch-neet-match": 12.0})
 LAUNCH_CAP = 100.0
 BUCKETS.update(LAUNCH_BUCKETS)
 assert abs(sum(LAUNCH_BUCKETS.values()) - LAUNCH_CAP) < 1e-9

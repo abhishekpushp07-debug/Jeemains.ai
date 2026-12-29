@@ -25,4 +25,4 @@ def test_quarantine_kept_unserved():
 
 def test_bitsat_budget_guard():
     from features.witcards.engine import core
-    assert core.LAUNCH_BUCKETS["launch-bitsat"] == 10.0 and core.Run.spent_bucket("launch-bitsat") <= 10.0
+    assert core.LAUNCH_BUCKETS["launch-bitsat"] == 6.22 and core.Run.spent_bucket("launch-bitsat") <= 6.22  # P134 carved the rest

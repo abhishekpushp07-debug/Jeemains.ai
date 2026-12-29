@@ -55,6 +55,13 @@ _flags_memo: list = [0.0, None]  # Phase 105: (monotonic time, flags) of the las
 FLAGS_TTL_S = 5.0  # a flip by the orchestrator shows within 5 s; every catalog read was one Mongo round trip before
 
 
+async def neet_hidden(db=None, dev_ok: bool = True) -> bool:
+    """P134 (REQ-13409): NEET's own Match content is in the DB/release while the NEET portal is OFF; until it opens no API serves it.
+    dev_ok: the preview's dev override (DEV_ROUTES=1, never production) may open sessions/packs for a JRN-13402 check."""
+    from features.colleges import mode
+    return not (await portal_flags(db))["NEET"] and not (dev_ok and mode.dev_routes())
+
+
 async def portal_flags(db=None) -> dict:
     """features.portal for the catalog: {"JEE": bool, "NEET": bool}, false unless the orchestrator set it."""
     import time

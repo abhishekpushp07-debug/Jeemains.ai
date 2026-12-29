@@ -1,0 +1,26 @@
+# Phase 134 evidence: NEET Match content (portal OFF)
+
+- **Sources:** only verified, non-quarantined NEET Wit Cards (not hidden, not alias, linked to the NEET chapter, check_witcard clean). Every fact stores `source_card_id` + `source_quote` (the exact card text it was cut from).
+- **Cutting ($0, code rules):** `features/match/neet134.py` tries the JEE factory2 `struct_draft` first, then a NEET-specific code cutter (short title as the anchor, verbatim clauses from chip/shortcut/gist/core/insight as facts; trap/misconception text is never used). Everything then passes the same factory gates (fact_flags, tilefit, chapter canon, `v1.to_v1` ambiguity) and the JEE importer. Set ids are `mf-neet-<card>`. NEET has its own chapter ids (`neet-*`); no JEE set was relabelled.
+- **Checker calibration (before judging any set):** 60 seeded items (wrong pair, two-fit, wrong value, unsupported). Result: **38/38 seeded faults caught (100 %)**; two-fit **10/10**; 8/30 good facts falsely flagged, which Pro re-judged.
+- **Flash pass:** all 2,562 drafted facts were judged and 609 flagged.
+- **Pro pass:** all 609 flags were re-judged; 179 were rescued and the rest quarantined. On the 10 % probe, Pro disagreed with Flash on 24 of 169 Flash-passed facts (14 two-fit, 8 soft-hyphen notation, 2 other).
+- **$0 guard (after the probe):** removed invisible characters from 78 tile fields. 183 facts were quarantined because their words name another anchor of the same chapter (a two-fit risk). 109 sets fell below 2 facts and were quarantined.
+- **Release `p134-neet-match` (one revertible release):**
+  - **Live:** 721 published sets in 82 NEET chapters.
+  - **Quarantined:** 346 sets, kept with reasons in `match_v1_sets` (status `quarantined`) plus `match_neet_p134_log`; nothing deleted.
+  - **Undo:** `python -m features.match.neet134 revert` puts all 721 sets back to retired, `reapply` restores them; both were verified.
+  - **Shipping:** the sets travel in `data/match_release` behind `release.SHIP_NEET`.
+  - **Portal:** the NEET portal stays OFF (portal.json `{"JEE": true, "NEET": false}`, no `allow_neet`).
+- **Coverage (≥ 6 live sets):** **56/82 = 68.3 %** of NEET chapters (Physics 18/29, Chemistry 19/21, Botany 11/17, Zoology 8/15).
+- **Hidden while the portal is OFF:**
+  - The catalog drops NEET rows, so NEET Home keeps "Match · Soon" and NEET shows 0 sets.
+  - `_chapter` (sessions, sets, packs) and the duels scope refuse NEET chapters. Only the preview dev override (DEV_ROUTES=1, never in production) may start a NEET round for the JRN-13402 check.
+- **JEE unchanged:**
+  - All 75 JEE chapter hashes are identical before and after, with 4,088 published sets.
+  - integrity118's JEE section is unchanged (74/75 hash-vs-live-sets is the same as in HEAD's release, so it predates P134).
+- **Spend:** bucket `launch-neet-match` cap $12, **spent $10.9395** (380 ledger rows; an earlier $11.01 reading included reservations of killed worker processes, which expire) through `provider.complete` with_usage. Reserve untouched ($10 bucket / $5.68 left).
+- **Checks:**
+  - Re-export of the match release: mr-d62d90b8293c, 157 chapters / 157 packs / 5,509 sets.
+  - bundlecheck118 ALL EQUAL.
+  - integrity118 0 drift on every release, with a new `p134-neet-match` section: 721/721 on, 0 drifted, 82/82 hashes.

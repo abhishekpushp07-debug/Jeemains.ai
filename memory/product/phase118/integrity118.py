@@ -113,23 +113,34 @@ out["typesetting"] = {"tex116_expected": len(final), "tex116_in_place": tex_ok, 
                       "live_raw_in_subscripts": db.witcards.count_documents({"hidden": {"$ne": True}, "formula": {"$regex": r"_\{in\}"}})}
 
 # 4. Match P113 + reserve pass
-st = Counter(x["status"] for x in db.match_v1_sets.find({}, {"status": 1}))
+JEE_CH = {"chapter_id": {"$regex": "^jee-"}}  # P134: NEET's own Match content has its own section below
+st = Counter(x["status"] for x in db.match_v1_sets.find(JEE_CH, {"status": 1}))
 eq = neq = 0
 neq_ids = []
-for c in db.match_v1_chapters.find({}, {"_id": 0, "chapter_id": 1, "content_hash": 1}):
+for c in db.match_v1_chapters.find(JEE_CH, {"_id": 0, "chapter_id": 1, "content_hash": 1}):
     p = db.match_v1_packs.find_one({"chapter_id": c["chapter_id"], "created_at": {"$lt": CUT}}, {"_id": 0, "content_hash": 1}, sort=[("created_at", -1)])
     if p and p["content_hash"] == c["content_hash"]:
         eq += 1
     else:
         neq += 1
         neq_ids.append(c["chapter_id"])
-live_hash_ok = sum(1 for c in db.match_v1_chapters.find({}, {"_id": 0, "chapter_id": 1, "content_hash": 1})
+live_hash_ok = sum(1 for c in db.match_v1_chapters.find(JEE_CH, {"_id": 0, "chapter_id": 1, "content_hash": 1})
                    if content_hash(list(db.match_v1_sets.find({"chapter_id": c["chapter_id"], "status": "published"}, {"_id": 0}))) == c["content_hash"])
 rx = re.compile(r"^(md|m3|mq|mf)-[A-Za-z0-9-]+\.[A-Za-z0-9]+$")
 malformed = sum(1 for x in db.match_v1_sets.find({"status": "published"}, {"_id": 0, "fact_pool.fact_id": 1}) for f in x["fact_pool"] if not rx.match(f["fact_id"]))
 out["match"] = {"published_expected": 4088, "published": st.get("published", 0), "quarantined_expected": 183, "quarantined": st.get("quarantined", 0),
                 "retired_expected": 171, "retired": st.get("retired", 0), "chapters": eq + neq, "chapter_hash_equals_last_pre_12_50_pack": eq,
                 "chapters_not_equal": neq_ids, "chapter_hash_equals_its_live_sets": live_hash_ok, "malformed_fact_ids": malformed}
+NEET_CH = {"chapter_id": {"$regex": "^neet-"}}
+_rel134 = json.loads(Path("/app/memory/product/phase134/work/release.json").read_text())
+sn = Counter(x["status"] for x in db.match_v1_sets.find(NEET_CH, {"status": 1}))
+out["p134-neet-match"] = {"published_expected": len(_rel134["published"]), "published": sn.get("published", 0),
+                          "on_drifted": db.match_v1_sets.count_documents({"set_id": {"$in": _rel134["published"]}, "status": {"$ne": "published"}}),
+                          "quarantined_expected": len(_rel134["quarantined"]), "quarantined": sn.get("quarantined", 0),
+                          "chapters": db.match_v1_chapters.count_documents(NEET_CH),
+                          "chapter_hash_equals_its_live_sets": sum(1 for c in db.match_v1_chapters.find(NEET_CH, {"_id": 0}) if content_hash(
+                              list(db.match_v1_sets.find({"chapter_id": c["chapter_id"], "status": "published"}, {"_id": 0}))) == c["content_hash"]),
+                          "portal_neet": bool((db.match_flags.find_one({"flag": "portal"}) or {}).get("NEET", False))}
 
 # 5. NEET state data (files, never in the DB) and the stories
 ns = Path("/app/backend/data/rank/neet_state")

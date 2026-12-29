@@ -236,7 +236,7 @@ def test_module_boundary():
     root = pathlib.Path("/app/backend")
     # The W1 paid pilot builders are offline tools (closed buckets) that read the witcards generation engine; the runtime
     # (router, api_v1, store, importer, engine, identity, ...) may never import them, and only identity.py crosses to the app.
-    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py", "repair2.py", "w10.py", "w12.py"}  # w12.py: P113 offline audit tool, like w10  # w10.py: 99 offline QA/audit tool; factory.py, regate.py: W3 offline content builders (lane-run); factory2.py, repair2.py: W4
+    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py", "repair2.py", "w10.py", "w12.py", "neet134.py"}  # neet134.py: P134 offline NEET Match builder  # w12.py: P113 offline audit tool, like w10  # w10.py: 99 offline QA/audit tool; factory.py, regate.py: W3 offline content builders (lane-run); factory2.py, repair2.py: W4
     bad = []
     for f in (root / "features/match").rglob("*.py"):
         for node in ast.walk(ast.parse(f.read_text())):
@@ -252,7 +252,8 @@ def test_module_boundary():
                                   "boards.py": ("features.daily", "features.daily.daily", "features.trophy.trophy"),  # 97c: dclock, is_test, week_of
                                   "cups.py": ("features.cups.clock", "features.cups.cups", "features.colleges"),  # 97c: RF cup clock/bracket/gem helpers (pure)
                                   "learning.py": ("features.daily",),
-                                  "release.py": ("features.colleges",)}.get(f.name, ()):  # 97c: RF cup clock/bracket/gem helpers (pure)  # 96a social adapter; 97a reuses RF award helpers
+                                  "release.py": ("features.colleges",),
+                                  "portal.py": ("features.colleges",)}.get(f.name, ()):  # 97c: RF cup clock/bracket/gem helpers (pure)  # 96a social adapter; 97a reuses RF award helpers
                     bad.append(f"{f.name}: {m}")
     outside = [str(f) for f in root.rglob("*.py") if ".venv" not in str(f) and "features/match" not in str(f) and not f.name.startswith("test_")
                and not ({"tests", "e1_tests"} & set(f.parts))  # test helpers may drive Match

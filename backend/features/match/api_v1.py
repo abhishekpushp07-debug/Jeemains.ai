@@ -48,7 +48,9 @@ def _not_modified(request: Request, tag: str) -> Optional[Response]:
 
 
 async def _chapter(chapter: str) -> Optional[dict]:
-    return await get_db()[CHAPTERS].find_one({"chapter_id": chapter}, {"_id": 0})
+    from features.match.portal import neet_hidden
+    ch = await get_db()[CHAPTERS].find_one({"chapter_id": chapter}, {"_id": 0})
+    return None if ch and ch.get("exam") == "NEET" and await neet_hidden() else ch
 
 
 E_UNKNOWN = {404: {"description": "Unknown chapter", "content": {"application/json": {"example": ERR("unknown_chapter", "no Match content for chapter x")}}}}
@@ -63,6 +65,8 @@ async def catalog(request: Request):
     rows = await get_db()[CHAPTERS].find({"set_count": {"$gt": 0}}, {"_id": 0, "updated_at": 0}).sort([("order", 1), ("chapter_id", 1)]).to_list(2000)
     from features.match.portal import portal_flags
     flags = await portal_flags(get_db())  # phase 95 (REQ-9501/9502): server-driven Home portals, default off; flipping it changes the ETag
+    if not flags["NEET"]:  # P134: NEET's own content stays out of the catalog (Home keeps "Match · Soon") until the portal opens
+        rows = [r for r in rows if r.get("exam") != "NEET"]
     tag = _etag("catalog", RULES_VERSION, json.dumps(flags, sort_keys=True), *[r["content_hash"] for r in rows])
     if (nm := _not_modified(request, tag)):
         return nm
