@@ -19,7 +19,7 @@ from content_build.quality import db
 from features.llm import provider
 from features.match import factory as v1, importer, lint
 from features.match import factory2 as f2
-from features.match.neet134 import INVIS, _tok, anchor_fault, cards, chapters, tile_fault
+from features.match.neet134 import INVIS, _tok, anchor_fault, cards, chapters, short_term, tile_fault
 from features.match.store import CHAPTERS, SETS, refresh_chapter, syllabus_chapters
 
 WORK = Path("/app/memory/product/phase134b/work")
@@ -346,13 +346,51 @@ def _save_log(log: dict):
     (WORK / "release.json").write_text(json.dumps(log, indent=1))
 
 
+def clear_anchor(c: dict) -> bool:
+    t = short_term(c.get("title") or "")
+    return bool(t) and not anchor_fault(t, "")
+
+
+def breadth_order(cs: list, n: int = CHUNK) -> list:
+    """writer order: the first n cards are a BREADTH sample of the chapter - every subtopic (NCERT section) gets a share in
+    proportion to its card count (largest remainder, >= 1 each while seats last), clear-anchor-titled cards first inside a
+    subtopic; the rest follow, round-robin across subtopics, so later rounds stay spread too."""
+    groups: dict = {}
+    for c in sorted(cs, key=lambda c: (not clear_anchor(c), len(c.get("title") or ""), c["id"])):
+        groups.setdefault(c.get("subtopic_id") or "", []).append(c)
+    keys, total, n = sorted(groups), len(cs), min(n, len(cs))
+    seat = {k: 0 for k in keys}
+    for k in sorted(keys, key=lambda k: -len(groups[k]))[:n]:
+        seat[k] = 1
+    left = n - sum(seat.values())
+    if left > 0:
+        want = {k: n * len(groups[k]) / total for k in keys}
+        extra = {k: max(0.0, want[k] - seat[k]) for k in keys}
+        for k in keys:
+            add = min(int(extra[k]), len(groups[k]) - seat[k], left)
+            seat[k] += add
+            left -= add
+        for k in sorted(keys, key=lambda k: -(extra[k] - int(extra[k]))):
+            if left <= 0:
+                break
+            if seat[k] < len(groups[k]):
+                seat[k], left = seat[k] + 1, left - 1
+        while left > 0:  # only if rounding left a seat with room elsewhere
+            k = next(k for k in keys if seat[k] < len(groups[k]))
+            seat[k], left = seat[k] + 1, left - 1
+    head = [c for k in keys for c in groups[k][:seat[k]]]
+    rest_g = [groups[k][seat[k]:] for k in keys]
+    rest = [g[i] for i in range(max((len(g) for g in rest_g), default=0)) for g in rest_g if i < len(g)]
+    return head + rest
+
+
 def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chunks: int = 1, target: int = 12) -> dict:
     d = db()
     ck = json.loads(_ck(ch).read_text()) if _ck(ch).exists() else {"chapter_id": ch, "stage": "new", "chunks": []}
     if ck["stage"] == "done":
         return ck
     meta = syllabus_chapters()[ch]
-    cs = sorted(cards(d, ch), key=lambda c: (len(c.get("title") or ""), c["id"]))  # short-titled (clearly named) cards first
+    cs = breadth_order(cards(d, ch))  # chunk 1 = breadth sample across subtopics, clear-anchor titles first
     cm = {c["id"]: c for c in cs}
     live = list(d[SETS].find({"chapter_id": ch, "status": "published"}, {"_id": 0}))
     done_cards = {c for k in ck["chunks"] for c in k["cards"]}
@@ -424,6 +462,57 @@ def run(only: list | None = None, max_chunks: int = 1) -> dict:
     return status(state="done", reason="", probe=probe)
 
 
+# ---------------------------------------------------------------- $0 pre-build: writer input packs + cost estimate (no model call)
+def _prompt_for(ch: str, subject: str, chunk: list, anchors: list) -> str:
+    meta = syllabus_chapters()[ch]
+    return (WRITER.replace("{subject}", subject).replace("{chapter}", meta.get("title") or ch).replace("{class}", "12" if "-12-" in ch else "11")
+            + "\n\nANCHORS ALREADY LIVE OR WRITTEN IN THIS CHAPTER (do not reuse them or near-synonyms; tiles must be false for them too):\n"
+            + json.dumps(anchors, ensure_ascii=False) + "\n\nCARDS:\n" + json.dumps([card_json(c) for c in chunk], ensure_ascii=False))
+
+
+def estimate(prompt_chars: int, n_cards: int) -> dict:
+    """tokens ~ chars / 3.5. Writer: ~0.8 sets per card, ~170 output tokens per set (anchor, 3-4 tiles with quotes, learned line).
+    Checker: Haiku sees every set in batches of 6 (prompt + the set's card ~ 2.2k tokens in, ~260 out per fact, ~3.2 facts);
+    Sonnet re-judges ~45 % of sets (flags + unsure + the 15 % probe), same shape."""
+    w_in, sets = prompt_chars / 3.5, 0.8 * n_cards
+    w_out = min(12000, 170 * sets)
+    batches = max(1, round(sets / 6))
+    c_in, c_out = batches * (1500 + 6 * 700), sets * 3.2 * 90
+    usd = (w_in * PRICE[SONNET][0] + w_out * PRICE[SONNET][1] + c_in * PRICE[HAIKU][0] + c_out * PRICE[HAIKU][1]
+           + 0.45 * (c_in * PRICE[SONNET][0] + c_out * PRICE[SONNET][1])) / 1e6
+    return {"writer_in": round(w_in), "writer_out": round(w_out), "check_in": round(c_in), "check_out": round(c_out), "usd": round(usd, 4)}
+
+
+def packs() -> dict:
+    """for every NEET chapter: the verified cards in writer order, <= 40 per chunk, the anchor seed list (live anchors + card titles),
+    the exact first-chunk prompt size and a token/$ estimate. Writes work/packs/<chapter>.json and the totals into status.json."""
+    d, out = db(), {}
+    (WORK / "packs").mkdir(parents=True, exist_ok=True)
+    for ch, subject in sorted(chapters().items()):
+        cs = breadth_order(cards(d, ch))
+        live = sorted({x["anchor"]["text"] for x in d[SETS].find({"chapter_id": ch, "status": "published"}, {"anchor": 1})})
+        seeds = sorted({t for c in cs if (t := short_term(c.get("title") or "")) and f2.tilefit.fits(t) and not anchor_fault(t, "")})
+        chunks = [cs[i:i + CHUNK] for i in range(0, len(cs), CHUNK)]
+        est = [estimate(len(_prompt_for(ch, subject, k, live)), len(k)) for k in chunks]
+        sub = lambda k: sorted({c.get("subtopic_id") or "" for c in k})
+        rec = {"chapter_id": ch, "subject": subject, "cards": len(cs), "subtopics": len(sub(cs)),
+               "first_chunk_subtopics": len(sub(chunks[0])) if chunks else 0,
+               "first_chunk_clear_anchor": sum(map(clear_anchor, chunks[0])) if chunks else 0, "live_anchors": live, "anchor_seeds": seeds,
+               "chunks": [[c["id"] for c in k] for k in chunks], "estimate": est, "first_chunk_usd": est[0]["usd"] if est else 0.0,
+               "all_chunks_usd": round(sum(e["usd"] for e in est), 4)}
+        (WORK / "packs" / f"{ch}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False))
+        out[ch] = rec
+    tot = {"chapters": len(out), "cards": sum(r["cards"] for r in out.values()), "chunks": sum(len(r["chunks"]) for r in out.values()),
+           "subtopics": sum(r["subtopics"] for r in out.values()), "first_chunk_subtopics": sum(r["first_chunk_subtopics"] for r in out.values()),
+           "first_chunk_cards": sum(len(r["chunks"][0]) for r in out.values() if r["chunks"]),
+           "first_chunk_clear_anchor": sum(r["first_chunk_clear_anchor"] for r in out.values()),
+           "first_chunk_per_chapter_usd": round(sum(r["first_chunk_usd"] for r in out.values()), 2),
+           "all_chunks_usd": round(sum(r["all_chunks_usd"] for r in out.values()), 2), "at": now(),
+           "note": "estimate only, no model called; round 1 = run() writes chunk 1 (breadth sample) per chapter (max_chunks=1)"}
+    status(estimate=tot)
+    return tot
+
+
 # ---------------------------------------------------------------- release, coverage, CLI
 def _flip(to: str, frm: str) -> int:
     d, log = db(), _log()
@@ -440,6 +529,6 @@ def coverage() -> str:
 
 if __name__ == "__main__":
     a = sys.argv[1:] or ["status"]
-    f = {"status": lambda: status(), "calibrate": lambda: calibrate(a[1] if len(a) > 1 else HAIKU), "run": lambda: run(a[1:] or None),
+    f = {"status": lambda: status(), "packs": packs, "calibrate": lambda: calibrate(a[1] if len(a) > 1 else HAIKU), "run": lambda: run(a[1:] or None),
          "revert": lambda: _flip("retired", "published"), "reapply": lambda: _flip("published", "retired"), "coverage": coverage}[a[0]]
     print(json.dumps(f(), default=str))

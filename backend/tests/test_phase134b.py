@@ -97,3 +97,27 @@ def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
     assert W._flip("published", "retired") == 1
     n = len(calls)
     assert W.run([CH])["chapters_done"] == 1 and len(calls) == n  # checkpointed: a re-run calls nothing new
+
+
+def test_packs_prebuild_and_estimate_without_any_model_call(scratch, monkeypatch):
+    d, cs = scratch
+
+    async def never(*a, **k):
+        raise AssertionError("packs must not call a model")
+    monkeypatch.setattr(W, "call", never)
+    tot = W.packs()
+    rec = json.loads((W.WORK / "packs" / f"{CH}.json").read_text())
+    assert tot["chapters"] == 1 and rec["cards"] == 3 and rec["chunks"] == [[c["id"] for c in sorted(cs, key=lambda c: (len(c.get("title") or ""), c["id"]))]]
+    assert 0 < rec["first_chunk_usd"] == rec["all_chunks_usd"] and W.status()["estimate"]["first_chunk_per_chapter_usd"] == round(rec["first_chunk_usd"], 2)
+    assert W.estimate(40000, 40)["usd"] > W.estimate(4000, 4)["usd"]
+
+
+def test_breadth_order_spreads_chunk_one_across_subtopics_in_proportion():
+    def c(i, sub, title):
+        return {"id": f"wc-{i:03d}", "subtopic_id": sub, "title": title}
+    cs = [c(i, "s1", f"Mitochondrion {i}") for i in range(60)] + [c(100 + i, "s2", f"Ribosome {i}") for i in range(30)] \
+        + [c(200 + i, "s3", f"Nucleolus {i}") for i in range(9)] + [c(300, "s4", "Centriole")]
+    o = W.breadth_order(cs)
+    head = [x["subtopic_id"] for x in o[:W.CHUNK]]
+    assert sorted(x["id"] for x in o) == sorted(x["id"] for x in cs) and len(head) == 40
+    assert {k: head.count(k) for k in ("s1", "s2", "s3", "s4")} == {"s1": 24, "s2": 12, "s3": 3, "s4": 1}
