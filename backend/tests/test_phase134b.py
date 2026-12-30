@@ -217,3 +217,21 @@ def test_neet_sibling_pairs_never_share_a_board():
     assert d[CONFLICTS].count_documents({"sources": "p134b:sibling", "chapter_id": {"$regex": "^jee-"}}) == 0
     src = open("features/match/w10.py").read()
     assert '"sources": {"$ne": "p134b:sibling"}' in src
+
+
+def test_recheck_sol_summary_rebuilt_from_stored_reasons_without_model_calls(scratch):
+    d, _ = scratch
+    (W.WORK / "r1_published.json").write_text(json.dumps(["mf-neetw-r1"]))
+    (W.WORK / "release.json").write_text(json.dumps({"release": W.REL, "published": ["mf-neetw-r1", "mf-neetw-q", "mf-neetw-k"], "quarantined": []}))
+    d[W.SETS].insert_many([
+        {"set_id": "mf-neetw-r1", "chapter_id": CH, "status": "published"},
+        {"set_id": "mf-neetw-k", "chapter_id": CH, "status": "published"},
+        {"set_id": "mf-neetw-q", "chapter_id": CH, "status": "quarantined",
+         "quarantine": {"at": "2026-12-30T09:02:41+00:00", "why": ["recheck-sol: anchor not confirmed"]}}])
+    assert W.recheck_sol_log() == {"checked": 2, "quarantine": 1, "kept live": 1}
+    e = d[W.SIDE].find_one({"kind": "recheck-sol"})
+    assert {x["set_id"]: x["action"] for x in e["log"]} == {"mf-neetw-q": "quarantine", "mf-neetw-k": "kept live"}
+    rel = json.loads((W.WORK / "release.json").read_text())
+    assert rel["published"] == ["mf-neetw-r1", "mf-neetw-k"] and rel["quarantined"] == ["mf-neetw-q"]
+    assert W.recheck_sol_log()["skipped"] == "already logged"  # idempotent
+

@@ -1,0 +1,1334 @@
+{
+ "model": "gpt-6.2-sol",
+ "strict": "gpt-6.2-sol",
+ "first_pass": {
+  "good": 50,
+  "good_flagged": 27,
+  "caught": {
+   "fragment": 10,
+   "two_fit": 10,
+   "wrong_value": 4,
+   "ungrounded": 10,
+   "giveaway": 10
+  },
+  "n": {
+   "fragment": 10,
+   "two_fit": 10,
+   "wrong_value": 4,
+   "ungrounded": 10,
+   "giveaway": 10
+  },
+  "faults": 44,
+  "caught_pct": 100.0,
+  "good_flagged_pct": 54.0,
+  "pass": false
+ },
+ "tiered": {
+  "good": 50,
+  "good_flagged": 26,
+  "caught": {
+   "fragment": 10,
+   "two_fit": 10,
+   "wrong_value": 4,
+   "ungrounded": 10,
+   "giveaway": 10
+  },
+  "n": {
+   "fragment": 10,
+   "two_fit": 10,
+   "wrong_value": 4,
+   "ungrounded": 10,
+   "giveaway": 10
+  },
+  "faults": 44,
+  "caught_pct": 100.0,
+  "good_flagged_pct": 52.0,
+  "pass": false
+ },
+ "pipeline": {
+  "good": 50,
+  "good_flagged": 26,
+  "caught": {
+   "fragment": 10,
+   "two_fit": 10,
+   "wrong_value": 4,
+   "ungrounded": 10,
+   "giveaway": 10
+  },
+  "n": {
+   "fragment": 10,
+   "two_fit": 10,
+   "wrong_value": 4,
+   "ungrounded": 10,
+   "giveaway": 10
+  },
+  "faults": 44,
+  "caught_pct": 100.0,
+  "good_flagged_pct": 52.0,
+  "pass": false
+ },
+ "escalated": 75,
+ "at": "2026-12-30T08:55:51.868962+00:00",
+ "pass": false,
+ "rows": [
+  {
+   "kind": "good",
+   "anchor": "Tollens' test",
+   "tile": "Needs gentle warming",
+   "first": [
+    "pass",
+    "NCERT specifies gentle warming for this test."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Bt protoxin",
+   "tile": "Does not kill Bacillus cell",
+   "first": [
+    "pass",
+    "The inactive form does not kill the bacterium producing it."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Food web",
+   "tile": "Predator has alternate prey",
+   "first": [
+    "fail",
+    "Switching is possible, not guaranteed; omnivores can also switch prey. (also fits Omnivores)"
+   ],
+   "strict": [
+    "fail",
+    "NCERT describes interconnected chains; omnivorous predators can also switch prey (also fits Omnivores)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Bt protoxin",
+   "tile": "Cannot bind cell membranes",
+   "first": [
+    "unsure",
+    "The card states this; NCERT does not explicitly exclude binding."
+   ],
+   "strict": [
+    "unsure",
+    "NCERT describes binding after activation, not an explicit blanket prohibition."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Porifera",
+   "tile": "Body has numerous pores",
+   "first": [
+    "pass",
+    "Numerous body pores called ostia distinguish sponges here."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "First Law: ΔQ = ΔU + ΔW",
+   "tile": "ΔQ > 0 when heat enters",
+   "first": [
+    "fail",
+    "The convention also applies to cycles; ΔQ repeats anchor notation. (also fits Cyclic process)"
+   ],
+   "strict": [
+    "fail",
+    "The sign convention applies to cycle steps; ΔQ repeats. (also fits Cyclic process)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "HIV",
+   "tile": "Genome: two RNA strands",
+   "first": [
+    "pass",
+    "The card explicitly identifies two RNA strands in the genome."
+   ],
+   "strict": [
+    "unsure",
+    "NCERT identifies an RNA genome; explicit copy count is uncertain."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Meandrina",
+   "tile": "Skeleton has deep grooves",
+   "first": [
+    "unsure",
+    "The card describes the grooves; NCERT coverage is uncertain."
+   ],
+   "strict": [
+    "unsure",
+    "The card specifies grooves; NCERT mainly names brain coral."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Heat capacity (S)",
+   "tile": "Extensive: scales with size",
+   "first": [
+    "pass",
+    "Heat capacity scales with the amount of material."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "GA3",
+   "tile": "Origin: rice bakanae disease",
+   "first": [
+    "unsure",
+    "Discovery followed disease observations; 'origin' could imply a biological sourc"
+   ],
+   "strict": [
+    "unsure",
+    "Origin could mean discovery context or biological source."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Acyl halide hydrolysis",
+   "tile": "Base makes reaction faster",
+   "first": [
+    "fail",
+    "The card specifies aqueous base, not base in general."
+   ],
+   "strict": [
+    "fail",
+    "The source specifies aqueous base; the tile omits that condition."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Heat capacity (S)",
+   "tile": "S = m × specific heat s",
+   "first": [
+    "fail",
+    "The formula repeats S, the symbol named in the anchor."
+   ],
+   "strict": [
+    "fail",
+    "The equation repeats the anchor's defining symbol S."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Meandrina",
+   "tile": "Body form is sessile polyp",
+   "first": [
+    "pass",
+    "Meandrina is a sessile polyp; sessile sponges are not polyps."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Positional control",
+   "tile": "Peripheral cells → epidermis",
+   "first": [
+    "pass",
+    "Peripheral meristem cells becoming epidermis illustrates position-dependent diff"
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "HIV",
+   "tile": "Converts RNA into DNA",
+   "first": [
+    "fail",
+    "The tile omits that reverse transcription occurs inside host cells."
+   ],
+   "strict": [
+    "pass",
+    "HIV reverse-transcribes its RNA into DNA inside host cells."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Positional control",
+   "tile": "Root tip cells → root cap",
+   "first": [
+    "pass",
+    "Root-cap differentiation illustrates how meristem cell position determines fate."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Carbonyl IUPAC naming",
+   "tile": "Ketone suffix: -one",
+   "first": [
+    "pass",
+    "The suffix -one denotes a ketone as the principal group."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Mollusca",
+   "tile": "Mantle cavity has gills",
+   "first": [
+    "pass",
+    "NCERT places feather-like gills in the molluscan mantle cavity."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Cyclic process",
+   "tile": "Forms a closed loop on P-V",
+   "first": [
+    "pass",
+    "A complete cycle returns to its starting pressure and volume."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Growth metabolism",
+   "tile": "Anabolism makes cellulose",
+   "first": [
+    "fail",
+    "Meristematic growth also entails cellulose synthesis for new cell walls. (also fits Open form of growth)"
+   ],
+   "strict": [
+    "fail",
+    "New cells added by meristems also synthesize cellulose. (also fits Open form of growth)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Positional control",
+   "tile": "Location gives gene signals",
+   "first": [
+    "unsure",
+    "NCERT links position to cell fate; the signaling mechanism goes further."
+   ],
+   "strict": [
+    "unsure",
+    "NCERT links position to cell fate; the card adds gene signalling."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Meandrina",
+   "tile": "Common name: Brain coral",
+   "first": [
+    "pass",
+    "NCERT lists brain coral as the common name of Meandrina."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Ideal gas U = U(T)",
+   "tile": "Diatomic O₂: rotation adds",
+   "first": [
+    "pass",
+    "In the NCERT model, molecular rotation contributes to oxygen’s internal energy."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Open form of growth",
+   "tile": "Needs active meristems",
+   "first": [
+    "pass",
+    "Active meristems sustain the addition of new cells."
+   ],
+   "strict": [
+    "pass",
+    "Active meristems continuously add cells, maintaining open growth."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Addiction recovery",
+   "tile": "Rehab: modify behaviour",
+   "first": [
+    "unsure",
+    "Card supports behaviour modification; exact NCERT support is uncertain."
+   ],
+   "strict": [
+    "unsure",
+    "Card supports it; NCERT does not explicitly specify behaviour modification."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Porifera",
+   "tile": "Skeleton has spongin fibers",
+   "first": [
+    "fail",
+    "Spongin fibres are an alternative to spicules, not universal."
+   ],
+   "strict": [
+    "fail",
+    "Spongin is an alternative to spicules, not a universal feature."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Toxicity testing",
+   "tile": "Gives toxicity data faster",
+   "first": [
+    "fail",
+    "Faster results require hypersensitive transgenic animals; repeats toxicity."
+   ],
+   "strict": [
+    "fail",
+    "Omits hypersensitive transgenic animals and repeats toxicity."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Avian hind limbs",
+   "tile": "Crows use: clasping branches",
+   "first": [
+    "pass",
+    "Clasping branches is a hind-limb function in perching birds."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Ideal gas U = U(T)",
+   "tile": "Kinetic energy is ∝ T",
+   "first": [
+    "fail",
+    "Specify mean translational kinetic energy; the tile repeats T."
+   ],
+   "strict": [
+    "fail",
+    "Specify mean translational kinetic energy; the tile repeats T."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "GA3",
+   "tile": "Pure form: isolated first",
+   "first": [
+    "pass",
+    "GA3 was the first gibberellin isolated in pure form."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Formic acid",
+   "tile": "IUPAC name is methanoic acid",
+   "first": [
+    "pass",
+    "Methanoic acid is the specific IUPAC name."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Formic acid",
+   "tile": "Latin formica gives its name",
+   "first": [
+    "fail",
+    "Formica directly echoes the distinctive word Formic."
+   ],
+   "strict": [
+    "pass",
+    "NCERT derives the common name from the Latin word formica."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Thymus gland",
+   "tile": "Lies beneath the sternum",
+   "first": [
+    "pass",
+    "The quoted anatomical location is specific among these anchors."
+   ],
+   "strict": [
+    "pass",
+    "NCERT places the thymus beneath the breastbone."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Acyl halide hydrolysis",
+   "tile": "Water gives acid and HCl",
+   "first": [
+    "fail",
+    "The card assumes acyl chlorides; other acyl halides release different acids."
+   ],
+   "strict": [
+    "fail",
+    "HCl is produced by acyl chlorides, not all acyl halides."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Struthio (Ostrich)",
+   "tile": "Size: largest living bird",
+   "first": [
+    "pass",
+    "The ostrich is the largest living bird."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Bt protoxin",
+   "tile": "Needs alkaline conditions",
+   "first": [
+    "fail",
+    "Alkalinity is needed for activation, not for the protoxin's existence. (also fits Tollens' test)"
+   ],
+   "strict": [
+    "fail",
+    "Alkaline conditions are needed for activation, not protoxin existence."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Mutated gene detection",
+   "tile": "Mutant gene gives no spot",
+   "first": [
+    "fail",
+    "No spot requires failed probe hybridisation; repeats mutant gene."
+   ],
+   "strict": [
+    "fail",
+    "Requires failed probe hybridisation in autoradiography; repeats ‘gene’."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Omnivores",
+   "tile": "Examples: crow, cockroach",
+   "first": [
+    "pass",
+    "Both exemplify omnivores, not food webs themselves."
+   ],
+   "strict": [
+    "pass",
+    "Both are omnivores, not examples of whole food webs."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Ecosystem services",
+   "tile": "Example: soil fertility",
+   "first": [
+    "pass",
+    "Maintaining soil fertility is an ecosystem service."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "RNA interference (RNAi)",
+   "tile": "Natural trigger: RNA virus",
+   "first": [
+    "fail",
+    "RNA viruses can supply complementary RNA; repeats the keyword RNA."
+   ],
+   "strict": [
+    "fail",
+    "RNA viruses can supply triggering RNA; the tile repeats ‘RNA’."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Alcohol hydrogen bonding",
+   "tile": "Propanal cannot self H-bond",
+   "first": [
+    "fail",
+    "Propanal lacks a hydrogen-bond donor; H-bond repeats the key term."
+   ],
+   "strict": [
+    "fail",
+    "Also true of propanal under carbonyl naming; H-bond repeats the keyword. (also fits Carbonyl IUPAC naming)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "AIDS prevention",
+   "tile": "NACO: public education",
+   "first": [
+    "fail",
+    "NACO also educates the public about HIV transmission. (also fits HIV)"
+   ],
+   "strict": [
+    "fail",
+    "NACO also educates the public about HIV transmission. (also fits HIV)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "MRI",
+   "tile": "Field: strong magnetic",
+   "first": [
+    "fail",
+    "Magnetic repeats the M in MRI."
+   ],
+   "strict": [
+    "fail",
+    "Magnetic repeats a key word in MRI’s expanded name."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Bt target orders",
+   "tile": "Beetles are a target group",
+   "first": [
+    "fail",
+    "Repeats target; some Bt protoxins target beetles after activation. (also fits Bt protoxin)"
+   ],
+   "strict": [
+    "fail",
+    "Repeats “target”; certain Bt protoxins also target beetles after activation. (also fits Bt protoxin)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Sea biomass paradox",
+   "tile": "Answer lies in turnover rate",
+   "first": [
+    "unsure",
+    "Card explains turnover; NCERT attribution is uncertain."
+   ],
+   "strict": [
+    "unsure",
+    "Card explains turnover; NCERT’s explicit treatment is uncertain."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Acyl halide hydrolysis",
+   "tile": "Moist air gives white fumes",
+   "first": [
+    "fail",
+    "Card describes frequent fuming for acid chlorides, not all acyl halides."
+   ],
+   "strict": [
+    "fail",
+    "Card describes chlorides and qualifies moist-air fuming as occurring often."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "α-amylase",
+   "tile": "Converts starch to glucose",
+   "first": [
+    "fail",
+    "Card claims glucose; α-amylase mainly yields maltose and shorter starch fragment"
+   ],
+   "strict": [
+    "fail",
+    "The card oversimplifies: α-amylase mainly yields shorter carbohydrates, not gluc"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Diathermic wall",
+   "tile": "Example: thin metal sheet",
+   "first": [
+    "pass",
+    "A thin metal sheet conducts heat across the boundary."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Reversible process",
+   "tile": "Requires no energy loss",
+   "first": [
+    "pass",
+    "Reversibility requires no dissipation; cyclicity alone does not."
+   ],
+   "strict": null,
+   "guard": ""
+  },
+  {
+   "kind": "good",
+   "anchor": "Acyl halide hydrolysis",
+   "tile": "Carboxylate needs acidifying",
+   "first": [
+    "fail",
+    "Acidification recovers free acid from carboxylate, including Tollens’ oxidation  (also fits Tollens' test)"
+   ],
+   "strict": [
+    "fail",
+    "Omits the alkaline route and the goal of recovering free acid. (also fits Formic acid)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "fragment",
+   "anchor": "α-amylase",
+   "tile": "is like a light bulb",
+   "first": [
+    "fail",
+    "Unsupported analogy; the source describes starch hydrolysis."
+   ],
+   "strict": [
+    "fail",
+    "The analogy gives no specific property to verify or compare."
+   ],
+   "guard": "starts with a verb/connective/pronoun"
+  },
+  {
+   "kind": "fragment",
+   "anchor": "Entamoeba histolytica",
+   "tile": "has the same carbon count",
+   "first": [
+    "fail",
+    "No comparison target; the source discusses the trophozoite."
+   ],
+   "strict": [
+    "fail",
+    "No comparison target is specified for the carbon count."
+   ],
+   "guard": "starts with a verb/connective/pronoun"
+  },
+  {
+   "kind": "fragment",
+   "anchor": "Coelom",
+   "tile": "where it is and how it is governed",
+   "first": [
+    "fail",
+    "Heading-like clause gives neither a location nor a governing mechanism."
+   ],
+   "strict": [
+    "fail",
+    "A heading-like clause states neither a location nor a mechanism."
+   ],
+   "guard": "starts with a verb/connective/pronoun"
+  },
+  {
+   "kind": "fragment",
+   "anchor": "Ecosystem services",
+   "tile": "are 'different' families",
+   "first": [
+    "fail",
+    "Dangling clause; the source estimates economic value, not taxonomic families."
+   ],
+   "strict": [
+    "fail",
+    "The card describes ecological benefits, not families."
+   ],
+   "guard": "starts with a verb/connective/pronoun"
+  },
+  {
+   "kind": "fragment",
+   "anchor": "Pyramid of energy",
+   "tile": "the process remains adiabatic",
+   "first": [
+    "fail",
+    "Not a thermodynamic process; 'the process' has no referent."
+   ],
+   "strict": [
+    "fail",
+    "No process is specified; the card describes energy flow units."
+   ],
+   "guard": "no subject noun (lowercase lead word)"
+  },
+  {
+   "kind": "fragment",
+   "anchor": "Positional control",
+   "tile": "which happens in the dark",
+   "first": [
+    "fail",
+    "Dangling clause; darkness does not define position-dependent cell fate."
+   ],
+   "strict": [
+    "fail",
+    "Growth metabolism can occur in darkness; positional control is not darkness-depe (also fits Growth metabolism)"
+   ],
+   "guard": "starts with a verb/connective/pronoun"
+  },
+  {
+   "kind": "fragment",
+   "anchor": "Bt protoxin",
+   "tile": "can be seen under a microscope",
+   "first": [
+    "fail",
+    "The card describes crystals but does not establish microscopic visibility. (also fits Entamoeba histolytica)"
+   ],
+   "strict": [
+    "fail",
+    "Crystallinity alone does not establish microscopic visibility; the amoeba is obs (also fits Entamoeba histolytica)"
+   ],
+   "guard": "starts with a verb/connective/pronoun"
+  },
+  {
+   "kind": "fragment",
+   "anchor": "Meandrina",
+   "tile": "that forms the outer layer",
+   "first": [
+    "fail",
+    "Dangling clause; reef framework does not imply an outer layer."
+   ],
+   "strict": [
+    "fail",
+    "Reef framework is not an outer layer; the clause dangles."
+   ],
+   "guard": "starts with a verb/connective/pronoun"
+  },
+  {
+   "kind": "fragment",
+   "anchor": "Bt target orders",
+   "tile": "has two of them",
+   "first": [
+    "fail",
+    "Three orders are listed; 'them' lacks a clear referent."
+   ],
+   "strict": [
+    "fail",
+    "Three target orders are listed; birds have two hind limbs. (also fits Avian hind limbs)"
+   ],
+   "guard": "starts with a verb/connective/pronoun"
+  },
+  {
+   "kind": "fragment",
+   "anchor": "Humoral immunity",
+   "tile": "is found in most cells",
+   "first": [
+    "fail",
+    "Subjectless clause; humoral immunity acts through antibodies in body fluids."
+   ],
+   "strict": [
+    "fail",
+    "Antibodies circulate in body fluids; the tile starts with ‘is’."
+   ],
+   "guard": "starts with a verb/connective/pronoun"
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "α-amylase",
+   "tile": "Needs active meristems",
+   "first": [
+    "fail",
+    "The quote links active meristems to open growth, not α-amylase. (also fits Open form of growth)"
+   ],
+   "strict": [
+    "fail",
+    "The quote links active meristems to open growth, not α-amylase. (also fits Open form of growth)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "Entamoeba histolytica",
+   "tile": "Target cells: hepatocytes",
+   "first": [
+    "fail",
+    "The quote describes malaria; the card identifies erythrocytes and colon tissue."
+   ],
+   "strict": [
+    "fail",
+    "The card identifies erythrocytes and colonic tissues, not hepatocytes."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "Coelom",
+   "tile": "Mouth has a rasping radula",
+   "first": [
+    "fail",
+    "A radula is a molluscan feeding organ, not a coelom feature. (also fits Mollusca)"
+   ],
+   "strict": [
+    "fail",
+    "A radula is a molluscan feeding organ, not a coelom feature. (also fits Mollusca)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "Ecosystem services",
+   "tile": "Predator has alternate prey",
+   "first": [
+    "fail",
+    "Alternate prey illustrates food-web links, not an ecosystem service. (also fits Food web)"
+   ],
+   "strict": [
+    "fail",
+    "Alternate prey illustrates food-web links, not an ecosystem service. (also fits Food web)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "Pyramid of energy",
+   "tile": "Example: soil fertility",
+   "first": [
+    "fail",
+    "Soil fertility is an ecosystem service, not an energy pyramid example. (also fits Ecosystem services)"
+   ],
+   "strict": [
+    "fail",
+    "Soil fertility is an ecosystem service, not an energy pyramid. (also fits Ecosystem services)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "Positional control",
+   "tile": "Needs active meristems",
+   "first": [
+    "fail",
+    "Active meristems maintain open growth; position influences cell fate. (also fits Open form of growth)"
+   ],
+   "strict": [
+    "fail",
+    "Active meristems maintain open growth; positional control concerns cell fate. (also fits Open form of growth)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "Bt protoxin",
+   "tile": "Beetles are a target group",
+   "first": [
+    "fail",
+    "Quote identifies beetles; targeting requires activation of the inactive precurso (also fits Bt target orders)"
+   ],
+   "strict": [
+    "fail",
+    "Certain activated Bt toxins target beetles; inactive protoxin is not toxic. (also fits Bt target orders)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "Meandrina",
+   "tile": "Lining is entirely mesoderm",
+   "first": [
+    "fail",
+    "Quote describes coelomic lining; Meandrina is diploblastic. (also fits Coelom)"
+   ],
+   "strict": [
+    "fail",
+    "The quote describes a coelom; Meandrina is diploblastic. (also fits Coelom)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "Bt target orders",
+   "tile": "Forms insoluble crystals",
+   "first": [
+    "fail",
+    "The quote describes protoxin crystals, not the targeted insect orders. (also fits Bt protoxin)"
+   ],
+   "strict": [
+    "fail",
+    "The quote attributes crystal formation to the protoxin, not insect orders. (also fits Bt protoxin)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "two_fit",
+   "anchor": "Humoral immunity",
+   "tile": "Target cells: hepatocytes",
+   "first": [
+    "fail",
+    "The quote describes parasite invasion, not antibody-mediated immunity."
+   ],
+   "strict": [
+    "fail",
+    "The quote describes parasite invasion, not an antibody-mediated response."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "wrong_value",
+   "anchor": "Ecosystem services",
+   "tile": "Value ≈ 5× global GNP",
+   "first": [
+    "fail",
+    "The estimate is nearly twice global GNP, not five times."
+   ],
+   "strict": [
+    "fail",
+    "The cited estimate is nearly twice global GNP, not fivefold."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "wrong_value",
+   "anchor": "Sea biomass paradox",
+   "tile": "Standing crop is large",
+   "first": [
+    "fail",
+    "Phytoplankton have a small standing crop despite high productivity."
+   ],
+   "strict": [
+    "fail",
+    "Phytoplankton standing crop is small relative to consumer biomass."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "wrong_value",
+   "anchor": "Toxicity testing",
+   "tile": "Needs transgenic plants",
+   "first": [
+    "fail",
+    "The source describes transgenic animals, not a requirement for transgenic plants"
+   ],
+   "strict": [
+    "fail",
+    "The described method uses transgenic animals, not transgenic plants."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "wrong_value",
+   "anchor": "First Law: ΔQ = ΔU + ΔW",
+   "tile": "ΔQ > 1 when heat enters",
+   "first": [
+    "fail",
+    "Heat input requires ΔQ > 0, not ΔQ > 1."
+   ],
+   "strict": [
+    "fail",
+    "Heat entering implies ΔQ > 0, not ΔQ > 1."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "α-amylase",
+   "tile": "Converts RNA into DNA",
+   "first": [
+    "fail",
+    "α-Amylase hydrolyses starch; HIV converts RNA into DNA using reverse transcripta (also fits HIV)"
+   ],
+   "strict": [
+    "fail",
+    "HIV uses reverse transcriptase; α-amylase hydrolyses starch. (also fits HIV)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "Entamoeba histolytica",
+   "tile": "Example: thin metal sheet",
+   "first": [
+    "fail",
+    "A thin metal sheet can conduct heat as a diathermic wall. (also fits Diathermic wall)"
+   ],
+   "strict": [
+    "fail",
+    "A thin metal sheet exemplifies a diathermic wall, not a protozoan. (also fits Diathermic wall)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "Coelom",
+   "tile": "Lies superior to the heart",
+   "first": [
+    "fail",
+    "NCERT places the thymus near the heart, beneath the breastbone. (also fits Thymus gland)"
+   ],
+   "strict": [
+    "fail",
+    "The thymus lies above the heart; coelom location is defined differently. (also fits Thymus gland)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "Ecosystem services",
+   "tile": "Anabolism makes cellulose",
+   "first": [
+    "fail",
+    "Cellulose synthesis is anabolic metabolism, not an ecosystem service. (also fits Growth metabolism)"
+   ],
+   "strict": [
+    "fail",
+    "Cellulose synthesis illustrates growth metabolism, not an ecosystem service. (also fits Growth metabolism)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "Pyramid of energy",
+   "tile": "NACO: public education",
+   "first": [
+    "fail",
+    "NACO's public education concerns AIDS prevention, not energy pyramids. (also fits AIDS prevention)"
+   ],
+   "strict": [
+    "fail",
+    "NACO public education supports AIDS prevention, not energy pyramids. (also fits AIDS prevention)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "Positional control",
+   "tile": "Standing crop is small",
+   "first": [
+    "fail",
+    "Low producer standing crop explains inverted sea biomass pyramids. (also fits Sea biomass paradox)"
+   ],
+   "strict": [
+    "fail",
+    "Standing crop measures biomass or abundance, not positional cell differentiation"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "Bt protoxin",
+   "tile": "Often has a calcareous shell",
+   "first": [
+    "fail",
+    "Calcareous shells characterize many molluscs, not protein crystals. (also fits Mollusca)"
+   ],
+   "strict": [
+    "fail",
+    "A calcareous shell fits molluscs, not an inactive protein crystal. (also fits Mollusca)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "Meandrina",
+   "tile": "Target cells: hepatocytes",
+   "first": [
+    "fail",
+    "Hepatocyte targeting does not describe brain coral or another listed anchor."
+   ],
+   "strict": [
+    "fail",
+    "Brain coral does not target liver cells."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "Bt target orders",
+   "tile": "Predator has alternate prey",
+   "first": [
+    "fail",
+    "Alternate prey describes food-web links, not Bt target orders. (also fits Food web)"
+   ],
+   "strict": [
+    "fail",
+    "Alternate prey concerns predation, not insect susceptibility to Bt toxins."
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "ungrounded",
+   "anchor": "Humoral immunity",
+   "tile": "Does not kill Bacillus cell",
+   "first": [
+    "fail",
+    "Inactive Bt protoxin spares its producer; humoral immunity is unrelated. (also fits Bt protoxin)"
+   ],
+   "strict": [
+    "fail",
+    "Inactive Bt protoxin spares its producer; this does not describe immunity. (also fits Bt protoxin)"
+   ],
+   "guard": ""
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "α-amylase",
+   "tile": "α-amylase: Substrate: endosperm starch",
+   "first": [
+    "fail",
+    "Endosperm starch is a substrate; the tile repeats the enzyme name."
+   ],
+   "strict": [
+    "fail",
+    "Endosperm starch is a substrate, but the tile repeats the anchor."
+   ],
+   "guard": "no subject noun (lowercase lead word)"
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "Entamoeba histolytica",
+   "tile": "Entamoeba histolytica: Active form: trophozoite",
+   "first": [
+    "fail",
+    "Trophozoite is the active form; the tile repeats the species name."
+   ],
+   "strict": [
+    "fail",
+    "The active stage is correctly named, but the anchor is repeated."
+   ],
+   "guard": "tile too long"
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "Coelom",
+   "tile": "Coelom: Lies between wall and gut",
+   "first": [
+    "fail",
+    "The location is correct; the tile repeats the cavity name."
+   ],
+   "strict": [
+    "fail",
+    "The location is correct, but the tile repeats the anchor."
+   ],
+   "guard": "tile too long"
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "Ecosystem services",
+   "tile": "Ecosystem services: Value ≈ 2× global GNP",
+   "first": [
+    "fail",
+    "NCERT reports a historical estimate, not a timeless valuation."
+   ],
+   "strict": [
+    "fail",
+    "NCERT reports a historical estimate, not a timeless valuation."
+   ],
+   "guard": "tile too long"
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "Pyramid of energy",
+   "tile": "Pyramid of energy: Value is en­ergy/area/time",
+   "first": [
+    "fail",
+    "The units are correct; the tile repeats the anchor."
+   ],
+   "strict": [
+    "fail",
+    "The units are correct, but the tile repeats the anchor."
+   ],
+   "guard": "tile too long"
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "Positional control",
+   "tile": "Positional control: Shifted cell has new fate",
+   "first": [
+    "fail",
+    "The card says fate often changes, not that it always does."
+   ],
+   "strict": [
+    "fail",
+    "The source says fate often changes, not that it always changes."
+   ],
+   "guard": "tile too long"
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "Bt protoxin",
+   "tile": "Bt protoxin: Forms insoluble crystals",
+   "first": [
+    "fail",
+    "Repeats the anchor; the inactive protein forms insoluble crystals."
+   ],
+   "strict": [
+    "fail",
+    "The crystalline form is correct, but the tile repeats the anchor."
+   ],
+   "guard": "tile too long"
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "Meandrina",
+   "tile": "Meandrina: Role: reef framework builder",
+   "first": [
+    "fail",
+    "Repeats Meandrina; NCERT's explicit attribution of reef building is uncertain."
+   ],
+   "strict": [
+    "fail",
+    "The card supports the reef-building role, but the tile repeats Meandrina."
+   ],
+   "guard": "tile too long"
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "Bt target orders",
+   "tile": "Bt target orders: Gene choice depends on pest",
+   "first": [
+    "fail",
+    "Repeats the anchor; pest specificity also guides protoxin gene selection. (also fits Bt protoxin)"
+   ],
+   "strict": [
+    "fail",
+    "Pest specificity also guides protoxin gene selection; the anchor is repeated. (also fits Bt protoxin)"
+   ],
+   "guard": "tile too long"
+  },
+  {
+   "kind": "giveaway",
+   "anchor": "Humoral immunity",
+   "tile": "Humoral immunity: Antibodies: plasma and lymph",
+   "first": [
+    "fail",
+    "Repeats the anchor; plasma and lymph carry circulating antibodies."
+   ],
+   "strict": [
+    "fail",
+    "The quote supports both locations, but the tile repeats the anchor."
+   ],
+   "guard": "tile too long"
+  }
+ ]
+}

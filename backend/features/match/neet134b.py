@@ -90,6 +90,16 @@ you genuinely cannot tell whether the statement is true, grounded or unique.
 Label-style tiles are normal too: "Level: tissue; diploblastic", "Value = m × specific heat", "Path: equilibrium states" are complete
 beside their anchor. no_giveaway = no whenever the tile contains the anchor's own name or its key word (e.g. anchor "Mollusca",
 tile "Mollusca: gills in mantle cavity")."""
+# GPT-6.2 Sol calibration, prompt try 1 (30 Dec): Sol flagged 52 % of good tiles, mostly for sharing a common word with the anchor,
+# for "NCERT does not say it explicitly" although the verified card does, and for simplifications that are still true.
+CHECKER_NOTE += """
+WHAT COUNTS (read carefully):
+- no_giveaway = no only when the tile contains the anchor's NAME or its distinctive term (Mollusca, Tollens, Porifera, Bakanae). A
+  shared general word is NOT a giveaway: "RNA", "gene", "T", "heat", "magnetic", "target", "acid" may appear in tile and anchor.
+- grounded: judge against the SOURCE CARD; each card is a verified NCERT card. If the card states the fact, grounded = yes, even
+  if you remember NCERT phrasing it differently. Never answer unsure only because NCERT's own words are not quoted.
+- only_here = no only when the tile, AS WRITTEN, is clearly true of another listed anchor. A tile that is true but leaves out a
+  condition or simplifies is still correct = yes and only_here = yes, unless the omission makes it false."""
 
 
 async def emergent_text(model: str, system: str, messages: list, max_tokens: int, *, with_usage: bool = True, temperature=None):
@@ -788,7 +798,7 @@ def recheck_sol(batch: int = 6) -> dict:
                 if r["anchor"] != "yes" or len(keep) < 2:
                     why = "anchor not confirmed" if r["anchor"] != "yes" else "under 2 facts pass the Sol strict check"
                     d[SETS].update_one({"set_id": x["set_id"]}, {"$set": {"status": "quarantined", "quarantine": {"at": now_, "release": REL, "why": [f"recheck-sol: {why}"]}}})
-                    log.append({"set_id": x["set_id"], "action": "quarantine", "why": why, "detail": r.get("why")})
+                    log.append({"set_id": x["set_id"], "action": "quarantine", "why": why, "detail": {str(k): v for k, v in (r.get("why") or {}).items()}})
                 elif len(keep) < len(x["fact_pool"]):
                     d[SETS].update_one({"set_id": x["set_id"]}, {"$set": {"fact_pool": keep}})
                     log.append({"set_id": x["set_id"], "action": "drop facts", "dropped": [f["text"] for f in x["fact_pool"] if f not in keep]})
@@ -796,8 +806,39 @@ def recheck_sol(batch: int = 6) -> dict:
                     log.append({"set_id": x["set_id"], "action": "keep"})
         refresh_chapter(d, ch)
     d[SIDE].insert_one({"kind": "recheck-sol", "at": now_, "log": log})
+    _record_quarantine([x["set_id"] for x in log if x["action"] == "quarantine"])
     from collections import Counter
     return {"checked": len(todo), **Counter(x["action"] for x in log)}
+
+
+def _record_quarantine(ids: list) -> int:
+    """the release record (integrity118 reads it): recheck-sol's quarantined sets leave "published" for "quarantined"."""
+    log, ids = _log(), set(ids)
+    moved = len(ids & set(log["published"]))
+    log["published"] = [x for x in log["published"] if x not in ids]
+    log["quarantined"] = sorted(set(log["quarantined"]) | ids)
+    _save_log(log)
+    return moved
+
+
+def recheck_sol_log() -> dict:
+    """The 30 Dec recheck-sol run applied its quarantines but crashed writing its summary (Sol's per-fact "why" had int keys, which
+    Mongo rejects). Rebuild that summary entry from what each set stored; no model calls. Per-tile drop texts were never saved."""
+    d = db()
+    q = list(d[SETS].find({"quarantine.why": {"$regex": "^recheck-sol"}}, {"_id": 0, "set_id": 1, "chapter_id": 1, "quarantine": 1}))
+    moved = _record_quarantine([x["set_id"] for x in q])
+    if d[SIDE].find_one({"kind": "recheck-sol"}):
+        return {"skipped": "already logged", "release_record_moved": moved}
+    r1 = set(json.loads((WORK / "r1_published.json").read_text()))
+    live = [x for x in d[SETS].find({"set_id": {"$regex": "^mf-neetw-"}, "status": "published"}, {"_id": 0, "set_id": 1, "chapter_id": 1})
+            if x["set_id"] not in r1]
+    log = [{"set_id": x["set_id"], "chapter_id": x["chapter_id"], "action": "quarantine", "why": x["quarantine"]["why"][0].removeprefix("recheck-sol: ")} for x in q]
+    log += [{"set_id": x["set_id"], "chapter_id": x["chapter_id"], "action": "kept live"} for x in live]
+    at = min((x["quarantine"]["at"] for x in q), default=now())
+    d[SIDE].insert_one({"kind": "recheck-sol", "at": at, "rebuilt_at": now(), "rebuilt_from": "stored per-set quarantine reasons (summary write crashed)",
+                        "note": "per-tile drop texts were not saved before the crash", "log": log})
+    from collections import Counter
+    return {"checked": len(log), **Counter(x["action"] for x in log)}
 
 
 def chapter_order() -> list:
@@ -908,6 +949,6 @@ def coverage() -> str:
 
 if __name__ == "__main__":
     a = sys.argv[1:] or ["status"]
-    f = {"status": lambda: status(), "packs": packs, "approve_bar": approve_bar, "calibrate": lambda: calibrate(a[1] if len(a) > 1 else HAIKU), "run": lambda: run(a[1:] or None), "recheck_sol": recheck_sol, "run1": lambda: run(None, limit=1),
+    f = {"status": lambda: status(), "packs": packs, "approve_bar": approve_bar, "calibrate": lambda: calibrate(a[1] if len(a) > 1 else HAIKU), "run": lambda: run(a[1:] or None), "recheck_sol": recheck_sol, "recheck_sol_log": recheck_sol_log, "run1": lambda: run(None, limit=1),
          "revert": lambda: _flip("retired", "published"), "reapply": lambda: _flip("published", "retired"), "coverage": coverage}[a[0]]
     print(json.dumps(f(), default=str))

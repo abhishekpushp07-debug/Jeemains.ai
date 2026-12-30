@@ -2,6 +2,13 @@
 
 Version: phase-134b (29 Dec 2026). Owner (29 Dec): "Anthropic api tum prompt likho mai krwata hu … Pura bnana hai world best." Root reading: the owner funds the NEET Match writer through his own ANTHROPIC_API_KEY (the provider module from the LLM task). Root writes the prompts ([writer_prompt.md](writer_prompt.md)). The Emergent $100 launch budget is not used for this. It builds on P134: the $0 guards, the chapter-wide two-fit check and the portal gate stay, and the 111 live sets stay unless the new pass beats them.
 
+**Change 2 (30 Dec, owner): "Start neet match with open AI."** Round 2 of the writer runs on the owner's **OPENAI_API_KEY** (Anthropic has no credit, and the $40 Emergent bucket is spent). It calls OpenAI directly, never falling back to a paid provider: it pauses on any OpenAI failure. A new ledger bucket `neet-match-openai` uses tokens × OpenAI list prices, with a hard cap of **$40 (interpreted)**. Order: **Botany first** (0 playable), then Zoology, then chapters at 6–8 live sets, then the rest by play counts. The writer prompt adds the round-1 lessons:
+- no non-NCERT trivia;
+- no generic or worked-exercise anchors;
+- write knowing the chapter's sibling anchors.
+
+The checker is re-calibrated on the OpenAI models before judging (same bars as approved for P134b). The builder does a full manual review ($0) after writing, then root's 40-set review. The portal stays OFF until a root review passes and coverage reaches **≥ 35 playable chapters, with Botany ≥ 6 and Zoology ≥ 6 (interpreted)**. Then Phase 135 turns it ON.
+
 **Change (29 Dec, owner): "Tum banao 40 dollar ke emergent api se neet ka match. Best banana."** The Anthropic account has no credit, so the writer and checkers now run on the **Emergent LLM key** (Claude models through emergentintegrations), with a new owner-approved **$40 Emergent bucket `neet-match-emergent`** on top of the $100 launch budget. This supersedes REQ-13451, REQ-13452 and Q-13454/Q-13455 below: the writer calls Emergent directly (no Anthropic attempt first), and the hard cap is $40 on the Emergent ledger. The prompts, calibration bars, checks, quarantine rules and portal-OFF release are unchanged.
 
 ## Functional requirements

@@ -43,26 +43,27 @@ def card_text(c):
 # Budget: ledger <= $40, status.json agrees, no Anthropic spend
 class TestBudget:
     def test_ledger_under_cap(self, d):
-        tot = sum(r["usd"] for r in d.p134b_spend.find({}, {"usd": 1}))
-        buckets = d.p134b_spend.distinct("bucket")
+        # round 1 (Emergent) and round 2 (OpenAI, stopped 30 Dec) each have their own $40 bucket
+        by = {b: sum(r["usd"] for r in d.p134b_spend.find({"bucket": b}, {"usd": 1})) for b in d.p134b_spend.distinct("bucket")}
         st = json.loads((W / "work/status.json").read_text())
-        assert tot <= 40.0, tot
-        assert buckets == ["neet-match-emergent"], buckets
-        assert abs(st["spent"] - tot) < 0.01 and st["anthropic_usd"] == 0.0 and st["cap"] == 40.0
+        assert sorted(by) == ["neet-match-emergent", "neet-match-openai"], by
+        assert all(v <= 40.0 for v in by.values()), by
+        assert abs(st["round1_emergent_usd"] - by["neet-match-emergent"]) < 0.01 and abs(st["openai_usd"] - by["neet-match-openai"]) < 0.01
+        assert st["state"] == "stopped" and st["anthropic_usd"] == 0.0 and st["cap"] == 40.0
 
 
 # Release record after the close fix (close_fix.json): 275 unique published, 358 quarantined kept with why
 class TestRelease:
     def test_published(self, d, rel):
         ids = set(rel["published"])
-        assert len(ids) == 222 and all(i.startswith("mf-neetw-") for i in ids)
-        assert d.match_v1_sets.count_documents({"set_id": {"$in": list(ids)}, "status": "published"}) == 222
+        assert len(ids) == 255 and all(i.startswith("mf-neetw-") for i in ids)
+        assert d.match_v1_sets.count_documents({"set_id": {"$in": list(ids)}, "status": "published"}) == 255
 
     def test_quarantined_kept(self, d, rel):
         q = set(rel["quarantined"])
-        assert len(q) == 411
+        assert len(q) == 479
         docs = list(d.match_v1_sets.find({"set_id": {"$in": list(q)}}, {"_id": 0, "status": 1, "quarantine": 1}))
-        assert len(docs) == 411
+        assert len(docs) == 479
         assert all(x["status"] == "quarantined" and (x.get("quarantine") or {}).get("why") for x in docs)
 
     def test_release_log_has_no_duplicate_ids(self, rel):
@@ -129,11 +130,11 @@ class TestCoverage:
         play = [r for r in rows if r[8].strip() == "playable"]
         assert len(play) == 13
         assert all((int(r[3]) >= 9) == (r[8].strip() == "playable") for r in rows)
-        assert sum(int(r[3]) for r in rows) == 222
+        assert sum(int(r[3]) for r in rows) == 255
         live = {r[2].strip(): int(r[3]) for r in rows}
         db_live = {x["_id"]: x["n"] for x in d.match_v1_sets.aggregate([
             {"$match": {"chapter_id": {"$regex": "^neet-"}, "status": "published"}}, {"$group": {"_id": "$chapter_id", "n": {"$sum": 1}}}])}
-        assert sum(db_live.values()) == 222
+        assert sum(db_live.values()) == 255
         assert all(live[k] == db_live.get(k, 0) for k in live)
 
 
@@ -167,7 +168,7 @@ class TestJee:
         assert d.match_v1_sets.count_documents({"chapter_id": {"$regex": "^jee-"}, "status": "published"}) == 4088
         assert d.match_v1_sets.count_documents({"set_id": {"$regex": "^mf-neetw-"}, "chapter_id": {"$regex": "^jee-"}}) == 0
         m = json.loads(Path("/app/backend/data/match_release/manifest.json").read_text())
-        assert m["release"] == "mr-01a425778dd0" and m["published_sets"] == 4088
+        assert m["release"] == "mr-7c3ee043b808" and m["published_sets"] == 4088
 
 
 # Chapter-wide two-fit: no identical tile text on two live NEET sets of one chapter

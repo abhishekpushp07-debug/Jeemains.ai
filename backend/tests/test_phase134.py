@@ -83,8 +83,8 @@ def test_p134_fix_every_live_neet_tile_passes_the_guards_and_the_chapter_wide_pr
         for f in x["fact_pool"]:
             # P134b writer sets use root's approved lead rule (capitalised verb-led tiles about the anchor allowed)
             assert not tile_fault(f["text"], ROOT_LEAD if x["set_id"].startswith("mf-neetw-") else None), f["text"]
-            if x["set_id"].startswith("mf-neetw-"):  # P134b: passed the tiered checker (Haiku, or Sonnet on flags/probe)
-                assert f["verify"]["ok"] is True and f["verify"]["by"] in ("claude-haiku-5-5", "claude-sonnet-5-5"), f
+            if x["set_id"].startswith("mf-neetw-"):  # P134b: passed the tiered checker (round 1 Haiku/Sonnet; round 2 OpenAI mini/strict)
+                assert f["verify"]["ok"] is True and f["verify"]["by"] in ("claude-haiku-5-5", "claude-sonnet-5-5", "gpt-5.4-mini", "gpt-5.5", "gpt-6.2-sol"), f
             else:
                 assert f["verify"]["pro2"]["ok"] is True or f["verify"]["pro2"]["ok"] is False  # judged chapter-wide (pro3 may clear a fragment flag)
                 assert f["verify"]["final4"]["ok"] is True
