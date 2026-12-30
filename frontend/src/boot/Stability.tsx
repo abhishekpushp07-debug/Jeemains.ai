@@ -13,7 +13,7 @@ import Constants from "expo-constants";
 import { usePathname, useRouter } from "expo-router";
 import { Component, type ReactNode, useEffect, useRef, useState } from "react";
 import * as Clipboard from "expo-clipboard";
-import { Platform, Pressable, StyleSheet, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/src/theme";
@@ -28,13 +28,18 @@ export const setScreen = (s: string) => { screen = s; };
 const device = () => `${Platform.OS} ${Platform.OS === "web" ? "browser" : Platform.OS === "ios" && Platform.isPad ? "tablet" : "phone"}`;
 
 // Phase 137: what the error screen's "Details" and the "The app closed last time" card show (and Copy copies). No personal data:
-// error name, message, the top stack lines, app version, route, platform.
+// error name + message, app version + platform, route first (iteration_145: they were cut off behind long web frames), then the stack.
+// crashText = the full text (Copy, the saved note); shortCrash = what is shown: each frame cut to file:line, at most 10 frames.
+const frame = (l: string) => l.replace(/\(?(?:https?|file):\/\/[^\s)]*?\/([^/\s)?]+)(?:\?[^\s):]*)?((?::\d+){1,2})\)?/g, " $1$2").replace(/\s+/g, " ").trim().slice(0, 120);
 export function crashText(e: unknown, route = screen): string {
   const err = e instanceof Error ? e : new Error(String(e));
   const head = `${err.name}: ${err.message}`;
-  const top = String(err.stack ?? "").split("\n").map((l) => l.trim()).filter((l) => l && l !== head).slice(0, 6).join("\n");
-  return [head, top, `app ${String(Constants.expoConfig?.version ?? "")} (${Platform.OS} ${String(Platform.Version ?? "")})`, `route ${route || "?"}`]
-    .filter(Boolean).join("\n").slice(0, 1600);
+  const stack = String(err.stack ?? "").split("\n").map((l) => l.trim()).filter((l) => l && l !== head);
+  return [head, `app ${String(Constants.expoConfig?.version ?? "")} (${Platform.OS} ${String(Platform.Version ?? "")})`, `route ${route || "?"}`, ...stack].join("\n").slice(0, 8000);
+}
+export function shortCrash(text: string): string {
+  const l = text.split("\n");
+  return [...l.slice(0, 3), ...l.slice(3).map(frame).filter(Boolean).slice(0, 10)].join("\n");
 }
 const LAST = "boot.last_crash";
 /** Dev only (/crash-lab): what the native fatal handler saves, so the next open shows "The app closed last time". */
@@ -48,7 +53,7 @@ export function report(kind: "error" | "rejection" | "boundary", e: unknown, fat
   try {
     void fetch(URL, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ screen: screen.slice(0, 120), message: String(err.message).slice(0, 500), stack: String(err.stack ?? "").slice(0, 2000),
+      body: JSON.stringify({ screen: screen.slice(0, 120), message: String(err.message).slice(0, 500), stack: shortCrash(crashText(err)).split("\n").slice(3).join("\n").slice(0, 2000),
         kind, fatal, route: screen.slice(0, 120), app_version: String(Constants.expoConfig?.version ?? ""), device: device(), session: SESSION }),
     }).catch(() => undefined);
   } catch { /* never */ }
@@ -89,8 +94,9 @@ export function RouteError({ error, retry }: { error: Error; retry: () => Promis
   const insets = useSafeAreaInsets();
   const once = useRef(false);
   const [open, setOpen] = useState(false);
-  const text = crashText(error);
-  useEffect(() => { if (!once.current) { once.current = true; report("boundary", error); } }, [error]);
+  const path = usePathname(); // the screen that threw on its first render never reached ScreenTracker's effect
+  const text = crashText(error, path || screen);
+  useEffect(() => { if (!once.current) { once.current = true; if (path) setScreen(path); report("boundary", error); } }, [error, path]);
   return (
     <View testID="route-error" style={[styles.wrap, { backgroundColor: colors.surface, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }]}>
       <T variant="title" style={styles.center}>Something went wrong</T>
@@ -114,7 +120,9 @@ function CrashDetails({ text, id }: { text: string; id: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <View testID={`${id}-details`} style={[styles.details, { borderColor: colors.border, backgroundColor: colors.surfaceSecondary }]}>
-      <T variant="caption" tone="secondary" selectable numberOfLines={14}>{text}</T>
+      <ScrollView style={styles.detailsScroll} nestedScrollEnabled showsVerticalScrollIndicator>
+        <T testID={`${id}-details-text`} variant="caption" tone="secondary" selectable>{shortCrash(text)}</T>
+      </ScrollView>
       <Pressable testID={`${id}-copy`} accessibilityRole="button" onPress={() => { void Clipboard.setStringAsync(text).then(() => setCopied(true)).catch(() => undefined); }} style={styles.copy}>
         <T variant="label" style={{ color: colors.brandPrimary }}>{copied ? "Copied" : "Copy"}</T>
       </Pressable>
@@ -184,6 +192,7 @@ export function UpdateBanner() {
 
 const styles = StyleSheet.create({
   details: { alignSelf: "stretch", marginTop: 8, padding: 12, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
+  detailsScroll: { maxHeight: 260 },
   copy: { alignSelf: "flex-end", minHeight: 44, minWidth: 64, alignItems: "center", justifyContent: "center" },
   lastWrap: { position: "absolute", left: 16, right: 16, alignItems: "center" },
   lastCard: { width: "100%", maxWidth: 520, padding: 16, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, gap: 6 },
