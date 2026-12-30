@@ -171,3 +171,22 @@ def test_composer_prefers_3_tile_sets_on_neet_only():
     seen = {s: {"last_round": 0} for s in deck}
     assert rich - set(deck) <= set(rotate(win, 3, seen, "p", "neet-bio-11-x", 20, 1, rich=rich))  # unseen 3-tile sets before 2-tile ones
     assert rotate(win, 3, {}, "p", "k", 20, 0) == rotate(win, 3, {}, "p", "k", 20, 0, rich=None)  # JEE: exactly as before
+
+
+def test_neet_sibling_pairs_never_share_a_board():
+    """root 30 Dec (iteration_140): reviewed NEET sibling anchors are active conflict pairs, so no deck (solo, revise, duels,
+    rooms) deals both; JEE pairs are untouched and w10's rebuild cannot deactivate them."""
+    from features.match.conflicts import CONFLICTS, compatible
+    from content_build.quality import db as sdb
+    d = sdb()
+    sib = list(d[CONFLICTS].find({"sources": "p134b:sibling", "active": True}, {"_id": 0}))
+    assert len(sib) >= 80 and all(p["chapter_id"].startswith("neet-") and p["a"].startswith("mf-neetw-") for p in sib)
+    for pair in [("phy12-roaoi-v3-043", "phy12-roaoi-v3-070"), ("phy12-ac-v3-019", "phy12-ac-v3-026")]:
+        a, b = sorted("mf-neetw-wc-" + x for x in pair)
+        assert any(p["a"] == a and p["b"] == b for p in sib), pair
+    p = sib[0]
+    cmap = {p["a"]: {p["b"]}, p["b"]: {p["a"]}}  # what conflict_map returns for these ids
+    assert compatible([p["a"], p["b"], "x"], cmap) == [p["a"], "x"]  # the greedy pick skips the sibling
+    assert d[CONFLICTS].count_documents({"sources": "p134b:sibling", "chapter_id": {"$regex": "^jee-"}}) == 0
+    src = open("features/match/w10.py").read()
+    assert '"sources": {"$ne": "p134b:sibling"}' in src

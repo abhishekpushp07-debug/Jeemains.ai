@@ -37,7 +37,7 @@ def test_grounding_all_live_neet_facts():
             for t in (f["text"], s["anchor"]["text"]):
                 # U+00AD is the house soft hyphen (tilefit.SHY, root 21 Dec: the Tile breaks there and shows "-"; 778 JEE sets use it)
                 if any(unicodedata.category(ch) in ("Cf", "Cc") and ch != "\u00ad" for ch in t): bad.append((s["set_id"], "invisible char"))
-    assert n >= 600 and bad == [], bad[:10]
+    assert n >= 450 and bad == [], bad[:10]
 
 
 # JRN-13401 (preview runs DEV_ROUTES=1, so only catalog-hiding is observable over HTTP)
@@ -62,11 +62,11 @@ def test_neet_refused_without_dev_override_unit():
 # JRN-13403
 def test_coverage_counts():
     """P134's close (721 live) was cut to 111 by its guard2 follow-up, then all superseded by the P134b writer (root 30 Dec)
-    (275 live after its close fix, release p134b-neet-writer). Counts as of the P134b close (30 Dec, $39.29 of $40)."""
+    (222 live after the close fix and the full review, release p134b-neet-writer). Counts as of the P134b close (30 Dec, $39.29 of $40)."""
     from_db = Counter(s["chapter_id"] for s in _live())
-    assert sum(from_db.values()) == 275
-    assert len([c for c, n in from_db.items() if n >= 6]) == 26 and len([c for c, n in from_db.items() if n >= 9]) == 20
-    assert D.match_v1_sets.count_documents({"chapter_id": {"$regex": "^neet-"}, "status": "quarantined"}) == 1425
+    assert sum(from_db.values()) == 222
+    assert len([c for c, n in from_db.items() if n >= 6]) == 22 and len([c for c, n in from_db.items() if n >= 9]) == 13
+    assert D.match_v1_sets.count_documents({"chapter_id": {"$regex": "^neet-"}, "status": "quarantined"}) == 1478
 
 
 def test_coverage_report_per_level_with_coming_soon_exists():
@@ -92,8 +92,8 @@ def test_budget_bundle_release_log():
     rel = json.load(open(f"{W}/release.json"))
     assert len(rel["published"]) == 0 and len(rel["quarantined"]) == 1067  # root 30 Dec: all of P134 superseded by P134b
     w = json.load(open("/app/memory/product/phase134b/work/release.json"))
-    assert len(set(w["published"])) == 275
-    assert D.match_v1_sets.count_documents({"set_id": {"$in": w["published"]}, "status": "published"}) == 275
+    assert len(set(w["published"])) == 222
+    assert D.match_v1_sets.count_documents({"set_id": {"$in": w["published"]}, "status": "published"}) == 222
     from features.match import neet134b
     assert neet134b.spent() <= neet134b.CAP == 40.0
     p = subprocess.run(["python", "/app/memory/product/phase118/bundlecheck118.py"], cwd="/app/backend", capture_output=True, text=True, timeout=250)

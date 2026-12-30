@@ -37,3 +37,19 @@ Owner: "Tum banao 40 dollar ke emergent api se neet ka match. Best banana." Port
 1. 166 of 275 live P134b sets have 2 tiles (93 have 3, 16 have 4; P134: 90 of 111 have 2). Requiring 3 would drop most playable chapters below 9.
 2. The 24/28 limits were applied to P134b sets only. P134's 111 sets passed their own pixel-fit check; 64 tiles and 26 anchors there are over the character limits.
 3. Root's own 40-set review comes before any portal-on.
+
+## Root 30 Dec #2 — iteration_140 failed (3/40); fixed at $0
+- **Full manual review** by the main agent of all 275 live P134b sets (no model call), against the tester's criteria. Decisions
+  are in `review_decisions.txt`, applied once by `full_review.py`, and logged in `full_review.json` + `match_neet_p134b_log`
+  (kind "full-review"). Result: **53 sets quarantined, 10 sets lost one or two tiles** (11 tiles). That covers the 3 failing
+  ids (roaoi-105, roaoi-063, rh-073), the 3 soft ids (sbc-017, ac-012, hhad-046) and the generic sibling rh-078.
+  Most common reasons: non-NCERT trivia (pH of saliva/milk/coffee, fume hoods, blood alcohol, kinks in collagen), generic or
+  worked-exercise anchors, fragments, and tiles that fit a sibling.
+- **Sibling rule:** `siblings.py` lists the $0 stem-overlap candidates (anchors + tiles, 76). I reviewed them and added
+  semantic siblings the overlap misses (e.g. gene flow / genetic drift, CuT / pills, vernier / screw gauge): **81 pairs** in
+  `siblings_reviewed.txt`, loaded as active `match_conflicts` (sources `p134b:sibling`). Every deck builder (solo, revise,
+  duels, rooms, cups) already skips a conflicting set and tops up from the window; replays keep their saved deck. w10's rebuild
+  cannot deactivate these pairs. JEE pairs are untouched (test). Simulated 25 rounds × caps 3/4 in every NEET chapter: 0 decks
+  with both siblings; the only short deck is in neet-chem-12-biomolecules (5 sets, not playable).
+- **After:** 222 live P134b sets, **13 playable chapters: Chemistry 7, Physics 5, Zoology 1, Botany 0**; 22 chapters with ≥ 6.
+  Re-export mr-01a425778dd0; integrity118 222/222, 1478/1478, 82/82, portal NEET false; bundlecheck ALL EQUAL.

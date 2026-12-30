@@ -492,7 +492,9 @@ def build_conflicts(exam: str = "JEE", db=None, extra: list | None = None) -> di
     if ops:
         db[CONFLICTS].bulk_write(ops, ordered=False)
     keep = [pair_id(a, b) for a, b in pairs]
-    gone = db[CONFLICTS].update_many({"pair_id": {"$nin": keep}, "chapter_id": {"$in": list(by_ch)}, "active": True}, {"$set": {"active": False}}).modified_count
+    gone = db[CONFLICTS].update_many({"pair_id": {"$nin": keep}, "chapter_id": {"$in": list(by_ch)}, "active": True,
+                                      "sources": {"$ne": "p134b:sibling"}},  # root 30 Dec: reviewed NEET sibling pairs are kept
+                                     {"$set": {"active": False}}).modified_count
     db[CONFLICTS].create_index("pair_id", unique=True)
     db[CONFLICTS].create_index([("a", 1), ("b", 1), ("active", 1)])
     by_src = Counter(s for p in pairs.values() for s in p["sources"])
