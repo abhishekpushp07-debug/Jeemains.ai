@@ -1,6 +1,6 @@
 // Phase 90 (REQ-9019c, REQ-9030..9033): the Match board - tiles at their cells, a pan gesture that owns every swipe that
 // STARTS on the board (the page scroll is switched off while a finger is down on it), merge ghosts and 2D ripple splashes.
-import { memo, useEffect } from "react";
+import { memo, type RefObject, useEffect } from "react";
 import { LinearGradient } from "@/src/kit/Gradient";
 import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
@@ -49,15 +49,20 @@ const Cell = memo(function Cell({ i, w, color, skin, under, reduce }: { i: numbe
 });
 
 export function Board(p: { w: number; h: number; tiles: TileView[]; splashes: Splash[]; reduce: boolean; onSwipe: (d: Dir) => void; setScroll: (on: boolean) => void; surface: string; cell?: string; label?: string;
-  skin?: { rim: string; glow: string; shade: string; light: string } }) { // 94c: the frosted container's white rim + glow, the cells' inner shading
-  const pan = Gesture.Pan().minDistance(10)
-    .onBegin(() => { runOnJS(p.setScroll)(false); })
+  skin?: { rim: string; glow: string; shade: string; light: string }; scrollRef?: RefObject<unknown> }) { // 94c: the frosted container's white rim + glow, the cells' inner shading
+  // Phase 137 (REQ-13711): the worklets capture only the two callbacks (not the whole props object with every tile), and on native the
+  // board's pan blocks the page's gesture-handler ScrollView: Android's scroll view otherwise takes the vertical swipe before the pan
+  // activates, so the board never moved. Web keeps its old path (no ref: same gesture as before).
+  const { onSwipe, setScroll } = p;
+  const base = Gesture.Pan().minDistance(10)
+    .onBegin(() => { runOnJS(setScroll)(false); })
     .onEnd((e) => {
       const ax = Math.abs(e.translationX), ay = Math.abs(e.translationY);
       if (Math.max(ax, ay) < 18) return;
-      runOnJS(p.onSwipe)(ax > ay ? (e.translationX > 0 ? "right" : "left") : (e.translationY > 0 ? "down" : "up"));
+      runOnJS(onSwipe)(ax > ay ? (e.translationX > 0 ? "right" : "left") : (e.translationY > 0 ? "down" : "up"));
     })
-    .onFinalize(() => { runOnJS(p.setScroll)(true); });
+    .onFinalize(() => { runOnJS(setScroll)(true); });
+  const pan = p.scrollRef ? base.blocksExternalGesture(p.scrollRef as never) : base;
   const step = cellXY(1, p.w).x - cellXY(0, p.w).x, pad = cellXY(0, p.w).x;
   const round = new Set(p.tiles.filter((t) => t.kind === "anchor" && !t.ghost && !t.gone && anchorFit(t.text, t.w).circle)
     .map((t) => Math.round((t.y - pad) / step) * TILE.cols + Math.round((t.x - pad) / step)));

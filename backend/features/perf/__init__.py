@@ -276,6 +276,21 @@ async def owner_errors(request: Request, days: int = 7):
     return {"errors": rows, "total": sum(r.get("count", 0) for r in rows)}
 
 
+@router.get("/owner/client-errors")
+async def owner_client_errors(request: Request, days: int = 14):
+    """Phase 137: the owner's "App crashes" list - the app's own reports (already masked, no user id), grouped by message, newest first."""
+    if not _owner_ok(request):
+        return Response(status_code=404)
+    since = datetime.now(timezone.utc) - timedelta(days=max(1, min(days, 30)))
+    rows = await get_db()["client_errors"].aggregate([
+        {"$match": {"at": {"$gte": since}}}, {"$sort": {"at": -1}},
+        {"$group": {"_id": "$message", "count": {"$sum": 1}, "fatal": {"$sum": {"$cond": ["$fatal", 1, 0]}}, "last": {"$first": "$at"},
+                    "kind": {"$first": "$kind"}, "screen": {"$first": "$screen"}, "app_version": {"$first": "$app_version"},
+                    "device": {"$first": "$device"}, "stack": {"$first": "$stack"}}},
+        {"$sort": {"last": -1}}, {"$limit": 100}]).to_list(100)
+    return {"crashes": [{"message": r.pop("_id"), **r, "stack": (r.get("stack") or "")[:600]} for r in rows], "total": sum(r["count"] for r in rows)}
+
+
 health = APIRouter(prefix="/health", tags=["health"])
 
 

@@ -10,6 +10,7 @@
 - Owner CLI (REQ-10207): `python -m features.telemetry summary [hours=24]` lists the top client errors and slow routes.
 """
 import asyncio
+import re
 import time
 from collections import defaultdict, deque
 from datetime import datetime, timezone
@@ -55,6 +56,23 @@ class ClientError(BaseModel):
     app_version: str = Field("", max_length=40)
     device: str = Field("", max_length=60)  # e.g. "android phone", "web desktop"
     session: str = Field("", max_length=64)
+    fatal: bool = False  # Phase 137: the native global handler said the app is going down
+    route: str = Field("", max_length=120)
+
+
+# Phase 137 (REQ-137xx): crash reports never keep personal data: phone numbers, PINs, tokens and e-mails are masked in every text
+# field, and no user id / guest id / name is stored (the uid column is gone).
+_MASKS = [(re.compile(r"(?i)(bearer\s+|token[\"'=:\s]+|authorization[\"'=:\s]+)[A-Za-z0-9._\-]{8,}"), r"\1[token]"),
+          (re.compile(r"(?i)(pin[\"'=:\s]+)\d{4,6}"), r"\1[pin]"),
+          (re.compile(r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{9}(?!\d)"), "[phone]"),
+          (re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), "[email]"),
+          (re.compile(r"\b[A-Za-z0-9_\-]{32,}\b"), "[secret]")]
+
+
+def mask(t: str) -> str:
+    for rx, to in _MASKS:
+        t = rx.sub(to, t)
+    return t
 
 
 @router.post("/client-error")
@@ -77,8 +95,7 @@ async def client_error(body: ClientError, request: Request):
         _per_session[body.session] = n + 1
         if len(_per_session) > 20000:
             _per_session.clear()
-    doc = body.model_dump()
-    doc["uid"] = (request.headers.get("X-Guest-Id") or "")[:64]
+    doc = {k: (mask(v) if isinstance(v, str) else v) for k, v in body.model_dump().items()}
     doc["at"] = datetime.now(timezone.utc)
     asyncio.get_running_loop().create_task(_write(ERRORS, doc))
     return {"ok": True}

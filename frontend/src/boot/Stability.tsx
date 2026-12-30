@@ -12,11 +12,13 @@ import NetInfo from "@react-native-community/netinfo";
 import Constants from "expo-constants";
 import { usePathname, useRouter } from "expo-router";
 import { Component, type ReactNode, useEffect, useRef, useState } from "react";
+import * as Clipboard from "expo-clipboard";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { storage } from "@/src/utils/storage";
 
 const URL = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api/telemetry/client-error`;
 const SESSION = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -25,7 +27,17 @@ let screen = "";
 export const setScreen = (s: string) => { screen = s; };
 const device = () => `${Platform.OS} ${Platform.OS === "web" ? "browser" : Platform.OS === "ios" && Platform.isPad ? "tablet" : "phone"}`;
 
-export function report(kind: "error" | "rejection" | "boundary", e: unknown) {
+// Phase 137: what the error screen's "Details" and the "The app closed last time" card show (and Copy copies). No personal data:
+// error name, message, the top stack lines, app version, route, platform.
+export function crashText(e: unknown, route = screen): string {
+  const err = e instanceof Error ? e : new Error(String(e));
+  const top = String(err.stack ?? "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 6).join("\n");
+  return [`${err.name}: ${err.message}`, top, `app ${String(Constants.expoConfig?.version ?? "")} (${Platform.OS} ${String(Platform.Version ?? "")})`, `route ${route || "?"}`]
+    .filter(Boolean).join("\n").slice(0, 1600);
+}
+const LAST = "boot.last_crash";
+
+export function report(kind: "error" | "rejection" | "boundary", e: unknown, fatal = false) {
   recordCrash(e);
   if (sent >= 10) return;
   sent += 1;
@@ -34,7 +46,7 @@ export function report(kind: "error" | "rejection" | "boundary", e: unknown) {
     void fetch(URL, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ screen: screen.slice(0, 120), message: String(err.message).slice(0, 500), stack: String(err.stack ?? "").slice(0, 2000),
-        kind, app_version: String(Constants.expoConfig?.version ?? ""), device: device(), session: SESSION }),
+        kind, fatal, route: screen.slice(0, 120), app_version: String(Constants.expoConfig?.version ?? ""), device: device(), session: SESSION }),
     }).catch(() => undefined);
   } catch { /* never */ }
 }
@@ -51,7 +63,13 @@ export function installErrorHandlers() {
   const EU = (globalThis as { ErrorUtils?: { getGlobalHandler: () => (e: unknown, fatal?: boolean) => void; setGlobalHandler: (h: (e: unknown, fatal?: boolean) => void) => void } }).ErrorUtils;
   if (EU) {
     const prev = EU.getGlobalHandler();
-    EU.setGlobalHandler((e, fatal) => { report("error", e); prev(e, fatal); });
+    EU.setGlobalHandler((e, fatal) => {
+      report("error", e, !!fatal);
+      if (!fatal) return prev(e, fatal);
+      // a fatal error closes the app: keep a note for the next open ("The app closed last time"), then let React Native go on
+      void storage.setItem(LAST, crashText(e)).catch(() => undefined);
+      setTimeout(() => prev(e, fatal), 150);
+    });
   }
 }
 
@@ -67,6 +85,8 @@ export function RouteError({ error, retry }: { error: Error; retry: () => Promis
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const once = useRef(false);
+  const [open, setOpen] = useState(false);
+  const text = crashText(error);
   useEffect(() => { if (!once.current) { once.current = true; report("boundary", error); } }, [error]);
   return (
     <View testID="route-error" style={[styles.wrap, { backgroundColor: colors.surface, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }]}>
@@ -78,6 +98,46 @@ export function RouteError({ error, retry }: { error: Error; retry: () => Promis
       <Pressable testID="route-error-home" accessibilityRole="button" onPress={() => router.replace("/home")} style={styles.link}>
         <T variant="body" tone="secondary">Go to Home</T>
       </Pressable>
+      <Pressable testID="route-error-details-toggle" accessibilityRole="button" onPress={() => setOpen((v) => !v)} style={styles.link}>
+        <T variant="label" tone="secondary">{open ? "Hide details" : "Details"}</T>
+      </Pressable>
+      {open ? <CrashDetails text={text} id="route-error" /> : null}
+    </View>
+  );
+}
+
+function CrashDetails({ text, id }: { text: string; id: string }) {
+  const { colors } = useTheme();
+  const [copied, setCopied] = useState(false);
+  return (
+    <View testID={`${id}-details`} style={[styles.details, { borderColor: colors.border, backgroundColor: colors.surfaceSecondary }]}>
+      <T variant="caption" tone="secondary" selectable numberOfLines={14}>{text}</T>
+      <Pressable testID={`${id}-copy`} accessibilityRole="button" onPress={() => { void Clipboard.setStringAsync(text).then(() => setCopied(true)).catch(() => undefined); }} style={styles.copy}>
+        <T variant="label" style={{ color: colors.brandPrimary }}>{copied ? "Copied" : "Copy"}</T>
+      </Pressable>
+    </View>
+  );
+}
+
+/** Phase 137: once after a fatal native crash, on the next open: "The app closed last time" with the details and Copy. */
+export function LastCrashCard() {
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const [last, setLast] = useState<{ text: string } | null>(null);
+  useEffect(() => {
+    void storage.getItem(LAST, "").then((v) => { if (typeof v === "string" && v) { setLast({ text: v }); void storage.removeItem(LAST); } }).catch(() => undefined);
+  }, []);
+  if (!last) return null;
+  return (
+    <View pointerEvents="box-none" style={[styles.lastWrap, { top: insets.top + 12 }]}>
+      <View testID="last-crash-card" style={[styles.lastCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <T variant="body">The app closed last time</T>
+        <T variant="caption" tone="secondary">Sorry about that. These details help us fix it.</T>
+        <CrashDetails text={last.text} id="last-crash" />
+        <Pressable testID="last-crash-dismiss" accessibilityRole="button" onPress={() => setLast(null)} style={styles.copy}>
+          <T variant="label" tone="secondary">Dismiss</T>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -120,6 +180,10 @@ export function UpdateBanner() {
 }
 
 const styles = StyleSheet.create({
+  details: { alignSelf: "stretch", marginTop: 8, padding: 12, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
+  copy: { alignSelf: "flex-end", minHeight: 44, minWidth: 64, alignItems: "center", justifyContent: "center" },
+  lastWrap: { position: "absolute", left: 16, right: 16, alignItems: "center" },
+  lastCard: { width: "100%", maxWidth: 520, padding: 16, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, gap: 6 },
   update: { minHeight: 44, justifyContent: "center", paddingHorizontal: 18 },
   wrap: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 24, gap: 12 },
   center: { textAlign: "center" },

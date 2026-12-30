@@ -1,7 +1,7 @@
 // Phase 94c (owner 21 Dec): Match rules 2.0.0 - timed rounds. A round is a finite deck (the server's deck_set_ids: cap sets, all
 // their facts up to 5), a clock of 29 + L seconds (a time-out = -1 life and +15 s), 1 undo (Z) and 1 hint (H), stars and a time
 // bonus on clear. Pure TS; the board engine is the 1.0.x engine at tuning 6. Python port: backend/features/match/engine/v2.py.
-import { move, newGame } from "./engine";
+import { capFor, deckWindow, move, newGame } from "./engine";
 import type { Dir, Event, Session, SetDef, Tile } from "./types";
 import { MatchError, type SessionConfig } from "./v1";
 
@@ -151,4 +151,23 @@ export function replayRound(log: RoundLog, content: SetDef[]): { round: Round; e
   if (round.elapsedMs > round.limitMs) throw new MatchError("bad_timer", "elapsed beyond the limit and its extensions");
   if (tos.length !== (log.timeouts ?? []).length || tos.some((x, i) => x !== log.timeouts[i])) throw new MatchError("bad_timer", `time-outs ${JSON.stringify(log.timeouts)} != crossings ${JSON.stringify(tos)}`);
   return { round, events: all, timeouts: tos };
+}
+
+/** The practice deck for a level from a chapter's cached sets: the nearest-level sets in the level's window, seeded shuffle. */
+export function localDeck(sets: SetDef[], level: number, seed: number): string[] {
+  const ok = deckWindow(sets, level).sets.sort((a, b) => Math.abs(a.level - level) - Math.abs(b.level - level) || (a.set_id < b.set_id ? -1 : 1));
+  const pool = ok.slice(0, capFor(level) * 3);
+  let x = seed >>> 0;
+  for (let i = pool.length - 1; i > 0; i--) { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; const j = x % (i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool.slice(0, capFor(level)).map((s) => s.set_id);
+}
+
+/** Phase 137 (JRN-13710): the fewest sets a board is dealt with. Fewer (an empty or short level window, a thin NEET chapter)
+ *  is "not enough sets at this level yet", never a thrown error mid-start. */
+export const MIN_ROUND_SETS = 2;
+
+/** startRound, or null when the level has too few playable sets or the config/content can't make a board. Never throws. */
+export function openRound(config: RoundConfig, content: SetDef[]): ReturnType<typeof startRound> | null {
+  if (deckContent(config, content).length < MIN_ROUND_SETS) return null;
+  try { return startRound(config, content); } catch (e) { if (e instanceof MatchError) return null; throw e; }
 }

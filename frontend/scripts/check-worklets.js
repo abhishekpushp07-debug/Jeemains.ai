@@ -10,7 +10,7 @@ const traverse = require("@babel/traverse").default;
 const ROOTS = ["app", "src"];
 // Callbacks the Reanimated/Worklets Babel plugin turns into worklets.
 const HOOKS = new Set(["useAnimatedStyle", "useAnimatedProps", "useDerivedValue", "useAnimatedReaction", "useAnimatedScrollHandler", "useFrameCallback",
-  "withTiming", "withSpring", "withDecay", "withRepeat", "runOnUI", "scheduleOnUI", "runOnUISync"]);
+  "withTiming", "withSpring", "withDecay", "withRepeat", "runOnUI", "scheduleOnUI", "runOnUISync", "useAnimatedGestureHandler", "useWorkletCallback", "useEvent", "useHandler"]);
 const GESTURE = new Set(["onBegin", "onStart", "onEnd", "onFinalize", "onUpdate", "onChange", "onTouchesDown", "onTouchesMove", "onTouchesUp", "onTouchesCancelled", "withCallback"]);
 // Modules whose functions are safe to call inside a worklet.
 const SAFE = /^(react-native-reanimated|react-native-worklets|react-native-gesture-handler)$/;
@@ -53,8 +53,14 @@ for (const file of files) {
         if (!b || b.scope === w.scope || w.scope.hasOwnBinding(id.name) || b.path.findParent((x) => x === w)) return; // a global, or declared inside the worklet
         const node = b.path.node;
         const imported = b.path.parentPath?.isImportDeclaration() ? b.path.parentPath.node.source.value : null;
+        // Phase 137 (JRN-13710, the owner's Fold7 crash): a captured plain function is a "Remote Function" on the UI runtime and
+        // calling it throws. Besides plain functions this covers a React setState, a prop/param callback (onChange) and a
+        // useCallback/useMemo result. Allowed: "worklet" functions, Reanimated/Worklets/RNGH imports, runOnJS/scheduleOnRN wraps.
+        const wrapped = node.type === "VariableDeclarator" && node.init?.type === "CallExpression" && node.init.callee.type === "Identifier" && /^(runOnJS|scheduleOnRN|runOnUI|scheduleOnUI)$/.test(node.init.callee.name);
         const plain = imported ? !SAFE.test(imported)
-          : c.type === "Identifier" && (isFn(node) ? !hasDirective(node) : node.type === "VariableDeclarator" && isFn(node.init) && !hasDirective(node.init));
+          : c.type === "Identifier" && !wrapped && (isFn(node) ? !hasDirective(node)
+            : node.type === "VariableDeclarator" ? !(isFn(node.init) && hasDirective(node.init))
+            : true); // a parameter or a destructured value (setState, a prop)
         if (plain) problems.push(`${file}:${p.node.loc.start.line}  worklet calls "${src.slice(c.start, c.end)}"${imported ? ` (from ${imported})` : ""}`);
       },
     });

@@ -17,7 +17,7 @@ import { installBusy, whenCalm } from "@/src/motion/busy";
 import { premountSawPath } from "@/src/nav/premount";
 import { registerStaticCache } from "@/src/boot/sw";
 import { markScreenOpen, markTouch, startPerfMeter } from "@/src/perf/meter";
-import { installErrorHandlers, OfflineBanner, RouteError, ScreenTracker, UpdateBanner } from "@/src/boot/Stability";
+import { installErrorHandlers, LastCrashCard, OfflineBanner, RouteError, ScreenTracker, UpdateBanner } from "@/src/boot/Stability";
 import { MarksProvider } from "@/src/witcards/data";
 import { MotionProvider } from "@/src/motion/MotionProvider";
 import { NoteProvider } from "@/src/note/Note";
@@ -129,6 +129,7 @@ function ThemedRoot() {
         </Stack>
         <InviteHost />
         <OfflineBanner />
+        <LastCrashCard />
         <UpdateBanner />
         <TrialGate />
       </NoteProvider>

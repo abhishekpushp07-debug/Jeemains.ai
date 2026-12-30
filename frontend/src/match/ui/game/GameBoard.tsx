@@ -2,7 +2,7 @@
 // plus short-lived ghosts from the last move's events: a fact flowing into its anchor (absorb), a completed anchor
 // leaving with a splash of n+1 droplets, melting ice, evaporating rescue tiles. All motion is the lab's UI-thread tile
 // animation (<= 250 ms; Reduce Motion = fades). A long press shows a tile's full text until release.
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, type RefObject, useEffect, useMemo, useRef, useState } from "react";
 
 import { bandFor, type Event, type Session, type SetDef } from "@/src/match/engine";
 import { Board, cellXY, type Splash } from "@/src/match/ui/Board";
@@ -15,7 +15,7 @@ import type { Fx } from "./useMatchGame";
 export const boardSize = (w: number) => w; // v4.2: square cells, a square board
 
 type P = { s: Session; fx: Fx | null; col: Colours; byId: Map<string, SetDef>; w: number; reduce: boolean; dark: boolean; tint: string; deep: string;
-  onSwipe: (d: "up" | "down" | "left" | "right") => void; setScroll: (on: boolean) => void; onHold: (t: HoldT | null) => void; surface: string; cell: string;
+  onSwipe: (d: "up" | "down" | "left" | "right") => void; setScroll: (on: boolean) => void; scrollRef?: RefObject<unknown>; onHold: (t: HoldT | null) => void; surface: string; cell: string;
   hint?: { fact: number; anchor: number } | null; skin?: { rim: string; glow: string; shade: string; light: string } }; // 94c
 
 const NONE_T: TileView[] = [], NONE_S: Splash[] = [];
@@ -86,6 +86,6 @@ export const GameBoard = memo(function GameBoard(p: P) {
   }, [s, ghosts, born, w, byId, tint, deep, dark, reduce, lite, col, p.hint]); // eslint-disable-line react-hooks/exhaustive-deps
   const shown = useMemo(() => (lite ? splashes.map((x) => ({ ...x, drops: 0 })) : splashes), [lite, splashes]);
 
-  return <Board w={w} h={boardSize(w)} tiles={tiles} splashes={shown} reduce={reduce} onSwipe={p.onSwipe} setScroll={p.setScroll} surface={p.surface} cell={p.cell} skin={p.skin}
+  return <Board w={w} h={boardSize(w)} tiles={tiles} splashes={shown} reduce={reduce} onSwipe={p.onSwipe} setScroll={p.setScroll} scrollRef={p.scrollRef} surface={p.surface} cell={p.cell} skin={p.skin}
     label="Match board. Swipe up, down, left or right to slide every tile." />;
 });

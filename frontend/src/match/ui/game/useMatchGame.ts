@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useAccount } from "@/src/account/AccountProvider";
-import { capFor, deckContent, type Dir, type Entry, type Event, finishRound, makeRoundConfig, MIN_DELTA_MS, replayRound, type Round, type RoundConfig, type RoundEvent, type RoundLog, type Session, type SetDef, startRound, step, summary, type Summary, tick } from "@/src/match/engine";
+import { capFor, deckContent, type Dir, type Entry, type Event, finishRound, makeRoundConfig, MIN_DELTA_MS, openRound, replayRound, type Round, type RoundConfig, type RoundEvent, type RoundLog, type Session, type SetDef, startRound, step, summary, type Summary, tick } from "@/src/match/engine";
 import { clearResumeIf, loadResume, roundLogOf, saveHead, saveLog, sendEnded } from "@/src/match/state/resume";
 import { roundEnd, sendRoundEnd } from "@/src/match/state/events";
 import { feel } from "@/src/match/state/feel";
@@ -142,7 +142,8 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
           }
         } catch { /* doesn't replay: a fresh board on the same round */ }
       }
-      const st0 = startRound(dm.config, sets);
+      const st0 = openRound(dm.config, sets);
+      if (!st0) { g.current = null; setErr("This duel's board couldn't be dealt."); setPhase("error"); return; }
       setFx({ events: engineEvents(st0.events), prev: st0.round.session, seq: seq.current });
       clock.reset(); put(st0.round, true); setPhase("playing");
       return;
@@ -181,12 +182,14 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
     if (__DEV__) void loadPack(play[0]).then((pk) => { if (g.current && pk) g.current.pack = pk.sets; });
     setPractice(!sid); setBest(b);
     if (sid) { void saveHead({ sid, config, sets: content, played: play, ids, names: JSON.stringify(Object.fromEntries(play.map((c) => [c, cat?.[c]?.title ?? c]))), exam: play[0].split("-")[0].toUpperCase(), startedAt: Date.now() }); void saveLog({ sid, config, moves: "", ms: [], timeouts: [], elapsed: 0, savedAt: Date.now() }); }
-    const st = startRound(config, content);
+    const st = openRound(config, content); // Phase 137 (JRN-13710): a level with 0-1 playable sets is a message, never a throw
+    if (!st) { g.current = null; setErr("Not enough sets at this level yet - coming soon. Try a lower level."); setPhase("error"); return; }
     seq.current += 1;
     setFx({ events: engineEvents(st.events), prev: st.round.session, seq: seq.current });
     clock.reset(); put(st.round, true);
     setPhase("playing");
   }, [key, clock, put, restore]);
+  useEffect(() => () => { run.current += 1; }, []); // unmounted: an in-flight start never lands
 
   useEffect(() => { if (idReady) void begin(level); }, [begin, level, idReady]);
 

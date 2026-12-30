@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState } from "react-native";
 
-import { capFor, deckWindow, type Event, type SetDef } from "@/src/match/engine";
+import { type Event } from "@/src/match/engine";
 
 export type StatusKind = "start" | "moved" | "matched" | "trap" | "life" | "time" | "hint" | "undo";
 export type Status = { key: number; kind: StatusKind; title: string };
@@ -26,13 +26,7 @@ export function statusOf(events: Event[]): StatusKind {
 }
 
 /** Offline practice only: a local deck pick (the server's rotation picks it online) - `cap` sets nearest the level. */
-export function localDeck(sets: SetDef[], level: number, seed: number): string[] {
-  const ok = deckWindow(sets, level).sets.sort((a, b) => Math.abs(a.level - level) - Math.abs(b.level - level) || (a.set_id < b.set_id ? -1 : 1));
-  const pool = ok.slice(0, capFor(level) * 3);
-  let x = seed >>> 0;
-  for (let i = pool.length - 1; i > 0; i--) { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; const j = x % (i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  return pool.slice(0, capFor(level)).map((s) => s.set_id);
-}
+export { localDeck } from "@/src/match/engine"; // Phase 137: moved next to the engine so the headless level test can use it
 
 /** The app is in the foreground (the clock stops in the background). */
 export function useAppActive() {

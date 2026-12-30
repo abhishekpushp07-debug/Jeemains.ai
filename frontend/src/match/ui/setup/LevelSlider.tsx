@@ -16,7 +16,10 @@ import { T } from "@/src/type/Text";
 import { tierOf, TIERS } from "./subjects";
 
 const THUMB = 30, PAD = THUMB / 2, EDGE = 6, SPAN = LEVEL_MAX - LEVEL_MIN; // EDGE: the groove reaches 6 pt past the droplet's end positions
-const frac = (v: number) => (v - LEVEL_MIN) / SPAN;
+const frac = (v: number) => {
+  "worklet"; // Phase 137 (JRN-13710): onFinalize calls it on the UI thread; a plain JS function there throws on Android (release: crash)
+  return (v - LEVEL_MIN) / SPAN;
+};
 
 export function LevelSlider({ value, onChange, testID = "match-level" }: { value: number; onChange: (v: number) => void; testID?: string }) {
   const { colors, scheme } = useTheme();

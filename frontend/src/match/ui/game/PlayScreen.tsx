@@ -4,7 +4,10 @@
 import { useRoundActive } from "@/src/trial/trial";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Platform, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, Platform, ScrollView as RNScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { ScrollView as GHScrollView } from "react-native-gesture-handler";
+// Phase 137: on native the page scrolls through gesture-handler's ScrollView so the board's pan can block it (web: unchanged)
+const ScrollView = Platform.OS === "web" ? RNScrollView : GHScrollView;
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GlassCard, PressScale, RoundButton } from "@/src/glass/Glass";
@@ -66,6 +69,7 @@ function Play() {
   const m = useMatchGame(ids, level, paused || coach || help, p.resume === "1", undefined, p.revise === "1", p.replay || undefined);
   useRoundActive(m.phase === "playing" || m.phase === "finishing"); // 120b (REQ-12023): the trial gate waits for the results
   const [scroll, setScroll] = useState(true);
+  const scrollRef = useRef(null);
   const [peek, setPeek] = useState<number | null>(null);
   const [hold, setHold] = useState<HoldT | null>(null);
   const [decorTip, setDecorTip] = useState(false);
@@ -165,7 +169,7 @@ function Play() {
 
   return (
     <>
-      <ScrollView scrollEnabled={scroll} showsVerticalScrollIndicator={false} contentContainerStyle={[styles.body, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 24 }]}>
+      <ScrollView ref={scrollRef} scrollEnabled={scroll} showsVerticalScrollIndicator={false} contentContainerStyle={[styles.body, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 24 }]}>
         <View style={styles.head}>
           <RoundButton testID="match-play-back" accessibilityLabel="Back to chapters" icon="chevronLeft" size={40} onPress={m.phase === "playing" ? () => setPaused(true) : back} />
           <View style={{ flex: 1 }}>
@@ -187,7 +191,7 @@ function Play() {
           <HudV5 s={m.s} r={m.round} width={width} reduce={reduceMotion} anchors={anchors} onHint={() => void m.hint()} onUndo={() => void m.undo()} onHelp={() => setHelp(true)} />
           {decorTip ? <DecorTip onDone={() => setDecorTip(false)} /> : null}
           <View testID="match-board-card" style={[styles.boardCard, { width: boardW }]}>
-            <GameBoard s={m.s} fx={m.fx} col={col} byId={byId} w={boardW} reduce={reduceMotion} dark={dark} tint={tint} deep={deep} onSwipe={onSwipe} setScroll={setScroll} onHold={setHold}
+            <GameBoard s={m.s} fx={m.fx} col={col} byId={byId} w={boardW} reduce={reduceMotion} dark={dark} tint={tint} deep={deep} onSwipe={onSwipe} setScroll={setScroll} scrollRef={Platform.OS === "web" ? undefined : scrollRef} onHold={setHold}
               surface={w.board} cell={w.cell} hint={m.round.hint} skin={skin} />
             <LearnedCard learned={m.learned} playing={m.phase === "playing"} chapters={ids} reduce={reduceMotion} chapterOf={(set) => { const ch = qChapter(set); return ch ? names[ch] ?? null : null; }} />
             {nudge ? <Nudge dir={nudge} reduce={reduceMotion} /> : null}
