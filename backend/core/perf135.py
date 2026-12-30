@@ -1,6 +1,6 @@
 """Phase 135 (REQ-13502): DEV-only per-request meter -- Mongo commands per request (pymongo CommandListener) and server time.
 Active only when features.colleges.mode.dev_routes() (DEV_ROUTES=1 and not production). In production nothing is registered:
-no listener, no middleware, no headers, no route (and /api/dev/perf135 is in Lockdown's DEV_PATHS, so it 404s there anyway).
+no listener, no middleware, no headers, no route (and both /api/dev/perf135 routes are in Lockdown DEV_PATHS, so they 404 there anyway).
 Headers on each /api response while active: server-timing (app, db), x-perf135-q (command count). The last requests are
 also kept in memory for GET /api/dev/perf135/log (cmd:collection lists, for the N+1 and repeated-read audits)."""
 import collections
@@ -76,11 +76,11 @@ def install(app) -> None:
     from fastapi import APIRouter
     rt = APIRouter()
 
-    @rt.get("/dev/perf135/log", include_in_schema=False)
+    @rt.get("/dev/perf135/log")
     async def log(since: float = 0, path: str = ""):
         return [x for x in LOG if x["at"] > since and (not path or x["path"].startswith(path))]
 
-    @rt.post("/dev/perf135/reset", include_in_schema=False)
+    @rt.post("/dev/perf135/reset")
     async def reset():
         LOG.clear()
         return {"ok": True}

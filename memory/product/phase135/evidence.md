@@ -296,3 +296,18 @@ The next candidates, in order:
 | Q-13505 Security.Permissions | 0 | **Met.** 0. |
 | Q-13506 Look.Regression | 0 | **Met.** 0 (only the live countdown pixels differ). |
 | Q-13507 Freshness | no longer than before | **Met.** 30.2 s, the same rule; no new cache. |
+
+## Close
+
+- **Full backend suite.** 2,285 passed, 60 skipped, 1 failed (25 min).
+  - The failure was `test_phase117_security::test_dev_route_list_matches_the_live_routes`: the meter's DEV_PATHS entry was a prefix, not a route.
+  - Fixed: the two dev routes are now listed exactly and are in the preview OpenAPI. Re-run of `test_phase117_security`, `test_phase135` and `test_predeploy_devgates`: 17 passed, 1 skipped.
+  - `/api/openapi.json` is reachable in preview.
+- **integrity118: pass.**
+  - NEET 255/255 published, 1546/1546 quarantined, 82/82 chapter hashes, portal NEET false.
+  - JEE 4088 / 183 / 171, 75/75, 0 malformed.
+- **bundlecheck118: DRIFT, not caused by this phase.** `bundle witcards`: 15,205 of 15,234 lines equal the DB.
+  - The 29 cards were changed in the DB at 15:45:04 UTC by the content lane's figure lock (`witcards/engine/figlock.py`: "iteration-100: locked figure restored (an automated pass replaced it)"), right after the measurement window restarted `wc_postgate` / `wc_vrepass`.
+  - 27 of them differ only in `figure_history`. 2 trig cards (`wc-math11-tf-v3-116`, `-168`) changed figure: from the bundle's duplicate "Worked angle 30°" to the locked 330° / −30°.
+  - Not re-exported: that is a content decision for root.
+- **perf135 data** stays until "close phase 135" (`seed135.py count` / `delete`).
