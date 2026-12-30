@@ -344,3 +344,16 @@ The next candidates, in order:
    - **bundlecheck118: ALL EQUAL. integrity118: pass** (NEET 255/255, 1546/1546, 82/82; JEE 4088/183/171, 75/75).
 - **Full backend suite after these fixes:** 2,288 passed, 60 skipped, 0 failed. bundlecheck118 re-run after the suite: ALL EQUAL.
 - **Account 6000000351.** The tester throwaway ("tscheck Merge"): the first seed overwrote its rf_profile numbers (xp, coins, …) and its witcard_marks; root accepted this drift. Recorded here.
+
+## Close ("close phase 135")
+
+- **Retest iteration_143: 12 / 12 pass, 0 fail.**
+- **perf135 data deleted** (`close135.py --apply`; `runs/close_deleted.json`). It used the app's own Delete-account purge for each perf135 account, then removed the account records. No other account was touched; the tester throwaway 6000000351 is still there, unmarked.
+  - Seeded `perf135: true` documents: rf_day_stats 112, rank_dreams 2, witcard_marks 2, rf_sessions 1260, rf_profiles 2, rf_week_stats 16, rf_duels 660, college_dream 2 (total 2056).
+  - The 5 perf135 accounts (6000000352, 6000000391, 6000000393, 6000000395, 6000000396): 6000000352: sessions 44, account 1; 6000000391: invite_state 12, rf_sessions 51, match_sessions 20, guests 11, sessions 61, account 1; 6000000393: rf_profiles 1, sessions 2, account 1; 6000000395: rf_profiles 1, sessions 2, account 1; 6000000396: rf_profiles 1, sessions 2, account 1.
+  - Harness guests (204 guest ids: j135 / wf135 / cov135 / screens135 / body135 / shots135 / guard135 / load135 / diff135) and probe sprints: rf_daily_plays 3, invite_state 123, rf_sessions 35179, rf_profiles 13, match_sessions 2, guests 121, guest_trials 38 (total 35479).
+  - Left afterwards: 0 perf135-marked docs, 0 perf135 accounts, 0 harness guests, sprints, trials or profiles.
+  - Preview totals: accounts 7,311 → 7,306, guests 17,945 → 17,813, rf_sessions 65,363 → 28,873.
+- **Cleanup.** The :8235 `serve135.mjs` process is stopped (port closed). `/tmp/p135` (exports A / Asm / B / serve, shots, logs) is removed. The A worktree was removed earlier.
+- **Lanes and meter.** wc_postgate and wc_vrepass are RUNNING. PERF135_METER is set in no running process, no supervisor config and no .env. :8001 sends no meter headers and `/api/dev/perf135/log` returns 404.
+- **Credentials.** The perf135 logins were removed from `/app/memory/test_credentials.md`.
