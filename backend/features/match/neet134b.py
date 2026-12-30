@@ -37,9 +37,11 @@ def _fits(t: str, chars: int) -> bool:
     return f2.tilefit.fits(t) and len(t.replace("\u00ad", "")) <= chars
 
 
-SONNET, HAIKU = "gpt-5.5", "gpt-5.4-mini"  # round 2: writer + strict checker / first-pass checker (provider-check's models.list map)
-# OpenAI list prices, USD per million tokens (standard tier, prompts < 272k): input, output (reasoning tokens bill as output), cached input
-PRICE = {SONNET: (5.0, 30.0, 0.50), HAIKU: (0.75, 4.50, 0.075)}
+# Owner order (30 Dec, "gpt sol 6.2 se sara kaam krao"): writer, first-pass AND strict checker are all GPT-6.2 Sol.
+SONNET = HAIKU = "gpt-6.2-sol"
+# USD per million tokens: input, output (reasoning tokens bill as output), cached input. Sol per the owner order (<= 272K input);
+# the gpt-5.5 / gpt-5.4-mini rows stay so the round-2 calls made before the switch keep their booked price (same $40 total cap).
+PRICE = {"gpt-6.2-sol": (2.0, 10.0, 0.10), "gpt-5.5": (5.0, 30.0, 0.50), "gpt-5.4-mini": (0.75, 4.50, 0.075)}
 SPEND, SIDE = "p134b_spend", "match_neet_p134b_log"
 CHUNK, PROBE, PROBE_MISS_MAX = 40, 0.15, 0.05
 # root (29 Dec, decision b): the approved P134b bar - caught >= 95 %, two-fit >= 9/10, goods flagged <= 40 % (strict Sonnet flags on
@@ -761,6 +763,43 @@ def approve_bar() -> dict:
     return {"pass": res["pass"], "pipeline": res["pipeline"]["caught_pct"], "good_flagged": res["pipeline"]["good_flagged_pct"]}
 
 
+def recheck_sol(batch: int = 6) -> dict:
+    """Owner order: round-2 sets written before the switch (live mf-neetw- sets not in the round-1 release record) stay live only if
+    GPT-6.2 Sol's strict check passes them: a fact that is not "pass" is dropped, a set whose anchor is not "yes" or that keeps
+    < 2 facts is quarantined (never deleted). Run once; logged in match_neet_p134b_log kind "recheck-sol"."""
+    d = db()
+    if d[SIDE].find_one({"kind": "recheck-sol"}):
+        return {"skipped": "already run"}
+    r1 = set(json.loads((WORK / "r1_published.json").read_text()))  # round 1's 222 live sets at the 2a915be7 close (from git)
+    todo = [x for x in d[SETS].find({"set_id": {"$regex": "^mf-neetw-"}, "status": "published"}, {"_id": 0}) if x["set_id"] not in r1]
+    by: dict = {}
+    for x in todo:
+        by.setdefault(x["chapter_id"], []).append(x)
+    log, now_ = [], now()
+    for ch, sets in sorted(by.items()):
+        anchors = [x["anchor"]["text"] for x in d[SETS].find({"chapter_id": ch, "status": "published"}, {"anchor.text": 1})]
+        cm = {c["id"]: c for c in d["witcards"].find({"id": {"$in": [x["source_card_ids"][0] for x in sets]}}, {"_id": 0})}
+        for j in range(0, len(sets), batch):
+            part = sets[j:j + batch]
+            v = judge(SONNET, sets[0]["subject"], part, anchors, cm, f"recheck-sol:{ch}")
+            for x in part:
+                r = v.get(x["set_id"], {"anchor": "unsure", "facts": {}, "why": {}})
+                keep = [f for i, f in enumerate(x["fact_pool"]) if r["facts"].get(i) == "pass"]
+                if r["anchor"] != "yes" or len(keep) < 2:
+                    why = "anchor not confirmed" if r["anchor"] != "yes" else "under 2 facts pass the Sol strict check"
+                    d[SETS].update_one({"set_id": x["set_id"]}, {"$set": {"status": "quarantined", "quarantine": {"at": now_, "release": REL, "why": [f"recheck-sol: {why}"]}}})
+                    log.append({"set_id": x["set_id"], "action": "quarantine", "why": why, "detail": r.get("why")})
+                elif len(keep) < len(x["fact_pool"]):
+                    d[SETS].update_one({"set_id": x["set_id"]}, {"$set": {"fact_pool": keep}})
+                    log.append({"set_id": x["set_id"], "action": "drop facts", "dropped": [f["text"] for f in x["fact_pool"] if f not in keep]})
+                else:
+                    log.append({"set_id": x["set_id"], "action": "keep"})
+        refresh_chapter(d, ch)
+    d[SIDE].insert_one({"kind": "recheck-sol", "at": now_, "log": log})
+    from collections import Counter
+    return {"checked": len(todo), **Counter(x["action"] for x in log)}
+
+
 def chapter_order() -> list:
     """Change 2 (root): Botany first, then Zoology, then the chapters at 6-8 live sets, then the rest by play counts (Rapid Fire NEET
     sessions' card links per chapter). Chapters already at >= 9 live sets are skipped by run()."""
@@ -775,10 +814,10 @@ def chapter_order() -> list:
 
 
 def run(only: list | None = None, max_chunks: int = 1, limit: int | None = None) -> dict:
-    cal = WORK / f"calibration_{HAIKU}.json"  # round 2: calibration_gpt-5.4-mini.json (round 1's Claude file is kept)
+    cal = WORK / f"calibration_{HAIKU}.json"  # calibration_gpt-6.2-sol.json (the Claude and gpt-5.4-mini files are kept)
     if not cal.exists() or not json.loads(cal.read_text()).get("pass"):
         return status(state="blocked", reason="checker not calibrated (run calibrate first)")
-    rng, probe = random.Random(1346), json.loads((WORK / "probe_r2.json").read_text()) if (WORK / "probe_r2.json").exists() else {"n": 0, "miss": 0, "escalated": False}
+    rng, probe = random.Random(1346), json.loads((WORK / "probe_sol.json").read_text()) if (WORK / "probe_sol.json").exists() else {"n": 0, "miss": 0, "escalated": False}
     status(state="running", reason="")
     todo = [(ch, sub) for ch, sub in chapter_order() if not only or ch in only]
     try:
@@ -794,10 +833,10 @@ def run(only: list | None = None, max_chunks: int = 1, limit: int | None = None)
             if CAP - RESERVE - spent() < 0.4:
                 raise Paused("cap reached")
             run_chapter(ch, subject, rng, probe, budget=min(CH_CAP, CAP - RESERVE - spent()))
-            (WORK / "probe_r2.json").write_text(json.dumps(probe))
+            (WORK / "probe_sol.json").write_text(json.dumps(probe))
             status(state="running", probe=probe)
     except Paused as e:
-        (WORK / "probe_r2.json").write_text(json.dumps(probe))
+        (WORK / "probe_sol.json").write_text(json.dumps(probe))
         return status(state="paused", reason=str(e), probe=probe, paused=str(e))
     return status(state="done", reason="", probe=probe)
 
@@ -869,6 +908,6 @@ def coverage() -> str:
 
 if __name__ == "__main__":
     a = sys.argv[1:] or ["status"]
-    f = {"status": lambda: status(), "packs": packs, "approve_bar": approve_bar, "calibrate": lambda: calibrate(a[1] if len(a) > 1 else HAIKU), "run": lambda: run(a[1:] or None), "run1": lambda: run(None, limit=1),
+    f = {"status": lambda: status(), "packs": packs, "approve_bar": approve_bar, "calibrate": lambda: calibrate(a[1] if len(a) > 1 else HAIKU), "run": lambda: run(a[1:] or None), "recheck_sol": recheck_sol, "run1": lambda: run(None, limit=1),
          "revert": lambda: _flip("retired", "published"), "reapply": lambda: _flip("published", "retired"), "coverage": coverage}[a[0]]
     print(json.dumps(f(), default=str))

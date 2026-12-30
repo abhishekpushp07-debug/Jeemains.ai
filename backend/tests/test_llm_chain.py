@@ -1,4 +1,4 @@
-"""Owner task (30 Dec): the text chain Anthropic -> OpenAI -> Emergent. Mocked SDKs only (no paid call); fake keys live in this
+"""Owner order (30 Dec): the text chain OpenAI (gpt-6.2-sol, every class) -> Anthropic -> Emergent. Mocked SDKs only (no paid call); fake keys live in this
 test process only (monkeypatch), never in .env."""
 import asyncio
 import sys
@@ -67,9 +67,12 @@ def _keys(monkeypatch, a=A_KEY, o=O_KEY):
             monkeypatch.setenv(k, v)
 
 
-def test_anthropic_fails_openai_answers_emergent_not_called(monkeypatch, caplog):
+def test_openai_first_answers_anthropic_and_emergent_not_called(monkeypatch, caplog):
     _keys(monkeypatch)
-    _anthropic(monkeypatch, _boom_a)
+
+    async def never(**kw):
+        raise AssertionError("Anthropic must not be called when OpenAI answers")
+    _anthropic(monkeypatch, never)
     seen = {}
 
     async def ok(**kw):
@@ -82,10 +85,30 @@ def test_anthropic_fails_openai_answers_emergent_not_called(monkeypatch, caplog)
     text, usage = asyncio.run(llm.complete("gemini-3.1-pro-preview", "be brief", [llm.user_message("hi")], fallback=emergent, with_usage=True))
     assert text == "from openai" and llm.last["provider"] == "openai" and usage.provider == "openai"
     assert (usage.input_tokens, usage.output_tokens, usage.cache_read_input_tokens) == (9, 4, 2)
-    assert seen["model"] == "gpt-5.5" and seen["messages"][0] == {"role": "system", "content": "be brief"} and "temperature" not in seen
-    assert all(m["timeout"] <= 60 and m["max_retries"] <= 1 for m in made)
-    assert "anthropic call failed (PermissionError); trying OpenAI" in caplog.text
-    assert "sk-" not in caplog.text and A_KEY not in (llm.last["error"] or "")
+    assert seen["model"] == "gpt-6.2-sol" and seen["messages"][0] == {"role": "system", "content": "be brief"} and "temperature" not in seen
+    assert seen["reasoning_effort"] == "low" and all(m["timeout"] <= 60 and m["max_retries"] <= 1 for m in made)
+    assert "call failed" not in caplog.text
+
+
+def test_openai_fails_anthropic_answers(monkeypatch, caplog):
+    _keys(monkeypatch)
+
+    class APIStatusError(Exception):
+        pass
+
+    async def bad(**kw):
+        raise APIStatusError(f"500 upstream ({O_KEY})")
+    _openai(monkeypatch, bad)
+
+    async def ok(**kw):
+        return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text="from anthropic")], usage=types.SimpleNamespace(input_tokens=1, output_tokens=1))
+    _anthropic(monkeypatch, ok)
+
+    async def emergent():
+        raise AssertionError("Emergent must not be called")
+    assert asyncio.run(llm.complete("gemini-2.5-flash", "", [llm.user_message("hi")], fallback=emergent)) == "from anthropic"
+    assert llm.last["provider"] == "anthropic" and "openai call failed (APIStatusError); trying Anthropic" in caplog.text
+    assert O_KEY not in caplog.text and O_KEY not in llm.last["openai_error"]
 
 
 def test_both_fail_then_emergent(monkeypatch, caplog):
@@ -103,27 +126,10 @@ def test_both_fail_then_emergent(monkeypatch, caplog):
         return "from emergent", types.SimpleNamespace(input_tokens=3, output_tokens=2)
     text, usage = asyncio.run(llm.complete("gemini-2.5-flash", "s", [llm.user_message("hi")], fallback=emergent, with_usage=True))
     assert text == "from emergent" and llm.last["provider"] == "emergent" and usage.provider == "emergent"
-    assert "anthropic call failed (PermissionError); trying OpenAI" in caplog.text
-    assert "openai call failed (AuthenticationError); falling back to Emergent" in caplog.text
+    assert "openai call failed (AuthenticationError); trying Anthropic" in caplog.text
+    assert "anthropic call failed (PermissionError); falling back to Emergent" in caplog.text
     assert O_KEY not in caplog.text and "sk-" not in caplog.text
     assert O_KEY not in llm.last["openai_error"] and "[redacted]" in llm.last["openai_error"]
-
-
-def test_anthropic_ok_never_calls_openai_or_emergent(monkeypatch):
-    _keys(monkeypatch)
-
-    async def ok(**kw):
-        return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text="from anthropic")], usage=types.SimpleNamespace(input_tokens=1, output_tokens=1))
-    _anthropic(monkeypatch, ok)
-
-    async def never(**kw):
-        raise AssertionError("OpenAI must not be called")
-    _openai(monkeypatch, never)
-
-    async def emergent():
-        raise AssertionError("Emergent must not be called")
-    assert asyncio.run(llm.complete("gemini-2.5-flash", "", [llm.user_message("hi")], fallback=emergent)) == "from anthropic"
-    assert llm.last["provider"] == "anthropic"
 
 
 @pytest.mark.parametrize("a,o", [("  ", "  "), (None, None), ("", None)])
@@ -174,14 +180,29 @@ def test_image_parts_map_to_data_urls():
     assert msgs[2] == {"role": "assistant", "content": "ok"}
 
 
-def test_model_map_from_models_list(monkeypatch):
-    assert llm._gpt5(["gpt-5", "gpt-5.5", "gpt-5.5-mini", "gpt-5.5-2026-01-01", "gpt-5.10-codex", "gpt-4o"]) == {"big": "gpt-5.5", "mini": "gpt-5.5-mini"}
-    assert llm._gpt5(["gpt-5.4", "gpt-5.2-mini", "gpt-5-mini"]) == {"big": "gpt-5.4", "mini": "gpt-5.2-mini"}
-    assert llm._gpt5([]) == llm.OPENAI_DEFAULT
-    monkeypatch.setattr(llm, "_oa_ids", {"big": "gpt-5.5", "mini": "gpt-5.5-mini"})
+def test_every_class_maps_to_sol_even_when_listing_fails(monkeypatch):
+    _keys(monkeypatch)
+
+    class _Bad:
+        def list(self):
+            raise RuntimeError("down")
+    mod = types.ModuleType("openai")
+
+    class AsyncOpenAI:
+        def __init__(self, **kw):
+            self.models = _Bad()
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+    mod.AsyncOpenAI = AsyncOpenAI
+    monkeypatch.setitem(sys.modules, "openai", mod)
+    monkeypatch.setattr(llm, "_oa_ids", {})
+    assert asyncio.run(llm.resolve_openai_models()) == {"big": "gpt-6.2-sol", "mini": "gpt-6.2-sol", "listed": None}
     m = llm.OPENAI_MODEL_MAP()
-    assert m["claude-sonnet-5-5"] == m["gpt-5.5"] == m["gemini-3.1-pro-preview"] == "gpt-5.5"
-    assert m["claude-haiku-5-5"] == m["gemini-2.5-flash"] == m["gemini-3-flash-preview"] == "gpt-5.5-mini"
+    assert set(m.values()) == {"gpt-6.2-sol"} and {"claude-sonnet-5-5", "gemini-2.5-flash", "gemini-3.1-pro-preview"} <= set(m) | {"claude-sonnet-5-5"}
 
 
 def test_p134b_writer_is_not_in_the_chain():

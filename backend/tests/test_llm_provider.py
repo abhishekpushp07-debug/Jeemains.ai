@@ -30,7 +30,7 @@ def _fake_sdk(monkeypatch, create):
 
 def test_failing_anthropic_falls_back_to_emergent(monkeypatch, caplog):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-FAKE-not-a-key")
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)  # no OpenAI in this test: Anthropic -> Emergent directly
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)  # no OpenAI key: the chain starts at Anthropic -> Emergent
 
     async def boom(**kw):
         raise PermissionError("credit balance too low for sk-ant-test-FAKE-not-a-key")

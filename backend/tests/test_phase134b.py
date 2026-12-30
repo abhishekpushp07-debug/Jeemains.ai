@@ -161,10 +161,10 @@ def test_round2_calls_openai_directly_with_exact_ids_and_list_prices(scratch, mo
     monkeypatch.setattr(provider, "openai_text", oa)
     monkeypatch.setattr(W, "call", W.openai_call)
     assert W.ask(W.HAIKU, "x", 10, "t") == '{"ok": true}' and W.ask(W.SONNET, "x", 10, "t") == '{"ok": true}'
-    assert seen == [("gpt-5.4-mini", "gpt-5.4-mini", 10), ("gpt-5.5", "gpt-5.5", 10)]
-    mini = (800 * 0.75 + 200 * 0.075 + 100 * 4.5) / 1e6
-    big = (800 * 5.0 + 200 * 0.50 + 100 * 30.0) / 1e6
-    assert W.spent() == round(mini + big, 4) and W.BUCKET == "neet-match-openai" and W.R1_BUCKET == "neet-match-emergent"
+    assert seen == [("gpt-6.2-sol", "gpt-6.2-sol", 10)] * 2  # owner order: Sol for writer, first pass and strict checker
+    sol = (800 * 2.0 + 200 * 0.10 + 100 * 10.0) / 1e6  # $2 in / $0.10 cached / $10 out per 1M
+    assert W.spent() == round(2 * sol, 4) and W.BUCKET == "neet-match-openai" and W.R1_BUCKET == "neet-match-emergent"
+    assert W.PRICE["gpt-5.5"] == (5.0, 30.0, 0.50)  # pre-switch round-2 rows keep their price
 
 
 def test_round2_writer_prompt_has_lessons_and_siblings(scratch, monkeypatch):
@@ -173,7 +173,7 @@ def test_round2_writer_prompt_has_lessons_and_siblings(scratch, monkeypatch):
     monkeypatch.setattr(W, "ask", lambda model, p, mt, tag: got.append((model, p)) or '{"sets": []}')
     W.write_chunk(CH, "Botany", "T", "11", cs[:1], ["Alpha organelle"])
     model, p = got[0]
-    assert model == "gpt-5.5" and "No non-NCERT trivia" in p and "worked-exercise anchors" in p and "SIBLING ANCHOR PAIRS" in p
+    assert model == "gpt-6.2-sol" and "No non-NCERT trivia" in p and "worked-exercise anchors" in p and "SIBLING ANCHOR PAIRS" in p
     assert "at most 28 characters" in p and "anchor is at most 24 characters" in p
 
 
