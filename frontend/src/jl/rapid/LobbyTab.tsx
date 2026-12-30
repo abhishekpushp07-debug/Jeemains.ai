@@ -20,6 +20,7 @@ import { ScopeSheet } from "./ScopeSheet";
 import { CARD_SECONDS, CatalogSubject, Pick, cardCount, encodePicks, fitCount, getCardCount, scopeLabel, setScope, subjectsOf, useCardCount, useScope } from "./scope";
 import { useBank } from "@/src/jl/offline/bank";
 import { dealEarly } from "@/src/rapid/rounds";
+import { useOneStart } from "@/src/rapid/useOneStart";
 import { ErrorBox, Sheet } from "./ui";
 import { Friend, GangRow, go, refreshInbox, seenText, sendChallenge, setArenaTab, useFriends, useGangs, useInbox } from "./social";
 import { Glitter } from "./Glitter";
@@ -107,15 +108,17 @@ export function LobbyTab() {
   const available = cardCount(picks, subjects);
   const chosen = useCardCount(), size = subjects ? fitCount(chosen, available) : 0;
   const can = !!uid;
-  const play = (mode: "random" | "ai" | "solo", on: Pick[] = picks) => {
+  const once = useOneStart();
+  const play = (mode: "random" | "ai" | "solo", on: Pick[] = picks) => once(() => {
     const p = encodePicks(on), n = String(fitCount(getCardCount(), cardCount(on, subjects)));
     // Wit Cards' tested rounds: Solo Sprint, the practice rival (30 cards against the bot) and Quick Match (live 1 v 1).
     const r = uuid();
-    if (mode === "solo") dealEarly(r, () => rf("/sessions", uid, { method: "POST", body: { exam: EXAM(), request_id: r, mode: "fresh", picks: on, count: Number(n) } }));
+    const pr = mode === "solo" ? dealEarly(r, () => rf("/sessions", uid, { method: "POST", body: { exam: EXAM(), request_id: r, mode: "fresh", picks: on, count: Number(n) } })) : undefined;
     router.push(mode === "solo" ? { pathname: "/rapid/session", params: { exam: EXAM(), picks: p, n, r } }
       : mode === "ai" ? { pathname: "/rapid/session", params: { exam: EXAM(), picks: p, mode: "rival", n: "30", r: uuid() } }
       : go.duel({ kind: "quick", exam: EXAM(), picks: p, n, r: uuid() }));
-  };
+    return pr;
+  });
   // Nothing is ever picked for the student: a mode tile always opens the picker, with every chapter unticked, and the round starts from there.
   const start = (mode: "ai" | "solo") => { setPending(mode); setSheet("chapters"); };
   // Quick Match starts from the Subjects sheet, right where the subject or chapter is chosen.

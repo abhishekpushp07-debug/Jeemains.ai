@@ -311,3 +311,36 @@ The next candidates, in order:
   - 27 of them differ only in `figure_history`. 2 trig cards (`wc-math11-tf-v3-116`, `-168`) changed figure: from the bundle's duplicate "Worked angle 30°" to the locked 330° / −30°.
   - Not re-exported: that is a content decision for root.
 - **perf135 data** stays until "close phase 135" (`seed135.py count` / `delete`).
+
+## Iteration 142 fixes (tester report: 10 pass, 3 fail, 1 blocked)
+
+1. **Double tap on "Rapid Fire this chapter" (MEDIUM).** New `src/rapid/useOneStart.ts`: one tap = one request_id = one card screen.
+   - Further taps are ignored until the student is back on the screen (focus) or the early request failed. `dealEarly` now returns its promise so a failure re-opens the button.
+   - Used by the chapter button and by the Quiz arena's `play()` (Solo Sprint, practice rival, Quick Match). No look change.
+   - Checked on the served build (`guard135.mjs`, `guard135q.mjs`; `runs/guard.json`, `runs/guard_quiz.json`):
+
+   | case | POSTs | card screens | notes |
+   |---|---|---|---|
+   | double tap | 1 | 1 | request_id = the URL's r |
+   | triple tap 40 ms apart | 1 | 1 | |
+   | tap → back at once → double tap | 2 (one per intentional tap) | 1 | an abandoned dealt sprint counts nothing (tester: no reward change) |
+   | sprint POST fails (503) | 2 | 1 on retap | the card screen shows `rf-error`; back on the chapter, the button opens a sprint |
+   | Quiz arena: Done double-tapped in the chapter picker | 1 | 1 | |
+
+2. **The dev meter was live on the public preview (MEDIUM).** `core/perf135.enabled()` now needs its own flag `PERF135_METER=1` as well as `dev_routes()`. It is off by default on the preview; only `ab135.sh`'s measurement processes set it.
+   - Public URL and :8001: no `server-timing` / `x-perf135-q` headers, and `/api/dev/perf135/log` → 404.
+   - The log keeps method, path, status, timings and `command:collection` names. The query string was removed; bodies, phones, PINs and tokens are never recorded (test).
+   - `lockdown.FLAG_GATED` lets the dev-route test skip routes that only exist under the flag. Production stays 404.
+3. **POST without Cache-Control (LOW).** `core/cache_policy`: every non-GET `/api` answer gets `private, no-store` unless the route set its own. `POST /rf/sessions` and `/account/signin` → `private, no-store`.
+4. **Offline reopen (BLOCKED on Metro).** The exported production web build of the current code is served at **http://localhost:8235** (`serve135.mjs`, dir `/tmp/p135/serve`).
+   - It is served like production: gzip, immutable `/_expo` + `/assets`, no-cache HTML and `sw.js`, and the service worker registers.
+   - The build bakes `EXPO_PUBLIC_BACKEND_URL=http://localhost:8235`, so the app calls only its own origin; the server proxies `/api/*` to the preview backend on 127.0.0.1:8001.
+5. **Bundle drift.** Confirmed both conditions:
+   - Of the 15,234 cards, 27 differ from the bundle only in `figure_history` and 2 in `figure` + `figure_history`. `created_at`'s serialisation differs for every card, and bundlecheck does not compare it.
+   - **wc-math11-tf-v3-116** ("Negative Angle Properties: cos(-x) = cos x"; example: "Find sin(-30°) and cos(-30°) … sin(-30°) = -1/2 … cos(-30°) = √3/2"). Bundle figure: `unitcircle, deg 30, caption "Worked angle: 30°"` (wrong sign). DB: the locked `unitcircle, deg 330` (= −30°).
+   - **wc-math11-tf-v3-168** ("Parity of functions: cos(-x) = cos x and sin(-x) = -sin x"; example: "Evaluate sin(-30°) and cos(-30°) … sin(-30°) = -sin(30°) = -1/2"). Bundle: `deg 30, "Worked angle: 30°"`. DB: the locked `unitcircle, deg -30`.
+   - Both DB figures equal their `figure_locked` (iteration 104 visual repass), and their kit images are set.
+   - Re-exported via `quality.export('p124-cardslips')`: witcards 29 changed, content_cards 0. Release `p124-cardslips`, sync_mark 2026-12-30T16:36:19Z.
+   - **bundlecheck118: ALL EQUAL. integrity118: pass** (NEET 255/255, 1546/1546, 82/82; JEE 4088/183/171, 75/75).
+- **Full backend suite after these fixes:** 2,288 passed, 60 skipped, 0 failed. bundlecheck118 re-run after the suite: ALL EQUAL.
+- **Account 6000000351.** The tester throwaway ("tscheck Merge"): the first seed overwrote its rf_profile numbers (xp, coins, …) and its witcard_marks; root accepted this drift. Recorded here.

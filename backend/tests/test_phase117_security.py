@@ -119,7 +119,7 @@ def test_production_lockdown_cors_and_headers(monkeypatch, prod):
 def test_dev_route_list_matches_the_live_routes():
     paths = requests.get(f"{B}/openapi.json").json()["paths"]
     for p in lockdown.DEV_PATHS:
-        if p not in ("/api/docs", "/api/openapi.json", "/api/redoc"):
+        if p not in ("/api/docs", "/api/openapi.json", "/api/redoc") and p not in lockdown.FLAG_GATED:
             assert p in paths, f"{p} is no longer a route: update core/lockdown.DEV_PATHS"
 
 

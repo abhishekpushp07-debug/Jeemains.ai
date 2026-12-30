@@ -1,10 +1,14 @@
 """Phase 135 (REQ-13502): DEV-only per-request meter -- Mongo commands per request (pymongo CommandListener) and server time.
-Active only when features.colleges.mode.dev_routes() (DEV_ROUTES=1 and not production). In production nothing is registered:
+Active only with its own flag PERF135_METER=1 AND features.colleges.mode.dev_routes() (DEV_ROUTES=1 and not production):
+off by default, also on the preview (iteration_142); only the measurement backends of memory/product/phase135/ab135.sh set it.
+The log keeps method, path, status, timings and "command:collection" names only: never query strings, bodies, phones, PINs
+or tokens. Otherwise (and always in production) nothing is registered:
 no listener, no middleware, no headers, no route (and both /api/dev/perf135 routes are in Lockdown DEV_PATHS, so they 404 there anyway).
 Headers on each /api response while active: server-timing (app, db), x-perf135-q (command count). The last requests are
 also kept in memory for GET /api/dev/perf135/log (cmd:collection lists, for the N+1 and repeated-read audits)."""
 import collections
 import contextvars
+import os
 import time
 
 from pymongo import monitoring
@@ -17,7 +21,7 @@ SKIP = {"hello", "isMaster", "ismaster", "ping", "endSessions", "buildInfo", "sa
 
 
 def enabled() -> bool:
-    return mode.dev_routes()
+    return os.environ.get("PERF135_METER") == "1" and mode.dev_routes()
 
 
 class _Listener(monitoring.CommandListener):
@@ -53,7 +57,7 @@ class Meter:
             return await self.app(scope, receive, send)
         r = {"q": 0, "db_ms": 0.0, "cmds": []}
         tok, t0 = _cur.set(r), time.perf_counter()
-        rec = {"path": scope["path"], "qs": scope.get("query_string", b"").decode()[:200], "method": scope["method"], "at": time.time()}
+        rec = {"path": scope["path"], "method": scope["method"], "at": time.time()}
 
         async def wrapped(msg):
             if msg["type"] == "http.response.start":

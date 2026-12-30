@@ -5,7 +5,9 @@ data and a phone revalidates with a 0-byte 304 instead of downloading it again.
   Cache-Control is kept (its s-maxage / stale-while-revalidate are added when missing); routes without one get
   PUBLIC_DEFAULT. A strong ETag (SHA-1 of the body) is added when the route has none, and If-None-Match answers 304.
 - Personal (the route reads the student's token or guest id): `private, no-store` unless the route chose its own private policy.
-- Errors, non-GET, streaming bodies and websockets pass through untouched (a streamed body only gets the header).
+- Errors, streaming bodies and websockets pass through untouched (a streamed body only gets the header).
+- Non-GET (POST / PUT / PATCH / DELETE, P135 iteration_142): `private, no-store` unless the route set its own Cache-Control;
+  a write's answer (a dealt sprint, a session token, a result) is one student's and is never stored.
 Pure ASGI, inside the gzip middleware (the tag is over the uncompressed body, like core/etag_mw.py)."""
 import hashlib
 import re
@@ -66,6 +68,12 @@ class CachePolicy:
 
     async def __call__(self, scope, receive, send):
         path = scope.get("path", "")
+        if scope["type"] == "http" and scope.get("method") not in ("GET", "HEAD", "OPTIONS") and path.startswith("/api/"):
+            async def write(msg):
+                if msg["type"] == "http.response.start" and not any(k.lower() == b"cache-control" for k, _ in msg.get("headers", [])):
+                    msg = {**msg, "headers": [*msg.get("headers", []), (b"cache-control", PRIVATE)]}
+                await send(msg)
+            return await self.app(scope, receive, write)
         if scope["type"] != "http" or scope.get("method") != "GET" or not path.startswith("/api/") or path.startswith(SKIP):
             return await self.app(scope, receive, send)
         personal = self.personal(path)

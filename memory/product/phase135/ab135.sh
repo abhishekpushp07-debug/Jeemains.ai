@@ -8,5 +8,6 @@ exec /root/.venv/bin/python3 -c '
 import os, sys
 env = dict(x.split(b"=", 1) for x in open(f"/proc/{sys.argv[1]}/environ", "rb").read().split(b"\0") if b"=" in x)
 env = {k.decode(): v.decode() for k, v in env.items() if k != b"PWD"}
+env["PERF135_METER"] = "1"  # the DEV meter, only in this measurement process
 os.execve("/root/.venv/bin/uvicorn", ["uvicorn", "server:app", "--host", "127.0.0.1", "--port", sys.argv[2], "--workers", "1"], env)
 ' "$PID" "$PORT" > /tmp/p135/backend_$PORT.log 2>&1

@@ -11,6 +11,7 @@ import { useNote } from "@/src/note/Note";
 import { useAccount } from "@/src/account/AccountProvider";
 import { encodePicks, rf, uuid } from "@/src/rapid/api";
 import { dealEarly } from "@/src/rapid/rounds";
+import { useOneStart } from "@/src/rapid/useOneStart";
 import { useTheme } from "@/src/theme";
 import { soft, subjectHueKey, useExamHue, useHues } from "@/src/tint/tint";
 import { useWaterHue } from "@/src/tint/water";
@@ -47,11 +48,13 @@ export default function ChapterPage() {
   const { token, guestId } = useAccount();
   // Phase 135: the sprint is asked for the moment the button is tapped, while the card screen opens (as the arena's Start does,
   // Phase 24); the card screen takes this same request (same request_id and body, so the server deals it once).
-  const rapidFire = (c: Chapter) => {
+  const once = useOneStart();
+  const rapidFire = (c: Chapter) => once(() => {
     const r = uuid(), picks = [{ subject: c.subject, chapter: c.id }];
-    if (token || guestId) dealEarly(r, () => rf("/sessions", { token, guestId }, { method: "POST", body: { exam, request_id: r, mode: "fresh", picks, count: 30 } }));
+    const pr = token || guestId ? dealEarly(r, () => rf("/sessions", { token, guestId }, { method: "POST", body: { exam, request_id: r, mode: "fresh", picks, count: 30 } })) : undefined;
     router.push({ pathname: "/rapid/session", params: { exam, picks: encodePicks(picks), n: "30", r } });
-  };
+    return pr;
+  });
   const [chapter, setChapter] = useState<Chapter | null | undefined>(undefined);
   const [cards, setCards] = useState<WitCard[]>([]);
   const [glyphs, setGlyphs] = useState<Glyphs>({});

@@ -66,6 +66,7 @@ export function dealEarly<T>(requestId: string, ask: () => Promise<T>) {
   pr.catch(() => {});
   early.set(requestId, pr);
   setTimeout(() => early.delete(requestId), 30000);
+  return pr;
 }
 export function takeEarly<T>(requestId: string): Promise<T> | null {
   const pr = early.get(requestId) as Promise<T> | undefined;
