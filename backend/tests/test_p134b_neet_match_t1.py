@@ -121,19 +121,19 @@ class TestTileCount:
         assert n2 == 0, f"{n2}/275 live P134b sets have only 2 tiles"
 
 
-# Coverage: 82 chapters, 25 playable, 386 live NEET sets (after the close fix)
+# Coverage: 82 chapters, 20 playable, 275 live NEET sets (P134 superseded, root 30 Dec)
 class TestCoverage:
     def test_coverage_md(self, d):
         rows = [r.split("|") for r in (W / "coverage.md").read_text().splitlines() if r.startswith("| ") and "neet-" in r]
         assert len(rows) == 82
         play = [r for r in rows if r[8].strip() == "playable"]
-        assert len(play) == 25
+        assert len(play) == 20
         assert all((int(r[3]) >= 9) == (r[8].strip() == "playable") for r in rows)
-        assert sum(int(r[3]) for r in rows) == 386
+        assert sum(int(r[3]) for r in rows) == 275
         live = {r[2].strip(): int(r[3]) for r in rows}
         db_live = {x["_id"]: x["n"] for x in d.match_v1_sets.aggregate([
             {"$match": {"chapter_id": {"$regex": "^neet-"}, "status": "published"}}, {"$group": {"_id": "$chapter_id", "n": {"$sum": 1}}}])}
-        assert sum(db_live.values()) == 386
+        assert sum(db_live.values()) == 275
         assert all(live[k] == db_live.get(k, 0) for k in live)
 
 
@@ -167,7 +167,7 @@ class TestJee:
         assert d.match_v1_sets.count_documents({"chapter_id": {"$regex": "^jee-"}, "status": "published"}) == 4088
         assert d.match_v1_sets.count_documents({"set_id": {"$regex": "^mf-neetw-"}, "chapter_id": {"$regex": "^jee-"}}) == 0
         m = json.loads(Path("/app/backend/data/match_release/manifest.json").read_text())
-        assert m["release"] == "mr-6c318a43c42e" and m["published_sets"] == 4088
+        assert m["release"] == "mr-a81888eecb7d" and m["published_sets"] == 4088
 
 
 # Chapter-wide two-fit: no identical tile text on two live NEET sets of one chapter

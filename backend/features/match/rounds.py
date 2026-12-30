@@ -41,7 +41,17 @@ def spare_ids(pool: list, window: list, level: int) -> list:
     return [x["set_id"] for x in sorted(pool, key=lambda x: (abs(x["level"] - level), x["set_id"])) if x["set_id"] not in w]
 
 
-def rotate(window_ids: list, cap: int, seen: dict, player: str, key: str, level: int, round_no: int, conflicts: dict | None = None, taken=(), spare=()) -> list:
+def rich_ids(pool: list, window: list, cap: int, chapter_ids: list):
+    """root 30 Dec (P134b close): on NEET chapters the composer prefers sets with 3+ tiles when the window holds at least a full
+    deck of them; 2-tile sets still rotate in after them (RULES_v2 allows 2-fact sets). JEE decks are unchanged (None)."""
+    if not chapter_ids or not all(c.startswith("neet-") for c in chapter_ids):
+        return None
+    w = set(window)
+    rich = {x["set_id"] for x in pool if x["set_id"] in w and len(x.get("fact_pool") or []) >= 3}
+    return rich if len(rich) >= cap else None
+
+
+def rotate(window_ids: list, cap: int, seen: dict, player: str, key: str, level: int, round_no: int, conflicts: dict | None = None, taken=(), spare=(), rich=None) -> list:
     """seen: set_id -> {"last_round", "failed_round"}. Deterministic: due failures (oldest first), unseen, least recently seen.
     phase 99 (W10): conflicts (features.match.conflicts) - a set that conflicts with one already picked (or with `taken`) is
     skipped and the next one in the same order tops the deck up; if the window runs out (a small window holding a pair),
@@ -49,8 +59,9 @@ def rotate(window_ids: list, cap: int, seen: dict, player: str, key: str, level:
     tie = lambda sid: _h(player, key, level, round_no, sid)  # noqa: E731
     due = sorted((sid for sid in window_ids if seen.get(sid, {}).get("failed_round") is not None and round_no >= seen[sid]["failed_round"] + FAIL_RETURN),
                  key=lambda sid: (seen[sid]["failed_round"], tie(sid)))
-    unseen = sorted((sid for sid in window_ids if sid not in seen), key=tie)
-    old = sorted((sid for sid in window_ids if sid in seen and sid not in due), key=lambda sid: (seen[sid].get("last_round", -1), tie(sid)))
+    thin = lambda sid: rich is not None and sid not in rich  # noqa: E731  (3+ tile sets first, when there are enough)
+    unseen = sorted((sid for sid in window_ids if sid not in seen), key=lambda sid: (thin(sid), tie(sid)))
+    old = sorted((sid for sid in window_ids if sid in seen and sid not in due), key=lambda sid: (seen[sid].get("last_round", -1), thin(sid), tie(sid)))
     if conflicts:
         from features.match.conflicts import compatible
         got = compatible(due + unseen + old, conflicts, taken)[:cap]
@@ -85,7 +96,8 @@ async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, leve
     spare = spare_ids(pool, window, level) if cmap else []
     if spare:
         cmap = await conflict_map(window + head + spare, db)
-    deck = sorted(head + rotate([w for w in window if w not in head], cap - len(head), seen, pid, key, level, round_no, cmap, head, spare)) if len(head) < cap else sorted(head)
+    rich = rich_ids(pool, window, cap, ids)
+    deck = sorted(head + rotate([w for w in window if w not in head], cap - len(head), seen, pid, key, level, round_no, cmap, head, spare, rich)) if len(head) < cap else sorted(head)
     seed, note = _h(pid, key, level, round_no), None
     if replay:  # phase 120b (REQ-12003/12007): the same deck and seed (= the same board); a set no longer live -> this chapter's current round
         old = replay["config"]

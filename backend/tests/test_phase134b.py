@@ -156,3 +156,18 @@ def test_calls_emergent_directly_with_claude_and_no_temperature(scratch, monkeyp
     assert W.ask(W.HAIKU, "x", 10, "t") == '{"ok": true}'
     assert seen == {"key_is_emergent": True, "model": ("anthropic", "claude-haiku-5-5"), "params": {"max_tokens": 10, "extra_body": {"thinking": {"type": "disabled"}}}}
     assert W.spent() == round((1000 * 1.0 + 100 * 5.0) / 1e6, 4) and W.BUCKET == "neet-match-emergent"
+
+
+def test_composer_prefers_3_tile_sets_on_neet_only():
+    """root 30 Dec: NEET decks prefer 3+ tile sets when the window holds a full deck of them; JEE decks are unchanged."""
+    from features.match.rounds import rich_ids, rotate
+    pool = [{"set_id": f"s{i}", "fact_pool": [{}] * (3 if i % 2 else 2)} for i in range(10)]
+    win = [x["set_id"] for x in pool]
+    rich = rich_ids(pool, win, 3, ["neet-bio-11-x"])
+    assert rich == {"s1", "s3", "s5", "s7", "s9"} and rich_ids(pool, win, 3, ["jee-phy-11-x"]) is None
+    assert rich_ids(pool, win, 6, ["neet-bio-11-x"]) is None  # not enough 3-tile sets for a full deck: plain rotation
+    deck = rotate(win, 3, {}, "p", "neet-bio-11-x", 20, 0, rich=rich)
+    assert set(deck) <= rich
+    seen = {s: {"last_round": 0} for s in deck}
+    assert rich - set(deck) <= set(rotate(win, 3, seen, "p", "neet-bio-11-x", 20, 1, rich=rich))  # unseen 3-tile sets before 2-tile ones
+    assert rotate(win, 3, {}, "p", "k", 20, 0) == rotate(win, 3, {}, "p", "k", 20, 0, rich=None)  # JEE: exactly as before

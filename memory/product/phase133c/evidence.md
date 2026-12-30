@@ -26,8 +26,13 @@ Harnesses: `phase133b/lab133b.mjs` (Speed Score), `screens133b.mjs` (12 screens,
 Warm open S4 improved 1,312–1,339 → 1,006–1,007 ms (−24 %); blocking long tasks 1 → 0.
 
 ## Why the Musts are out of reach with these pockets
-- In the Quiz tap profile, 2.7 s of 4.8 s is browser style/layout/paint ("(program)"), not our JS. Home has 1,927 DOM nodes
-  (457 painted, 363 SVG nodes); Match 1,022; Settings 379. Repeat visit is JS evaluate + first render of Home on a 4× slower CPU.
+- In the Quiz tap profile, 2.7 s of 4.8 s is browser style/layout/paint ("(program)"), not our JS. Repeat visit is JS evaluate +
+  first render of Home on a 4× slower CPU.
+- Correction (30 Dec, `domtree133c.mjs`): the 1,927–2,594 nodes are the whole document. **Home's own screen is 364 nodes** and
+  the Quiz lobby 280 (+94 for the daily popup). The rest are the screens P133b premounts for fast tab opens, hidden
+  (`display:none` / `content-visibility:hidden`, so not laid out): Match 925, Subject 568, Formula 217, Colleges 212.
+  Root's option (b), "Home under 1,000 nodes", is already true of Home itself; a rebuild of 364 / 280 nodes cannot give a
+  win beyond noise, so per root's rule it is dropped and web speed is closed at ~60 (root 30 Dec).
 - Remaining levers need a decision: (a) web `output: "static"` pre-rendered HTML (app.json web key; every screen must be
   SSR-safe — large risk), (b) fewer DOM/SVG nodes on Home and Match (look-preserving rebuild of the heavy cards as single
   images), (c) accept ~60 as the web ceiling and judge phones on the Android build.

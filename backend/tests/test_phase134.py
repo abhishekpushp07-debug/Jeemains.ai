@@ -60,7 +60,7 @@ def test_neet_content_hidden_off_preview_and_sets_are_neets_own(monkeypatch):
     from features.match.store import CHAPTERS, PACKS
     ch = DB[CHAPTERS].find_one({"chapter_id": {"$regex": "^neet-"}, "set_count": {"$gt": 0}}, {"_id": 0})
     pack = DB[PACKS].find_one({"content_hash": ch["content_hash"]}, {"_id": 0, "sets": 1})
-    assert pack["sets"] and all(s["set_id"].startswith("mf-neet-") and "NEET" in s.get("exams", ["NEET"]) for s in pack["sets"])
+    assert pack["sets"] and all(s["set_id"].startswith(("mf-neet-", "mf-neetw-")) and "NEET" in s.get("exams", ["NEET"]) for s in pack["sets"])
     monkeypatch.setattr(mode, "dev_routes", lambda: False)  # production / no dev override: the NEET portal is OFF -> no NEET chapter
     from features.match import portal
     portal._flags_memo[1] = None

@@ -1,4 +1,4 @@
-# Phase 134 public-API checks: catalog hides NEET (portal OFF), JEE 4088, preview dev override starts NEET rounds from mf-neet-* only
+# Phase 134 public-API checks: catalog hides NEET (portal OFF), JEE 4088, preview dev override starts NEET rounds from mf-neet-* / mf-neetw-* only
 import json
 import os
 import uuid
@@ -42,7 +42,7 @@ def test_portal_json_file():
 
 # sessions: preview dev override opens NEET round with NEET's own sets only
 def test_neet_session_dev_override():
-    r = requests.post(f"{BASE}/sessions", headers=_g(), json={"chapter_id": "neet-chem-11-hydrocarbons", "level": 20, "rules_version": "2.0.0"}, timeout=30)
+    r = requests.post(f"{BASE}/sessions", headers=_g(), json={"chapter_id": "neet-chem-11-equilibrium", "level": 20, "rules_version": "2.0.0"}, timeout=30)
     print(r.status_code, r.text[:600])
     assert r.status_code in (200, 201)
     body = r.json()
@@ -50,7 +50,7 @@ def test_neet_session_dev_override():
     import re
     ids = set(re.findall(r'"set_id":\s*"([^"]+)"', txt))
     print("set ids", ids)
-    assert ids and all(i.startswith("mf-neet-") for i in ids)
+    assert ids and all(i.startswith(("mf-neet-", "mf-neetw-")) for i in ids)
 
 
 def test_jee_session_still_works():
@@ -59,7 +59,7 @@ def test_jee_session_still_works():
     assert r.status_code in (200, 201)
     import re
     ids = set(re.findall(r'"set_id":\s*"([^"]+)"', r.text))
-    assert ids and not any(i.startswith("mf-neet-") for i in ids)
+    assert ids and not any(i.startswith(("mf-neet-", "mf-neetw-")) for i in ids)
 
 
 def test_neet_unknown_chapter_404():

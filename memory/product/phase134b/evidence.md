@@ -26,7 +26,14 @@ Owner: "Tum banao 40 dollar ke emergent api se neet ka match. Best banana." Port
 - Re-export `mr-6c318a43c42e`; bundlecheck118 **ALL EQUAL**.
 - Tests: test_phase134b, test_phase134, test_p134b_neet_match_t1, e1 tscheck p134 — all pass (1 skipped: 2-tile minimum, root decision).
 
-## Decisions for root
+## Root 30 Dec decisions (applied)
+- 2-tile sets accepted (RULES_v2: 2-fact minimum). The round composer (`rounds.rotate`, `rich_ids`) now prefers 3+ tile sets on
+  NEET chapters when the level window holds a full deck of them; 2-tile sets rotate in after them. JEE decks are unchanged.
+- All 111 P134 sets were quarantined, kept with the reason "p134 shorthand, superseded by p134b" (`supersede_p134.py`, run once).
+  Before: 386 live, 25 playable (Chemistry 14, Physics 7, Zoology 4). **After: 275 live, 20 playable (Chemistry 10, Physics 7,
+  Zoology 3)**, 26 chapters with ≥ 6 sets. Re-export mr-a81888eecb7d; integrity118 (275/275, 1425/1425, 82/82) + bundlecheck ALL EQUAL.
+
+## Decisions for root (answered 30 Dec, above)
 1. 166 of 275 live P134b sets have 2 tiles (93 have 3, 16 have 4; P134: 90 of 111 have 2). Requiring 3 would drop most playable chapters below 9.
 2. The 24/28 limits were applied to P134b sets only. P134's 111 sets passed their own pixel-fit check; 64 tiles and 26 anchors there are over the character limits.
 3. Root's own 40-set review comes before any portal-on.
