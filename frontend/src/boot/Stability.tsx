@@ -31,11 +31,14 @@ const device = () => `${Platform.OS} ${Platform.OS === "web" ? "browser" : Platf
 // error name, message, the top stack lines, app version, route, platform.
 export function crashText(e: unknown, route = screen): string {
   const err = e instanceof Error ? e : new Error(String(e));
-  const top = String(err.stack ?? "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 6).join("\n");
-  return [`${err.name}: ${err.message}`, top, `app ${String(Constants.expoConfig?.version ?? "")} (${Platform.OS} ${String(Platform.Version ?? "")})`, `route ${route || "?"}`]
+  const head = `${err.name}: ${err.message}`;
+  const top = String(err.stack ?? "").split("\n").map((l) => l.trim()).filter((l) => l && l !== head).slice(0, 6).join("\n");
+  return [head, top, `app ${String(Constants.expoConfig?.version ?? "")} (${Platform.OS} ${String(Platform.Version ?? "")})`, `route ${route || "?"}`]
     .filter(Boolean).join("\n").slice(0, 1600);
 }
 const LAST = "boot.last_crash";
+/** Dev only (/crash-lab): what the native fatal handler saves, so the next open shows "The app closed last time". */
+export const noteFatalForTest = (e: unknown) => storage.setItem(LAST, crashText(e));
 
 export function report(kind: "error" | "rejection" | "boundary", e: unknown, fatal = false) {
   recordCrash(e);

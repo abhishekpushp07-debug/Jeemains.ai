@@ -11,13 +11,13 @@ import { subjectHueKey, useHues } from "@/src/tint/tint";
 import { T } from "@/src/type/Text";
 import { type Exam, type Place, useExamRings, useSubjectChapters } from "./chooser";
 
-/** The height the two rows take (tabs 40 + gap 8 + strip 36 + 8): the slide sits below it. */
-export const TOP_ROWS = 92;
+/** The height the two rows take (tabs 44 + 2×2 padding + 2 border + gap 8 + strip 36 + 8, rounded): the slide sits below it. */
+export const TOP_ROWS = 100;
 
 export function ViewerTabs({ sheet, onChapter, onCards }: { sheet: boolean; onChapter: () => void; onCards: () => void }) {
   const { colors } = useTheme();
   const tab = (id: "chapter" | "cards", label: string, on: boolean, press: () => void) => (
-    <Pressable testID={`story-tab-${id}`} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} onPress={press} hitSlop={{ top: 4, bottom: 4 }}
+    <Pressable testID={`story-tab-${id}`} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} onPress={press}
       style={[styles.tab, on ? { backgroundColor: colors.onSurface } : null]}>
       <T variant="label" style={{ color: on ? colors.surface : colors.onSurface }}>{label}</T>
     </Pressable>
@@ -74,7 +74,7 @@ export const ChapterStrip = memo(function ChapterStrip({ exam, subject, syl, cur
 
 const styles = StyleSheet.create({
   tabs: { alignSelf: "flex-start", marginLeft: space.md, flexDirection: "row", borderRadius: radius.pill, borderWidth: 1, padding: 2, gap: 2 },
-  tab: { height: 36, minWidth: 88, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: space.md },
+  tab: { height: 44, minWidth: 88, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: space.md },
   strip: { flexGrow: 0, height: 36 },
   stripIn: { gap: space.sm, paddingHorizontal: space.md, alignItems: "center", height: 36 },
   chip: { flexShrink: 0, height: 36, borderRadius: radius.pill, borderWidth: 1, justifyContent: "center", paddingHorizontal: 14 },
