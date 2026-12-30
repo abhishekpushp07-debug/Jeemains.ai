@@ -89,6 +89,38 @@ async function image(req) {
   return res;
 }
 
+// Phase 133c (REQ-13342): after the first idle the page asks for every route chunk its app bundle names, so a screen opened for
+// the first time on a later visit never waits on the network for code. One file at a time (never competes with the screen),
+// skipped by the page on save-data / 2g / offline; already-stored chunks are not fetched again.
+self.addEventListener("message", (e) => {
+  if (e.data?.type !== "precache" || typeof e.data.entry !== "string" || !HASHED.test(new URL(e.data.entry, location.origin).pathname)) return;
+  e.waitUntil((async () => {
+    const c = await caches.open(STATIC);
+    const res = (await c.match(e.data.entry, { ignoreSearch: true })) || (await fetch(e.data.entry).catch(() => null));
+    if (!res || !res.ok) return;
+    const find = (text) => (text.match(/\/?_expo\/static\/js\/web\/[\w().+-]+\.js/g) || []).map((p) => "/" + p.replace(/^\//, ""));
+    const want = new Set(find(await res.clone().text())), queue = [...want];
+    while (queue.length) { // the entry's chunks and every chunk they load in turn (the whole build)
+      const p = queue.shift();
+      if (!HASHED.test(p)) continue;
+      let r = await c.match(p);
+      if (!r) {
+        try { const f = await fetch(p); if (!f.ok) continue; await c.put(p, f.clone()); r = f; } catch { return; } // offline: stop
+        await new Promise((t) => setTimeout(t, 1200)); // a trickle, one chunk at a time: never competes with the student's taps
+      }
+      for (const q of find(await r.text())) if (!want.has(q)) { want.add(q); queue.push(q); }
+    }
+    // older builds' chunks (outside this build's whole chunk graph and its shell scripts): dropped
+    const shell = await (await caches.open(SHELL)).match("/");
+    const own = new Set([...((shell ? await shell.text() : "").matchAll(/src="([^"]+)"/g))].map((m) => new URL(m[1], location.origin).pathname));
+    if (!own.has(new URL(e.data.entry, location.origin).pathname)) return; // only the current build's page may prune
+    for (const r of await c.keys()) {
+      const p = new URL(r.url).pathname;
+      if (/^\/_expo\/static\/js\/web\//.test(p) && !want.has(p) && !own.has(p)) await c.delete(r);
+    }
+  })());
+});
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   const u = new URL(req.url);

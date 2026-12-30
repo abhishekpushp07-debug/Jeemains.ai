@@ -27,6 +27,13 @@ from features.match.store import CHAPTERS, SETS, refresh_chapter, syllabus_chapt
 
 WORK = Path("/app/memory/product/phase134b/work")
 REL, OWNER, BUCKET, CAP = "p134b-neet-writer", "mf", "neet-match-emergent", 40.0
+
+
+def _fits(t: str, chars: int) -> bool:
+    """root's game-board hard limits: the pixel fit AND at most `chars` visible characters (soft hyphens do not count)"""
+    return f2.tilefit.fits(t) and len(t.replace("\u00ad", "")) <= chars
+
+
 SONNET, HAIKU = "claude-sonnet-5-5", "claude-haiku-5-5"  # Emergent key names (witcards engine: 80 / 5283 successful calls)
 PRICE = {SONNET: (3.0, 15.0), HAIKU: (1.0, 5.0)}  # USD per million input / output tokens (= witcards core.PRICE for these names)
 SPEND, SIDE = "p134b_spend", "match_neet_p134b_log"
@@ -196,7 +203,7 @@ def to_sets(ch: str, subject: str, raw: dict, cm: dict, taken: dict, quarantine:
         c = cm.get(str(s.get("card_id")))
         a = INVIS.sub("", str(s.get("anchor") or "")).strip()
         why_a = "card not in this chapter's verified NEET cards" if not c else anchor_fault(a, "") or ("anchor flags" if lint.anchor_flags(a) else "") \
-            or ("" if f2.tilefit.fits(a) else "anchor too long for a tile")
+            or ("" if _fits(a, 24) else "anchor too long for a tile")
         if why_a:
             quarantine.append({"card_id": s.get("card_id"), "anchor": a, "why": "guard anchor: " + why_a})
             continue
@@ -209,7 +216,7 @@ def to_sets(ch: str, subject: str, raw: dict, cm: dict, taken: dict, quarantine:
             ak = set(lint.akey(a).split())
             why = (tile_fault(t, ROOT_LEAD) or ("source_quote not verbatim in the card" if not q or q not in src else "")
                    or ("giveaway: repeats the anchor's words" if ak and ak & {w for w in lint.akey(t).split() if len(w) > 3} else "")
-                   or ("fact flags" if lint.fact_flags(t) else "") or ("" if f2.tilefit.fits(t) else "tile too long"))
+                   or ("fact flags" if lint.fact_flags(t) else "") or ("" if _fits(t, 28) else "tile too long"))
             if why:
                 quarantine.append({"card_id": c["id"], "anchor": a, "tile": t, "q": q, "why": "guard tile: " + why})
                 continue
@@ -328,7 +335,7 @@ def _good_seeds(rng: random.Random, n: int = 110) -> list:
             for fld in ("gist", "core"):
                 for sent in re.split(r"(?<=[.;])\s+", str(c.get(fld) or "")):
                     t = sent.strip().rstrip(".;").strip()
-                    if not (5 <= len(t.split()) <= 16) or tile_fault(t, ROOT_LEAD) or not f2.tilefit.fits(t) or lint.fact_flags(t) \
+                    if not (5 <= len(t.split()) <= 16) or tile_fault(t, ROOT_LEAD) or not _fits(t, 28) or lint.fact_flags(t) \
                             or ak & {w[:5] for w in re.findall(r"[a-z]{4,}", t.lower())} or INVIS.search(t) \
                             or len([w for w in re.findall(r"[A-Za-z][A-Za-z'-]{2,}", t) if w.lower() not in CW_STOP]) < 4:
                         continue
@@ -488,7 +495,7 @@ def calibrate(model: str = HAIKU, rs: int = 1345) -> dict:
         t, a = i["fact"]["text"], i["set"]["anchor"]["text"]
         ak = set(lint.akey(a).split())
         guard[k] = tile_fault(t, ROOT_LEAD) or ("giveaway" if ak & {w for w in lint.akey(t).split() if len(w) > 3} else "") \
-            or ("fact flags" if lint.fact_flags(t) else "") or ("" if f2.tilefit.fits(t) else "tile too long")
+            or ("fact flags" if lint.fact_flags(t) else "") or ("" if _fits(t, 28) else "tile too long")
 
     def score(ver: dict, with_guard: bool) -> dict:
         r = {"good": 0, "good_flagged": 0, "caught": {}, "n": {}}
@@ -598,7 +605,7 @@ def _guard_tile(t: str, a: str, q: str, src: str, subject: str) -> str:
     ak = set(lint.akey(a).split())
     return (tile_fault(t, ROOT_LEAD) or ("source_quote not verbatim in the card" if not q or q not in src else "")
             or ("giveaway" if ak and ak & {w for w in lint.akey(t).split() if len(w) > 3} else "")
-            or ("fact flags" if lint.fact_flags(t) else "") or ("" if f2.tilefit.fits(t) else "tile too long"))
+            or ("fact flags" if lint.fact_flags(t) else "") or ("" if _fits(t, 28) else "tile too long"))
 
 
 def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chunks: int = 99, target: int = AIM_LIVE, budget: float | None = CH_CAP) -> dict:
@@ -789,7 +796,7 @@ def packs() -> dict:
     for ch, subject in sorted(chapters().items()):
         cs = breadth_order(cards(d, ch))
         live = sorted({x["anchor"]["text"] for x in d[SETS].find({"chapter_id": ch, "status": "published"}, {"anchor": 1})})
-        seeds = sorted({t for c in cs if (t := short_term(c.get("title") or "")) and f2.tilefit.fits(t) and not anchor_fault(t, "")})
+        seeds = sorted({t for c in cs if (t := short_term(c.get("title") or "")) and _fits(t, 28) and not anchor_fault(t, "")})
         chunks = [cs[i:i + CHUNK] for i in range(0, len(cs), CHUNK)]
         est = [estimate(len(_prompt_for(ch, subject, k, live)), len(k)) for k in chunks]
         sub = lambda k: sorted({c.get("subtopic_id") or "" for c in k})

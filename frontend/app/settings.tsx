@@ -11,6 +11,7 @@ import { EXAM_OPTIONS } from "@/src/exam/examCopy";
 import { GlassCard, Segmented } from "@/src/glass/Glass";
 import { setSoundPrefs, useSoundPrefs } from "@/src/jl/sfx";
 import { Screen } from "@/src/layout/Screen";
+import { AfterPaint } from "@/src/kit/AfterPaint";
 import { setFeel, useFeel } from "@/src/match/state/feel";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { SheetButton, SheetText, useWaterHue, WaterSheet, WaterWash } from "@/src/tint/water";
@@ -44,6 +45,8 @@ export default function Settings() {
         <Section title="Exam" hint="Home, Rank and Quiz follow it.">
           <Segmented testID="settings-exam-switch" accessibilityLabel="Exam" options={EXAM_OPTIONS.map((o) => ({ ...o, testID: `settings-exam-${String(o.value).toLowerCase()}` }))} value={exam} onChange={setExam} accent={wHue.stroke} />
         </Section>
+        {/* Phase 133c (REQ-13343): title, Look and Exam paint first; the rest follows next frame on a fixed-height placeholder */}
+        <AfterPaint fallback={<View style={{ minHeight: 720 }} />}>
         <Section title="Match" hint="Haptics on every move; sounds are off unless you turn them on.">
           <T variant="caption" tone="secondary">Haptics</T>
           <Segmented testID="settings-match-haptics" accessibilityLabel="Match haptics" options={onOff("settings-match-haptics")} value={v(feel.haptics)} onChange={(x) => setFeel("haptics", x === "on")} accent={wHue.stroke} />
@@ -64,6 +67,7 @@ export default function Settings() {
           </GlassCard>
         ) : null}
         <LegalLinks id="settings" />
+        </AfterPaint>
       </ScrollView>
     </Screen>
   );

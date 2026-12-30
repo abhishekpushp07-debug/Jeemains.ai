@@ -70,8 +70,9 @@ def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
     a, b, c = cs
     writer = {"anchors": ["Alpha organelle", "Beta organelle"], "sets": [
         {"anchor": "Alpha organelle", "kind": "structure", "card_id": a["id"], "level": "easy", "level_reason": "direct line",
-         "facts": [{"tile": "Contains its own circular DNA", "source_quote": _quote(a)}, {"tile": "Produces 2 ATP net per glucose", "source_quote": _quote(a, 5)},
-                   {"tile": "is like a light bulb", "source_quote": _quote(a)}], "learned_line": "Alpha organelle has DNA."},
+         "facts": [{"tile": "Contains own circular DNA", "source_quote": _quote(a)}, {"tile": "Produces 2 ATP per glucose", "source_quote": _quote(a, 5)},
+                   {"tile": "is like a light bulb", "source_quote": _quote(a)},
+                   {"tile": "Produces 2 ATP net per glucose", "source_quote": _quote(a, 5)}], "learned_line": "Alpha organelle has DNA."},
         {"anchor": "Criteria", "kind": "concept", "card_id": b["id"], "level": "easy", "level_reason": "x",
          "facts": [{"tile": "Two membranes enclose the lumen", "source_quote": _quote(b)}, {"tile": "Ribosomes are 70S type here", "source_quote": "NOT IN THE CARD"}]}]}
     calls = []
@@ -94,10 +95,11 @@ def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
     assert st["state"] == "done" and st["chapters_done"] == 1 and st["anthropic_usd"] == 0 and st["emergent_usd"] == st["spent"] > 0
     live = list(d["match_v1_sets"].find({"chapter_id": CH, "status": "published"}, {"_id": 0}))
     assert [x["set_id"] for x in live] == ["mf-neetw-" + a["id"]] and live[0]["exams"] == ["NEET"]
-    assert [f["text"] for f in live[0]["fact_pool"]] == ["Contains its own circular DNA", "Produces 2 ATP net per glucose"]
+    assert [f["text"] for f in live[0]["fact_pool"]] == ["Contains own circular DNA", "Produces 2 ATP per glucose"]
     assert all(f["verify"]["ok"] and f["fact_id"].startswith("mf-neetw-") for f in live[0]["fact_pool"])
     g = [q for r in d[W.SIDE].find({"guard_quarantine": {"$exists": True}}) for q in r["guard_quarantine"]]
     assert any("guard tile" in q["why"] for q in g) and any("guard anchor" in q["why"] for q in g)  # fragment + generic anchor
+    assert any(q.get("tile") == "Produces 2 ATP net per glucose" and "too long" in q["why"] for q in g)  # board limit: <= 28 visible chars
     assert calls[0] == W.SONNET and W.HAIKU in calls  # writer Sonnet; checker Haiku first
     sp = list(d[W.SPEND].find({}, {"_id": 0}))
     assert sp and abs(sum(r["usd"] for r in sp) - sum((1000 * W.PRICE[r["model"]][0] + 500 * W.PRICE[r["model"]][1]) / 1e6 for r in sp)) < 1e-9

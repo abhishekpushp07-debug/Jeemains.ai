@@ -26,10 +26,10 @@ def rings():
     return {i: S.get(f"{BASE}/api/stories/ring/{i}", timeout=30).json() for i in ids}
 
 
-# Stories: 14 rings, 546 slides
+# Stories: 14 rings, 556 slides (29 Dec: the 10 P124-hidden slides were fixed in their cards and accepted after a fact check)
 def test_ring_count(rings):
     assert len(rings) == 14
-    assert sum(len(r["slides"]) for r in rings.values()) == 546
+    assert sum(len(r["slides"]) for r in rings.values()) == 556
 
 
 # Stories: hidden slides gone, kept ones stay

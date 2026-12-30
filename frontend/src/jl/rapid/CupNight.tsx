@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { memo, useEffect, useState } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
@@ -78,9 +78,7 @@ export function CupNightBanner({ uid, testID = "rf-cup-night" }: { uid: string; 
   const mine = n.cups.find((c) => c.mine), hot = s.key === "mine" || s.key === "live" || s.key === "drawing";
   return <Jelly testID={testID} accessibilityLabel={`Cup Night. ${kicker}. ${line}`} onPress={() => router.push(s.key === "mine" && mine ? go.cup(mine.id) : go.night())}>
     <Glitter radius={22} inner={styles.face}>
-      <Image source={STANDS} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="center" />
-      <LinearGradient pointerEvents="none" colors={[arena.scrim, arena.shade, arena.scrim]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
-      <Alive kind="breathe"><GameIcon name="trophy" size={narrow ? 44 : 58} /></Alive>
+      <Stands narrow={narrow} />
       <View style={styles.flex}>
         <View style={styles.kick}>{hot ? <LiveDot size={8} /> : null}<T testID={`${testID}-kicker`} w="heavy" size={10.5} color={hot ? arena.danger : arena.aqua} style={styles.spaced} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{kicker}</T></View>
         <GoldTitle size={narrow ? 20 : 22}>Cup Night</GoldTitle>
@@ -90,6 +88,15 @@ export function CupNightBanner({ uid, testID = "rf-cup-night" }: { uid: string; 
     </Glitter>
   </Jelly>;
 }
+
+// Phase 133c (REQ-13344): the banner's clock ticks every second; the photo, wash and trophy do not re-render with it
+const Stands = memo(function Stands({ narrow }: { narrow: boolean }) {
+  return <>
+    <Image source={STANDS} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="center" />
+    <LinearGradient pointerEvents="none" colors={[arena.scrim, arena.shade, arena.scrim]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
+    <Alive kind="breathe"><GameIcon name="trophy" size={narrow ? 44 : 58} /></Alive>
+  </>;
+});
 
 const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0, gap: 1 }, spaced: { letterSpacing: 1.2, flexShrink: 1 },

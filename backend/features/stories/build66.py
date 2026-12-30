@@ -20,6 +20,7 @@ from pathlib import Path
 
 from features.stories.check import TEXT_MAX, TITLE_MAX, chapters as backbone_chapters
 from features.stories.importer import bundle, import_file
+from features.stories import hidelist
 
 OUT = Path("/app/content_kit/stories/live")
 SYL = Path(__file__).resolve().parents[2] / "data" / "syllabus"
@@ -82,6 +83,10 @@ def build(db, dry_run: bool = False) -> list:
                 rank = (0 if c.get("asked_in") else 1, -stars.get(c["id"], 0), 0 if formula else 1, c["id"])
                 pool.append({"rank": rank, "order": order, "sec": sec, "card": c, "title": t, "text": g, "latex": formula, "cname": cname, "cid": cid})
             per[cid] = sorted(pool, key=lambda x: x["rank"])
+        rid = f"{exam.lower()}-{subject.lower()}-{cls}"
+        hidden = hidelist.blocked(db, rid)  # root: content hide decisions survive every rebuild (story_hide)
+        for cid in per:  # a hidden slide leaves the pool before picking, so the next card of that chapter takes its place
+            per[cid] = [x for x in per[cid] if not hidelist.keep_out(hidden.get(x["card"]["id"]), hidelist.text_hash(x["title"], x["text"], x["latex"]))]
         picked, rnd = [], 0
         while len(picked) < TARGET and rnd < CAP:
             got = False
@@ -111,7 +116,6 @@ def build(db, dry_run: bool = False) -> list:
                 s["beyond_ncert"] = True
             slides.append(s)
         doc = {"format": "story.v1", "exam": exam, "subject": subject, "class": cls, "slides": slides}
-        rid = f"{exam.lower()}-{subject.lower()}-{cls}"
         path = OUT / f"{rid}.json"
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True))
         share = Counter(s["chapter"] for s in slides)

@@ -89,3 +89,35 @@ def test_bootstrap_bundles_home_config_catalog_exactly():
     assert j["home"] == requests.get(f"{API}/app/home", timeout=20).json()
     assert j["config"] == requests.get(f"{API}/app/config", timeout=20).json()
     assert j["catalog"] == requests.get(f"{API}/match/v1/catalog", timeout=20).json()
+
+
+def test_p133c_granular_stays_dropped():
+    """P133c: granular chunks + shims lost the same-hour A/B even with the SW (56 vs 61); app.json and the web layout stay as they were."""
+    import json
+    cfg = json.loads((FE / "app.json").read_text())["expo"]
+    router = next(x[1] for x in cfg["plugins"] if isinstance(x, list) and x[0] == "expo-router")
+    assert router == {"asyncRoutes": {"default": False, "web": "production"}}, router
+    assert "chunk" not in json.dumps(cfg.get("web", {})).lower() and "chunk" not in json.dumps(cfg.get("experiments", {})).lower()
+    assert not (FE / "app/_layout.web.tsx").exists() and not (FE / "src/boot/roots.web.tsx").exists()
+
+
+def test_p133c_sw_precache_is_guarded():
+    """REQ-13342: the SW precaches only hashed same-origin chunks the entry lists, after the first idle, never on 2g/Data Saver."""
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[2] / "frontend"
+    sw = (root / "public" / "sw.js").read_text()
+    assert 'e.data?.type !== "precache"' in sw and "HASHED.test(new URL(e.data.entry, location.origin).pathname)" in sw
+    assert "if (!HASHED.test(p)) continue;" in sw and "setTimeout(t, 1200)" in sw  # hashed only, one chunk per 1.2 s
+    assert "only the current build's page may prune" in sw and "!want.has(p) && !own.has(p)" in sw  # old builds' chunks only
+    boot = (root / "src" / "boot" / "sw.web.ts").read_text()
+    assert "saveData" in boot and "2g" in boot and 'type: "precache"' in boot
+
+
+def test_p133c_progressive_render_keeps_the_fold():
+    """REQ-13343: Quiz and Settings paint the fold first; the rest waits one frame on a fixed-height placeholder."""
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[2] / "frontend"
+    lobby = (root / "src" / "jl" / "rapid" / "LobbyTab.tsx").read_text()
+    assert lobby.index('testID="rf-start-button"') < lobby.index("<AfterPaint fallback=") < lobby.index("<WeakSprintStrip")
+    st = (root / "app" / "settings.tsx").read_text()
+    assert st.index('testID="settings-exam-switch"') < st.index("<AfterPaint fallback=") < st.index('testID="settings-match-haptics"')

@@ -1,15 +1,70 @@
-{"hide": {
- "jee-chemistry-11:wc-chem11-sbc-06": "wrong_formula: the formula (H2O:H2O2 multiple proportions) is not the Mg combustion the slide states",
- "neet-chemistry-11:wc-chem11-sbc-06": "wrong_formula: the formula (H2O:H2O2 multiple proportions) is not the Mg combustion the slide states",
- "jee-chemistry-12:wc-chem12-pbe-v3-002": "wrong_formula: successive ionisation enthalpies, not the Group 13 IE1 trend the slide states",
- "neet-chemistry-12:wc-chem12-pbe-v3-002": "wrong_formula: successive ionisation enthalpies, not the Group 13 IE1 trend the slide states",
- "jee-chemistry-12:wc-chem12-cc-v3-004": "wrong_formula: 'Total anions = primary valency' is not a general rule",
- "neet-chemistry-12:wc-chem12-cc-v3-004": "wrong_formula: 'Total anions = primary valency' is not a general rule",
- "jee-maths-11:wc-math11-pac-v3-003": "misleading: the text writes m_o for the k-th event; the formula has m_k",
- "jee-maths-11:wc-math11-sl-v3-004": "misleading: the title calls the mid-point a geometric average (it is the arithmetic mean)",
- "jee-physics-12:wc-phy12-mam-v3-003": "contradicts NCERT: a free magnet aligns with the magnetic, not the geographic, N-S line",
- "neet-zoology-12:wc-bio12-e-v3-001": "contradicts NCERT: NCERT gives about 20 billion years; the slide says 13.8"},
+{
+ "hide": {},
  "keep": {
- "neet-zoology-12:wc-bio12-baia-v3-027": "checker flagged the spelling 'Meloidogyne incognitia'; NCERT XII Biology prints 'incognitia' - kept as NCERT prints it",
- "neet-botany-11:wc-bio11-pihp-pyq-001": "checker prefers pheophytin; the slide is the NEET PYQ whose official key is quinone - kept",
- "neet-physics-12:wc-phy12-semdasc-v3-004": "checker: 8N is Si-specific; NCERT states 8N states for the Si/Ge band picture this slide shows - kept"}}
+  "neet-zoology-12:wc-bio12-baia-v3-027": "checker flagged the spelling 'Meloidogyne incognitia'; NCERT XII Biology prints 'incognitia' - kept as NCERT prints it",
+  "neet-botany-11:wc-bio11-pihp-pyq-001": "checker prefers pheophytin; the slide is the NEET PYQ whose official key is quinone - kept",
+  "neet-physics-12:wc-phy12-semdasc-v3-004": "checker: 8N is Si-specific; NCERT states 8N states for the Si/Ge band picture this slide shows - kept"
+ },
+ "accepted_after_fix": {
+  "jee-chemistry-11:wc-chem11-sbc-06": {
+   "why_hidden": "wrong_formula: the formula (H2O:H2O2 multiple proportions) is not the Mg combustion the slide states",
+   "accepted": "fixed: 2Mg + O2 -> 2MgO with the 2:1 Mg:O2 mole ratio the text states (NCERT 11 Ch1 stoichiometry)",
+   "ring_version": 10,
+   "text_hash": "fab1421f8e625678"
+  },
+  "neet-chemistry-11:wc-chem11-sbc-06": {
+   "why_hidden": "wrong_formula: the formula (H2O:H2O2 multiple proportions) is not the Mg combustion the slide states",
+   "accepted": "fixed: 2Mg + O2 -> 2MgO with the 2:1 Mg:O2 mole ratio the text states (NCERT 11 Ch1 stoichiometry)",
+   "ring_version": 10,
+   "text_hash": "fab1421f8e625678"
+  },
+  "jee-chemistry-12:wc-chem12-pbe-v3-002": {
+   "why_hidden": "wrong_formula: successive ionisation enthalpies, not the Group 13 IE1 trend the slide states",
+   "accepted": "fixed: Group 13 ΔiH1 B > Tl > Ga > Al > In matches NCERT 12 table 11.x (B 801, Tl 589, Ga 579, Al 577, In 558); text explains the Ga/Tl irregularity by poor d/f shielding",
+   "ring_version": 7,
+   "text_hash": "4f3fdcbc04744f79"
+  },
+  "neet-chemistry-12:wc-chem12-pbe-v3-002": {
+   "why_hidden": "wrong_formula: successive ionisation enthalpies, not the Group 13 IE1 trend the slide states",
+   "accepted": "fixed: Group 13 ΔiH1 B > Tl > Ga > Al > In matches NCERT 12 table 11.x (B 801, Tl 589, Ga 579, Al 577, In 558); text explains the Ga/Tl irregularity by poor d/f shielding",
+   "ring_version": 7,
+   "text_hash": "4f3fdcbc04744f79"
+  },
+  "jee-chemistry-12:wc-chem12-cc-v3-004": {
+   "why_hidden": "wrong_formula: 'Total anions = primary valency' is not a general rule",
+   "accepted": "fixed: [Co(NH3)4Cl2]Cl primary 3 (oxidation state) / secondary 6 (coordination number), Werner's theory as in NCERT 12 Ch9",
+   "ring_version": 7,
+   "text_hash": "088ca87975785e02"
+  },
+  "neet-chemistry-12:wc-chem12-cc-v3-004": {
+   "why_hidden": "wrong_formula: 'Total anions = primary valency' is not a general rule",
+   "accepted": "fixed: [Co(NH3)4Cl2]Cl primary 3 (oxidation state) / secondary 6 (coordination number), Werner's theory as in NCERT 12 Ch9",
+   "ring_version": 7,
+   "text_hash": "088ca87975785e02"
+  },
+  "jee-maths-11:wc-math11-pac-v3-003": {
+   "why_hidden": "misleading: the text writes m_o for the k-th event; the formula has m_k",
+   "accepted": "fixed: text now m1, m2, ..., mk, same as N = m1 × m2 × ... × mk (NCERT 11 Ch6)",
+   "ring_version": 7,
+   "text_hash": "5b32eb8529f1081d"
+  },
+  "jee-maths-11:wc-math11-sl-v3-004": {
+   "why_hidden": "misleading: the title calls the mid-point a geometric average (it is the arithmetic mean)",
+   "accepted": "fixed: title now 'The Average of the Endpoints' (arithmetic mean), 1:1 section formula (NCERT 11 Ch9/10)",
+   "ring_version": 7,
+   "text_hash": "44d09427b8781986"
+  },
+  "jee-physics-12:wc-phy12-mam-v3-003": {
+   "why_hidden": "contradicts NCERT: a free magnet aligns with the magnetic, not the geographic, N-S line",
+   "accepted": "fixed: aligns along Earth's magnetic field, approximately geographic N-S - NCERT 12 Ch5 wording",
+   "ring_version": 7,
+   "text_hash": "e83b87c0e0a1abd7"
+  },
+  "neet-zoology-12:wc-bio12-e-v3-001": {
+   "why_hidden": "contradicts NCERT: NCERT gives about 20 billion years; the slide says 13.8",
+   "accepted": "fixed: 'almost 20 billion years ago (NCERT)' - NCERT 12 Evolution ('about 20 billion years ago')",
+   "ring_version": 6,
+   "text_hash": "b758cb65e1be8237"
+  }
+ }
+}

@@ -19,9 +19,9 @@ def H(t):
 
 @pytest.fixture(scope="module")
 def acct():
-    # throwaway 60000002xx account, marked is_test (never deleted by prefix)
+    # throwaway 6000003xxx account, marked is_test (never deleted by prefix); the old 60000002xx pool of 90 was used up
     for _ in range(20):
-        phone = "60000002" + str(random.randint(10, 99))
+        phone = "6000003" + str(random.randint(100, 999))
         if not M.accounts.find_one({"phone": phone, "deleted_at": None}):
             break
     r = requests.post(f"{BASE}/account/create", json={"name": "TEST Reset", "phone": phone, "pin": "4826", "pin2": "4826"})

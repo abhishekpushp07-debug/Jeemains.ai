@@ -30,6 +30,7 @@ import { WeakChapters, WeakSheet, weakChaptersOf } from "./WeakSheet";
 import { useArenaFrameWatch, useStill, useFocusSoon } from "@/src/jl/motion";
 import Animated, { css } from "react-native-reanimated";
 import { EXAM } from "@/src/jl/exam";
+import { AfterPaint } from "@/src/kit/AfterPaint";
 
 const NONE: Pick[] = [];
 // The owner's PCM picture (π, atom, flask and book in a gold frame), 360 × 363 with its corners cut round (1 Dec 2026),
@@ -168,6 +169,9 @@ export function LobbyTab() {
         </Jelly>
       </View>
 
+      {/* Phase 133c (REQ-13343): above the fold (title, play tiles, All India card) paints first; the rest follows next frame
+          on a fixed-height placeholder, so the page height does not jump */}
+      <AfterPaint fallback={<View style={{ minHeight: 900 }} />}>
       <WeakSprintStrip uid={uid} narrow={narrow} />
       <CupNightBanner uid={uid} />
       <ChampionsWall uid={uid} />
@@ -216,6 +220,7 @@ export function LobbyTab() {
         </Panel>
       </Jelly>
       <T testID="rf-practice-note" size={10} color={arena.faint} style={styles.center}>Practice, not exam marks. Coins and diamonds are earned only by playing.</T>
+      </AfterPaint>
     </ScrollView>
 
     {/* The picker always opens with nothing ticked (`NONE`); what the student then picks is kept as the lobby's choice for Play Friends, cups and gang wars. */}

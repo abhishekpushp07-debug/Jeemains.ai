@@ -30,6 +30,13 @@ export function registerStaticCache() {
     }
   };
   for (const ms of [8000, 30000, 120000]) setTimeout(() => { void look().catch(() => undefined); }, ms);
+  // Phase 133c (REQ-13342): after the first idle, the worker stores every route chunk (not on save-data / 2g / offline)
+  setTimeout(() => {
+    const n = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
+    if (n.onLine === false || n.connection?.saveData || /(^|-)2g$/.test(n.connection?.effectiveType ?? "")) return;
+    const idle = (f: () => void) => ("requestIdleCallback" in window ? (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(f) : setTimeout(f, 0));
+    idle(() => { void navigator.serviceWorker.ready.then((r) => r.active?.postMessage({ type: "precache", entry: entry.getAttribute("src") })); });
+  }, 30000);
 }
 
 export function onUpdateReady(f: () => void) {

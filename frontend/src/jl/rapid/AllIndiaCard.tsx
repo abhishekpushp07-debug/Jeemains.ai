@@ -42,7 +42,7 @@ export function AllIndiaCard({ d, look = 2, size, onPress, onLongPress, paused, 
     const t = setTimeout(() => { void firstToday("card", () => on).then((first) => { if (first) playScene(look); }); }, 450);
     return () => { on = false; clearTimeout(t); };
   }, [sound, look]);
-  const left = useEndsIn(d?.ends_in), c = copy(d);
+  const c = copy(d);
   const champ = d?.top?.[0] && d.you.status !== "done" ? `Today’s #1: ${d.top[0].you ? "You" : d.top[0].name} · ${d.top[0].correct}/${d.total}`
     : d?.yesterday?.[0] ? `Yesterday’s champion: ${d.yesterday[0].you ? "You" : d.yesterday[0].name} · ${d.yesterday[0].correct}/${d.total}` : `Physics · Chemistry · ${TRIO() === "PCB" ? "Biology" : "Maths"} · same ${d?.total || DAILY_CARDS} for all India`;
   const inner = size - 5, done = d?.you.status === "done";
@@ -53,7 +53,7 @@ export function AllIndiaCard({ d, look = 2, size, onPress, onLongPress, paused, 
 
       <View style={styles.chips}>
         <View style={styles.chip}><LiveDot size={7} /><T testID={`${testID}-players`} w="heavy" size={10.5} color={arena.text} numberOfLines={1}>{d?.players ? `LIVE · ${grouped(d.players)}` : "LIVE"}</T></View>
-        <View style={styles.chip}><Icon name="timer-sand" size={13} color={arena.gold} /><T testID={`${testID}-clock`} w="heavy" size={10.5} color={arena.gold}>{d ? hms(left) : "--:--:--"}</T></View>
+        <View style={styles.chip}><Icon name="timer-sand" size={13} color={arena.gold} /><Clock testID={`${testID}-clock`} d={d} /></View>
       </View>
 
       <View style={styles.foot}>
@@ -70,6 +70,12 @@ export function AllIndiaCard({ d, look = 2, size, onPress, onLongPress, paused, 
       </View>
     </Glitter>
   </Jelly>;
+}
+
+// Phase 133c (REQ-13344): the 1 s countdown re-renders only its own text, not the whole card and its scene
+function Clock({ d, testID }: { d?: DailyStatus | null; testID: string }) {
+  const left = useEndsIn(d?.ends_in);
+  return <T testID={testID} w="heavy" size={10.5} color={arena.gold}>{d ? hms(left) : "--:--:--"}</T>;
 }
 
 const styles = StyleSheet.create({

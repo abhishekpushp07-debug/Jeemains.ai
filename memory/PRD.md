@@ -199,3 +199,8 @@ Live strip; spectator duo/list/team layouts; circle-only watching (max 100); gan
 - P130: Delhi ON (MCC DU/IP/CW, SHA-256 = official URLs, full-row 0); one rank-type engine (AIR / KEAM / TN merit); profile → state category table; ETag/304; marks→AIR table (official Kerala-list points first); names-only pages for all 439 served state-row colleges (0 silent unmatched, 16 fuzzy reviewed).
 - P131: "Meri chances" screen (/rank-neet-chances): MCC AIQ + state in one Safe/Possible/Reach list by one rule, rounds per college, filters/sort, Sources + Domicile cards, offline copy, rank-band share card.
 - Next: phase132 docs from root.
+
+## 30 Dec 2026
+- P133c (speed): granular chunks re-measured with the SW and dropped again (56 vs 61); Quiz lobby + Settings render the fold first (Quiz arena −27…−31 %); SW trickle-precaches the whole route-chunk graph after 30 s idle and prunes old builds' chunks; All India / Cup Night clocks no longer re-render their cards. Lab score 60/61 vs 58/59 same hour; Musts (70, 1.5 s repeat, 10/12 ≤ 600 ms) not met — levers need root decision. Evidence: memory/product/phase133c/evidence.md.
+- Stories: persistent hide-list (story_hide; ring + card id + text hash) — ring rebuilds re-hide unless the source text changed and a fact check cleared it; the 10 re-shown slides checked vs source + NCERT and accepted.
+- P134b closed: $39.29 / $40 Emergent; 275 live P134b sets (386 NEET total), 25 playable chapters, portal NEET OFF, release mr-6c318a43c42e, integrity118 + bundlecheck ALL EQUAL. Evidence: memory/product/phase134b/evidence.md.
