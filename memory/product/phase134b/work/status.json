@@ -1,12 +1,12 @@
 {
- "state": "paused",
- "spent": 39.2896,
+ "state": "stopped",
+ "spent": 6.0568,
  "cap": 40.0,
- "chapters_done": 26,
+ "chapters_done": 5,
  "chapters_total": 82,
  "emergent_usd": 39.2896,
- "updated_at": "2026-12-30T01:02:20.739585+00:00",
- "line": "paused: $39.29 / $40, chapters 26/82",
+ "updated_at": "2026-12-30T09:01:11.326529+00:00",
+ "line": "stopped: $6.06 OpenAI total (gpt-5.5 $4.99, gpt-5.4-mini $0.23, gpt-6.2-sol $0.83), round 2 chapters 5/82; round-1 Emergent $39.29",
  "estimate": {
   "chapters": 82,
   "cards": 10832,
@@ -22,22 +22,55 @@
  },
  "anthropic_usd": 0.0,
  "calibration": {
-  "bar": {
-   "caught": 95.0,
-   "good_flagged": 40.0
-  },
-  "pipeline": {
-   "caught_pct": 97.7,
-   "good_flagged_pct": 36.0,
+  "model": "gpt-6.2-sol",
+  "first_pass": {
+   "caught_pct": 100.0,
+   "caught": {
+    "fragment": 10,
+    "two_fit": 10,
+    "wrong_value": 4,
+    "ungrounded": 10,
+    "giveaway": 10
+   },
+   "good_flagged_pct": 22.0,
    "pass": true
   },
-  "pass": true
+  "tiered": {
+   "caught_pct": 100.0,
+   "caught": {
+    "fragment": 10,
+    "two_fit": 10,
+    "wrong_value": 4,
+    "ungrounded": 10,
+    "giveaway": 10
+   },
+   "good_flagged_pct": 20.0,
+   "pass": true
+  },
+  "pipeline": {
+   "caught_pct": 100.0,
+   "caught": {
+    "fragment": 10,
+    "two_fit": 10,
+    "wrong_value": 4,
+    "ungrounded": 10,
+    "giveaway": 10
+   },
+   "good_flagged_pct": 20.0,
+   "pass": true
+  },
+  "pass": true,
+  "escalated": 62
  },
- "reason": "cap reached",
+ "reason": "owner order 30 Dec: back to the Emergent gateway, no more OpenAI spend; do not resume on any provider",
  "probe": {
-  "n": 899,
-  "miss": 297,
-  "escalated": true
+  "n": 38,
+  "miss": 14,
+  "escalated": false
  },
- "paused": "cap reached"
+ "paused": "cap reached",
+ "bucket": "neet-match-openai",
+ "round": 2,
+ "openai_usd": 6.0568,
+ "round1_emergent_usd": 39.2896
 }

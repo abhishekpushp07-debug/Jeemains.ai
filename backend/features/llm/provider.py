@@ -1,5 +1,4 @@
-"""LLM provider routing (owner tasks 28 + 30 Dec 2026; owner order 30 Dec "gpt sol 6.2 se sara kaam krao"). Text calls run a fallback
-CHAIN: OpenAI (gpt-6.2-sol for every model class) -> Anthropic -> Emergent.
+"""LLM provider routing (owner tasks, 28 + 30 Dec 2026). Text calls run a fallback CHAIN: Anthropic -> OpenAI -> Emergent.
 The first provider that answers wins; ANY failure (no credit, auth, 4xx/5xx, timeout, empty answer) moves on to the next one,
 and a provider whose key is not set is skipped. Emergent is the call site's own LlmChat code, unchanged (`fallback`).
 - Keys are read only via os.environ.get("ANTHROPIC_API_KEY") / ("OPENAI_API_KEY"); never logged, echoed or returned.
@@ -28,9 +27,10 @@ ANTHROPIC_MODEL_MAP = {
     "claude-sonnet-5-5": DEFAULT_MODEL,
 }
 TIMEOUT_S = 60
-# Owner order (30 Dec): EVERY model class (big / Sonnet / Pro and mini / Haiku / Flash) -> GPT-6.2 Sol; listing failure -> the same.
-SOL = "gpt-6.2-sol"
-OPENAI_DEFAULT = {"big": SOL, "mini": SOL}
+# Our model names -> OpenAI ids: the Sonnet / Pro / gpt-5.5 class -> the best GPT-5.x, the Haiku / Flash class -> its mini.
+# Resolved once per process from a FREE client.models.list() call (resolve_openai_models); these defaults are used if it fails.
+OPENAI_DEFAULT = {"big": "gpt-5.5", "mini": "gpt-5-mini"}
+_BIG_CLASS = {DEFAULT_MODEL, "gemini-3.1-pro-preview", "gpt-5.5", "claude-sonnet-5-5"}
 _oa_ids: dict = {}
 _MEDIA = (("/9j/", "image/jpeg"), ("iVBOR", "image/png"), ("UklGR", "image/webp"), ("R0lGOD", "image/gif"))
 
@@ -49,22 +49,38 @@ def openai_available() -> bool:
     return bool((os.environ.get("OPENAI_API_KEY") or "").strip())
 
 
+def _ver(i: str) -> tuple:
+    """"gpt-5" -> (5, 0), "gpt-5.5" -> (5, 5), "gpt-5.10-mini" -> (5, 10)"""
+    m = re.match(r"gpt-(\d+)(?:\.(\d+))?", i)
+    return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+
+
+def _gpt5(ids: list) -> dict:
+    """Best plain GPT-5.x id (highest version; dated / mini / nano / chat / codex / audio / realtime / search variants excluded) + its
+    mini (the same version's mini if listed, else the newest mini)."""
+    plain = [i for i in ids if re.fullmatch(r"gpt-5(\.\d+)?", i)]
+    minis = [i for i in ids if re.fullmatch(r"gpt-5(\.\d+)?-mini", i)]
+    big = max(plain, key=_ver) if plain else OPENAI_DEFAULT["big"]
+    mini = big + "-mini" if big + "-mini" in minis else (max(minis, key=_ver) if minis else OPENAI_DEFAULT["mini"])
+    return {"big": big, "mini": mini}
+
+
 async def resolve_openai_models() -> dict:
-    """One FREE models.list() per process, only to record whether gpt-6.2-sol is listed; the ids are Sol either way (owner order)."""
+    """One FREE models.list() per process; any failure -> OPENAI_DEFAULT."""
     if not _oa_ids:
-        listed = None
         try:
             from openai import AsyncOpenAI
-            async with AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"), timeout=20, max_retries=1) as client:
-                listed = SOL in [m.id async for m in client.models.list()]
+            client = AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"), timeout=20, max_retries=1)
+            _oa_ids.update(_gpt5([m.id async for m in client.models.list()]))
         except Exception as e:  # noqa: BLE001
-            log.warning("openai models.list failed (%s); using %s", type(e).__name__, SOL)
-        _oa_ids.update(OPENAI_DEFAULT, listed=listed)
+            log.warning("openai models.list failed (%s); using default model ids", type(e).__name__)
+            _oa_ids.update(OPENAI_DEFAULT)
     return dict(_oa_ids)
 
 
 def openai_model(model: str) -> str:
-    return SOL
+    ids = _oa_ids or OPENAI_DEFAULT
+    return ids["big"] if model in _BIG_CLASS or ANTHROPIC_MODEL_MAP.get(model) == DEFAULT_MODEL else ids["mini"]
 
 
 def OPENAI_MODEL_MAP() -> dict:  # noqa: N802  (a function: the ids are only known after models.list)
@@ -131,14 +147,13 @@ async def anthropic_text(model: str, system: str, messages: list[dict], max_toke
     return (text, usage) if with_usage else text
 
 
-async def _openai(model: str, system: str, messages: list[dict], max_tokens: int, model_id: str | None = None):
+async def _openai(model: str, system: str, messages: list[dict], max_tokens: int):
     from openai import AsyncOpenAI
     await resolve_openai_models()
-    # GPT-5.x reasons first: low effort + headroom so the answer itself still fits; no temperature (GPT-5 takes the default only).
-    # `async with` closes the HTTP client inside this event loop (a CLI's asyncio.run would otherwise log "Event loop is closed").
-    async with AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"), timeout=TIMEOUT_S, max_retries=1) as client:
-        r = await client.chat.completions.create(model=model_id or openai_model(model), messages=openai_messages(system, messages),
-                                                 max_completion_tokens=max_tokens + 512, reasoning_effort="low")
+    client = AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"), timeout=TIMEOUT_S, max_retries=1)
+    # GPT-5.x reasons first: low effort + headroom so the answer itself still fits; no temperature (GPT-5 takes the default only)
+    r = await client.chat.completions.create(model=openai_model(model), messages=openai_messages(system, messages),
+                                             max_completion_tokens=max_tokens + 512, reasoning_effort="low")
     text = (r.choices[0].message.content or "") if r.choices else ""
     if not text.strip():
         raise RuntimeError("openai returned an empty answer")
@@ -148,9 +163,9 @@ async def _openai(model: str, system: str, messages: list[dict], max_tokens: int
                                  cache_read_input_tokens=int(cached), provider="openai")
 
 
-async def openai_text(model: str, system: str, messages: list[dict], max_tokens: int = 2048, *, with_usage: bool = False, model_id: str | None = None):
-    """OpenAI only, no fallback (provider-check, the P134b round-2 writer). model_id pins an exact OpenAI id. with_usage -> (text, usage)."""
-    text, usage = await _openai(model, system, messages, max_tokens, model_id)
+async def openai_text(model: str, system: str, messages: list[dict], max_tokens: int = 2048, *, with_usage: bool = False):
+    """OpenAI only, no fallback (provider-check). with_usage -> (text, usage)."""
+    text, usage = await _openai(model, system, messages, max_tokens)
     return (text, usage) if with_usage else text
 
 
@@ -161,23 +176,23 @@ async def complete(model: str, system: str, messages: list[dict], max_tokens: in
     last.update(provider=None, error=None, openai_error=None)
     p = params or {}
     mt = int(p.get("max_tokens") or max_tokens)
-    an = anthropic_available()
-    if openai_available():
-        try:
-            text, usage = await _openai(model, system, messages, mt)
-            last["provider"] = "openai"
-            return (text, usage) if with_usage else text
-        except Exception as e:  # noqa: BLE001  ANY failure -> the next provider (one line, class name only)
-            log.warning("openai call failed (%s); %s", type(e).__name__, "trying Anthropic" if an else "falling back to Emergent")
-            last["openai_error"] = sanitize(f"{type(e).__name__}: {e}")
-    if an:
+    oa = openai_available()
+    if anthropic_available():
         try:
             text, usage = await _anthropic(model, system, messages, mt, p.get("temperature"))
             last["provider"] = "anthropic"
             return (text, usage) if with_usage else text
-        except Exception as e:  # noqa: BLE001
-            log.warning("anthropic call failed (%s); falling back to Emergent", type(e).__name__)
+        except Exception as e:  # noqa: BLE001  ANY failure -> the next provider (one line, class name only)
+            log.warning("anthropic call failed (%s); %s", type(e).__name__, "trying OpenAI" if oa else "falling back to Emergent")
             last["error"] = sanitize(f"{type(e).__name__}: {e}")
+    if oa:
+        try:
+            text, usage = await _openai(model, system, messages, mt)
+            last["provider"] = "openai"
+            return (text, usage) if with_usage else text
+        except Exception as e:  # noqa: BLE001
+            log.warning("openai call failed (%s); falling back to Emergent", type(e).__name__)
+            last["openai_error"] = sanitize(f"{type(e).__name__}: {e}")
     if fallback is None:
         raise RuntimeError("no provider key / every provider failed and no Emergent fallback was given")
     out = await fallback()
