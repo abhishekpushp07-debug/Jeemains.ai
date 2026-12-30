@@ -1,0 +1,328 @@
+[
+ {
+  "path": "/api/perf/v1/beacon",
+  "qs": "",
+  "method": "POST",
+  "at": 1798642655.424345,
+  "status": 204,
+  "ms": 2.55,
+  "q": 1,
+  "db_ms": 0.45,
+  "cmds": [
+   "insert:perf_beacons"
+  ]
+ },
+ {
+  "path": "/api/me",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642655.8501701,
+  "status": 200,
+  "ms": 4.62,
+  "q": 3,
+  "db_ms": 1.66,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "findAndModify:sessions"
+  ]
+ },
+ {
+  "path": "/api/guest",
+  "qs": "",
+  "method": "POST",
+  "at": 1798642655.84985,
+  "status": 200,
+  "ms": 7.75,
+  "q": 7,
+  "db_ms": 3.03,
+  "cmds": [
+   "find:guests",
+   "update:auth_limits",
+   "update:auth_limits",
+   "find:auth_limits",
+   "findAndModify:auth_limits",
+   "find:auth_limits",
+   "update:guests"
+  ]
+ },
+ {
+  "path": "/api/witcards/streak/me",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642655.9062455,
+  "status": 200,
+  "ms": 4.74,
+  "q": 3,
+  "db_ms": 1.46,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:witcard_streak"
+  ]
+ },
+ {
+  "path": "/api/me/witcards",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642655.9065359,
+  "status": 200,
+  "ms": 7.24,
+  "q": 3,
+  "db_ms": 1.72,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:witcard_marks"
+  ]
+ },
+ {
+  "path": "/api/rf/duels",
+  "qs": "exam=JEE",
+  "method": "GET",
+  "at": 1798642655.910841,
+  "status": 200,
+  "ms": 13.7,
+  "q": 3,
+  "db_ms": 3.36,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_duels"
+  ]
+ },
+ {
+  "path": "/api/rf/history",
+  "qs": "exam=JEE",
+  "method": "GET",
+  "at": 1798642655.910569,
+  "status": 200,
+  "ms": 14.35,
+  "q": 3,
+  "db_ms": 5.12,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_sessions"
+  ]
+ },
+ {
+  "path": "/api/match/v1/history",
+  "qs": "limit=50",
+  "method": "GET",
+  "at": 1798642655.9116025,
+  "status": 200,
+  "ms": 13.64,
+  "q": 5,
+  "db_ms": 3.77,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:match_sessions",
+   "find:match_v2_best",
+   "find:match_v1_chapters"
+  ]
+ },
+ {
+  "path": "/api/rf/invite",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642655.922472,
+  "status": 200,
+  "ms": 2.97,
+  "q": 1,
+  "db_ms": 0.61,
+  "cmds": [
+   "find:invite_state"
+  ]
+ },
+ {
+  "path": "/api/rf/duels",
+  "qs": "exam=JEE",
+  "method": "GET",
+  "at": 1798642655.9263895,
+  "status": 200,
+  "ms": 9.76,
+  "q": 3,
+  "db_ms": 3.46,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_duels"
+  ]
+ },
+ {
+  "path": "/api/rf/history",
+  "qs": "exam=JEE",
+  "method": "GET",
+  "at": 1798642655.927576,
+  "status": 200,
+  "ms": 8.89,
+  "q": 3,
+  "db_ms": 2.74,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_sessions"
+  ]
+ },
+ {
+  "path": "/api/match/v1/history",
+  "qs": "limit=50",
+  "method": "GET",
+  "at": 1798642655.9275954,
+  "status": 200,
+  "ms": 10.09,
+  "q": 5,
+  "db_ms": 3.25,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:match_sessions",
+   "find:match_v2_best",
+   "find:match_v1_chapters"
+  ]
+ },
+ {
+  "path": "/api/rf/invite",
+  "qs": "",
+  "method": "PUT",
+  "at": 1798642655.9689744,
+  "status": 200,
+  "ms": 3.08,
+  "q": 2,
+  "db_ms": 0.84,
+  "cmds": [
+   "find:invite_state",
+   "update:invite_state"
+  ]
+ },
+ {
+  "path": "/api/rf/duels",
+  "qs": "exam=JEE",
+  "method": "GET",
+  "at": 1798642655.9798212,
+  "status": 200,
+  "ms": 10.37,
+  "q": 3,
+  "db_ms": 2.52,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_duels"
+  ]
+ },
+ {
+  "path": "/api/rf/history",
+  "qs": "exam=JEE",
+  "method": "GET",
+  "at": 1798642655.9795277,
+  "status": 200,
+  "ms": 10.98,
+  "q": 3,
+  "db_ms": 4.58,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_sessions"
+  ]
+ },
+ {
+  "path": "/api/match/v1/history",
+  "qs": "limit=50",
+  "method": "GET",
+  "at": 1798642655.9817371,
+  "status": 200,
+  "ms": 9.38,
+  "q": 5,
+  "db_ms": 5.88,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:match_sessions",
+   "find:match_v2_best",
+   "find:match_v1_chapters"
+  ]
+ },
+ {
+  "path": "/api/rf/history",
+  "qs": "exam=JEE",
+  "method": "GET",
+  "at": 1798642656.032603,
+  "status": 200,
+  "ms": 10.96,
+  "q": 3,
+  "db_ms": 4.83,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_sessions"
+  ]
+ },
+ {
+  "path": "/api/rf/duels",
+  "qs": "exam=JEE",
+  "method": "GET",
+  "at": 1798642656.0336947,
+  "status": 200,
+  "ms": 10.25,
+  "q": 3,
+  "db_ms": 2.82,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_duels"
+  ]
+ },
+ {
+  "path": "/api/match/v1/history",
+  "qs": "limit=50",
+  "method": "GET",
+  "at": 1798642656.0341935,
+  "status": 200,
+  "ms": 10.47,
+  "q": 5,
+  "db_ms": 5.35,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:match_sessions",
+   "find:match_v2_best",
+   "find:match_v1_chapters"
+  ]
+ },
+ {
+  "path": "/api/rf/cups/reminder",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642658.9654078,
+  "status": 200,
+  "ms": 4.82,
+  "q": 3,
+  "db_ms": 1.72,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_notices"
+  ]
+ },
+ {
+  "path": "/api/rf/inbox",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642658.9650252,
+  "status": 200,
+  "ms": 8.01,
+  "q": 7,
+  "db_ms": 3.24,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:rf_profiles",
+   "find:accounts",
+   "update:rf_profiles",
+   "find:rf_challenges",
+   "find:rf_profiles"
+  ]
+ }
+]

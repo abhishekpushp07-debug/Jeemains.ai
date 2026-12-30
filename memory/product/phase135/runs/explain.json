@@ -1,0 +1,195 @@
+[
+ {
+  "journey": "J3",
+  "endpoint": "POST /rf/sessions: pool()",
+  "collection": "content_cards",
+  "docs_in_collection": 39791,
+  "stage": "IXSCAN",
+  "index": [
+   "links"
+  ],
+  "nReturned": 27567,
+  "docsExamined": 27729,
+  "keysExamined": 27730,
+  "ms": 48,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "J3",
+  "endpoint": "POST /rf/sessions: seen_cards()",
+  "collection": "rf_sessions",
+  "docs_in_collection": 28896,
+  "stage": "IXSCAN",
+  "index": [
+   "recent"
+  ],
+  "nReturned": 40,
+  "docsExamined": 40,
+  "keysExamined": 40,
+  "ms": 0,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "J3",
+  "endpoint": "POST /rf/sessions: request_id",
+  "collection": "rf_sessions",
+  "docs_in_collection": 28896,
+  "stage": "IXSCAN",
+  "index": [
+   "player_request"
+  ],
+  "nReturned": 0,
+  "docsExamined": 0,
+  "keysExamined": 0,
+  "ms": 0,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "J3",
+  "endpoint": "POST /rf/sessions: cards_of()",
+  "collection": "content_cards",
+  "docs_in_collection": 39791,
+  "stage": "IXSCAN",
+  "index": [
+   "id_unique"
+  ],
+  "nReturned": 30,
+  "docsExamined": 30,
+  "keysExamined": 60,
+  "ms": 0,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "Battles",
+  "endpoint": "GET /rf/history",
+  "collection": "rf_sessions",
+  "docs_in_collection": 28896,
+  "stage": "IXSCAN",
+  "index": [
+   "history"
+  ],
+  "nReturned": 50,
+  "docsExamined": 50,
+  "keysExamined": 50,
+  "ms": 0,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "Battles",
+  "endpoint": "GET /rf/duels (players.uid)",
+  "collection": "rf_duels",
+  "docs_in_collection": 23076,
+  "stage": "IXSCAN",
+  "index": [
+   "players.uid_1_status_1_finished_ts_-1"
+  ],
+  "nReturned": 50,
+  "docsExamined": 50,
+  "keysExamined": 50,
+  "ms": 0,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "Quiz",
+  "endpoint": "GET /rf/daily: board count",
+  "collection": "rf_daily_plays",
+  "docs_in_collection": 11404,
+  "stage": "IXSCAN",
+  "index": [
+   "exam_1_day_1_test_1_status_1_correct_-1_ms_1_finished_ts_1"
+  ],
+  "nReturned": 0,
+  "docsExamined": 0,
+  "keysExamined": 0,
+  "ms": 0,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "Quiz",
+  "endpoint": "GET /rf/daily: board top 100",
+  "collection": "rf_daily_plays",
+  "docs_in_collection": 11404,
+  "stage": "IXSCAN",
+  "index": [
+   "exam_1_day_1_test_1_status_1_correct_-1_ms_1_finished_ts_1"
+  ],
+  "nReturned": 0,
+  "docsExamined": 0,
+  "keysExamined": 0,
+  "ms": 0,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "Quiz",
+  "endpoint": "GET /rf/daily: earlier days' cards",
+  "collection": "rf_daily",
+  "docs_in_collection": 1276,
+  "stage": "IXSCAN",
+  "index": [
+   "exam_1_day_1"
+  ],
+  "nReturned": 14,
+  "docsExamined": 738,
+  "keysExamined": 738,
+  "ms": 9,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "J1",
+  "endpoint": "GET /me: session token",
+  "collection": "sessions",
+  "docs_in_collection": 44484,
+  "stage": "IXSCAN",
+  "index": [
+   "token_unique"
+  ],
+  "nReturned": 0,
+  "docsExamined": 0,
+  "keysExamined": 0,
+  "ms": 0,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "J7",
+  "endpoint": "POST /match/v1/sessions: chapter sets",
+  "collection": "match_v1_sets",
+  "docs_in_collection": 6243,
+  "stage": "IXSCAN",
+  "index": [
+   "chapter_id_1_status_1_level_1_set_id_1"
+  ],
+  "nReturned": 26,
+  "docsExamined": 26,
+  "keysExamined": 26,
+  "ms": 106,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "J6",
+  "endpoint": "GET /colleges/{id}",
+  "collection": "colleges",
+  "docs_in_collection": 518,
+  "stage": "IXSCAN",
+  "index": [
+   "id_unique"
+  ],
+  "nReturned": 1,
+  "docsExamined": 1,
+  "keysExamined": 1,
+  "ms": 0,
+  "sort_in_memory": false
+ },
+ {
+  "journey": "J8",
+  "endpoint": "GET /stories/ring",
+  "collection": "story_rings",
+  "docs_in_collection": 96,
+  "stage": "COLLSCAN",
+  "index": [],
+  "nReturned": 36,
+  "docsExamined": 97,
+  "keysExamined": 0,
+  "ms": 0,
+  "sort_in_memory": false
+ }
+]

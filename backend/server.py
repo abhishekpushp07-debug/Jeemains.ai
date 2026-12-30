@@ -236,6 +236,8 @@ from core.lockdown import Lockdown  # noqa: E402  P117: outermost - production 4
 app.add_middleware(Lockdown)
 from core.overload import Backpressure  # noqa: E402  P118 (REQ-11803/11804): outermost - fast 503 + Retry-After on overload or Mongo down
 app.add_middleware(Backpressure)
+from core import perf135  # noqa: E402  Phase 135: DEV-only per-request query counter + server time (nothing in production)
+perf135.install(app)
 
 app.include_router(health_router, prefix="/api")
 from features.fast_mode import router as fast_router  # noqa: E402  Phase 49: preview-only Expo Go Fast mode

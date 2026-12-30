@@ -1,0 +1,106 @@
+[
+ {
+  "path": "/api/perf/v1/beacon",
+  "qs": "",
+  "method": "POST",
+  "at": 1798642659.888891,
+  "status": 204,
+  "ms": 2.34,
+  "q": 1,
+  "db_ms": 0.38,
+  "cmds": [
+   "insert:perf_beacons"
+  ]
+ },
+ {
+  "path": "/api/me",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642660.2975564,
+  "status": 200,
+  "ms": 4.5,
+  "q": 3,
+  "db_ms": 1.62,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "findAndModify:sessions"
+  ]
+ },
+ {
+  "path": "/api/guest",
+  "qs": "",
+  "method": "POST",
+  "at": 1798642660.2972364,
+  "status": 200,
+  "ms": 6.93,
+  "q": 7,
+  "db_ms": 2.78,
+  "cmds": [
+   "find:guests",
+   "update:auth_limits",
+   "update:auth_limits",
+   "find:auth_limits",
+   "findAndModify:auth_limits",
+   "find:auth_limits",
+   "update:guests"
+  ]
+ },
+ {
+  "path": "/api/witcards/streak/me",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642660.3330975,
+  "status": 200,
+  "ms": 4.09,
+  "q": 3,
+  "db_ms": 1.32,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:witcard_streak"
+  ]
+ },
+ {
+  "path": "/api/me/witcards",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642660.333923,
+  "status": 200,
+  "ms": 4.08,
+  "q": 3,
+  "db_ms": 1.93,
+  "cmds": [
+   "find:sessions",
+   "find:accounts",
+   "find:witcard_marks"
+  ]
+ },
+ {
+  "path": "/api/rf/invite",
+  "qs": "",
+  "method": "GET",
+  "at": 1798642660.3538458,
+  "status": 200,
+  "ms": 1.78,
+  "q": 1,
+  "db_ms": 0.38,
+  "cmds": [
+   "find:invite_state"
+  ]
+ },
+ {
+  "path": "/api/rf/invite",
+  "qs": "",
+  "method": "PUT",
+  "at": 1798642660.3629587,
+  "status": 200,
+  "ms": 2.56,
+  "q": 2,
+  "db_ms": 0.72,
+  "cmds": [
+   "find:invite_state",
+   "update:invite_state"
+  ]
+ }
+]

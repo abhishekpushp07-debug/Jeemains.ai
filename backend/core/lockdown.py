@@ -10,7 +10,7 @@ import os
 from features.colleges import mode
 
 DEV_PATHS = ("/api/docs", "/api/openapi.json", "/api/redoc", "/api/fast", "/api/telemetry/loop", "/api/telemetry/stalls",
-             "/api/perf/v1/sessions", "/api/llm/provider-check")
+             "/api/perf/v1/sessions", "/api/llm/provider-check", "/api/dev/perf135")
 CSP_API = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 BASE = [(b"x-content-type-options", b"nosniff"), (b"referrer-policy", b"strict-origin-when-cross-origin"),
         (b"x-frame-options", b"DENY"), (b"content-security-policy", CSP_API.encode())]
