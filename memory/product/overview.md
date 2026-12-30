@@ -398,6 +398,7 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
 - Phase 41 → Security, fairness, policies, night reminder → F-35
 - Phase 42 → Mission → F-41
 - Phase 43 → Icon, splash, store pictures, final regression, APK readiness → F-36, F-46
+- **Phase 135** (owner, 30 Dec 2026) → Whole-path performance audit: measure 8 key journeys in a local production build with representative data, audit 8 sources of waste (N+1, indexes, sequential work, repeated work, renders, bundle, response size, early loading), rank the findings, fix the biggest confirmed one first, before/after under the same conditions. Preview only → F-34 → [requirement](phase135/requirement.md), [journeys](phase135/journeys.md)
 
 ## UI/UX Rules
 - **Placement = JEELIVE's** (owner, 10 Dec 2026): every screen keeps JEELIVE's layout and order of things. **Only the look and feel change.**
