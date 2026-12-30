@@ -27,7 +27,7 @@ export const RISE = new Keyframe({ 0: { opacity: 0, transform: [{ translateY: 12
 const EX_PER_PT = 0.431; // MathJax's ex is 0.431 of the font size
 const GLOSS = "rgba(255,255,255,0.22)", GLINT = "rgba(255,255,255,0.5)"; // JEELIVE's storyFx shine, the same in every theme
 
-export const SlideCard = React.memo(function SlideCard({ slide, look, subject, front = true, testID }: { slide: Slide; look: Look; subject: StorySubject; front?: boolean; testID?: string }) {
+export const SlideCard = React.memo(function SlideCard({ slide, look, subject, front = true, testID, extraTop = 0 }: { slide: Slide; look: Look; subject: StorySubject; front?: boolean; testID?: string; extraTop?: number }) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { animate } = useMotion();
@@ -44,7 +44,7 @@ export const SlideCard = React.memo(function SlideCard({ slide, look, subject, f
   const face = useMemo(() => faceSpec(slide.figure), [slide.figure]);
   const [faceW, setFaceW] = useState(0);
   return (
-    <View testID={testID} style={[styles.body, { paddingTop: insets.top + 72, paddingBottom: insets.bottom + 144 }]}>
+    <View testID={testID} style={[styles.body, { paddingTop: insets.top + 72 + extraTop, paddingBottom: insets.bottom + 144 }]}>
       <View style={styles.room} onLayout={(e) => setSpace(Math.floor(e.nativeEvent.layout.height))}>
       <Animated.View key={front ? "front" : "side"} testID="story-jewel" entering={!animate || !front || !LOOPS ? undefined : RISE} style={[styles.wrap, fit < 1 && { transform: [{ scale: fit }] }]}
         onLayout={(e) => setCardH(Math.ceil(e.nativeEvent.layout.height))}>

@@ -191,8 +191,37 @@ function merge(server: Record<string, string[]>) {
   if (changed) { saveRead(); emit(); }
 }
 
+// ---------- Phase 138: chapters inside a ring, and where the student last was ----------
+export type StoryChapter = { key: string; name: string; ring: string; start: number; count: number; read: number; at: string };
+/** A ring's chapters in slide order: their slide range, how many are read, and the slide a chapter opens at (its first
+ *  unread one; the chapter's first again once all are read). From the phone's copy only. */
+export function ringChapters(d: Ring | null): StoryChapter[] {
+  if (!d) return [];
+  const s = readSet(d.id), out: StoryChapter[] = [];
+  d.slides.forEach((x, i) => {
+    const key = x.chapter_id ?? x.chapter;
+    let c = out[out.length - 1];
+    if (!c || c.key !== key) { c = { key, name: x.chapter, ring: d.id, start: i, count: 0, read: 0, at: x.id }; out.push(c); }
+    c.count += 1;
+    if (s.has(x.id)) c.read += 1;
+  });
+  for (const c of out) { const u = d.slides.slice(c.start, c.start + c.count).find((x) => !s.has(x.id)); c.at = u?.id ?? d.slides[c.start].id; }
+  return out;
+}
+const LAST_KEY = "witcards.stories.last.v1";
+let last: { ring: string; id: string } | null = null;
+void storage.getItem(LAST_KEY, "").then((v) => { if (typeof v === "string" && v && !last) { try { last = JSON.parse(v); emit(); } catch { /* fresh */ } } }).catch(() => undefined);
+/** The slide the student last had in front (Wit Cards' "Continue" row). */
+export const lastPlace = () => last;
+export function setLastPlace(ring: string, id: string) {
+  if (last?.ring === ring && last.id === id) return;
+  last = { ring, id };
+  void storage.setItem(LAST_KEY, JSON.stringify(last));
+}
+
 /** A slide was on screen: it counts as read, at once on the phone; the server hears of it a moment later. */
 export function markRead(ring: string, id: string) {
+  setLastPlace(ring, id);
   if ((read[ring] ?? []).includes(id)) return;
   read = { ...read, [ring]: [...(read[ring] ?? []), id] };
   pending = { ...pending, [ring]: [...(pending[ring] ?? []), id] };

@@ -22,12 +22,17 @@ import type { Slide } from "./api";
 import { StoryPage, type PageControls, type Shown } from "./StoryPage";
 import { useInviteBusy } from "@/src/account/invite/Invite";
 import { useRouter } from "expo-router";
+import { ChooserSheet } from "@/src/kit/ChapterChooser";
+import type { MatchSubjectId, Syllabus } from "@/src/match/ui/setup/subjects";
+import { ChapterStrip, TOP_ROWS, ViewerTabs } from "./ChapterStrip";
+import { examOfRing, type Place, StoryChooser, subjectOfRing } from "./chooser";
 
 export const SPRING = { damping: 20, stiffness: 180, mass: 0.8 };
 const noop = () => {};
 export const BACKDROP = "#000000"; // behind the sheet while it is pulled down: black in every theme, as in the reference
 
-export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryItem[]; start: number; onClose: () => void; onRapid: (s: Slide) => void }) {
+export function Viewer({ stories, start, onClose, onRapid, initial, syl, onOutside }: { stories: StoryItem[]; start: number; onClose: () => void; onRapid: (s: Slide) => void;
+  initial?: Place | null; syl?: Syllabus | null; onOutside?: (p: Place) => void }) {
   useInviteBusy(true); // Phase 37b: never mid-story; an invitation raised now waits for the close
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -36,13 +41,19 @@ export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryIte
   const n = stories.length;
   const [index, setIndex] = useState(() => Math.min(Math.max(0, start), Math.max(0, n - 1)));
   const [touch, setTouch] = useState(false), [holding, setHolding] = useState(false);
-  const held = touch || holding;
+  // Phase 138 (REQ-13807..13810): the "Chapter" tab's sheet, the strip's subject, and the slide each ring opens at next
+  const [chooser, setChooser] = useState(false);
+  const [goto, setGoto] = useState<Record<string, { id: string; n: number }>>(() => (initial ? { [initial.ring]: { id: initial.at, n: 1 } } : {}));
+  const held = touch || holding || chooser;
   const [shown, setShown] = useState<Shown>(null);
   const slide = shown?.slide ?? null;
   const x = useSharedValue(index), at = useSharedValue(index), dy = useSharedValue(0), axis = useSharedValue(0);
   const chrome = useSharedValue(1), enter = useSharedValue(0);
   const page = useRef<PageControls | null>(null);
   const story = stories[index];
+  const exam = examOfRing(story?.id ?? stories[0]?.id ?? "jee");
+  const [stripSubj, setStripSubj] = useState<MatchSubjectId>(() => subjectOfRing(story?.id ?? ""));
+  useEffect(() => { if (story) setStripSubj(subjectOfRing(story.id)); }, [story]);
 
   useEffect(() => { enter.value = withTiming(1, { duration: 250, easing: Easing.out(Easing.poly(4)) }); }, [enter]);
   useEffect(() => { at.value = index; }, [index, at]);
@@ -62,6 +73,16 @@ export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryIte
     if (!slide?.card_id) return;
     router.push({ pathname: "/chapter-stories/[id]", params: { id: slide.card_chapter || slide.chapter_id || "", card: slide.card_id } });
   }, [slide, router]);
+  // a chapter picked in the sheet or the strip: its ring in front at once (no turn across the rings between), at its slide
+  const place = useCallback((p: Place) => {
+    const k = stories.findIndex((s) => s.id === p.ring);
+    setChooser(false);
+    if (k < 0) { onOutside?.(p); return; } // a ring this viewer wasn't opened with: the screen reopens the viewer on it
+    setGoto((g) => ({ ...g, [p.ring]: { id: p.at, n: (g[p.ring]?.n ?? 0) + 1 } }));
+    if (k !== index) { setShown(null); setIndex(k); tapFeedback(); }
+    x.value = k;
+  }, [stories, index, x, onOutside]);
+  const current = slide ? slide.chapter_id ?? slide.chapter : undefined;
   const stepAt = useCallback((px: number) => { page.current?.step(px < W * 0.3 ? -1 : 1); }, [W]);
 
   const pan = Gesture.Pan()
@@ -126,7 +147,7 @@ export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryIte
             {visible.map((k) => (
               <Face key={stories[k].id} k={k} x={x} W={W} still={still}>
                 <StoryPage ref={k === index ? page : undefined} story={stories[k]} active={k === index} held={held} chrome={chrome}
-                  onLeave={leave} onSlide={k === index ? setShown : noop} />
+                  onLeave={leave} onSlide={k === index ? setShown : noop} goto={goto[stories[k].id]} extraTop={TOP_ROWS} />
               </Face>
             ))}
           </View>
@@ -135,6 +156,10 @@ export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryIte
           <PressScale testID="story-close" onPress={onClose} accessibilityRole="button" accessibilityLabel="Story band karo" hitSlop={12} style={styles.closeBtn}>
             <Icon name="close" size={26} color={colors.onSurface} />
           </PressScale>
+        </Animated.View>
+        <Animated.View style={[styles.rows, { top: insets.top + space.sm + 3 + space.md + 44 + space.xs }, top]} pointerEvents="box-none">
+          <ViewerTabs sheet={chooser} onChapter={() => setChooser(true)} onCards={() => setChooser(false)} />
+          <ChapterStrip exam={exam} subject={stripSubj} syl={syl} current={current} onPlace={place} />
         </Animated.View>
         {/* Two buttons on every slide. A finger on them holds the slide; a tap on them never counts as "next". */}
         <Animated.View style={[styles.foot, { paddingBottom: insets.bottom + space.lg }, foot]} pointerEvents="box-none">
@@ -167,6 +192,9 @@ export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryIte
           </View>
         </Animated.View>
       </Animated.View>
+      <ChooserSheet open={chooser} onClose={() => setChooser(false)} title="Chapter chuno" testID="story-chapter-sheet">
+        <StoryChooser testID="story-chooser" exam={exam} tab={stripSubj} onTab={setStripSubj} syl={syl} current={current} onPlace={place} />
+      </ChooserSheet>
     </View>
   );
 }
@@ -209,6 +237,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   face: { backfaceVisibility: "hidden" },
   close: { position: "absolute", right: space.sm, zIndex: 5 },
+  rows: { position: "absolute", left: 0, right: 0, gap: space.sm, zIndex: 4 },
   closeBtn: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   foot: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space.lg, zIndex: 5 },
   buttons: { gap: space.sm },

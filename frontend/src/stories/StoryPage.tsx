@@ -24,9 +24,12 @@ export const READ_MS = 2000;
 const BARS = 20;
 export type PageControls = { step: (dir: 1 | -1) => void; jump: (to: number) => void };
 export type Shown = { slide: Slide; next: number | null } | null; // next: the first slide of the next chapter
-type Props = { story: StoryItem; active: boolean; held: boolean; chrome: SharedValue<number>; onLeave: (dir: 1 | -1) => void; onSlide: (s: Shown) => void };
+// Phase 138: `goto` = open this slide (a chapter picked in the chooser or the strip; n changes per pick); `extraTop` = the
+// viewer's tab row + chapter strip under the name
+type Props = { story: StoryItem; active: boolean; held: boolean; chrome: SharedValue<number>; onLeave: (dir: 1 | -1) => void; onSlide: (s: Shown) => void;
+  goto?: { id: string; n: number }; extraTop?: number };
 
-export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ story, active, held, chrome, onLeave, onSlide }, ref) {
+export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ story, active, held, chrome, onLeave, onSlide, goto, extraTop = 0 }, ref) {
   const insets = useSafeAreaInsets();
   const { colors, scheme } = useTheme();
   const look = scheme === "dark" ? "navy" : "light";
@@ -51,6 +54,12 @@ export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ st
   }, [i, slides.length, onLeave, prog]);
   const jump = useCallback((to: number) => { prog.value = 0; setAt(Math.max(0, Math.min(slides.length - 1, to))); }, [slides.length, prog]);
   useImperativeHandle(ref, () => ({ step, jump }), [step, jump]);
+  const gotoN = goto?.n, gotoId = goto?.id;
+  useEffect(() => { // Phase 138: once the slides are on the phone, the picked chapter's slide (an unknown id changes nothing)
+    if (!gotoId || !slides.length) return;
+    const j = slides.findIndex((x) => x.id === gotoId);
+    if (j >= 0) { prog.value = 0; setAt(j); }
+  }, [gotoN, gotoId, slides, prog]);
   // Back in front: its slide starts again from the beginning.
   useEffect(() => { if (active) prog.value = 0; }, [active, prog]);
   const slideId = slide?.id ?? "";
@@ -87,11 +96,11 @@ export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ st
           </View>
           <View style={styles.names}>
             <T testID="story-name" variant="label" numberOfLines={1} style={{ color: colors.onSurface }}>{`${story.subject} · Class ${story.cls}`}</T>
-            {ready && slide ? <T testID="story-place" variant="caption" numberOfLines={1} style={{ color: colors.muted }}>{`${slide.chapter} · ${i + 1}/${slides.length}`}</T> : null}
+            {ready && slide ? <T testID="story-place" variant="caption" numberOfLines={1} style={{ color: colors.muted }}>{`${slide.chapter} · ${i - ch.start + 1}/${ch.end - ch.start}`}</T> : null}
           </View>
         </View>
       </Animated.View>
-      {ready && slide ? <SlideCard testID="story-slide" slide={slide} look={look} subject={story.subject} front={active} /> : failed ? (
+      {ready && slide ? <SlideCard testID="story-slide" slide={slide} look={look} subject={story.subject} front={active} extraTop={extraTop} /> : failed ? (
         <View style={styles.failWrap}><GlassError testID="story-error" textTestID="story-offline" text="Internet nahi mil raha. Net check karke Retry dabao." retry={{ label: "Retry", testID: "story-retry", onPress: () => setTick((t) => t + 1) }} /></View>
       ) : <Waiting />}
     </View>
