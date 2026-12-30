@@ -30,6 +30,7 @@ def _fake_sdk(monkeypatch, create):
 
 def test_failing_anthropic_falls_back_to_emergent(monkeypatch, caplog):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-FAKE-not-a-key")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)  # no OpenAI in this test: Anthropic -> Emergent directly
 
     async def boom(**kw):
         raise PermissionError("credit balance too low for sk-ant-test-FAKE-not-a-key")
@@ -43,6 +44,7 @@ def test_failing_anthropic_falls_back_to_emergent(monkeypatch, caplog):
     assert out[0] == "from emergent" and called == [1] and llm.last["provider"] == "emergent"
     assert "sk-ant-test-FAKE" not in (llm.last["error"] or "") and "[redacted]" in llm.last["error"]
     assert "sk-ant" not in caplog.text and "PermissionError" in caplog.text  # one line, class name only
+    assert "anthropic call failed (PermissionError); falling back to Emergent" in caplog.text
 
 
 def test_anthropic_success_never_calls_emergent(monkeypatch):
