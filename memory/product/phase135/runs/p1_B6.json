@@ -1,0 +1,1333 @@
+{
+ "label": "p1_B6",
+ "dir": "/tmp/p135/B",
+ "api_port": 8041,
+ "cpu": 4,
+ "lat": 190,
+ "summary": {
+  "J1": {
+   "median": 3517,
+   "runs": [
+    3517
+   ]
+  },
+  "J2": {
+   "median": 1643,
+   "runs": [
+    1643
+   ]
+  },
+  "J3": {
+   "median": 570,
+   "runs": [
+    570
+   ]
+  },
+  "J4": {
+   "median": 384,
+   "runs": [
+    384
+   ]
+  },
+  "J5": {
+   "median": 1017,
+   "runs": [
+    1017
+   ]
+  },
+  "J6": {
+   "median": 515,
+   "runs": [
+    515
+   ]
+  },
+  "J8": {
+   "median": 697,
+   "runs": [
+    697
+   ]
+  },
+  "J7": {
+   "median": 1069,
+   "runs": [
+    1069
+   ]
+  }
+ },
+ "runs": [
+  {
+   "i": 0,
+   "at": "2026-12-30T15:20:10.126Z",
+   "load": "4.80 4.60 4.19",
+   "J1": {
+    "ms": 3517,
+    "commits": 23,
+    "api": [
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 3.4,
+      "db": 1.3,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 677,
+      "raw": 81,
+      "app": 6.6,
+      "db": 2.4,
+      "q": 7
+     },
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 7012,
+      "raw": 21181,
+      "app": 5.8,
+      "db": 1.3,
+      "q": 3
+     },
+     {
+      "u": "/api/witcards/streak/me",
+      "s": 200,
+      "enc": 933,
+      "raw": 384,
+      "app": 2.8,
+      "db": 0.9,
+      "q": 3
+     },
+     {
+      "u": "/api/me/witcards",
+      "s": 200,
+      "enc": 1238,
+      "raw": 1871,
+      "app": 2.1,
+      "db": 0.7,
+      "q": 3
+     },
+     {
+      "u": "/api/colleges/dream/me",
+      "s": 200,
+      "enc": 777,
+      "raw": 228,
+      "app": 7.1,
+      "db": 3.7,
+      "q": 6
+     },
+     {
+      "u": "/api/stories/seen/me",
+      "s": 200,
+      "enc": 559,
+      "raw": 11,
+      "app": 3.6,
+      "db": 1.4,
+      "q": 3
+     }
+    ]
+   },
+   "J2": {
+    "ms": 1643,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 0,
+      "raw": 21181,
+      "app": 5.8,
+      "db": 1.3,
+      "q": 3,
+      "sw": true
+     },
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 4,
+      "db": 2.1,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 677,
+      "raw": 81,
+      "app": 5.6,
+      "db": 2.6,
+      "q": 7
+     }
+    ]
+   },
+   "J3": {
+    "ms": 570,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/rf/sessions",
+      "s": 200,
+      "enc": 5622,
+      "raw": 16456,
+      "app": 7.6,
+      "db": 2.1,
+      "q": 6
+     },
+     {
+      "u": "/api/rf/squads",
+      "s": 200,
+      "enc": 1562,
+      "raw": 1012,
+      "app": 3.1,
+      "db": 0.8,
+      "q": 3
+     }
+    ],
+    "res": [
+     [
+      "/api/rf/sessions",
+      51,
+      251,
+      5283
+     ],
+     [
+      "/_expo/static/js/web/session-03843ed4d265f38c82d5d4d16f6838f7.js",
+      85,
+      89,
+      0
+     ],
+     [
+      "/favicon.ico",
+      110,
+      315,
+      14810
+     ]
+    ]
+   },
+   "J4": {
+    "ms": 384,
+    "answer_ms": 102,
+    "next_ms": 282,
+    "commits": 7,
+    "api": []
+   },
+   "J5": {
+    "ms": 1017,
+    "pick_ms": 660,
+    "save_ms": 357,
+    "commits": 16,
+    "api": [
+     {
+      "u": "/api/rank/neet/chances?state=MH&course=MBBS&category=Open",
+      "s": 200,
+      "enc": 28331,
+      "raw": 283481,
+      "app": 11.3,
+      "db": 0,
+      "q": 0
+     }
+    ]
+   },
+   "J6": {
+    "ms": 515,
+    "commits": 15,
+    "api": [
+     {
+      "u": "/api/colleges/iit-bhu-varanasi?cover=1",
+      "s": 200,
+      "enc": 0,
+      "raw": 5125,
+      "app": 6.2,
+      "db": 1.8,
+      "q": 6,
+      "sw": true
+     },
+     {
+      "u": "/api/colleges/dream/me",
+      "s": 200,
+      "enc": 777,
+      "raw": 228,
+      "app": 4.3,
+      "db": 1.4,
+      "q": 6
+     }
+    ],
+    "res": [
+     [
+      "/api/colleges/iit-bhu-varanasi?cover=1",
+      60,
+      70,
+      0
+     ],
+     [
+      "/favicon.ico",
+      122,
+      328,
+      14810
+     ],
+     [
+      "/assets/assets/fonts/woff2/figtree-latin-400-normal.621f82a8cc95a7d2ff",
+      233,
+      235,
+      0
+     ],
+     [
+      "/assets/assets/fonts/woff2/figtree-latin-500-normal.2f80b3e542ad72da23",
+      236,
+      237,
+      0
+     ],
+     [
+      "/assets/assets/fonts/woff2/figtree-latin-600-normal.b2fb35438d086e5cbd",
+      238,
+      238,
+      0
+     ],
+     [
+      "/assets/assets/fonts/woff2/figtree-latin-700-normal.ca5252e129731f08de",
+      239,
+      240,
+      0
+     ],
+     [
+      "/assets/assets/fonts/woff2/figtree-latin-800-normal.f9724ab14030029459",
+      240,
+      242,
+      0
+     ],
+     [
+      "/assets/assets/fonts/woff2/roboto-mono-latin-400-normal.26a8e202213fbd",
+      242,
+      243,
+      0
+     ],
+     [
+      "/assets/assets/fonts/woff2/roboto-mono-latin-700-normal.b19908a79b51fe",
+      244,
+      245,
+      0
+     ],
+     [
+      "/_expo/static/js/web/MdiFont-48b67053466ec346ce7e846318e19fd3.js",
+      246,
+      248,
+      0
+     ],
+     [
+      "/_expo/static/js/web/parts-380cd8349a3466c00d6114753d4d3e6f.js",
+      438,
+      442,
+      0
+     ]
+    ]
+   },
+   "J8": {
+    "ms": 697,
+    "commits": 10,
+    "api": [
+     {
+      "u": "/api/stories/svg/1109b308737abd7ee4b42738.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8257,
+      "app": 6.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bc68e3708334f5abcc9265f2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9928,
+      "app": 7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/529c4385765bd04f22df1fb8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9702,
+      "app": 6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fd95efed057bc76f6a61f251.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7903,
+      "app": 4.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/15f1dabe408a229544ad076c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4699,
+      "app": 4.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b6dd2503604c254cbb61da12.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5624,
+      "app": 4.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f4a39cd6c6f679ccdd4c938a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4118,
+      "app": 5.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2fe1851077c9ecd856b55b7f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3782,
+      "app": 2.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1a6a4c81bc03f11a7875460.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2593,
+      "app": 3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9c0b7ec062d9b2f12ae273fb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4204,
+      "app": 6.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/efb87dcbd2441e0b7bc6225d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7066,
+      "app": 6.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/7c07c04fe7b6709efa78ce8e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11241,
+      "app": 3.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c63c46e086c93164b968b8a6.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4049,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8d57e40cec2fb8acf57f807b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5240,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f60fff30b0d1292294ab41bd.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12658,
+      "app": 3.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4c8d0353ba2a8f57f8db69c7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5750,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f42f32355415f2b0e764b7c2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e7e0e858c8553970bb86c52.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6018,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/05706ca3773040a15dc0df17.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4433,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/718882c70e011511491547ea.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6237,
+      "app": 3.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8b51d388db660aa30c3c98e2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7100,
+      "app": 2.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/87c98546c886f17b07d1d095.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6903,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fb6c22586c8033f21ecf3cb2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5434,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5452127eb86731d1180949e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5054,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3a4282ddea24f0e4016ab.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3490,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/0134f177cf62a0d65cb51c3c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6299,
+      "app": 2.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/db03e5e12638d226508e7bf4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8beae887989edcfbfdd8e66d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5983,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/816504d5b739203162aa8e3a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4941,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2a9bf47a7387bb3867a7073d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6936,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ffc2c8ac8d2760f507c3c2ff.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6238,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9e3e11db3bf94d27fb226d83.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10608,
+      "app": 2.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8662116029bfe6ded73f3604.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7207,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1b0d9fc6cf6e1e615d7062b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5129,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef5914b29c1e1ef45b5c5a8f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5422,
+      "app": 2.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6682ef2f06ea2e67f2556b08.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6307,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8c65a63a4f6cd19c750ed041.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4815,
+      "app": 3.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/243d35ce32ad6988ea09fc61.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11795,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2aae4ca845d165ee78a84fe5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5271,
+      "app": 2.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/3d3b77291d6be9a63229246f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7614,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef2f9af21f642f5fec924984.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6595,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8828d91c59ad2855a2f93e66.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4985,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1318aa6e8c0210e3a354c903.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2705,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1e445dc040a49082d779316c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12000,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b2494723d536a3a38d8c427b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4608,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bd96b707c3587724082f00e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8996,
+      "app": 1.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a73fe920c102a0ee4807860e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5590,
+      "app": 2.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6206532ee4d90ff600cec8d8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4226,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/977856d5a6299509c5620102.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7356,
+      "app": 3.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/561a2d80bee9a62b38aaebc9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3916,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c649d9fe0c9c993c2e81a3e5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5259,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fbb55b5ca53b8bd40d02ecf1.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5533,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bbedbba73d4a7f3ecb6b4660.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3056,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f7c5e08101b09dc0474af1ec.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1713,
+      "app": 0.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/e78ac6107bfc1b2720359929.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9090,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ceed9b4da9b34890d198dfd7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7912,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e721cfd667854d7455f3789.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7090,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/dc20039ace610797ae1274cb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7988,
+      "app": 2.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4370e2694cc86780a549779e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3299,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/693e42dde3a47683d37144ce.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4997,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2126f6b77722014525abbf43.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 16517,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bcd8e8b5b837837e756e2845.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12157,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6e7fd799733cf2e33cb4ec94.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6695,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5161ab22f8c6675aac19f4d2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10813,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3e717d8b1f9ed8292fac4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9564,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8e5f59477e985f49cd407872.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4469,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2f7582d04108d2e3fa6d333b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1915,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/befbee3f00c1391333646de9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5634,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/333d1c9abf96a5cc852cf8d5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3542,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fcf8cdfb2f3803f0913f1ca0.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4523,
+      "app": 2.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/79b30aa9707a6f26194c2a8b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8888,
+      "app": 1.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a3f5abbc1f9273f80e96df29.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7160,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/d7c44e3007815f575e49e709.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7206,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     }
+    ],
+    "res": [
+     [
+      "/api/stories/svg/1109b308737abd7ee4b42738.svg",
+      211,
+      222,
+      0
+     ],
+     [
+      "/api/stories/svg/bc68e3708334f5abcc9265f2.svg",
+      212,
+      224,
+      0
+     ],
+     [
+      "/api/stories/svg/529c4385765bd04f22df1fb8.svg",
+      213,
+      225,
+      0
+     ],
+     [
+      "/api/stories/svg/15f1dabe408a229544ad076c.svg",
+      213,
+      226,
+      0
+     ],
+     [
+      "/api/stories/svg/fd95efed057bc76f6a61f251.svg",
+      214,
+      226,
+      0
+     ],
+     [
+      "/api/stories/svg/b6dd2503604c254cbb61da12.svg",
+      214,
+      226,
+      0
+     ],
+     [
+      "/api/stories/svg/f4a39cd6c6f679ccdd4c938a.svg",
+      294,
+      304,
+      0
+     ],
+     [
+      "/api/stories/svg/9c0b7ec062d9b2f12ae273fb.svg",
+      295,
+      307,
+      0
+     ],
+     [
+      "/api/stories/svg/efb87dcbd2441e0b7bc6225d.svg",
+      297,
+      309,
+      0
+     ],
+     [
+      "/api/stories/svg/2fe1851077c9ecd856b55b7f.svg",
+      297,
+      306,
+      0
+     ],
+     [
+      "/api/stories/svg/a1a6a4c81bc03f11a7875460.svg",
+      299,
+      307,
+      0
+     ],
+     [
+      "/api/stories/svg/7c07c04fe7b6709efa78ce8e.svg",
+      299,
+      309,
+      0
+     ],
+     [
+      "/favicon.ico",
+      300,
+      509,
+      14810
+     ],
+     [
+      "/api/stories/svg/c63c46e086c93164b968b8a6.svg",
+      408,
+      414,
+      0
+     ],
+     [
+      "/api/stories/svg/f60fff30b0d1292294ab41bd.svg",
+      409,
+      416,
+      0
+     ],
+     [
+      "/api/stories/svg/8d57e40cec2fb8acf57f807b.svg",
+      411,
+      416,
+      0
+     ],
+     [
+      "/api/stories/svg/4c8d0353ba2a8f57f8db69c7.svg",
+      413,
+      418,
+      0
+     ],
+     [
+      "/api/stories/svg/f42f32355415f2b0e764b7c2.svg",
+      415,
+      420,
+      0
+     ],
+     [
+      "/api/stories/svg/2e7e0e858c8553970bb86c52.svg",
+      454,
+      459,
+      0
+     ],
+     [
+      "/api/stories/svg/718882c70e011511491547ea.svg",
+      491,
+      498,
+      0
+     ],
+     [
+      "/api/stories/svg/05706ca3773040a15dc0df17.svg",
+      492,
+      498,
+      0
+     ],
+     [
+      "/api/stories/svg/8b51d388db660aa30c3c98e2.svg",
+      496,
+      504,
+      0
+     ],
+     [
+      "/api/stories/svg/87c98546c886f17b07d1d095.svg",
+      498,
+      504,
+      0
+     ],
+     [
+      "/api/stories/svg/fb6c22586c8033f21ecf3cb2.svg",
+      530,
+      537,
+      0
+     ],
+     [
+      "/api/stories/svg/5452127eb86731d1180949e4.svg",
+      532,
+      537,
+      0
+     ],
+     [
+      "/api/stories/svg/0134f177cf62a0d65cb51c3c.svg",
+      551,
+      558,
+      0
+     ],
+     [
+      "/api/stories/svg/44a3a4282ddea24f0e4016ab.svg",
+      553,
+      557,
+      0
+     ],
+     [
+      "/api/stories/svg/db03e5e12638d226508e7bf4.svg",
+      554,
+      559,
+      0
+     ],
+     [
+      "/api/stories/svg/8beae887989edcfbfdd8e66d.svg",
+      555,
+      561,
+      0
+     ],
+     [
+      "/api/stories/svg/816504d5b739203162aa8e3a.svg",
+      586,
+      592,
+      0
+     ],
+     [
+      "/api/stories/svg/2a9bf47a7387bb3867a7073d.svg",
+      608,
+      613,
+      0
+     ],
+     [
+      "/api/stories/svg/ffc2c8ac8d2760f507c3c2ff.svg",
+      648,
+      654,
+      0
+     ],
+     [
+      "/api/stories/svg/9e3e11db3bf94d27fb226d83.svg",
+      651,
+      656,
+      0
+     ],
+     [
+      "/api/stories/svg/8662116029bfe6ded73f3604.svg",
+      653,
+      658,
+      0
+     ],
+     [
+      "/api/stories/svg/a1b0d9fc6cf6e1e615d7062b.svg",
+      654,
+      662,
+      0
+     ],
+     [
+      "/api/stories/svg/ef5914b29c1e1ef45b5c5a8f.svg",
+      692,
+      699,
+      0
+     ],
+     [
+      "/api/stories/svg/6682ef2f06ea2e67f2556b08.svg",
+      694,
+      700,
+      0
+     ]
+    ]
+   },
+   "J7": {
+    "ms": 1069,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/match/v1/sessions",
+      "s": 201,
+      "enc": 2748,
+      "raw": 8072,
+      "app": 9.7,
+      "db": 4.1,
+      "q": 11
+     },
+     {
+      "u": "/api/witcards/chapter/jee-phy-11-units-and-measurement",
+      "s": 200,
+      "enc": 0,
+      "raw": 207151,
+      "app": 8.3,
+      "db": 1.3,
+      "q": 2,
+      "sw": true
+     }
+    ],
+    "res": [
+     [
+      "/_expo/static/js/web/play-64f2dd2b77c4aaa0b2af0f95d61644d0.js",
+      72,
+      76,
+      0
+     ],
+     [
+      "/favicon.ico",
+      106,
+      310,
+      14810
+     ],
+     [
+      "/api/match/v1/sessions",
+      429,
+      626,
+      2402
+     ]
+    ]
+   }
+  }
+ ]
+}

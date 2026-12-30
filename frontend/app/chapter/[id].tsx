@@ -8,7 +8,9 @@ import { PrimaryButton } from "@/src/account/ui";
 import { GlassCard, PressScale } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
 import { useNote } from "@/src/note/Note";
-import { encodePicks, uuid } from "@/src/rapid/api";
+import { useAccount } from "@/src/account/AccountProvider";
+import { encodePicks, rf, uuid } from "@/src/rapid/api";
+import { dealEarly } from "@/src/rapid/rounds";
 import { useTheme } from "@/src/theme";
 import { soft, subjectHueKey, useExamHue, useHues } from "@/src/tint/tint";
 import { useWaterHue } from "@/src/tint/water";
@@ -42,6 +44,14 @@ export default function ChapterPage() {
   const hues = useHues(); // Phase 34c (before the early returns: hooks keep their order)
   const { seen, fav_chapters, toggleChapter, streak } = useMarks();
   const exam = id?.startsWith("neet-") ? "NEET" : "JEE";
+  const { token, guestId } = useAccount();
+  // Phase 135: the sprint is asked for the moment the button is tapped, while the card screen opens (as the arena's Start does,
+  // Phase 24); the card screen takes this same request (same request_id and body, so the server deals it once).
+  const rapidFire = (c: Chapter) => {
+    const r = uuid(), picks = [{ subject: c.subject, chapter: c.id }];
+    if (token || guestId) dealEarly(r, () => rf("/sessions", { token, guestId }, { method: "POST", body: { exam, request_id: r, mode: "fresh", picks, count: 30 } }));
+    router.push({ pathname: "/rapid/session", params: { exam, picks: encodePicks(picks), n: "30", r } });
+  };
   const [chapter, setChapter] = useState<Chapter | null | undefined>(undefined);
   const [cards, setCards] = useState<WitCard[]>([]);
   const [glyphs, setGlyphs] = useState<Glyphs>({});
@@ -81,7 +91,7 @@ export default function ChapterPage() {
         ) : null}
         <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} arrow glow accent={soft(ex)} />
         <PressScale testID="chapter-rapid-fire" accessibilityRole="button" style={[styles.rapid, { borderColor: colors.hairline }]}
-          onPress={() => router.push({ pathname: "/rapid/session", params: { exam, picks: encodePicks([{ subject: chapter.subject, chapter: chapter.id }]), n: "30", r: uuid() } })}>
+          onPress={() => rapidFire(chapter)}>
           <Icon name="bolt" size={16} color={colors.gold} strokeWidth={1.6} />
           <T variant="label">Rapid Fire this chapter</T>
         </PressScale>

@@ -1,0 +1,5301 @@
+{
+ "label": "base1",
+ "dir": "/tmp/p135/A",
+ "api_port": 8041,
+ "cpu": 4,
+ "lat": 190,
+ "summary": {
+  "J1": {
+   "median": 3430,
+   "runs": [
+    3412,
+    3484,
+    3555,
+    3430,
+    3434,
+    3408
+   ]
+  },
+  "J2": {
+   "median": 1600,
+   "runs": [
+    1624,
+    1617,
+    1701,
+    1591,
+    1594,
+    1600
+   ]
+  },
+  "J3": {
+   "median": 758,
+   "runs": [
+    785,
+    749,
+    772,
+    758,
+    751,
+    762
+   ]
+  },
+  "J4": {
+   "median": 377,
+   "runs": [
+    373,
+    377,
+    383,
+    379,
+    388,
+    376
+   ]
+  },
+  "J5": {
+   "median": 1040,
+   "runs": [
+    1055,
+    1025,
+    1043,
+    1059,
+    1040,
+    1035
+   ]
+  },
+  "J6": {
+   "median": 523,
+   "runs": [
+    538,
+    523,
+    504,
+    531,
+    520,
+    525
+   ]
+  },
+  "J8": {
+   "median": 685,
+   "runs": [
+    708,
+    596,
+    685,
+    693,
+    688,
+    672
+   ]
+  },
+  "J7": {
+   "median": 1034,
+   "runs": [
+    1070,
+    1034,
+    1030,
+    1052,
+    1026,
+    1049
+   ]
+  }
+ },
+ "runs": [
+  {
+   "i": 0,
+   "at": "2026-12-30T15:02:19.233Z",
+   "load": "1.12 2.05 3.91",
+   "J1": {
+    "ms": 3412,
+    "commits": 20,
+    "api": [
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 3.7,
+      "db": 1.2,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 677,
+      "raw": 81,
+      "app": 7.5,
+      "db": 2.5,
+      "q": 7
+     },
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 7012,
+      "raw": 21181,
+      "app": 6.2,
+      "db": 1.4,
+      "q": 4
+     }
+    ]
+   },
+   "J2": {
+    "ms": 1624,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 0,
+      "raw": 21181,
+      "app": 6.2,
+      "db": 1.4,
+      "q": 4,
+      "sw": true
+     },
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 2.9,
+      "db": 1.1,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 677,
+      "raw": 81,
+      "app": 4,
+      "db": 1.5,
+      "q": 7
+     }
+    ]
+   },
+   "J3": {
+    "ms": 785,
+    "commits": 20,
+    "api": [
+     {
+      "u": "/api/rf/squads",
+      "s": 200,
+      "enc": 1562,
+      "raw": 1012,
+      "app": 3.5,
+      "db": 0.9,
+      "q": 3
+     },
+     {
+      "u": "/api/rf/sessions",
+      "s": 200,
+      "enc": 5368,
+      "raw": 16208,
+      "app": 223.3,
+      "db": 89.7,
+      "q": 13
+     }
+    ]
+   },
+   "J4": {
+    "ms": 373,
+    "answer_ms": 101,
+    "next_ms": 272,
+    "commits": 7,
+    "api": []
+   },
+   "J5": {
+    "ms": 1055,
+    "pick_ms": 694,
+    "save_ms": 361,
+    "commits": 16,
+    "api": [
+     {
+      "u": "/api/rank/neet/chances?state=MH&course=MBBS&category=Open",
+      "s": 200,
+      "enc": 28331,
+      "raw": 283481,
+      "app": 16.6,
+      "db": 0,
+      "q": 0
+     }
+    ]
+   },
+   "J6": {
+    "ms": 538,
+    "commits": 14,
+    "api": [
+     {
+      "u": "/api/colleges/iit-bhu-varanasi?cover=1",
+      "s": 200,
+      "enc": 0,
+      "raw": 5125,
+      "app": 22.7,
+      "db": 1.9,
+      "q": 6,
+      "sw": true
+     },
+     {
+      "u": "/api/colleges/dream/me",
+      "s": 200,
+      "enc": 777,
+      "raw": 228,
+      "app": 5.1,
+      "db": 1.9,
+      "q": 6
+     }
+    ]
+   },
+   "J8": {
+    "ms": 708,
+    "commits": 10,
+    "api": [
+     {
+      "u": "/api/stories/svg/1109b308737abd7ee4b42738.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8257,
+      "app": 9.5,
+      "db": 0.9,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bc68e3708334f5abcc9265f2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9928,
+      "app": 9.6,
+      "db": 0.8,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/529c4385765bd04f22df1fb8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9702,
+      "app": 7.5,
+      "db": 3.2,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fd95efed057bc76f6a61f251.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7903,
+      "app": 6.3,
+      "db": 1.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/15f1dabe408a229544ad076c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4699,
+      "app": 6.5,
+      "db": 1.2,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b6dd2503604c254cbb61da12.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5624,
+      "app": 6.7,
+      "db": 1.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2fe1851077c9ecd856b55b7f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3782,
+      "app": 4.9,
+      "db": 1.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1a6a4c81bc03f11a7875460.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2593,
+      "app": 5.3,
+      "db": 0.7,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f4a39cd6c6f679ccdd4c938a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4118,
+      "app": 10.3,
+      "db": 4.8,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9c0b7ec062d9b2f12ae273fb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4204,
+      "app": 8.6,
+      "db": 3.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/efb87dcbd2441e0b7bc6225d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7066,
+      "app": 8.8,
+      "db": 1.9,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/7c07c04fe7b6709efa78ce8e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11241,
+      "app": 4.1,
+      "db": 0.7,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c63c46e086c93164b968b8a6.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4049,
+      "app": 5,
+      "db": 2.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f60fff30b0d1292294ab41bd.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12658,
+      "app": 5.8,
+      "db": 1.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8d57e40cec2fb8acf57f807b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5240,
+      "app": 5.8,
+      "db": 0.6,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4c8d0353ba2a8f57f8db69c7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5750,
+      "app": 5.4,
+      "db": 2,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f42f32355415f2b0e764b7c2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 4.4,
+      "db": 0.7,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e7e0e858c8553970bb86c52.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6018,
+      "app": 3,
+      "db": 0.7,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/05706ca3773040a15dc0df17.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4433,
+      "app": 4,
+      "db": 1.6,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8b51d388db660aa30c3c98e2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7100,
+      "app": 4.1,
+      "db": 0.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/718882c70e011511491547ea.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6237,
+      "app": 2.2,
+      "db": 0.6,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/87c98546c886f17b07d1d095.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6903,
+      "app": 2.7,
+      "db": 1.2,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fb6c22586c8033f21ecf3cb2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5434,
+      "app": 2,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5452127eb86731d1180949e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5054,
+      "app": 2.6,
+      "db": 0.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/0134f177cf62a0d65cb51c3c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6299,
+      "app": 7.4,
+      "db": 1.6,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3a4282ddea24f0e4016ab.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3490,
+      "app": 5.9,
+      "db": 3.2,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/db03e5e12638d226508e7bf4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 6.4,
+      "db": 1.2,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8beae887989edcfbfdd8e66d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5983,
+      "app": 6.4,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/816504d5b739203162aa8e3a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4941,
+      "app": 4.8,
+      "db": 0.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2a9bf47a7387bb3867a7073d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6936,
+      "app": 3.3,
+      "db": 1,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8662116029bfe6ded73f3604.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7207,
+      "app": 2.5,
+      "db": 0.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ffc2c8ac8d2760f507c3c2ff.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6238,
+      "app": 3.7,
+      "db": 1.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9e3e11db3bf94d27fb226d83.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10608,
+      "app": 1.8,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1b0d9fc6cf6e1e615d7062b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5129,
+      "app": 1.7,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef5914b29c1e1ef45b5c5a8f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5422,
+      "app": 2.7,
+      "db": 0.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6682ef2f06ea2e67f2556b08.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6307,
+      "app": 2.1,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8c65a63a4f6cd19c750ed041.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4815,
+      "app": 12.1,
+      "db": 3.2,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2aae4ca845d165ee78a84fe5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5271,
+      "app": 5.9,
+      "db": 0.6,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/243d35ce32ad6988ea09fc61.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11795,
+      "app": 8.4,
+      "db": 1.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/3d3b77291d6be9a63229246f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7614,
+      "app": 6.9,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef2f9af21f642f5fec924984.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6595,
+      "app": 5.8,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8828d91c59ad2855a2f93e66.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4985,
+      "app": 3.4,
+      "db": 0.9,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1e445dc040a49082d779316c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12000,
+      "app": 2.6,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1318aa6e8c0210e3a354c903.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2705,
+      "app": 3.8,
+      "db": 1.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b2494723d536a3a38d8c427b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4608,
+      "app": 2,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a73fe920c102a0ee4807860e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5590,
+      "app": 3.7,
+      "db": 1.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bd96b707c3587724082f00e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8996,
+      "app": 2.5,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/977856d5a6299509c5620102.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7356,
+      "app": 6.9,
+      "db": 1.1,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6206532ee4d90ff600cec8d8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4226,
+      "app": 5.3,
+      "db": 0.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/561a2d80bee9a62b38aaebc9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3916,
+      "app": 6.1,
+      "db": 3.5,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c649d9fe0c9c993c2e81a3e5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5259,
+      "app": 6.2,
+      "db": 2.7,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fbb55b5ca53b8bd40d02ecf1.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5533,
+      "app": 5.2,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bbedbba73d4a7f3ecb6b4660.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3056,
+      "app": 3.4,
+      "db": 1,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f7c5e08101b09dc0474af1ec.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1713,
+      "app": 2,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ceed9b4da9b34890d198dfd7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7912,
+      "app": 1.8,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e721cfd667854d7455f3789.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7090,
+      "app": 2.4,
+      "db": 0.6,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/e78ac6107bfc1b2720359929.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9090,
+      "app": 3.7,
+      "db": 1.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4370e2694cc86780a549779e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3299,
+      "app": 3.6,
+      "db": 1.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/dc20039ace610797ae1274cb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7988,
+      "app": 2.4,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/693e42dde3a47683d37144ce.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4997,
+      "app": 4.8,
+      "db": 1.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2126f6b77722014525abbf43.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 16517,
+      "app": 5.3,
+      "db": 1.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bcd8e8b5b837837e756e2845.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12157,
+      "app": 4.5,
+      "db": 0.7,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6e7fd799733cf2e33cb4ec94.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6695,
+      "app": 3.6,
+      "db": 0.8,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5161ab22f8c6675aac19f4d2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10813,
+      "app": 2.1,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3e717d8b1f9ed8292fac4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9564,
+      "app": 2.6,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8e5f59477e985f49cd407872.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4469,
+      "app": 1.8,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2f7582d04108d2e3fa6d333b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1915,
+      "app": 2.3,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/333d1c9abf96a5cc852cf8d5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3542,
+      "app": 2.1,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/befbee3f00c1391333646de9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5634,
+      "app": 2.5,
+      "db": 0.4,
+      "q": 1,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/79b30aa9707a6f26194c2a8b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8888,
+      "app": 2.1,
+      "db": 0.3,
+      "q": 1,
+      "sw": true
+     }
+    ]
+   },
+   "J7": {
+    "ms": 1070,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/match/v1/sessions",
+      "s": 201,
+      "enc": 2774,
+      "raw": 7856,
+      "app": 11,
+      "db": 4.1,
+      "q": 11
+     },
+     {
+      "u": "/api/witcards/chapter/jee-phy-11-units-and-measurement",
+      "s": 200,
+      "enc": 0,
+      "raw": 207151,
+      "app": 9.7,
+      "db": 1.3,
+      "q": 2,
+      "sw": true
+     }
+    ]
+   }
+  },
+  {
+   "i": 1,
+   "at": "2026-12-30T15:03:09.600Z",
+   "load": "2.48 2.28 3.89",
+   "J1": {
+    "ms": 3484,
+    "commits": 20,
+    "api": [
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 3.2,
+      "db": 1.1,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 677,
+      "raw": 81,
+      "app": 4.9,
+      "db": 2.2,
+      "q": 7
+     },
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 7012,
+      "raw": 21181,
+      "app": 5.8,
+      "db": 1.3,
+      "q": 3
+     }
+    ]
+   },
+   "J2": {
+    "ms": 1617,
+    "commits": 17,
+    "api": [
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 0,
+      "raw": 21181,
+      "app": 5.8,
+      "db": 1.3,
+      "q": 3,
+      "sw": true
+     },
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 3,
+      "db": 1.1,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 678,
+      "raw": 82,
+      "app": 3.9,
+      "db": 1.5,
+      "q": 6
+     }
+    ]
+   },
+   "J3": {
+    "ms": 749,
+    "commits": 19,
+    "api": [
+     {
+      "u": "/api/rf/squads",
+      "s": 200,
+      "enc": 1562,
+      "raw": 1012,
+      "app": 3.5,
+      "db": 1,
+      "q": 3
+     },
+     {
+      "u": "/api/rf/sessions",
+      "s": 200,
+      "enc": 5569,
+      "raw": 16529,
+      "app": 8.8,
+      "db": 3.6,
+      "q": 6
+     }
+    ]
+   },
+   "J4": {
+    "ms": 377,
+    "answer_ms": 112,
+    "next_ms": 265,
+    "commits": 7,
+    "api": []
+   },
+   "J5": {
+    "ms": 1025,
+    "pick_ms": 662,
+    "save_ms": 363,
+    "commits": 17,
+    "api": [
+     {
+      "u": "/api/rank/neet/chances?state=MH&course=MBBS&category=Open",
+      "s": 200,
+      "enc": 28331,
+      "raw": 283481,
+      "app": 11.7,
+      "db": 0,
+      "q": 0
+     }
+    ]
+   },
+   "J6": {
+    "ms": 523,
+    "commits": 15,
+    "api": [
+     {
+      "u": "/api/colleges/iit-bhu-varanasi?cover=1",
+      "s": 200,
+      "enc": 0,
+      "raw": 5125,
+      "app": 2.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/colleges/dream/me",
+      "s": 200,
+      "enc": 777,
+      "raw": 228,
+      "app": 5.2,
+      "db": 1.8,
+      "q": 6
+     }
+    ]
+   },
+   "J8": {
+    "ms": 596,
+    "commits": 10,
+    "api": [
+     {
+      "u": "/api/stories/svg/1109b308737abd7ee4b42738.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8257,
+      "app": 6.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bc68e3708334f5abcc9265f2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9928,
+      "app": 7.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/15f1dabe408a229544ad076c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4699,
+      "app": 4.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/529c4385765bd04f22df1fb8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9702,
+      "app": 7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fd95efed057bc76f6a61f251.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7903,
+      "app": 5.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b6dd2503604c254cbb61da12.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5624,
+      "app": 5.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f4a39cd6c6f679ccdd4c938a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4118,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9c0b7ec062d9b2f12ae273fb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4204,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2fe1851077c9ecd856b55b7f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3782,
+      "app": 3.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1a6a4c81bc03f11a7875460.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2593,
+      "app": 3.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/efb87dcbd2441e0b7bc6225d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7066,
+      "app": 6.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/7c07c04fe7b6709efa78ce8e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11241,
+      "app": 3.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c63c46e086c93164b968b8a6.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4049,
+      "app": 1.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f60fff30b0d1292294ab41bd.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12658,
+      "app": 5.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4c8d0353ba2a8f57f8db69c7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5750,
+      "app": 3.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8d57e40cec2fb8acf57f807b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5240,
+      "app": 3.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f42f32355415f2b0e764b7c2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/718882c70e011511491547ea.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6237,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e7e0e858c8553970bb86c52.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6018,
+      "app": 3.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/05706ca3773040a15dc0df17.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4433,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/87c98546c886f17b07d1d095.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6903,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fb6c22586c8033f21ecf3cb2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5434,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8b51d388db660aa30c3c98e2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7100,
+      "app": 3.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5452127eb86731d1180949e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5054,
+      "app": 1.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/0134f177cf62a0d65cb51c3c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6299,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3a4282ddea24f0e4016ab.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3490,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8beae887989edcfbfdd8e66d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5983,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/db03e5e12638d226508e7bf4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 1.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/816504d5b739203162aa8e3a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4941,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2a9bf47a7387bb3867a7073d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6936,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9e3e11db3bf94d27fb226d83.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10608,
+      "app": 3.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ffc2c8ac8d2760f507c3c2ff.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6238,
+      "app": 1.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1b0d9fc6cf6e1e615d7062b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5129,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef5914b29c1e1ef45b5c5a8f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5422,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8662116029bfe6ded73f3604.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7207,
+      "app": 2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6682ef2f06ea2e67f2556b08.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6307,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/243d35ce32ad6988ea09fc61.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11795,
+      "app": 1.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8c65a63a4f6cd19c750ed041.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4815,
+      "app": 3.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/3d3b77291d6be9a63229246f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7614,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2aae4ca845d165ee78a84fe5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5271,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef2f9af21f642f5fec924984.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6595,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8828d91c59ad2855a2f93e66.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4985,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1318aa6e8c0210e3a354c903.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2705,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b2494723d536a3a38d8c427b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4608,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a73fe920c102a0ee4807860e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5590,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1e445dc040a49082d779316c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12000,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bd96b707c3587724082f00e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8996,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/977856d5a6299509c5620102.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7356,
+      "app": 2.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6206532ee4d90ff600cec8d8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4226,
+      "app": 1.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c649d9fe0c9c993c2e81a3e5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5259,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/561a2d80bee9a62b38aaebc9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3916,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fbb55b5ca53b8bd40d02ecf1.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5533,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f7c5e08101b09dc0474af1ec.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1713,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bbedbba73d4a7f3ecb6b4660.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3056,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ceed9b4da9b34890d198dfd7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7912,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e721cfd667854d7455f3789.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7090,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     }
+    ]
+   },
+   "J7": {
+    "ms": 1034,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/match/v1/sessions",
+      "s": 201,
+      "enc": 2367,
+      "raw": 6602,
+      "app": 15.2,
+      "db": 5.1,
+      "q": 11
+     },
+     {
+      "u": "/api/witcards/chapter/jee-phy-11-units-and-measurement",
+      "s": 200,
+      "enc": 0,
+      "raw": 207151,
+      "app": 8.7,
+      "db": 1.5,
+      "q": 2,
+      "sw": true
+     }
+    ]
+   }
+  },
+  {
+   "i": 2,
+   "at": "2026-12-30T15:04:00.085Z",
+   "load": "4.19 2.76 3.97",
+   "J1": {
+    "ms": 3555,
+    "commits": 19,
+    "api": [
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 3.3,
+      "db": 1.5,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 678,
+      "raw": 82,
+      "app": 3.9,
+      "db": 1.7,
+      "q": 6
+     },
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 7012,
+      "raw": 21181,
+      "app": 6.1,
+      "db": 1.4,
+      "q": 3
+     },
+     {
+      "u": "/api/witcards/streak/me",
+      "s": 200,
+      "enc": 933,
+      "raw": 384,
+      "app": 4.3,
+      "db": 2.1,
+      "q": 3
+     },
+     {
+      "u": "/api/me/witcards",
+      "s": 200,
+      "enc": 1238,
+      "raw": 1871,
+      "app": 3.5,
+      "db": 1.5,
+      "q": 3
+     },
+     {
+      "u": "/api/colleges/dream/me",
+      "s": 200,
+      "enc": 777,
+      "raw": 228,
+      "app": 7,
+      "db": 3.4,
+      "q": 6
+     },
+     {
+      "u": "/api/stories/seen/me",
+      "s": 200,
+      "enc": 559,
+      "raw": 11,
+      "app": 3.6,
+      "db": 1.4,
+      "q": 3
+     }
+    ]
+   },
+   "J2": {
+    "ms": 1701,
+    "commits": 17,
+    "api": [
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 0,
+      "raw": 21181,
+      "app": 6.1,
+      "db": 1.4,
+      "q": 3,
+      "sw": true
+     },
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 3.9,
+      "db": 1.8,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 678,
+      "raw": 82,
+      "app": 2.5,
+      "db": 0.8,
+      "q": 2
+     }
+    ]
+   },
+   "J3": {
+    "ms": 772,
+    "commits": 19,
+    "api": [
+     {
+      "u": "/api/rf/squads",
+      "s": 200,
+      "enc": 1562,
+      "raw": 1012,
+      "app": 3.4,
+      "db": 1,
+      "q": 3
+     },
+     {
+      "u": "/api/rf/sessions",
+      "s": 200,
+      "enc": 5506,
+      "raw": 16287,
+      "app": 8.5,
+      "db": 2.7,
+      "q": 6
+     }
+    ]
+   },
+   "J4": {
+    "ms": 383,
+    "answer_ms": 99,
+    "next_ms": 284,
+    "commits": 7,
+    "api": []
+   },
+   "J5": {
+    "ms": 1043,
+    "pick_ms": 661,
+    "save_ms": 382,
+    "commits": 16,
+    "api": [
+     {
+      "u": "/api/rank/neet/chances?state=MH&course=MBBS&category=Open",
+      "s": 200,
+      "enc": 28331,
+      "raw": 283481,
+      "app": 12.3,
+      "db": 0,
+      "q": 0
+     }
+    ]
+   },
+   "J6": {
+    "ms": 504,
+    "commits": 14,
+    "api": [
+     {
+      "u": "/api/colleges/iit-bhu-varanasi?cover=1",
+      "s": 200,
+      "enc": 0,
+      "raw": 5125,
+      "app": 7,
+      "db": 2.1,
+      "q": 6,
+      "sw": true
+     },
+     {
+      "u": "/api/colleges/dream/me",
+      "s": 200,
+      "enc": 777,
+      "raw": 228,
+      "app": 4.8,
+      "db": 1.6,
+      "q": 6
+     }
+    ]
+   },
+   "J8": {
+    "ms": 685,
+    "commits": 10,
+    "api": [
+     {
+      "u": "/api/stories/svg/1109b308737abd7ee4b42738.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8257,
+      "app": 6.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bc68e3708334f5abcc9265f2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9928,
+      "app": 7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/15f1dabe408a229544ad076c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4699,
+      "app": 4.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/529c4385765bd04f22df1fb8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9702,
+      "app": 4.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fd95efed057bc76f6a61f251.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7903,
+      "app": 4.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b6dd2503604c254cbb61da12.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5624,
+      "app": 4.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f4a39cd6c6f679ccdd4c938a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4118,
+      "app": 4.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2fe1851077c9ecd856b55b7f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3782,
+      "app": 3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1a6a4c81bc03f11a7875460.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2593,
+      "app": 2.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9c0b7ec062d9b2f12ae273fb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4204,
+      "app": 5.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/efb87dcbd2441e0b7bc6225d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7066,
+      "app": 6.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/7c07c04fe7b6709efa78ce8e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11241,
+      "app": 2.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c63c46e086c93164b968b8a6.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4049,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f60fff30b0d1292294ab41bd.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12658,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4c8d0353ba2a8f57f8db69c7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5750,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8d57e40cec2fb8acf57f807b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5240,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f42f32355415f2b0e764b7c2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 2.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e7e0e858c8553970bb86c52.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6018,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/05706ca3773040a15dc0df17.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4433,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/718882c70e011511491547ea.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6237,
+      "app": 4.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8b51d388db660aa30c3c98e2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7100,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/87c98546c886f17b07d1d095.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6903,
+      "app": 2.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fb6c22586c8033f21ecf3cb2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5434,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5452127eb86731d1180949e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5054,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3a4282ddea24f0e4016ab.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3490,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/0134f177cf62a0d65cb51c3c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6299,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8beae887989edcfbfdd8e66d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5983,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/db03e5e12638d226508e7bf4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/816504d5b739203162aa8e3a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4941,
+      "app": 2.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2a9bf47a7387bb3867a7073d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6936,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ffc2c8ac8d2760f507c3c2ff.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6238,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9e3e11db3bf94d27fb226d83.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10608,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8662116029bfe6ded73f3604.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7207,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1b0d9fc6cf6e1e615d7062b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5129,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef5914b29c1e1ef45b5c5a8f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5422,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6682ef2f06ea2e67f2556b08.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6307,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8c65a63a4f6cd19c750ed041.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4815,
+      "app": 2.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/243d35ce32ad6988ea09fc61.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11795,
+      "app": 2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/3d3b77291d6be9a63229246f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7614,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2aae4ca845d165ee78a84fe5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5271,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef2f9af21f642f5fec924984.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6595,
+      "app": 2.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8828d91c59ad2855a2f93e66.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4985,
+      "app": 1.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1318aa6e8c0210e3a354c903.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2705,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1e445dc040a49082d779316c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12000,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b2494723d536a3a38d8c427b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4608,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a73fe920c102a0ee4807860e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5590,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bd96b707c3587724082f00e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8996,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/977856d5a6299509c5620102.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7356,
+      "app": 3.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6206532ee4d90ff600cec8d8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4226,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c649d9fe0c9c993c2e81a3e5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5259,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/561a2d80bee9a62b38aaebc9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3916,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bbedbba73d4a7f3ecb6b4660.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3056,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fbb55b5ca53b8bd40d02ecf1.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5533,
+      "app": 2.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f7c5e08101b09dc0474af1ec.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1713,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ceed9b4da9b34890d198dfd7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7912,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/e78ac6107bfc1b2720359929.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9090,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e721cfd667854d7455f3789.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7090,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4370e2694cc86780a549779e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3299,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/dc20039ace610797ae1274cb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7988,
+      "app": 2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/693e42dde3a47683d37144ce.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4997,
+      "app": 1.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6e7fd799733cf2e33cb4ec94.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6695,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2126f6b77722014525abbf43.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 16517,
+      "app": 3.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bcd8e8b5b837837e756e2845.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12157,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5161ab22f8c6675aac19f4d2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10813,
+      "app": 2.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3e717d8b1f9ed8292fac4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9564,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8e5f59477e985f49cd407872.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4469,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2f7582d04108d2e3fa6d333b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1915,
+      "app": 2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/befbee3f00c1391333646de9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5634,
+      "app": 3.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/333d1c9abf96a5cc852cf8d5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3542,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/79b30aa9707a6f26194c2a8b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8888,
+      "app": 2.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fcf8cdfb2f3803f0913f1ca0.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4523,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     }
+    ]
+   },
+   "J7": {
+    "ms": 1030,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/match/v1/sessions",
+      "s": 201,
+      "enc": 2490,
+      "raw": 7414,
+      "app": 10.1,
+      "db": 4.6,
+      "q": 11
+     },
+     {
+      "u": "/api/witcards/chapter/jee-phy-11-units-and-measurement",
+      "s": 200,
+      "enc": 0,
+      "raw": 207151,
+      "app": 8.4,
+      "db": 1.4,
+      "q": 2,
+      "sw": true
+     }
+    ]
+   }
+  },
+  {
+   "i": 3,
+   "at": "2026-12-30T15:04:50.784Z",
+   "load": "7.10 3.85 4.28",
+   "J1": {
+    "ms": 3430,
+    "commits": 20,
+    "api": [
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 4,
+      "db": 2.1,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 678,
+      "raw": 82,
+      "app": 4.2,
+      "db": 1.9,
+      "q": 6
+     },
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 7012,
+      "raw": 21181,
+      "app": 5.9,
+      "db": 1.6,
+      "q": 3
+     }
+    ]
+   },
+   "J2": {
+    "ms": 1591,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 0,
+      "raw": 21181,
+      "app": 5.9,
+      "db": 1.6,
+      "q": 3,
+      "sw": true
+     },
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 4.2,
+      "db": 2.3,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 678,
+      "raw": 82,
+      "app": 2.8,
+      "db": 1.1,
+      "q": 2
+     }
+    ]
+   },
+   "J3": {
+    "ms": 758,
+    "commits": 20,
+    "api": [
+     {
+      "u": "/api/rf/squads",
+      "s": 200,
+      "enc": 1562,
+      "raw": 1012,
+      "app": 3.3,
+      "db": 0.9,
+      "q": 3
+     },
+     {
+      "u": "/api/rf/sessions",
+      "s": 200,
+      "enc": 5408,
+      "raw": 16424,
+      "app": 220.6,
+      "db": 85.3,
+      "q": 13
+     }
+    ]
+   },
+   "J4": {
+    "ms": 379,
+    "answer_ms": 96,
+    "next_ms": 283,
+    "commits": 7,
+    "api": []
+   },
+   "J5": {
+    "ms": 1059,
+    "pick_ms": 695,
+    "save_ms": 364,
+    "commits": 17,
+    "api": [
+     {
+      "u": "/api/rank/neet/chances?state=MH&course=MBBS&category=Open",
+      "s": 200,
+      "enc": 28331,
+      "raw": 283481,
+      "app": 11,
+      "db": 0,
+      "q": 0
+     }
+    ]
+   },
+   "J6": {
+    "ms": 531,
+    "commits": 14,
+    "api": [
+     {
+      "u": "/api/colleges/iit-bhu-varanasi?cover=1",
+      "s": 200,
+      "enc": 0,
+      "raw": 5125,
+      "app": 2.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/colleges/dream/me",
+      "s": 200,
+      "enc": 777,
+      "raw": 228,
+      "app": 5.2,
+      "db": 1.9,
+      "q": 6
+     }
+    ]
+   },
+   "J8": {
+    "ms": 693,
+    "commits": 10,
+    "api": [
+     {
+      "u": "/api/stories/svg/1109b308737abd7ee4b42738.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8257,
+      "app": 6.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bc68e3708334f5abcc9265f2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9928,
+      "app": 6.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/529c4385765bd04f22df1fb8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9702,
+      "app": 5.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/15f1dabe408a229544ad076c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4699,
+      "app": 4.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fd95efed057bc76f6a61f251.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7903,
+      "app": 4.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b6dd2503604c254cbb61da12.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5624,
+      "app": 4.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f4a39cd6c6f679ccdd4c938a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4118,
+      "app": 4.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2fe1851077c9ecd856b55b7f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3782,
+      "app": 1.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9c0b7ec062d9b2f12ae273fb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4204,
+      "app": 5.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/efb87dcbd2441e0b7bc6225d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7066,
+      "app": 5.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1a6a4c81bc03f11a7875460.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2593,
+      "app": 2.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/7c07c04fe7b6709efa78ce8e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11241,
+      "app": 3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c63c46e086c93164b968b8a6.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4049,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f60fff30b0d1292294ab41bd.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12658,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8d57e40cec2fb8acf57f807b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5240,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4c8d0353ba2a8f57f8db69c7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5750,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e7e0e858c8553970bb86c52.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6018,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f42f32355415f2b0e764b7c2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/05706ca3773040a15dc0df17.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4433,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/718882c70e011511491547ea.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6237,
+      "app": 2.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/87c98546c886f17b07d1d095.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6903,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fb6c22586c8033f21ecf3cb2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5434,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8b51d388db660aa30c3c98e2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7100,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5452127eb86731d1180949e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5054,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3a4282ddea24f0e4016ab.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3490,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/0134f177cf62a0d65cb51c3c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6299,
+      "app": 3.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/db03e5e12638d226508e7bf4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8beae887989edcfbfdd8e66d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5983,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/816504d5b739203162aa8e3a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4941,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2a9bf47a7387bb3867a7073d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6936,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ffc2c8ac8d2760f507c3c2ff.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6238,
+      "app": 5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9e3e11db3bf94d27fb226d83.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10608,
+      "app": 4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1b0d9fc6cf6e1e615d7062b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5129,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef5914b29c1e1ef45b5c5a8f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5422,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8662116029bfe6ded73f3604.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7207,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6682ef2f06ea2e67f2556b08.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6307,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8c65a63a4f6cd19c750ed041.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4815,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/243d35ce32ad6988ea09fc61.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11795,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2aae4ca845d165ee78a84fe5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5271,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/3d3b77291d6be9a63229246f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7614,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8828d91c59ad2855a2f93e66.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4985,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef2f9af21f642f5fec924984.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6595,
+      "app": 2.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1318aa6e8c0210e3a354c903.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2705,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b2494723d536a3a38d8c427b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4608,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a73fe920c102a0ee4807860e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5590,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1e445dc040a49082d779316c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12000,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bd96b707c3587724082f00e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8996,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/977856d5a6299509c5620102.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7356,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/561a2d80bee9a62b38aaebc9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3916,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6206532ee4d90ff600cec8d8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4226,
+      "app": 2.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c649d9fe0c9c993c2e81a3e5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5259,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fbb55b5ca53b8bd40d02ecf1.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5533,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bbedbba73d4a7f3ecb6b4660.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3056,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f7c5e08101b09dc0474af1ec.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1713,
+      "app": 0.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ceed9b4da9b34890d198dfd7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7912,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e721cfd667854d7455f3789.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7090,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4370e2694cc86780a549779e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3299,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/e78ac6107bfc1b2720359929.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9090,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/dc20039ace610797ae1274cb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7988,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/693e42dde3a47683d37144ce.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4997,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2126f6b77722014525abbf43.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 16517,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bcd8e8b5b837837e756e2845.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12157,
+      "app": 2.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6e7fd799733cf2e33cb4ec94.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6695,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5161ab22f8c6675aac19f4d2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10813,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3e717d8b1f9ed8292fac4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9564,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8e5f59477e985f49cd407872.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4469,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2f7582d04108d2e3fa6d333b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1915,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/333d1c9abf96a5cc852cf8d5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3542,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/79b30aa9707a6f26194c2a8b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8888,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/befbee3f00c1391333646de9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5634,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fcf8cdfb2f3803f0913f1ca0.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4523,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a3f5abbc1f9273f80e96df29.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7160,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     }
+    ]
+   },
+   "J7": {
+    "ms": 1052,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/match/v1/sessions",
+      "s": 201,
+      "enc": 2752,
+      "raw": 7515,
+      "app": 9.9,
+      "db": 4.6,
+      "q": 11
+     },
+     {
+      "u": "/api/witcards/chapter/jee-phy-11-units-and-measurement",
+      "s": 200,
+      "enc": 0,
+      "raw": 207151,
+      "app": 8.5,
+      "db": 1.6,
+      "q": 2,
+      "sw": true
+     }
+    ]
+   }
+  },
+  {
+   "i": 4,
+   "at": "2026-12-30T15:05:40.978Z",
+   "load": "3.77 3.44 4.12",
+   "J1": {
+    "ms": 3434,
+    "commits": 20,
+    "api": [
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 2.7,
+      "db": 0.9,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 677,
+      "raw": 81,
+      "app": 3.8,
+      "db": 1.5,
+      "q": 7
+     },
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 7012,
+      "raw": 21181,
+      "app": 5.6,
+      "db": 1.3,
+      "q": 3
+     }
+    ]
+   },
+   "J2": {
+    "ms": 1594,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 0,
+      "raw": 21181,
+      "app": 5.6,
+      "db": 1.3,
+      "q": 3,
+      "sw": true
+     },
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 4.2,
+      "db": 2.2,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 677,
+      "raw": 81,
+      "app": 5.8,
+      "db": 2.7,
+      "q": 7
+     }
+    ]
+   },
+   "J3": {
+    "ms": 751,
+    "commits": 19,
+    "api": [
+     {
+      "u": "/api/rf/squads",
+      "s": 200,
+      "enc": 1562,
+      "raw": 1012,
+      "app": 3.4,
+      "db": 0.9,
+      "q": 3
+     },
+     {
+      "u": "/api/rf/sessions",
+      "s": 200,
+      "enc": 5582,
+      "raw": 16586,
+      "app": 7.9,
+      "db": 2.4,
+      "q": 6
+     }
+    ]
+   },
+   "J4": {
+    "ms": 388,
+    "answer_ms": 99,
+    "next_ms": 289,
+    "commits": 7,
+    "api": []
+   },
+   "J5": {
+    "ms": 1040,
+    "pick_ms": 694,
+    "save_ms": 346,
+    "commits": 17,
+    "api": [
+     {
+      "u": "/api/rank/neet/chances?state=MH&course=MBBS&category=Open",
+      "s": 200,
+      "enc": 28331,
+      "raw": 283481,
+      "app": 11.1,
+      "db": 0,
+      "q": 0
+     }
+    ]
+   },
+   "J6": {
+    "ms": 520,
+    "commits": 15,
+    "api": [
+     {
+      "u": "/api/colleges/iit-bhu-varanasi?cover=1",
+      "s": 200,
+      "enc": 0,
+      "raw": 5125,
+      "app": 6.3,
+      "db": 2,
+      "q": 6,
+      "sw": true
+     },
+     {
+      "u": "/api/colleges/dream/me",
+      "s": 200,
+      "enc": 777,
+      "raw": 228,
+      "app": 5,
+      "db": 1.7,
+      "q": 6
+     }
+    ]
+   },
+   "J8": {
+    "ms": 688,
+    "commits": 9,
+    "api": [
+     {
+      "u": "/api/stories/svg/1109b308737abd7ee4b42738.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8257,
+      "app": 6.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bc68e3708334f5abcc9265f2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9928,
+      "app": 6.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/529c4385765bd04f22df1fb8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9702,
+      "app": 7.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fd95efed057bc76f6a61f251.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7903,
+      "app": 4.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/15f1dabe408a229544ad076c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4699,
+      "app": 4.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b6dd2503604c254cbb61da12.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5624,
+      "app": 4.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f4a39cd6c6f679ccdd4c938a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4118,
+      "app": 4.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2fe1851077c9ecd856b55b7f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3782,
+      "app": 2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/efb87dcbd2441e0b7bc6225d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7066,
+      "app": 4.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9c0b7ec062d9b2f12ae273fb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4204,
+      "app": 6.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1a6a4c81bc03f11a7875460.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2593,
+      "app": 3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/7c07c04fe7b6709efa78ce8e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11241,
+      "app": 3.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c63c46e086c93164b968b8a6.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4049,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f60fff30b0d1292294ab41bd.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12658,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8d57e40cec2fb8acf57f807b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5240,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4c8d0353ba2a8f57f8db69c7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5750,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f42f32355415f2b0e764b7c2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 2.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e7e0e858c8553970bb86c52.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6018,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/718882c70e011511491547ea.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6237,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/05706ca3773040a15dc0df17.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4433,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/87c98546c886f17b07d1d095.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6903,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fb6c22586c8033f21ecf3cb2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5434,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8b51d388db660aa30c3c98e2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7100,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5452127eb86731d1180949e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5054,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/0134f177cf62a0d65cb51c3c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6299,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3a4282ddea24f0e4016ab.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3490,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/db03e5e12638d226508e7bf4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8beae887989edcfbfdd8e66d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5983,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/816504d5b739203162aa8e3a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4941,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2a9bf47a7387bb3867a7073d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6936,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9e3e11db3bf94d27fb226d83.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10608,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ffc2c8ac8d2760f507c3c2ff.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6238,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1b0d9fc6cf6e1e615d7062b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5129,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef5914b29c1e1ef45b5c5a8f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5422,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8662116029bfe6ded73f3604.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7207,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6682ef2f06ea2e67f2556b08.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6307,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8c65a63a4f6cd19c750ed041.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4815,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/243d35ce32ad6988ea09fc61.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11795,
+      "app": 1.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2aae4ca845d165ee78a84fe5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5271,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/3d3b77291d6be9a63229246f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7614,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef2f9af21f642f5fec924984.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6595,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8828d91c59ad2855a2f93e66.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4985,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1318aa6e8c0210e3a354c903.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2705,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b2494723d536a3a38d8c427b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4608,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a73fe920c102a0ee4807860e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5590,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1e445dc040a49082d779316c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12000,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bd96b707c3587724082f00e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8996,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6206532ee4d90ff600cec8d8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4226,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/977856d5a6299509c5620102.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7356,
+      "app": 3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/561a2d80bee9a62b38aaebc9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3916,
+      "app": 0.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c649d9fe0c9c993c2e81a3e5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5259,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f7c5e08101b09dc0474af1ec.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1713,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fbb55b5ca53b8bd40d02ecf1.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5533,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bbedbba73d4a7f3ecb6b4660.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3056,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ceed9b4da9b34890d198dfd7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7912,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e721cfd667854d7455f3789.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7090,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4370e2694cc86780a549779e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3299,
+      "app": 0.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/e78ac6107bfc1b2720359929.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9090,
+      "app": 2.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/dc20039ace610797ae1274cb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7988,
+      "app": 1.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/693e42dde3a47683d37144ce.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4997,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2126f6b77722014525abbf43.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 16517,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bcd8e8b5b837837e756e2845.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12157,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6e7fd799733cf2e33cb4ec94.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6695,
+      "app": 1.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8e5f59477e985f49cd407872.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4469,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5161ab22f8c6675aac19f4d2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10813,
+      "app": 2.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3e717d8b1f9ed8292fac4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9564,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/333d1c9abf96a5cc852cf8d5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3542,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2f7582d04108d2e3fa6d333b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1915,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/79b30aa9707a6f26194c2a8b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8888,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     }
+    ]
+   },
+   "J7": {
+    "ms": 1026,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/match/v1/sessions",
+      "s": 201,
+      "enc": 2762,
+      "raw": 7694,
+      "app": 9.4,
+      "db": 4.2,
+      "q": 11
+     },
+     {
+      "u": "/api/witcards/chapter/jee-phy-11-units-and-measurement",
+      "s": 200,
+      "enc": 0,
+      "raw": 207151,
+      "app": 8.2,
+      "db": 1.3,
+      "q": 2,
+      "sw": true
+     }
+    ]
+   }
+  },
+  {
+   "i": 5,
+   "at": "2026-12-30T15:06:31.188Z",
+   "load": "2.97 3.27 4.03",
+   "J1": {
+    "ms": 3408,
+    "commits": 20,
+    "api": [
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 3.1,
+      "db": 1.3,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 677,
+      "raw": 81,
+      "app": 3.6,
+      "db": 1.5,
+      "q": 7
+     },
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 7012,
+      "raw": 21181,
+      "app": 5.5,
+      "db": 1.1,
+      "q": 3
+     }
+    ]
+   },
+   "J2": {
+    "ms": 1600,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/app/bootstrap",
+      "s": 200,
+      "enc": 0,
+      "raw": 21181,
+      "app": 5.5,
+      "db": 1.1,
+      "q": 3,
+      "sw": true
+     },
+     {
+      "u": "/api/me",
+      "s": 200,
+      "enc": 692,
+      "raw": 143,
+      "app": 2.8,
+      "db": 1,
+      "q": 3
+     },
+     {
+      "u": "/api/guest",
+      "s": 200,
+      "enc": 677,
+      "raw": 81,
+      "app": 4,
+      "db": 1.5,
+      "q": 7
+     }
+    ]
+   },
+   "J3": {
+    "ms": 762,
+    "commits": 19,
+    "api": [
+     {
+      "u": "/api/rf/squads",
+      "s": 200,
+      "enc": 1562,
+      "raw": 1012,
+      "app": 3.6,
+      "db": 1.1,
+      "q": 3
+     },
+     {
+      "u": "/api/rf/sessions",
+      "s": 200,
+      "enc": 5509,
+      "raw": 16418,
+      "app": 7.7,
+      "db": 2.4,
+      "q": 6
+     }
+    ]
+   },
+   "J4": {
+    "ms": 376,
+    "answer_ms": 103,
+    "next_ms": 273,
+    "commits": 7,
+    "api": []
+   },
+   "J5": {
+    "ms": 1035,
+    "pick_ms": 695,
+    "save_ms": 340,
+    "commits": 17,
+    "api": [
+     {
+      "u": "/api/rank/neet/chances?state=MH&course=MBBS&category=Open",
+      "s": 200,
+      "enc": 28331,
+      "raw": 283481,
+      "app": 11,
+      "db": 0,
+      "q": 0
+     }
+    ]
+   },
+   "J6": {
+    "ms": 525,
+    "commits": 16,
+    "api": [
+     {
+      "u": "/api/colleges/iit-bhu-varanasi?cover=1",
+      "s": 200,
+      "enc": 0,
+      "raw": 5125,
+      "app": 2.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/colleges/dream/me",
+      "s": 200,
+      "enc": 777,
+      "raw": 228,
+      "app": 5.1,
+      "db": 1.7,
+      "q": 6
+     }
+    ]
+   },
+   "J8": {
+    "ms": 672,
+    "commits": 9,
+    "api": [
+     {
+      "u": "/api/stories/svg/606c0642cd7abe25f3cbfac0.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5107,
+      "app": 3.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5002c06ba09bb208c065bdfb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6013,
+      "app": 2.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ecfeabd5fe545831e1dc71b4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5723,
+      "app": 3.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4e6d41cb7b55aeee6ec64f8b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7279,
+      "app": 3.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1109b308737abd7ee4b42738.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8257,
+      "app": 4.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bc68e3708334f5abcc9265f2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9928,
+      "app": 6.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/529c4385765bd04f22df1fb8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9702,
+      "app": 6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/15f1dabe408a229544ad076c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4699,
+      "app": 4.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fd95efed057bc76f6a61f251.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7903,
+      "app": 5.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b6dd2503604c254cbb61da12.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5624,
+      "app": 5.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f4a39cd6c6f679ccdd4c938a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4118,
+      "app": 4.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2fe1851077c9ecd856b55b7f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3782,
+      "app": 2.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9c0b7ec062d9b2f12ae273fb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4204,
+      "app": 3.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/efb87dcbd2441e0b7bc6225d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7066,
+      "app": 3.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1a6a4c81bc03f11a7875460.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2593,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/7c07c04fe7b6709efa78ce8e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11241,
+      "app": 4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c63c46e086c93164b968b8a6.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4049,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f60fff30b0d1292294ab41bd.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12658,
+      "app": 2.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8d57e40cec2fb8acf57f807b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5240,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4c8d0353ba2a8f57f8db69c7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5750,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e7e0e858c8553970bb86c52.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6018,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f42f32355415f2b0e764b7c2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 3.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/718882c70e011511491547ea.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6237,
+      "app": 3.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/05706ca3773040a15dc0df17.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4433,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/87c98546c886f17b07d1d095.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6903,
+      "app": 2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fb6c22586c8033f21ecf3cb2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5434,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8b51d388db660aa30c3c98e2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7100,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5452127eb86731d1180949e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5054,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/0134f177cf62a0d65cb51c3c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6299,
+      "app": 1.9,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3a4282ddea24f0e4016ab.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3490,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/db03e5e12638d226508e7bf4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7658,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8beae887989edcfbfdd8e66d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5983,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/816504d5b739203162aa8e3a.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4941,
+      "app": 2.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2a9bf47a7387bb3867a7073d.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6936,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ffc2c8ac8d2760f507c3c2ff.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6238,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/9e3e11db3bf94d27fb226d83.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10608,
+      "app": 3.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a1b0d9fc6cf6e1e615d7062b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5129,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef5914b29c1e1ef45b5c5a8f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5422,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8662116029bfe6ded73f3604.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7207,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6682ef2f06ea2e67f2556b08.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6307,
+      "app": 2.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8c65a63a4f6cd19c750ed041.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4815,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/243d35ce32ad6988ea09fc61.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 11795,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2aae4ca845d165ee78a84fe5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5271,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/3d3b77291d6be9a63229246f.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7614,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8828d91c59ad2855a2f93e66.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4985,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ef2f9af21f642f5fec924984.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6595,
+      "app": 2.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1318aa6e8c0210e3a354c903.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 2705,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/b2494723d536a3a38d8c427b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4608,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/a73fe920c102a0ee4807860e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5590,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/1e445dc040a49082d779316c.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12000,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/977856d5a6299509c5620102.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7356,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bd96b707c3587724082f00e4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8996,
+      "app": 3.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6206532ee4d90ff600cec8d8.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4226,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/561a2d80bee9a62b38aaebc9.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3916,
+      "app": 0.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/c649d9fe0c9c993c2e81a3e5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5259,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bbedbba73d4a7f3ecb6b4660.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3056,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/fbb55b5ca53b8bd40d02ecf1.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 5533,
+      "app": 3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/f7c5e08101b09dc0474af1ec.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1713,
+      "app": 1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/ceed9b4da9b34890d198dfd7.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7912,
+      "app": 2.8,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2e721cfd667854d7455f3789.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7090,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/4370e2694cc86780a549779e.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3299,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/e78ac6107bfc1b2720359929.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9090,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/693e42dde3a47683d37144ce.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4997,
+      "app": 1.6,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/dc20039ace610797ae1274cb.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 7988,
+      "app": 1.2,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2126f6b77722014525abbf43.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 16517,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/bcd8e8b5b837837e756e2845.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 12157,
+      "app": 1.7,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/6e7fd799733cf2e33cb4ec94.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 6695,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/5161ab22f8c6675aac19f4d2.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 10813,
+      "app": 1.4,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/44a3e717d8b1f9ed8292fac4.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 9564,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/8e5f59477e985f49cd407872.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 4469,
+      "app": 1.1,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/2f7582d04108d2e3fa6d333b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 1915,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/333d1c9abf96a5cc852cf8d5.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 3542,
+      "app": 1.5,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     },
+     {
+      "u": "/api/stories/svg/79b30aa9707a6f26194c2a8b.svg",
+      "s": 200,
+      "enc": 0,
+      "raw": 8888,
+      "app": 1.3,
+      "db": 0,
+      "q": 0,
+      "sw": true
+     }
+    ]
+   },
+   "J7": {
+    "ms": 1049,
+    "commits": 18,
+    "api": [
+     {
+      "u": "/api/match/v1/sessions",
+      "s": 201,
+      "enc": 2512,
+      "raw": 6870,
+      "app": 9.9,
+      "db": 4.3,
+      "q": 11
+     },
+     {
+      "u": "/api/witcards/chapter/jee-phy-11-units-and-measurement",
+      "s": 200,
+      "enc": 0,
+      "raw": 207151,
+      "app": 8.3,
+      "db": 1.4,
+      "q": 2,
+      "sw": true
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "differences": 0,
+ "calls": [
+  {
+   "call": "GET /app/bootstrap",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    "public, max-age=30, s-maxage=60, stale-while-revalidate=600",
+    "public, max-age=30, s-maxage=60, stale-while-revalidate=600"
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /me",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    "private, no-store",
+    "private, no-store"
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /rf/history?exam=JEE",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    "private, no-store",
+    "private, no-store"
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /rf/duels?exam=JEE",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    "private, no-store",
+    "private, no-store"
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /witcards/chapter/jee-phy-11-laws-of-motion",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    "public, max-age=120, s-maxage=120, stale-while-revalidate=1200",
+    "public, max-age=120, s-maxage=120, stale-while-revalidate=1200"
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /rank/neet/chances?state=MH&course=MBBS&category=Open",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    "no-cache",
+    "no-cache"
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /colleges/iit-bombay",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    "public, max-age=60, s-maxage=300, stale-while-revalidate=86400",
+    "public, max-age=60, s-maxage=300, stale-while-revalidate=86400"
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /rf/catalog?exam=JEE",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    "public, max-age=60, s-maxage=300, stale-while-revalidate=86400",
+    "public, max-age=60, s-maxage=300, stale-while-revalidate=86400"
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /rf/sessions/d84e0efa-3ad3-4cbc-91cf-cd79d84662ed",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    "private, no-store",
+    "private, no-store"
+   ],
+   "same": true
+  },
+  {
+   "call": "POST /rf/sessions",
+   "status": [
+    200,
+    200
+   ],
+   "cache_control": [
+    null,
+    null
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /witcards/chapter/no-such-chapter",
+   "status": [
+    404,
+    404
+   ],
+   "cache_control": [
+    null,
+    null
+   ],
+   "same": true
+  },
+  {
+   "call": "GET /colleges/no-such-college",
+   "status": [
+    404,
+    404
+   ],
+   "cache_control": [
+    null,
+    null
+   ],
+   "same": true
+  },
+  {
+   "call": "POST /rf/sessions",
+   "status": [
+    404,
+    404
+   ],
+   "cache_control": [
+    null,
+    null
+   ],
+   "same": true
+  }
+ ]
+}

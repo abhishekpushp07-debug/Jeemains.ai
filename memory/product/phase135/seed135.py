@@ -116,6 +116,11 @@ def delete():
     out["app_written"] = {c: D[c].delete_many(q).deleted_count for c, q in [
         ("sessions", {"account_id": {"$in": accs}}), ("rf_sessions", {"user_id": {"$in": uids}}), ("rf_profiles", {"uid": {"$in": uids}}),
         ("rf_day_stats", {"_id": {"$regex": "^(" + "|".join(uids or ["-"]) + "):"}}), ("rf_week_stats", {"uid": {"$in": uids}})]}
+    # the harnesses' own guests (j135 p135-*, load135 perf135load*) and probe sprints (request_id perf135-*)
+    out["harness"] = {c: D[c].delete_many(q).deleted_count for c, q in [
+        ("rf_sessions", {"$or": [{"user_id": {"$regex": "^g:(p135|perf135load)"}}, {"request_id": {"$regex": "^perf135-"}}]}),
+        ("guests", {"guest_id": {"$regex": "^p135"}}), ("rf_profiles", {"uid": {"$regex": "^g:(p135|perf135load)"}}),
+        ("rf_day_stats", {"_id": {"$regex": "^g:(p135|perf135load)"}}), ("rf_week_stats", {"uid": {"$regex": "^g:(p135|perf135load)"}})]}
     out["accounts"] = D.accounts.delete_many({"_id": {"$in": accs}}).deleted_count
     print(out)
     return out

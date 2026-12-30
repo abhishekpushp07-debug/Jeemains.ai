@@ -1,0 +1,66 @@
+diff --git a/backend/features/rapid/router.py b/backend/features/rapid/router.py
+index 3d8bdb04..b8f83634 100644
+--- a/backend/features/rapid/router.py
++++ b/backend/features/rapid/router.py
+@@ -6,6 +6,7 @@ A player is "a:<account id>" when signed in (Bearer token) or "g:<guest id>" (X-
+ import asyncio
+ import os
+ import hashlib
++import logging
+ import json
+ import random
+ import re
+@@ -90,6 +91,40 @@ def _pool_groups(docs: list, chs: dict, exam: str = "") -> dict:
+     return groups
+ 
+ 
++async def _build_pool(exam: str) -> dict:
++    chs = chapters_for(exam)
++    docs = [c async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0, "id": 1, "prompt": 1, "wc.links": 1, "wc.exam": 1, "verified": 1}).batch_size(4000)]
++    groups = await asyncio.to_thread(_pool_groups, docs, chs, exam)
++    _pools[exam] = (time.monotonic(), groups)
++    return groups
++
++
++# Phase 135 (fix #1): the rebuild (~225 ms: 27.7k JEE rows read + grouped) sat on the path of the first sprint / battle start after
++# each POOL_TTL. Once a pool exists, a background task rebuilds it every REFRESH_S (< POOL_TTL), so a start finds it fresh.
++# Freshness is unchanged or better: a pool is never older than POOL_TTL. Same rows, same order (the same build function).
++REFRESH_S = POOL_TTL - 20
++_refresher: dict = {}
++
++
++async def _refresh_pools():
++    while True:
++        await asyncio.sleep(REFRESH_S)
++        for exam in list(_pools):
++            try:
++                async with _lock(f"pool:{exam}"):
++                    await _build_pool(exam)
++            except Exception:  # noqa: BLE001  a failed refresh leaves the old pool; a request past POOL_TTL rebuilds it as before
++                logging.getLogger("rapid").warning("pool refresh failed for %s", exam, exc_info=True)
++
++
++def _keep_fresh():
++    loop = asyncio.get_running_loop()
++    t = _refresher.get(loop)
++    if t is None or t.done():
++        _refresher.clear()
++        _refresher[loop] = loop.create_task(_refresh_pools())
++
++
+ async def pool(exam: str) -> dict:
+     hit = _pools.get(exam)
+     if hit and time.monotonic() - hit[0] < POOL_TTL:
+@@ -98,10 +133,8 @@ async def pool(exam: str) -> dict:
+         hit = _pools.get(exam)
+         if hit and time.monotonic() - hit[0] < POOL_TTL:
+             return hit[1]
+-        chs = chapters_for(exam)
+-        docs = [c async for c in get_db()["content_cards"].find({"wc.served": True, "wc.links": {"$in": list(chs)}}, {"_id": 0, "id": 1, "prompt": 1, "wc.links": 1, "wc.exam": 1, "verified": 1}).batch_size(4000)]
+-        groups = await asyncio.to_thread(_pool_groups, docs, chs, exam)
+-        _pools[exam] = (time.monotonic(), groups)
++        groups = await _build_pool(exam)
++        _keep_fresh()
+         return groups
+ 
+ 

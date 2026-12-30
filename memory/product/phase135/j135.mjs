@@ -66,7 +66,9 @@ async function tapTo(p, tap, target, opts = {}) {
   await p.locator(tap).first().waitFor({ state: 'attached', timeout: 45000 }); await p.locator(tap).first().scrollIntoViewIfNeeded().catch(() => undefined);
   await p.waitForTimeout(opts.settle ?? 1500); const c0 = await mark(p);
   const t0 = await p.evaluate(() => performance.now()); await p.locator(tap).first().click({ noWaitAfter: true, timeout: 10000 });
-  await (opts.vis ? waitVis : waitTop)(p, target); const t1 = await paintNow(p); return take(p, c0, t1 - t0);
+  await (opts.vis ? waitVis : waitTop)(p, target); const t1 = await paintNow(p);
+  const res = await p.evaluate(([a, b]) => performance.getEntriesByType('resource').filter((e) => e.startTime >= a - 5 && e.startTime <= b).map((e) => [e.name.replace(location.origin, '').slice(0, 70), Math.round(e.startTime - a), Math.round(e.responseEnd - a), e.transferSize]), [t0, t1]);
+  return take(p, c0, t1 - t0, { res });
 }
 
 const J = {

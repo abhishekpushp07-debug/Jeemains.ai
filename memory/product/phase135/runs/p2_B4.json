@@ -1,0 +1,66 @@
+{
+ "label": "p2_B4",
+ "dir": "/tmp/p135/B",
+ "api_port": 8042,
+ "cpu": 4,
+ "lat": 190,
+ "summary": {
+  "J3": {
+   "median": 605,
+   "runs": [
+    605
+   ]
+  }
+ },
+ "runs": [
+  {
+   "i": 0,
+   "at": "2026-12-30T15:25:03.753Z",
+   "load": "9.13 6.44 4.97",
+   "J3": {
+    "ms": 605,
+    "commits": 17,
+    "api": [
+     {
+      "u": "/api/rf/sessions",
+      "s": 200,
+      "enc": 5453,
+      "raw": 16455,
+      "app": 10,
+      "db": 4.3,
+      "q": 6
+     },
+     {
+      "u": "/api/rf/squads",
+      "s": 200,
+      "enc": 1562,
+      "raw": 1012,
+      "app": 3.5,
+      "db": 1,
+      "q": 3
+     }
+    ],
+    "res": [
+     [
+      "/api/rf/sessions",
+      60,
+      266,
+      5113
+     ],
+     [
+      "/_expo/static/js/web/session-03843ed4d265f38c82d5d4d16f6838f7.js",
+      102,
+      107,
+      0
+     ],
+     [
+      "/favicon.ico",
+      121,
+      327,
+      14810
+     ]
+    ]
+   }
+  }
+ ]
+}
