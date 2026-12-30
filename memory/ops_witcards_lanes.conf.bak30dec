@@ -1,0 +1,140 @@
+; Wit Cards content lanes - PREVIEW ONLY (root, iteration 98). The preview-only flag lives here, never in backend/.env.
+[program:wc_bio96a]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -m features.witcards.engine.watchdog bio96a -- /root/.venv/bin/python3 features/witcards/engine/lane.py neet-bio-12-evolution neet-bio-11-respiration-in-plants neet-bio-11-chemical-coordination-and-integration neet-bio-12-reproductive-health neet-bio-12-organisms-and-populations neet-bio-11-plant-kingdom neet-bio-11-morphology-of-flowering-plants neet-bio-11-biological-classification neet-bio-12-microbes-in-human-welfare neet-bio-11-the-living-world
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1",SHIP_UNDER_BAR="1"
+stdout_logfile=/app/backend/.runlogs/bio96a.log
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true
+
+[program:wc_bio96b]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -m features.witcards.engine.watchdog bio96b -- /root/.venv/bin/python3 features/witcards/engine/lane.py neet-bio-11-structural-organisation-in-animals neet-bio-12-human-health-and-disease neet-bio-11-biomolecules neet-bio-12-sexual-reproduction-in-flowering-plants neet-bio-12-ecosystem neet-bio-11-animal-kingdom neet-bio-11-anatomy-of-flowering-plants neet-bio-11-plant-growth-and-development neet-bio-12-biodiversity-and-conservation
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1",SHIP_UNDER_BAR="1"
+stdout_logfile=/app/backend/.runlogs/bio96b.log
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true
+
+[program:wc_math96]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -m features.witcards.engine.watchdog math96 -- /root/.venv/bin/python3 features/witcards/engine/lane.py jee-math-12-probability jee-math-12-matrices jee-math-11-sequences-and-series jee-math-11-trigonometric-functions jee-math-11-complex-numbers-and-quadratic-equations jee-math-11-binomial-theorem jee-math-11-permutations-and-combinations jee-math-12-differential-equations jee-math-12-inverse-trigonometric-functions jee-math-11-relations-and-functions jee-math-12-relations-and-functions jee-math-11-sets jee-math-11-statistics jee-math-11-introduction-to-three-dimensional-geometry jee-chem-12-p-block-elements jee-chem-12-biomolecules jee-chem-12-principles-related-to-practical-chemistry jee-phy-12-experimental-skills
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1",SHIP_UNDER_BAR="1"
+stdout_logfile=/app/backend/.runlogs/math96.log
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true
+
+[program:wc_postgate]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -m features.witcards.engine.watchdog postgate -- /root/.venv/bin/python3 -m features.witcards.engine.postgate
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1",SHIP_UNDER_BAR="1"
+stdout_logfile=/app/backend/.runlogs/postgate.log
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true
+
+[program:wc_depthbio]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -m features.witcards.engine.watchdog depthbio -- /root/.venv/bin/python3 -m features.witcards.engine.depth_lane
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1",SHIP_UNDER_BAR="1"
+stdout_logfile=/app/backend/.runlogs/depthbio.log
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true
+
+
+[program:wc_neetplus]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -m features.witcards.engine.watchdog neetplus -- /root/.venv/bin/python3 -m features.witcards.engine.neetplus
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1",SHIP_UNDER_BAR="1"
+stdout_logfile=/app/backend/.runlogs/neetplus.log
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true
+
+; root (20 Dec): the JEE fills and the kit-first visual pass survive a container / supervisor restart. The watchdog keeps the
+; disk guard, TMPDIR=/tmp/witcards, the lane_hold file (checked at start and at every checkpoint, exit 76) and the 3-identical-crash stop.
+[program:wc_jeefill]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -u -m features.witcards.engine.watchdog jeefill -- /root/.venv/bin/python3 -u -m features.witcards.engine.jeefill104 chem-phy
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1",SHIP_UNDER_BAR="1",TMPDIR="/tmp/witcards"
+stdout_logfile=/app/backend/.runlogs/jeefill.log
+stdout_logfile_maxbytes=50MB
+stdout_logfile_backups=2
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true
+
+[program:wc_jeefillm]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -u -m features.witcards.engine.watchdog jeefillm -- /root/.venv/bin/python3 -u -m features.witcards.engine.jeefill104 maths
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1",SHIP_UNDER_BAR="1",TMPDIR="/tmp/witcards"
+stdout_logfile=/app/backend/.runlogs/jeefillm.log
+stdout_logfile_maxbytes=50MB
+stdout_logfile_backups=2
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true
+
+[program:wc_vrepass]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -u -m features.witcards.engine.watchdog vrepass -- /root/.venv/bin/python3 -u -m features.witcards.engine.vrqueue
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1",SHIP_UNDER_BAR="1",TMPDIR="/tmp/witcards"
+stdout_logfile=/app/backend/.runlogs/vrepass74.log
+stdout_logfile_maxbytes=50MB
+stdout_logfile_backups=2
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true
+
+; Match W3 / phase 92 (root 21 Dec): content factory v1. Batch + declared budget come from the plan file (edit it to scale; no conf edit).
+[program:wc_matchfac]
+command=/etc/supervisor/emergent-env-exec /root/.venv/bin/python3 -m features.witcards.engine.watchdog matchfac -- /root/.venv/bin/python3 -m features.match.factory lane /app/memory/product/phase92/fac_plan.json
+directory=/app/backend
+autostart=true
+autorestart=false
+startsecs=0
+environment=WC_CONTENT_LANES_PREVIEW="1"
+stdout_logfile=/app/backend/.runlogs/matchfac.log
+redirect_stderr=true
+stopsignal=TERM
+stopasgroup=true
+killasgroup=true

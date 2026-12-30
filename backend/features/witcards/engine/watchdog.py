@@ -98,6 +98,41 @@ def preview_dev_routes_guard(every_s: int = 300):
 
 
 
+# root 30 Dec (disk 89 %): size caps so lane / watchdog / browser-timing logs cannot refill /app. (path, cap MB, keep MB)
+LOG_CAPS = [(LOG, 5, 0), ("/app/.emergent/scripts/browser_check_timings.jsonl", 5, 1), ("/app/backend/.runlogs/*.log", 20, 5)]
+_cap_at = [0.0]
+
+
+def log_cap_guard(every_s: int = 300, caps=None) -> list:
+    """Every 5 min: a log over its cap is cut. keep 0 = rotate to `<file>.1` (one old copy); keep N = keep the last N MB in place
+    (whole lines), so an open append handle (supervisor, a lane) keeps working. Returns what it cut."""
+    import glob
+    if caps is None and time.time() - _cap_at[0] < every_s:
+        return []
+    _cap_at[0] = time.time()
+    cut = []
+    for pat, cap_mb, keep_mb in caps or LOG_CAPS:
+        for f in glob.glob(pat):
+            try:
+                n = os.path.getsize(f)
+                if n <= cap_mb << 20:
+                    continue
+                if keep_mb == 0:
+                    os.replace(f, f + ".1")
+                else:
+                    with open(f, "rb") as fh:
+                        fh.seek(n - (keep_mb << 20))
+                        tail = fh.read()
+                    tail = tail[tail.find(b"\n") + 1:]
+                    with open(f, "r+b") as fh:
+                        fh.write(tail)
+                        fh.truncate()
+                cut.append((f, n))
+            except OSError:
+                continue
+    return cut
+
+
 def disk_free_mb(path: str = "/app") -> int:
     import shutil
     return shutil.disk_usage(path).free // (1024 * 1024)
@@ -168,6 +203,7 @@ def main(argv):
                 beat(name, "paused-disk" if low else "running", p.pid, reason=f"DISK-LOW /app {free} MB free" if low else "", cmd=cmd)
                 dotslash_guard()
                 preview_dev_routes_guard()
+                log_cap_guard()
                 time.sleep(30)
         beat(name, {0: "done", 75: "restarting", 76: "held", 3: "refused", 42: "stopped"}.get(p.returncode, "crashed"), reason=f"exit {p.returncode}", cmd=cmd)
         if p.returncode == 0:
