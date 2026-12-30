@@ -93,8 +93,8 @@
           "android": {
             "enableMinifyInReleaseBuilds": true,
             "enableShrinkResourcesInReleaseBuilds": true,
-            "extraProguardRules": "-keep class com.swmansion.reanimated.** { *; }\n-keep class com.swmansion.worklets.** { *; }\n-keep class com.facebook.hermes.** { *; }\n-keep class com.facebook.jni.** { *; }\n-keep class com.facebook.react.turbomodule.** { *; }\n-keep class expo.modules.** { *; }\n-keep class com.horcrux.svg.** { *; }\n-dontwarn com.swmansion.**",
-            "compileSdkVersion": 36,
+            "extraProguardRules": "-keep class com.swmansion.reanimated.** { *; }\n-keep class com.swmansion.worklets.** { *; }\n-keep class com.facebook.hermes.** { *; }\n-keep class com.facebook.jni.** { *; }\n-keep class com.facebook.react.turbomodule.** { *; }\n-keep class expo.modules.** { *; }\n-keep class com.horcrux.svg.** { *; }\n-keep class com.swmansion.gesturehandler.** { *; }\n-keep class com.swmansion.rnscreens.** { *; }\n-keep class com.reactnativekeyboardcontroller.** { *; }\n-keep class com.reactnativecommunity.netinfo.** { *; }\n-keep class com.facebook.yoga.** { *; }\n-keep @com.facebook.proguard.annotations.DoNotStrip class *\n-keepclassmembers class * { @com.facebook.proguard.annotations.DoNotStrip *; }\n-keepclassmembers class * { @com.facebook.react.uimanager.annotations.ReactProp <methods>; @com.facebook.react.uimanager.annotations.ReactPropGroup <methods>; }\n-dontwarn com.swmansion.**\n-dontwarn expo.modules.**\n-dontwarn org.conscrypt.**\n-dontwarn org.bouncycastle.**\n-dontwarn org.openjsse.**\n-dontwarn javax.annotation.**\n-dontwarn kotlinx.coroutines.debug.**\n-dontwarn com.google.errorprone.annotations.**\n-dontwarn com.google.j2objc.annotations.**",
+            "compileSdkVersion": 37,
             "targetSdkVersion": 36
           }
         }
