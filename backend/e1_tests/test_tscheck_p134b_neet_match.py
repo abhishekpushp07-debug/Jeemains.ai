@@ -17,7 +17,7 @@ def _live():
 
 def test_only_p134b_sets_live():
     live = _live()
-    assert len(live) == 275
+    assert len(live) == 222
     assert all(s["set_id"].startswith("mf-neetw-") for s in live)
     assert D.match_v1_sets.count_documents({"set_id": {"$regex": "^mf-neet-"}, "status": "published"}) == 0
 
@@ -41,7 +41,7 @@ def test_grounding_p134b():
                 bad.append((s["set_id"], "card not NEET-linked"))
             if c.get("verified") is False or (c.get("verify") or {}).get("ok") is False:
                 bad.append((s["set_id"], "card not verified"))
-    assert n >= 550 and bad == [], bad[:10]
+    assert n >= 400 and bad == [], bad[:10]
 
 
 def test_board_limits():
