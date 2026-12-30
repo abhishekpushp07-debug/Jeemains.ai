@@ -10,7 +10,7 @@ import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { Syllabus } from "@/src/match/ui/setup/subjects";
-import { ringChapters, ringDoc, loadDoc } from "@/src/stories/api";
+import { ringChapters, ringDoc, loadDoc, useStoriesRead } from "@/src/stories/api";
 import { examOfRing, type Place, StoryChooser, storySubject, subjectOfRing } from "@/src/stories/chooser";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
@@ -23,6 +23,7 @@ import { Viewer } from "@/src/stories/Viewer";
 export default function StoryScreen() {
   const { id, chapter } = useLocalSearchParams<{ id: string; chapter?: string }>();
   const router = useRouter();
+  useStoriesRead();
   const [stories, setStories] = useState(() => viewerRow(String(id)));
   const exam = examOfRing(String(id));
   const [syl, setSyl] = useState<Syllabus | null | undefined>(undefined);

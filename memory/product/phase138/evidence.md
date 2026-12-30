@@ -38,3 +38,11 @@ slides across its chapters (d-and-f block starts at slide 17, so the screenshot 
 - JRN-13806/07: a strip tap goes to Semiconductor Electronics · 1/2. A Class 11 chip gives Motion in a Plane, then Agla chapter gives Laws of Motion, with the highlight moving.
 - JRN-13813/14: the subject card opens the chooser on Chemistry. Choosing chapters shows "1 chapter chosen · Units and Measurement" and the Play button becomes "Play 1 chapter".
 - tsc 0 errors. The worklet check passes (491 files). The new code adds no new lint errors (StoryPage's React Compiler notes were already there).
+
+## Tester iteration_136 and the fixes
+- HIGH, fixed: opened straight into `/stories/[id]` (reload, deep link, cold start), the screen never loaded the read state, so every chapter showed 0/n and new reads weren't saved. The screen now calls `useStoriesRead()` (the same sync Home and Formula use).
+- MEDIUM, fixed: at 700 wide the strip didn't centre the current chip. Web's onLayout misses a chip that only moved, so its stored x was stale. The x is now summed from the chip widths. Checked at 700: the chip centre is at 347/350 after a deep link and at 396 after Agla chapter. At 360 the last chip clamps to the end.
+- Saved position: each chapter now reopens at the slide last in front in it (`witcards.stories.pos.v1`), else its first unread.
+- Touch targets: the Chapter/Cards tabs are 36 tall plus padding and a 4 pt hitSlop, so 44. The strip chips stay 36 (the chip rule) with a 4 pt hitSlop. Select all / Clear already had a 6 pt hitSlop.
+- Not changed, already like this before Phase 138: Open card / Agla chapter are as wide as their text; the Match dock is tall at 360 and "Boards" wraps.
+- The tester added `backend/tests/test_phase138_telemetry.py` (fatal + route accepted; the owner list is 404 without the token).

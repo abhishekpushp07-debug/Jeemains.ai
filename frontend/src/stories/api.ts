@@ -205,18 +205,25 @@ export function ringChapters(d: Ring | null): StoryChapter[] {
     c.count += 1;
     if (s.has(x.id)) c.read += 1;
   });
-  for (const c of out) { const u = d.slides.slice(c.start, c.start + c.count).find((x) => !s.has(x.id)); c.at = u?.id ?? d.slides[c.start].id; }
+  for (const c of out) {
+    const mine = d.slides.slice(c.start, c.start + c.count), was = pos[c.key];
+    c.at = was && mine.some((x) => x.id === was) ? was : mine.find((x) => !s.has(x.id))?.id ?? mine[0].id; // where the student left it, else its first unread
+  }
   return out;
 }
-const LAST_KEY = "witcards.stories.last.v1";
+const LAST_KEY = "witcards.stories.last.v1", POS_KEY = "witcards.stories.pos.v1";
 let last: { ring: string; id: string } | null = null;
+let pos: Record<string, string> = {}; // chapter -> the slide last in front in it
 void storage.getItem(LAST_KEY, "").then((v) => { if (typeof v === "string" && v && !last) { try { last = JSON.parse(v); emit(); } catch { /* fresh */ } } }).catch(() => undefined);
+void storage.getItem(POS_KEY, "").then((v) => { if (typeof v === "string" && v) { try { pos = { ...JSON.parse(v), ...pos }; emit(); } catch { /* fresh */ } } }).catch(() => undefined);
 /** The slide the student last had in front (Wit Cards' "Continue" row). */
 export const lastPlace = () => last;
 export function setLastPlace(ring: string, id: string) {
   if (last?.ring === ring && last.id === id) return;
   last = { ring, id };
   void storage.setItem(LAST_KEY, JSON.stringify(last));
+  const sl = docs.get(ring)?.slides.find((x) => x.id === id);
+  if (sl) { pos = { ...pos, [sl.chapter_id ?? sl.chapter]: id }; void storage.setItem(POS_KEY, JSON.stringify(pos)); }
 }
 
 /** A slide was on screen: it counts as read, at once on the phone; the server hears of it a moment later. */
@@ -297,6 +304,14 @@ export function viewerRow(id: string): StoryItem[] {
 
 /** Phase 104: the Formula row / screen: the ring list, the read state (once per app session) and these rings' slides
  *  (small JSON, so seen state is known), all after the screen's first paint. `on` = false waits. */
+/** Phase 138 (iteration_136): the viewer opened straight (a reload, a deep link): the read state and the ring list, as Home
+ *  and the Formula screen load them, so chapters show their progress and new reads are saved and sent. */
+export function useStoriesRead() {
+  const w = useWho();
+  useEffect(() => { if ((w.token || w.guestId) && (bucket !== (w.token ? "account" : "guest") || who.token !== w.token)) void syncWho(w); }, [w.token, w.guestId]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!ringsKnown() || rowsFailed) void loadRows(); }, []);
+}
+
 export function useFormulaRings(ids: string, on: boolean, look: Look = "light") {
   const w = useWho();
   useEffect(() => { if (on && (w.token || w.guestId) && (bucket !== (w.token ? "account" : "guest") || who.token !== w.token)) void syncWho(w); }, [on, w.token, w.guestId]); // eslint-disable-line react-hooks/exhaustive-deps
