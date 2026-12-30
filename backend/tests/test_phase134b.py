@@ -27,11 +27,12 @@ def scratch(monkeypatch, tmp_path):
     monkeypatch.setattr(W, "WORK", tmp_path)
     monkeypatch.setattr(W, "chapters", lambda: {CH: "Botany"})
     monkeypatch.setenv("EMERGENT_LLM_KEY", "sk-emergent-test-not-real")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-proj-test-not-real")  # Change 2: round 2 runs on OpenAI directly
 
     async def no_network(*a, **k):
         raise AssertionError("a test must never reach the network")
     monkeypatch.setattr(W, "call", no_network)
-    for f in ("complete", "anthropic_text"):  # owner change: Emergent directly, never via the Anthropic-first router
+    for f in ("complete", "anthropic_text"):  # never via the Anthropic -> OpenAI -> Emergent router chain
         monkeypatch.setattr(provider, f, lambda *a, **k: (_ for _ in ()).throw(AssertionError("Anthropic/router path must never run")))
     yield d, cs
     MongoClient(os.environ["MONGO_URL"]).drop_database(name)
@@ -45,7 +46,7 @@ def _quote(c, n=6):
 
 
 def test_pauses_without_a_key_and_books_nothing(scratch, monkeypatch):
-    monkeypatch.delenv("EMERGENT_LLM_KEY")
+    monkeypatch.delenv("OPENAI_API_KEY")
     with pytest.raises(W.Paused):
         W.ask(W.HAIKU, "x", 10, "t")
     st = W.status()
@@ -57,12 +58,30 @@ def test_run_refuses_before_calibration(scratch):
 
 
 def test_out_of_credit_pauses_cleanly(scratch, monkeypatch):
+    class RateLimitError(Exception):
+        pass
+    n = []
+
     async def broke(*a, **k):
-        raise RuntimeError("Error code: 400 - Budget has been exceeded! Current cost: 12.3, Max budget: 12.0")
+        n.append(1)
+        raise RateLimitError("Error code: 429 - You exceeded your current quota (insufficient_quota)")
     monkeypatch.setattr(W, "call", broke)
     with pytest.raises(W.Paused):
         W.ask(W.HAIKU, "x", 10, "t")
-    assert "balance khatam" in W.status()["reason"]
+    assert "OpenAI credit / quota" in W.status()["reason"] and n == [1] and W.spent() == 0  # quota: no retry, nothing booked
+
+    class APITimeoutError(Exception):
+        pass
+
+    async def slow(*a, **k):
+        n.append(2)
+        raise APITimeoutError("Request timed out.")
+    monkeypatch.setattr(W, "call", slow)
+    real_sleep = W.asyncio.sleep
+    monkeypatch.setattr(W.asyncio, "sleep", lambda s: real_sleep(0))
+    with pytest.raises(W.Paused):
+        W.ask(W.HAIKU, "x", 10, "t")
+    assert n.count(2) == 3 and W.status()["reason"] == "OpenAI call failed (APITimeoutError)"  # 2 retries, then a clean pause
 
 
 def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
@@ -92,7 +111,7 @@ def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
     monkeypatch.setattr(W, "call", fake)
     (W.WORK / f"calibration_{W.HAIKU}.json").write_text(json.dumps({"pass": True}))
     st = W.run([CH])
-    assert st["state"] == "done" and st["chapters_done"] == 1 and st["anthropic_usd"] == 0 and st["emergent_usd"] == st["spent"] > 0
+    assert st["state"] == "done" and st["chapters_done"] == 1 and st["anthropic_usd"] == 0 and st["openai_usd"] == st["spent"] > 0
     live = list(d["match_v1_sets"].find({"chapter_id": CH, "status": "published"}, {"_id": 0}))
     assert [x["set_id"] for x in live] == ["mf-neetw-" + a["id"]] and live[0]["exams"] == ["NEET"]
     assert [f["text"] for f in live[0]["fact_pool"]] == ["Contains own circular DNA", "Produces 2 ATP per glucose"]
@@ -133,29 +152,37 @@ def test_breadth_order_spreads_chunk_one_across_subtopics_in_proportion():
     assert {k: head.count(k) for k in ("s1", "s2", "s3", "s4")} == {"s1": 24, "s2": 12, "s3": 3, "s4": 1}
 
 
-def test_calls_emergent_directly_with_claude_and_no_temperature(scratch, monkeypatch):
-    import emergentintegrations.llm.chat as E
-    seen = {}
+def test_round2_calls_openai_directly_with_exact_ids_and_list_prices(scratch, monkeypatch):
+    seen = []
 
-    class Chat:
-        def __init__(self, api_key, session_id, system_message):
-            seen["key_is_emergent"] = api_key == "sk-emergent-test-not-real"
+    async def oa(model, system, messages, max_tokens=2048, *, with_usage=False, model_id=None):
+        seen.append((model, model_id, max_tokens))
+        return '{"ok": true}', SimpleNamespace(input_tokens=1000, output_tokens=100, cache_read_input_tokens=200, provider="openai")
+    monkeypatch.setattr(provider, "openai_text", oa)
+    monkeypatch.setattr(W, "call", W.openai_call)
+    assert W.ask(W.HAIKU, "x", 10, "t") == '{"ok": true}' and W.ask(W.SONNET, "x", 10, "t") == '{"ok": true}'
+    assert seen == [("gpt-5.4-mini", "gpt-5.4-mini", 10), ("gpt-5.5", "gpt-5.5", 10)]
+    mini = (800 * 0.75 + 200 * 0.075 + 100 * 4.5) / 1e6
+    big = (800 * 5.0 + 200 * 0.50 + 100 * 30.0) / 1e6
+    assert W.spent() == round(mini + big, 4) and W.BUCKET == "neet-match-openai" and W.R1_BUCKET == "neet-match-emergent"
 
-        def with_model(self, prov, model):
-            seen["model"] = (prov, model)
-            return self
 
-        def with_params(self, **p):
-            seen["params"] = p
-            return self
+def test_round2_writer_prompt_has_lessons_and_siblings(scratch, monkeypatch):
+    d, cs = scratch
+    got = []
+    monkeypatch.setattr(W, "ask", lambda model, p, mt, tag: got.append((model, p)) or '{"sets": []}')
+    W.write_chunk(CH, "Botany", "T", "11", cs[:1], ["Alpha organelle"])
+    model, p = got[0]
+    assert model == "gpt-5.5" and "No non-NCERT trivia" in p and "worked-exercise anchors" in p and "SIBLING ANCHOR PAIRS" in p
+    assert "at most 28 characters" in p and "anchor is at most 24 characters" in p
 
-        async def send_message_with_tools(self, m):
-            return SimpleNamespace(content='{"ok": true}', usage=SimpleNamespace(input_tokens=1000, output_tokens=100))
-    monkeypatch.setattr(E, "LlmChat", Chat)
-    monkeypatch.setattr(W, "call", W.emergent_text)
-    assert W.ask(W.HAIKU, "x", 10, "t") == '{"ok": true}'
-    assert seen == {"key_is_emergent": True, "model": ("anthropic", "claude-haiku-5-5"), "params": {"max_tokens": 10, "extra_body": {"thinking": {"type": "disabled"}}}}
-    assert W.spent() == round((1000 * 1.0 + 100 * 5.0) / 1e6, 4) and W.BUCKET == "neet-match-emergent"
+
+def test_round2_order_botany_zoology_then_6_to_8():
+    import features.match.neet134b as M
+    order = [c for c, _ in M.chapter_order()]
+    subj = M.chapters()
+    first_non_bot = next(i for i, c in enumerate(order) if subj[c] != "Botany")
+    assert all(subj[c] == "Botany" for c in order[:first_non_bot]) and subj[order[first_non_bot]] == "Zoology"
 
 
 def test_composer_prefers_3_tile_sets_on_neet_only():

@@ -38,6 +38,12 @@ def _openai(monkeypatch, create, ids=("gpt-5", "gpt-5.5", "gpt-5.5-mini", "gpt-5
             made.append(kw)
             self.chat = types.SimpleNamespace(completions=types.SimpleNamespace(create=create))
             self.models = _Models()
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
     mod.AsyncOpenAI = AsyncOpenAI
     monkeypatch.setitem(sys.modules, "openai", mod)
     monkeypatch.setattr(llm, "_oa_ids", {})
@@ -178,6 +184,7 @@ def test_model_map_from_models_list(monkeypatch):
     assert m["claude-haiku-5-5"] == m["gemini-2.5-flash"] == m["gemini-3-flash-preview"] == "gpt-5.5-mini"
 
 
-def test_p134b_writer_stays_emergent_direct():
+def test_p134b_writer_is_not_in_the_chain():
+    """round 1 called Emergent directly; round 2 (Change 2) calls provider.openai_text directly - never the fallback chain"""
     src = open("features/match/neet134b.py").read()
-    assert "llm.complete(" not in src and "LlmChat(api_key=os.environ[\"EMERGENT_LLM_KEY\"]" in src
+    assert "provider.complete(" not in src and "llm.complete(" not in src and "provider.openai_text(" in src

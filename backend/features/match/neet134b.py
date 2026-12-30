@@ -26,7 +26,10 @@ from features.match.neet134 import CW_STOP, INVIS, _tok, anchor_fault, cards, ch
 from features.match.store import CHAPTERS, SETS, refresh_chapter, syllabus_chapters
 
 WORK = Path("/app/memory/product/phase134b/work")
-REL, OWNER, BUCKET, CAP = "p134b-neet-writer", "mf", "neet-match-emergent", 40.0
+REL, OWNER, BUCKET, CAP = "p134b-neet-writer", "mf", "neet-match-openai", 40.0
+# Change 2 (30 Dec, owner: "Start neet match with open AI"): round 2 calls OpenAI directly (provider.openai_text, exact model ids),
+# never another paid provider; any OpenAI failure pauses the run cleanly (resume per chapter). Round 1's Emergent bucket stays booked.
+R1_BUCKET = "neet-match-emergent"
 
 
 def _fits(t: str, chars: int) -> bool:
@@ -34,14 +37,15 @@ def _fits(t: str, chars: int) -> bool:
     return f2.tilefit.fits(t) and len(t.replace("\u00ad", "")) <= chars
 
 
-SONNET, HAIKU = "claude-sonnet-5-5", "claude-haiku-5-5"  # Emergent key names (witcards engine: 80 / 5283 successful calls)
-PRICE = {SONNET: (3.0, 15.0), HAIKU: (1.0, 5.0)}  # USD per million input / output tokens (= witcards core.PRICE for these names)
+SONNET, HAIKU = "gpt-5.5", "gpt-5.4-mini"  # round 2: writer + strict checker / first-pass checker (provider-check's models.list map)
+# OpenAI list prices, USD per million tokens (standard tier, prompts < 272k): input, output (reasoning tokens bill as output), cached input
+PRICE = {SONNET: (5.0, 30.0, 0.50), HAIKU: (0.75, 4.50, 0.075)}
 SPEND, SIDE = "p134b_spend", "match_neet_p134b_log"
 CHUNK, PROBE, PROBE_MISS_MAX = 40, 0.15, 0.05
 # root (29 Dec, decision b): the approved P134b bar - caught >= 95 %, two-fit >= 9/10, goods flagged <= 40 % (strict Sonnet flags on
 # borderline two-fit are correct behaviour). writer_prompt.md section 3's original bar was 90 % / 9/10 / 5 %.
 BAR = {"caught": 95.0, "good_flagged": 40.0}
-MIN_LIVE, AIM_LIVE, CH_CAP = 9, 12, 2.5  # round minimum, aim, and the most one chapter may spend before it is "Coming soon"
+MIN_LIVE, AIM_LIVE, CH_CAP = 9, 12, 3.5  # round minimum, aim, and the most one chapter may spend before it is "Coming soon" (round 2: GPT-5.5 costs ~1.8x Sonnet)
 RESCUE_OK = {"standalone", "no_giveaway"}  # checker-only flags a rescue may fix; never correct / grounded / only_here
 RESCUE_GUARD = ("tile too long", "giveaway", "starts with a verb", "no subject noun", "fact flags")
 RESERVE = 0.75  # kept back from the slices: the release re-check / last calls never cross the hard cap
@@ -62,6 +66,15 @@ HARD LIMITS OF THE GAME BOARD (a tile that breaks one is thrown away by the engi
 - The anchor is at most 24 characters.
 - Write 3-4 tiles per set (not 6): fewer, sharper tiles.
 - Set "trap" to null (the board does not use it yet), and keep level_reason to 3 words."""
+WRITER_LIMITS += """
+
+ROUND-1 LESSONS (root's review rejected these; never write them):
+- No non-NCERT trivia: pH of foods or saliva, lab safety ("use only in fume hoods"), blood alcohol, molar masses, Nobel years,
+  etymology, half-lives of new elements, brand or industrial details. Every tile must be a fact the NCERT chapter itself teaches.
+- No generic or worked-exercise anchors: not "Holistic health", "Medical assistance", "Social influencers", "Metabolites for
+  Welfare", not "R = 15 cm mirror" or a numbered exercise. An anchor is one specific NCERT term, law, structure or process.
+- A tile must be self-contained next to its anchor (no "Holds only for relaxed eye"), and FALSE for every other anchor of the chapter,
+  above all its SIBLINGS listed below (anchors sharing a head term or concept). If a fact is true of a sibling too, do not write it."""
 CHECKER = PROMPTS.split("## 2. CHECKER")[1].split("```")[1].strip()
 # calibration try 1 (29 Dec): the strict tier answered "unsure: short fragment" for every short tile (root's section 3 counts short
 # tiles like "Autosomes = 22 pairs" as GOOD). This note defines "standalone" as the board shows it: anchor + tile, read together.
@@ -92,7 +105,12 @@ async def emergent_text(model: str, system: str, messages: list, max_tokens: int
     return (r.content or "", r.usage) if with_usage else (r.content or "")
 
 
-call = emergent_text  # tests swap this for a mocked client
+async def openai_call(model: str, system: str, messages: list, max_tokens: int, *, with_usage: bool = True, temperature=None):
+    """one direct OpenAI call (round 2); no other provider, no fallback"""
+    return await provider.openai_text(model, system, messages, max_tokens, with_usage=with_usage, model_id=model)
+
+
+call = openai_call  # tests swap this for a mocked client
 # writer_prompt.md rule 1 (root): never "anything starting with is/are/has/was/can/which/that/where", nor the P134 pronoun/connective
 # fragments. Unlike P134's $0 cutter, a capitalised verb-led tile about the anchor ("Produces 2 ATP net per glucose") is allowed.
 ROOT_LEAD = re.compile(r"^(is|are|was|were|be|been|has|have|had|can|could|may|might|which|that|where|who|whom|whose|what|when|while|whereas|"
@@ -118,41 +136,44 @@ def status(**kw) -> dict:
     p = WORK / "status.json"
     st = json.loads(p.read_text()) if p.exists() else {"state": "idle"}
     st.update(kw)
-    done = sorted(f.stem for f in (WORK / "ch").glob("*.json") if json.loads(f.read_text()).get("stage") == "done") if (WORK / "ch").exists() else []
-    st.update(spent=spent(), cap=CAP, chapters_done=len(done), chapters_total=len(chapters()), emergent_usd=spent(), anthropic_usd=0.0, updated_at=now())
-    st["line"] = f"{st['state']}: ${st['spent']:.2f} / ${CAP:.0f}, chapters {st['chapters_done']}/{st['chapters_total']}"
+    done = sorted(f.stem for f in (WORK / "ch2").glob("*.json") if json.loads(f.read_text()).get("stage") == "done") if (WORK / "ch2").exists() else []
+    r1 = round(float(sum(r["usd"] for r in db()[SPEND].find({"bucket": R1_BUCKET}, {"usd": 1}))), 4)
+    st.update(spent=spent(), cap=CAP, bucket=BUCKET, round=2, chapters_done=len(done), chapters_total=len(chapters()), openai_usd=spent(),
+              round1_emergent_usd=r1, anthropic_usd=0.0, updated_at=now())
+    st["line"] = f"{st['state']}: ${st['spent']:.2f} / ${CAP:.0f} OpenAI (round 2), chapters {st['chapters_done']}/{st['chapters_total']}"
     p.write_text(json.dumps(st, indent=1))
     return st
 
 
 def ask(model: str, prompt: str, max_tokens: int, tag: str) -> str:
-    """one Emergent call, booked in the P134b ledger (bucket neet-match-emergent); the cap is checked before every call"""
-    import os
-    if not os.environ.get("EMERGENT_LLM_KEY"):
-        status(state="paused", reason="EMERGENT_LLM_KEY not set")
-        raise Paused("Emergent key missing")
-    est = (len(prompt) / 3.5 * PRICE[model][0] + max_tokens * PRICE[model][1]) / 1e6
+    """one OpenAI call, booked in bucket neet-match-openai (tokens x list price); the cap is checked before every call. Timeouts /
+    connection / 5xx / rate limits get 2 retries; anything else, or a third failure, pauses the run cleanly (no other provider)."""
+    if not provider.openai_available():
+        status(state="paused", reason="OPENAI_API_KEY not set")
+        raise Paused("OpenAI key missing")
+    pin, pout, _pc = PRICE[model]
+    est = (len(prompt) / 3.5 * pin + (max_tokens + 512) * pout) / 1e6
     if spent() + est > CAP:
         status(state="paused", reason=f"cap ${CAP:.0f} reached")
         raise Paused("cap reached")
-    for attempt in range(4):
+    for attempt in range(3):
         try:
-            text, u = asyncio.run(call(model, "Reply with JSON only.", [provider.user_message(prompt)], max_tokens, with_usage=True, temperature=0.2))
+            text, u = asyncio.run(call(model, "Reply with JSON only.", [provider.user_message(prompt)], max_tokens, with_usage=True))
             break
         except Exception as e:  # noqa: BLE001 - classify, never fall back
-            msg = provider.sanitize(str(e)).lower()
-            if any(k in msg for k in ("budget", "credit", "balance", "billing", "insufficient", "quota", "402")):
-                status(state="paused", reason="Universal Key balance khatam (budget/credit error) - owner top-up needed")
-                raise Paused("out of credit") from None
-            if "authentication" in msg or "invalid api key" in msg or "401" in msg:
-                status(state="paused", reason="Emergent key invalid")
-                raise Paused("key invalid") from None
-            if attempt == 3:
-                raise
-            asyncio.run(asyncio.sleep(5 * (attempt + 1)))
+            name, msg = type(e).__name__, provider.sanitize(str(e)).lower()
+            transient = name in ("APITimeoutError", "APIConnectionError", "InternalServerError", "RateLimitError", "TimeoutError") and "quota" not in msg
+            if transient and attempt < 2:
+                asyncio.run(asyncio.sleep(10 * (attempt + 1)))
+                continue
+            why = ("OpenAI credit / quota (insufficient_quota) - owner top-up needed" if any(k in msg for k in ("quota", "billing", "credit", "balance"))
+                   else "OpenAI key invalid" if name == "AuthenticationError" or "401" in msg else f"OpenAI call failed ({name})")
+            status(state="paused", reason=why)
+            raise Paused(why) from None
     tin, tout = int(getattr(u, "input_tokens", 0) or 0), int(getattr(u, "output_tokens", 0) or 0)
-    usd = (tin * PRICE[model][0] + tout * PRICE[model][1]) / 1e6 or est  # no usage reported -> book the estimate
-    db()[SPEND].insert_one({"bucket": BUCKET, "model": model, "tag": tag, "in": tin, "out": tout, "usd": usd, "at": now()})
+    cached = min(tin, int(getattr(u, "cache_read_input_tokens", 0) or 0))
+    usd = ((tin - cached) * pin + cached * _pc + tout * pout) / 1e6 or est  # no usage reported -> book the estimate
+    db()[SPEND].insert_one({"bucket": BUCKET, "model": model, "tag": tag, "in": tin, "cached_in": cached, "out": tout, "usd": usd, "at": now()})
     return text
 
 
@@ -176,10 +197,21 @@ def card_text(c: dict) -> str:
 
 
 # ---------------------------------------------------------------- write + map + $0 guards
+def siblings(ch: str) -> list:
+    """the chapter's reviewed sibling anchor pairs (match_conflicts, sources p134b:sibling), as anchor texts"""
+    d = db()
+    pairs = list(d["match_conflicts"].find({"chapter_id": ch, "active": True, "sources": "p134b:sibling"}, {"a": 1, "b": 1}))
+    names = {x["set_id"]: x["anchor"]["text"] for x in d[SETS].find({"set_id": {"$in": [i for p in pairs for i in (p["a"], p["b"])]}}, {"set_id": 1, "anchor.text": 1})}
+    return sorted([names[p["a"]], names[p["b"]]] for p in pairs if p["a"] in names and p["b"] in names)
+
+
 def write_chunk(ch: str, subject: str, title: str, cls: str, chunk: list, anchors: list) -> dict:
     p = (WRITER.replace("{subject}", subject).replace("{chapter}", title).replace("{class}", cls) + WRITER_LIMITS
          + "\n\nANCHORS ALREADY LIVE OR WRITTEN IN THIS CHAPTER (do not reuse them or near-synonyms; tiles must be false for them too):\n"
-         + json.dumps(anchors, ensure_ascii=False) + "\n\nCARDS:\n" + json.dumps([card_json(c) for c in chunk], ensure_ascii=False))
+         + json.dumps(anchors, ensure_ascii=False)
+         + "\n\nSIBLING ANCHOR PAIRS IN THIS CHAPTER (never dealt together; a new anchor that shares a head term or concept with one of the"
+           " anchors above is a sibling too, and every tile must be false for it):\n" + json.dumps(siblings(ch), ensure_ascii=False)
+         + "\n\nCARDS:\n" + json.dumps([card_json(c) for c in chunk], ensure_ascii=False))
     t = ask(SONNET, p, min(16000, 1800 * len(chunk) + 800), f"write:{ch}")
     out = _json(t)
     if not out.get("sets") and '"sets"' in (t or ""):  # cut off at max_tokens: keep every complete set before the cut
@@ -526,9 +558,9 @@ def calibrate(model: str = HAIKU, rs: int = 1345) -> dict:
 
 
 # ---------------------------------------------------------------- per chapter, checkpointed
-def _ck(ch: str) -> Path:
-    (WORK / "ch").mkdir(parents=True, exist_ok=True)
-    return WORK / "ch" / f"{ch}.json"
+def _ck(ch: str) -> Path:  # round 2 checkpoints (round 1's are kept in work/ch)
+    (WORK / "ch2").mkdir(parents=True, exist_ok=True)
+    return WORK / "ch2" / f"{ch}.json"
 
 
 def _log() -> dict:
@@ -730,22 +762,23 @@ def approve_bar() -> dict:
 
 
 def chapter_order() -> list:
-    """root: NEET weightage / most-played first - Rapid Fire NEET sessions' card links per chapter; ties: Biology first."""
+    """Change 2 (root): Botany first, then Zoology, then the chapters at 6-8 live sets, then the rest by play counts (Rapid Fire NEET
+    sessions' card links per chapter). Chapters already at >= 9 live sets are skipped by run()."""
     from collections import Counter
-    plays = Counter()
+    plays, live = Counter(), Counter(x["chapter_id"] for x in db()[SETS].find({"chapter_id": {"$regex": "^neet-"}, "status": "published"}, {"chapter_id": 1}))
     for x in db()["rf_sessions"].find({"exam": "NEET"}, {"links": 1}):
         for c in (x.get("links") or {}).values():
             if isinstance(c, str):
                 plays[c] += 1
-    bio = lambda sub: 0 if sub in ("Botany", "Zoology", "Biology") else 1  # noqa: E731
-    return sorted(chapters().items(), key=lambda kv: (-plays[kv[0]], bio(kv[1]), kv[0]))
+    tier = lambda ch, sub: 0 if sub == "Botany" else 1 if sub == "Zoology" else 2 if 6 <= live[ch] <= 8 else 3  # noqa: E731
+    return sorted(chapters().items(), key=lambda kv: (tier(*kv), -live[kv[0]], -plays[kv[0]], kv[0]))
 
 
 def run(only: list | None = None, max_chunks: int = 1, limit: int | None = None) -> dict:
-    cal = WORK / f"calibration_{HAIKU}.json"
+    cal = WORK / f"calibration_{HAIKU}.json"  # round 2: calibration_gpt-5.4-mini.json (round 1's Claude file is kept)
     if not cal.exists() or not json.loads(cal.read_text()).get("pass"):
         return status(state="blocked", reason="checker not calibrated (run calibrate first)")
-    rng, probe = random.Random(1346), json.loads((WORK / "probe.json").read_text()) if (WORK / "probe.json").exists() else {"n": 0, "miss": 0, "escalated": False}
+    rng, probe = random.Random(1346), json.loads((WORK / "probe_r2.json").read_text()) if (WORK / "probe_r2.json").exists() else {"n": 0, "miss": 0, "escalated": False}
     status(state="running", reason="")
     todo = [(ch, sub) for ch, sub in chapter_order() if not only or ch in only]
     try:
@@ -753,16 +786,18 @@ def run(only: list | None = None, max_chunks: int = 1, limit: int | None = None)
         for ch, subject in todo:  # depth-first: each chapter to AIM_LIVE (or its cards / CH_CAP) before the next
             if _ck(ch).exists() and json.loads(_ck(ch).read_text()).get("stage") == "done":
                 continue
+            if db()[SETS].count_documents({"chapter_id": ch, "status": "published"}) >= MIN_LIVE:  # round 2: playable already
+                continue
             if limit is not None and n >= limit:  # run1: one chapter per process (litellm leaks threads per asyncio.run)
                 return status(state="running", reason="next chapter in a fresh process", probe=probe)
             n += 1
             if CAP - RESERVE - spent() < 0.4:
                 raise Paused("cap reached")
             run_chapter(ch, subject, rng, probe, budget=min(CH_CAP, CAP - RESERVE - spent()))
-            (WORK / "probe.json").write_text(json.dumps(probe))
+            (WORK / "probe_r2.json").write_text(json.dumps(probe))
             status(state="running", probe=probe)
     except Paused as e:
-        (WORK / "probe.json").write_text(json.dumps(probe))
+        (WORK / "probe_r2.json").write_text(json.dumps(probe))
         return status(state="paused", reason=str(e), probe=probe, paused=str(e))
     return status(state="done", reason="", probe=probe)
 

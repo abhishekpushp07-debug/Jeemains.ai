@@ -70,8 +70,8 @@ async def resolve_openai_models() -> dict:
     if not _oa_ids:
         try:
             from openai import AsyncOpenAI
-            client = AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"), timeout=20, max_retries=1)
-            _oa_ids.update(_gpt5([m.id async for m in client.models.list()]))
+            async with AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"), timeout=20, max_retries=1) as client:
+                _oa_ids.update(_gpt5([m.id async for m in client.models.list()]))
         except Exception as e:  # noqa: BLE001
             log.warning("openai models.list failed (%s); using default model ids", type(e).__name__)
             _oa_ids.update(OPENAI_DEFAULT)
@@ -147,13 +147,14 @@ async def anthropic_text(model: str, system: str, messages: list[dict], max_toke
     return (text, usage) if with_usage else text
 
 
-async def _openai(model: str, system: str, messages: list[dict], max_tokens: int):
+async def _openai(model: str, system: str, messages: list[dict], max_tokens: int, model_id: str | None = None):
     from openai import AsyncOpenAI
     await resolve_openai_models()
-    client = AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"), timeout=TIMEOUT_S, max_retries=1)
-    # GPT-5.x reasons first: low effort + headroom so the answer itself still fits; no temperature (GPT-5 takes the default only)
-    r = await client.chat.completions.create(model=openai_model(model), messages=openai_messages(system, messages),
-                                             max_completion_tokens=max_tokens + 512, reasoning_effort="low")
+    # GPT-5.x reasons first: low effort + headroom so the answer itself still fits; no temperature (GPT-5 takes the default only).
+    # `async with` closes the HTTP client inside this event loop (a CLI's asyncio.run would otherwise log "Event loop is closed").
+    async with AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"), timeout=TIMEOUT_S, max_retries=1) as client:
+        r = await client.chat.completions.create(model=model_id or openai_model(model), messages=openai_messages(system, messages),
+                                                 max_completion_tokens=max_tokens + 512, reasoning_effort="low")
     text = (r.choices[0].message.content or "") if r.choices else ""
     if not text.strip():
         raise RuntimeError("openai returned an empty answer")
@@ -163,9 +164,9 @@ async def _openai(model: str, system: str, messages: list[dict], max_tokens: int
                                  cache_read_input_tokens=int(cached), provider="openai")
 
 
-async def openai_text(model: str, system: str, messages: list[dict], max_tokens: int = 2048, *, with_usage: bool = False):
-    """OpenAI only, no fallback (provider-check). with_usage -> (text, usage)."""
-    text, usage = await _openai(model, system, messages, max_tokens)
+async def openai_text(model: str, system: str, messages: list[dict], max_tokens: int = 2048, *, with_usage: bool = False, model_id: str | None = None):
+    """OpenAI only, no fallback (provider-check, the P134b round-2 writer). model_id pins an exact OpenAI id. with_usage -> (text, usage)."""
+    text, usage = await _openai(model, system, messages, max_tokens, model_id)
     return (text, usage) if with_usage else text
 
 
