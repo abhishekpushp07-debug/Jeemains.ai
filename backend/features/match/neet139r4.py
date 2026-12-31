@@ -95,6 +95,11 @@ def next_one() -> dict:
         W.WRITER_LIMITS += PB_NOTE if ch == PBLOCK else PHYS_NOTE if sub == "Physics" else ""
         u0, n0 = W.spent(), _live(ch)
         try:
+            ckp = W._ck(ch)  # a chapter re-queued after a fix: its "done" checkpoint must not stop the new pass
+            if ckp.exists() and _live(ch) < target:
+                c0 = json.loads(ckp.read_text())
+                if c0.get("stage") == "done":
+                    ckp.write_text(json.dumps({**c0, "stage": "retry"}, indent=1))
             had = _ck_usd(ch)  # run_chapter's budget is the chapter's cumulative round-4 spend: add this pass's allowance to it
             W.run_chapter(ch, sub, random.Random(1394), {"n": 0, "miss": 0, "escalated": False}, target=target, budget=had + left)
         except W.Paused as e:
@@ -129,13 +134,11 @@ def listing(ch: str | None = None) -> list:
 
 def publish(decisions: dict) -> dict:
     """the hand review: {set_id: "ok" | "drop:<tile>|<tile>" | "refuse:<why>"}; ok/drop publish (>= 2 tiles left), refuse quarantines.
-    Every pending set needs a decision. Then the release record, the touched chapters' packs and the Match release export."""
+    Undecided pending sets stay pending (the next batch). Then the release record, the touched chapters' packs and the Match release export."""
     setup()
     d, now = W.db(), W.now()
     pend = {x["set_id"]: x for x in d[W.SETS].find({"chapter_id": {"$regex": "^neet-"}, "status": "pending"}, {"_id": 0})}
-    miss = sorted(set(pend) - set(decisions))
-    if miss:
-        raise SystemExit(f"{len(miss)} pending sets have no hand decision, e.g. {miss[:3]}")
+    # a batch = the pending sets that already have a hand decision; sets written since stay pending for the next batch
     log, n, chs = W._log(), {"published": 0, "refused": 0, "tiles_dropped": 0}, set()
     for sid, dec in decisions.items():
         x = pend.get(sid)
@@ -165,8 +168,33 @@ def publish(decisions: dict) -> dict:
     return n
 
 
+
+def regate(ch: str | None = None) -> dict:
+    """round-4 sets quarantined "under 2 checked facts" before 31 Dec 12:00: the import gate's Sonnet replies were cut off by the
+    reasoning budget (max_tokens 1000 + 35/item, every tile U), so good sets fell out. Re-run the fixed gate on them; a set it keeps
+    goes back to PENDING (the hand review is the final check), the rest stay quarantined."""
+    from features.match import tilecheck139 as T
+    setup()
+    d, log, n = W.db(), W._log(), {"regated": 0, "pending": 0}
+    q = {"quarantine.release": W.REL, "quarantine.why": ["under 2 checked facts"], "fact_pool.1": {"$exists": True}, **({"chapter_id": ch} if ch else {})}
+    by = {}
+    for s in d[W.SETS].find(q, {"_id": 0}):
+        by.setdefault(s["chapter_id"], []).append(s)
+    for c, ss in by.items():
+        good, _ = T.gate([dict(s) for s in ss], c, model=W.SONNET)
+        n["regated"] += len(ss)
+        for g in good:
+            d[W.SETS].update_one({"set_id": g["set_id"]}, {"$set": {"status": "pending", "fact_pool": g["fact_pool"], "pending": {"release": W.REL, "at": W.now(), "via": "regate"},
+                                                                  **({"beyond_ncert": g["beyond_ncert"]} if g.get("beyond_ncert") else {})}, "$unset": {"quarantine": ""}})
+            log["quarantined"] = [x for x in log["quarantined"] if x != g["set_id"]]
+            log.setdefault("pending", []).append(g["set_id"])
+            n["pending"] += 1
+    W._save_log(log)
+    return n
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "publish":
         print(json.dumps(publish(json.loads(Path(sys.argv[2]).read_text()))))
     else:
-        print(json.dumps({"next": next_one, "status": status}[sys.argv[1]](), indent=1, default=str)[:3000])
+        print(json.dumps({"next": next_one, "status": status, "regate": regate}[sys.argv[1]](), indent=1, default=str)[:3000])

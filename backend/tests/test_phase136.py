@@ -62,7 +62,8 @@ def test_round3_spend_pilot_and_status():
 
 def test_manual_review_covers_every_new_live_set_and_quarantines_never_delete():
     d = W.db()
-    live = [s["set_id"] for s in d[W.SETS].find({"chapter_id": {"$regex": "^neet-"}, "imported_at": {"$gte": "2026-12-30T04"}, "status": "published"}, {"set_id": 1})]
+    live = [s["set_id"] for s in d[W.SETS].find({"chapter_id": {"$regex": "^neet-"}, "imported_at": {"$gte": "2026-12-30T04"}, "status": "published",
+                                                "reviewed.by": {"$ne": "p139 r4 hand review"}}, {"set_id": 1})]  # round 4 has its own hand review
     rev = {"mf-neetw-wc-" + ln.split()[1] for ln in (P136 / "review_decisions.txt").read_text().splitlines() if ln[:2] in ("K ", "D ", "Q ")}
     assert live and not set(live) - rev
     q = [x["set_id"] for r in d["match_neet_p134b_log"].find({"kind": "p136-review"}) for x in r["decisions"] if x["action"] == "quarantine"]

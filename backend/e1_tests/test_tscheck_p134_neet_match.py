@@ -67,7 +67,8 @@ def test_coverage_counts():
     # Phase 136 (31 Dec): round 3 on the Emergent key ($38.88 of $40) + the main agent's full manual review
     # Phase 139 (iteration_149): counts follow the reviewed release records (P139 v2 + iteration_149 fixes; round 4 is pending)
     w = json.load(open("/app/memory/product/phase134b/work/release.json"))
-    assert sum(from_db.values()) == len(set(w["published"]))
+    r4 = json.load(open("/app/memory/product/phase139/work/r4/release.json")).get("published", [])  # round 4, hand-reviewed batches
+    assert sum(from_db.values()) == len(set(w["published"]) | set(r4))
     assert len([c for c, n in from_db.items() if n >= 9]) >= 51
 
 

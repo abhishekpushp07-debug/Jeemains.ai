@@ -66,7 +66,7 @@ def judge(ch: str, items: list, model: str, tag: str, size: int = 30) -> dict:
         part = items[i:i + size]
         txt = W.ask(model, PROMPT.format(chapter=m["title"], book=book(ch), units="; ".join(m["units"]), topics=m["topics"],
                                          extra=PBLOCK_RULE if ch == PBLOCK else "", items="\n".join(f"{k + 1}. {t}" for k, (_, t) in enumerate(part))),
-                    1000 + 35 * len(part), tag)  # Sonnet 5.5 always thinks (~300-600 tokens, measured; "disabled" is ignored)  # Sonnet/Haiku 5.5 spend reasoning tokens out of max_tokens first
+                    3000 + 40 * len(part), tag)  # Sonnet 5.5 always thinks (up to ~2k tokens on a 13-item p-Block batch) (~300-600 tokens, measured; "disabled" is ignored)  # Sonnet/Haiku 5.5 spend reasoning tokens out of max_tokens first
         v = dict(re.findall(r'"(\d+)"\s*:\s*"([^"]*)"', txt or ""))  # pairs, so a cut-off reply loses only its tail
         for k, (key, _) in enumerate(part):
             out[key] = cls_of(str(v.get(str(k + 1), "U")))
