@@ -164,6 +164,7 @@ SHARED_STATE_MODULES = {"test_p117_t1_public.py",  # checks the public ingress i
 
 
 SUPERSEDED = {  # tests of an earlier state the owner/root changed on purpose (each names its replacement)
+    "test_phase134b.py::test_round2_order_botany_zoology_then_6_to_8": "Phase 139 Round 4: Botany and Zoology are complete, so chapter_order now leads with the next gaps (p-Block, Physics, Chemistry); tests/test_phase139.py + neet139r4 plan cover the R4 order",
     "test_phase134.py::test_portal_neet_off_and_quarantine_kept": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
     "test_phase134.py::test_neet_content_hidden_off_preview_and_sets_are_neets_own": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
     "test_match_release_r1.py::test_release_files_check_and_hold_only_jee": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",

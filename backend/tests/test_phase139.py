@@ -114,8 +114,14 @@ def test_neet_portal_on_only_playable_chapters_open():
                 assert ch["set_count"] == 0 and ch["coming_soon"] and ch["live_sets"] == live[ch["chapter_id"]]
             else:
                 assert ch["set_count"] == live[ch["chapter_id"]] and "coming_soon" not in ch
-        soon = next(k for k, n in live.items() if 0 < n < NEET_MIN_LIVE)
         ok = next(k for k, n in live.items() if n >= NEET_MIN_LIVE)
+        empty = next((k for k, n in live.items() if n == 0), None)
+        if empty:  # a chapter with no live sets is refused with a clear 4xx too
+            r = c.post("/sessions", json={"chapter_id": empty, "level": 10, "rules_version": "3.0.0"}, headers=h)
+            assert 400 <= r.status_code < 500, r.text
+        soon = next((k for k, n in live.items() if 0 < n < NEET_MIN_LIVE), None)
+        if soon is None:  # Round 4 lifted every partly-filled chapter to 9+; nothing left in 1..8
+            return
         r = c.post("/sessions", json={"chapter_id": soon, "level": 10, "rules_version": "3.0.0"}, headers=h)
         assert r.status_code == 409 and r.json()["error"]["code"] == "chapter_coming_soon"
         r = c.post("/sessions", json={"chapter_ids": [ok, soon], "level": 10, "rules_version": "3.0.0"}, headers=h)

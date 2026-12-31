@@ -94,4 +94,8 @@ def test_pool_quotes_and_limits():
 
 
 def test_counts_consistent():
-    assert db.match_v1_sets.count_documents(Q) == 597
+    # iteration_150: Round 4 batches publish through the release, so the live count follows the exported manifest (597 before R4)
+    import json as _j
+    from pathlib import Path as _P
+    m = _j.loads(_P("/app/backend/data/match_release/manifest.json").read_text())["neet"]
+    assert db.match_v1_sets.count_documents(Q) == m["published_sets"] >= 597
