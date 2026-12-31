@@ -61,7 +61,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1 }, card: { backgroundColor: colors.custom_gameCard, borderColor: colors.border, shadowColor: colors.custom_gameBg },
   empty: { padding: 24, alignItems: "center", gap: 14 }, center: { textAlign: "center" },
   modal: { flex: 1, justifyContent: "flex-end", backgroundColor: colors.custom_overlay }, backdrop: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
-  sheet: { maxHeight: "86%", backgroundColor: colors.surfaceSecondary, borderTopLeftRadius: 28, borderTopRightRadius: 28, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 20 },
-  sheetHeader: { height: 48, alignItems: "center", justifyContent: "center" }, handle: { width: 38, height: 4, borderRadius: 4, backgroundColor: colors.borderStrong }, close: { position: "absolute", right: -4, height: 44, width: 44, alignItems: "center", justifyContent: "center" },
+  // P141r2 (REQ-14114): the sheet is clear dark glass on the plain navy stage - one fill, one soft light hairline
+  sheet: { maxHeight: "86%", backgroundColor: "rgba(22,27,42,0.96)", borderTopLeftRadius: 28, borderTopRightRadius: 28, borderWidth: 1, borderColor: "rgba(255,255,255,0.14)", paddingHorizontal: 20 },
+  sheetHeader: { height: 48, alignItems: "center", justifyContent: "center" }, handle: { width: 38, height: 4, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.3)" }, close: { position: "absolute", right: -4, height: 44, width: 44, alignItems: "center", justifyContent: "center" },
   sheetContent: { gap: 16, paddingBottom: 8 },
 });

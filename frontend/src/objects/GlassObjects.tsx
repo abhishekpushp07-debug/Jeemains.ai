@@ -149,8 +149,9 @@ const tickPath = (major: boolean) => Array.from({ length: 37 }, (_, i) => i)
 const TICKS_MAJOR = tickPath(true); // drawn as two paths, not 37 elements, to keep the first paint cheap
 const TICKS_MINOR = tickPath(false);
 
-/** Glass dial (Rank): tick ring, a quiet accent arc and a glass lens. The needle sways gently (decorative). */
-export function GlassDial({ size }: { size: number }) {
+/** `accent` (P141r2): the Rank card's own colour for the object's coloured parts (default: the theme accent).
+ *  Glass dial (Rank): tick ring, a quiet accent arc and a glass lens. The needle sways gently (decorative). */
+export function GlassDial({ size, accent }: { size: number; accent?: string }) {
   const { scheme, colors } = useTheme();
   const { decor } = useMotion();
   const id = uid(useId());
@@ -174,8 +175,8 @@ export function GlassDial({ size }: { size: number }) {
             <Stop offset="1" stopColor={d ? "#FFFFFF" : "#E4E8F0"} stopOpacity={d ? 0.04 : 1} />
           </RadialGradient>
           <LinearGradient id={`${id}a`} x1="0" y1="1" x2="1" y2="0">
-            <Stop offset="0" stopColor={colors.brandPrimary} stopOpacity={0.35} />
-            <Stop offset="1" stopColor={colors.brandPrimary} stopOpacity={1} />
+            <Stop offset="0" stopColor={(accent ?? colors.brandPrimary)} stopOpacity={0.35} />
+            <Stop offset="1" stopColor={(accent ?? colors.brandPrimary)} stopOpacity={1} />
           </LinearGradient>
         </Defs>
         <Path d={TICKS_MINOR} stroke={colors.objectLine} strokeOpacity={0.55} strokeWidth="0.9" strokeLinecap="round" fill="none" />
@@ -196,7 +197,7 @@ export function GlassDial({ size }: { size: number }) {
 }
 
 /** Glass list (Rank "Cut off"): three stacked glass rows, each with a quiet tick and a line. */
-export function GlassStack({ size }: { size: number }) {
+export function GlassStack({ size, accent }: { size: number; accent?: string }) {
   const { scheme, colors } = useTheme();
   const id = uid(useId());
   const d = scheme === "dark";
@@ -222,7 +223,7 @@ export function GlassStack({ size }: { size: number }) {
           <G key={i} opacity={r.o}>
             <Rect x={r.x} y={r.y} width={92 - r.x * 1.2} height="18" rx="9" fill={`url(#${id}f)`} stroke={`url(#${id}r)`} strokeWidth="1" />
             <Rect x={r.x + 6} y={r.y + 2} width={50} height="4" rx="2" fill="#FFFFFF" opacity={d ? 0.18 : 0.9} />
-            <Circle cx={r.x + 11} cy={r.y + 9} r="4" fill="none" stroke={i === 2 ? colors.brandPrimary : colors.objectLine} strokeWidth="1.4" />
+            <Circle cx={r.x + 11} cy={r.y + 9} r="4" fill="none" stroke={i === 2 ? (accent ?? colors.brandPrimary) : colors.objectLine} strokeWidth="1.4" />
             <Line x1={r.x + 20} y1={r.y + 9} x2={r.x + 52 - i * 4} y2={r.y + 9} stroke={colors.objectLine} strokeWidth="1.4" strokeLinecap="round" />
           </G>
         ))}
@@ -232,7 +233,7 @@ export function GlassStack({ size }: { size: number }) {
 }
 
 /** Glass target rings (Rank "Target marks"): ref3-style concentric ring arcs around a small glass bead. */
-export function GlassTarget({ size }: { size: number }) {
+export function GlassTarget({ size, accent }: { size: number; accent?: string }) {
   const { scheme, colors } = useTheme();
   const d = scheme === "dark";
   const ring = d ? "rgba(255,255,255,0.12)" : "rgba(30,36,58,0.09)";
@@ -240,9 +241,9 @@ export function GlassTarget({ size }: { size: number }) {
     <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }} pointerEvents="none">
       <Svg width={size} height={size} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
         <Circle cx="50" cy="50" r="46" fill="none" stroke={ring} strokeWidth="3" />
-        <Path d={arc(-90, 150, 46)} stroke={colors.brandPrimary} strokeWidth="3" strokeLinecap="round" fill="none" />
+        <Path d={arc(-90, 150, 46)} stroke={(accent ?? colors.brandPrimary)} strokeWidth="3" strokeLinecap="round" fill="none" />
         <Circle cx="50" cy="50" r="34" fill="none" stroke={ring} strokeWidth="3" />
-        <Path d={arc(-90, 60, 34)} stroke={colors.brandPrimary} strokeOpacity={0.6} strokeWidth="3" strokeLinecap="round" fill="none" />
+        <Path d={arc(-90, 60, 34)} stroke={(accent ?? colors.brandPrimary)} strokeOpacity={0.6} strokeWidth="3" strokeLinecap="round" fill="none" />
         <Circle cx="50" cy="50" r="22" fill="none" stroke={ring} strokeWidth="3" />
       </Svg>
       <View><GlassBubble size={Math.round(size * 0.3)} /></View>

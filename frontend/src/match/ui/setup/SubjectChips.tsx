@@ -53,7 +53,6 @@ const styles = StyleSheet.create({
   rimBand: { borderRadius: 22 },
   rimOn: { padding: 2, boxShadow: "0 6px 16px rgba(40,50,120,0.22)" },
   clean: { borderRadius: 22 },
-  mark: { position: "absolute", right: -1, top: -1, width: 9, height: 9, borderRadius: 5, borderWidth: 1.5 },
   tab: { minHeight: 96, borderRadius: 20.5, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 6, alignItems: "center", gap: 8, overflow: "hidden" },
   gloss: { position: "absolute", left: 0, right: 0, top: 0, height: "45%" },
   orb: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(255,255,255,0.7)" },
@@ -90,14 +89,13 @@ const Tab = memo(function Tab({ id, on, count, onPick, w }: { id: MatchSubjectId
   return (
     <PressScale testID={`match-subject-${id}`} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} accessibilityLabel={`${s.name}${count ? `, ${count} chosen` : ""}`}
       onPress={() => onPick(id)} style={{ width: w, borderRadius: 22 }}>
-      {/* Phase 141 (REQ-14102/14106): one clean glass tab - fill, one hairline rim (the ink while chosen), one soft shadow;
-          a monochrome line icon; the subject's colour only as a small marker dot */}
+      {/* Phase 141 r2 (REQ-14113/14114): one clear glass tab - fill, one thin hairline (the subject's own colour while
+          chosen), one soft shadow; the subject's original colour orb (static) with its white icon */}
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: 22, boxShadow: `0 8px 20px -12px ${colors.dropShadow}` }]} />
-      <View style={[styles.tab, styles.clean, { backgroundColor: colors.glassTop, borderColor: on ? colors.text : colors.rim, borderWidth: on ? 1.5 : 1 }]}>
-        <View style={[styles.orb, { borderWidth: 1, borderColor: colors.hairline }]}>
-          <Icon name={s.icon} size={18} color={colors.onSurface} strokeWidth={1.6} />
-          <View style={[styles.mark, { backgroundColor: band[0], borderColor: colors.surface }]} />
-        </View>
+      <View style={[styles.tab, styles.clean, { backgroundColor: colors.glassTop, borderColor: on ? band[0] : colors.rim, borderWidth: on ? 1.5 : 1 }]}>
+        <LinearGradient colors={band} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.orb, { opacity: on ? 1 : 0.85 }]}>
+          <Icon name={s.icon} size={18} color="#FFFFFF" strokeWidth={2.1} />
+        </LinearGradient>
         <T variant="label" numberOfLines={1} style={[styles.tabName, { color: colors.text }]}>{s.name}</T>
         {count ? (
           <View style={[styles.count, { backgroundColor: colors.surfaceInverse }]}>

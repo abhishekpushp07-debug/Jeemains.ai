@@ -100,13 +100,15 @@ const TONES: Record<Tone, { hi: string; face: string; lip: string; line: string;
   danger: { hi: arena.panelHi, face: arena.panel, lip: arena.panelEdge, line: arena.danger, ink: arena.danger },
 };
 
-/** Thick raised button: glossy top, dark lower edge, and it sinks when pressed. `streak` runs a slow line of light across it. */
+/** Thick raised button: glossy top, dark lower edge, and it sinks when pressed. `streak` runs a slow line of light across it.
+ *  Phase 141 r2 (REQ-14114): Apple-flat - no raised lip, gradient face or text shadow; one flat face with a thin hairline
+ *  (the press still answers with the shared scale feedback). */
 export function RaisedButton({ label, sub, icon, glyph, onPress, disabled, busy, testID, height = 52, tone = "teal", streak, style, accessibilityLabel, children }: {
   label?: string; sub?: string; icon?: GameIconName; glyph?: IconName; onPress?: () => void; disabled?: boolean; busy?: boolean; testID?: string; height?: number; tone?: Tone;
   streak?: boolean; style?: StyleProp<ViewStyle>; accessibilityLabel?: string; children?: React.ReactNode;
 }) {
   const reduced = useStill();
-  const c = TONES[tone], lip = height >= 60 ? 7 : 5, radius = Math.min(22, height / 2.6);
+  const c = TONES[tone], lip = 0, radius = Math.min(22, height / 2.6);
   const down = useSharedValue(0), x = useSharedValue(0);
   const off = disabled || busy;
   useEffect(() => {
@@ -120,14 +122,13 @@ export function RaisedButton({ label, sub, icon, glyph, onPress, disabled, busy,
   return <Pressable testID={testID} disabled={off} accessibilityRole="button" accessibilityLabel={accessibilityLabel || (sub ? `${label}, ${sub}` : label)} accessibilityState={{ disabled: !!off, busy: !!busy }}
     onPressIn={() => { down.value = withTiming(1, { duration: 70 }); }} onPressOut={() => { down.value = withTiming(0, { duration: 130 }); }} onPress={() => { tap(); onPress?.(); }}
     style={[{ height: height + lip, borderRadius: radius, backgroundColor: c.lip, opacity: disabled ? 0.5 : 1 }, style]}>
-    <Animated.View style={[{ height, borderRadius: radius, overflow: "hidden", borderWidth: 1.5, borderColor: c.line }, face]}>
-      <LinearGradient colors={[c.hi, c.face]} style={StyleSheet.absoluteFill} />
+    <Animated.View style={[{ height, borderRadius: radius, overflow: "hidden", borderWidth: 1, borderColor: tone === "teal" ? c.face : arena.rim, backgroundColor: c.face }, face]}>
       <View pointerEvents="none" style={[styles.gloss, { borderRadius: radius }]} />
       {streak ? <Animated.View pointerEvents="none" style={[styles.streak, WEB_LOOP ? (!reduced && !off ? streakWeb() : STREAK_REST) : light]}><LinearGradient colors={[arena.clear, arena.sheen, arena.clear]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} /></Animated.View> : null}
       <View style={styles.buttonRow}>
         {busy ? <ActivityIndicator color={c.ink} /> : icon ? <GameIcon name={icon} size={big ? 44 : 30} /> : glyph ? <Icon name={glyph} size={big ? 24 : 20} color={c.ink} /> : null}
         {children || <View style={styles.buttonCopy}>
-          <T w="heavy" size={big ? (narrow ? 19 : 24) : height >= 50 && !narrow ? 16 : 14} color={c.ink} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[styles.inkShadow, { textShadowColor: tone === "teal" ? arena.tealOutline : arena.panelEdge, letterSpacing: big ? (narrow ? 1 : 2) : 0.3 }]}>{label}</T>
+          <T w="heavy" size={big ? (narrow ? 19 : 24) : height >= 50 && !narrow ? 16 : 14} color={c.ink} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ letterSpacing: big ? (narrow ? 1 : 2) : 0.3 }}>{label}</T>
           {sub ? <T w="bold" size={11} color={c.ink} numberOfLines={1} style={{ opacity: 0.9 }}>{sub}</T> : null}
         </View>}
       </View>

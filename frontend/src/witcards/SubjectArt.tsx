@@ -68,9 +68,22 @@ export function useArtTurn(): boolean {
 
 /** L2: a round ring face as the owner's bubble, cropped square around the bubble (pill included), filling the ring's
  *  inner circle. The current face is the placeholder until the image is in; offline it simply stays. */
-export function BubbleFace({ placeholder }: { id: BubbleId; placeholder: React.ReactNode; testID?: string; onLoad?: () => void }) {
-  // Phase 141 (REQ-14101/14104): no bubble art - the clean face is its monochrome line-icon placeholder
-  return <>{placeholder}</>;
+// Phase 141 revision 2 (REQ-14113): the owner's colourful bubble art is back inside the clean thin ring (static).
+export function BubbleFace({ id, placeholder, testID, onLoad }: { id: BubbleId; placeholder: React.ReactNode; testID?: string; onLoad?: () => void }) {
+  const ready = useArtTurn();
+  const [loaded, setLoaded] = useState(false);
+  const { uri, crop: c } = BUBBLE_ART[id];
+  const [orig, setOrig] = useState(false); // phase 102: the small copy failed - use the original
+  return (
+    <>
+      {!loaded ? placeholder : null}
+      {ready ? <View testID={testID} pointerEvents="none" style={styles.fill}>
+        <Image testID={testID ? `${testID}-image` : undefined} source={{ uri: orig ? uri : small(uri, 384) }} cachePolicy="memory-disk" recyclingKey={`bubble-${id}`} transition={120}
+          contentFit="fill" allowDownscaling onLoad={() => { setLoaded(true); onLoad?.(); }} onError={() => setOrig(true)}
+          style={{ position: "absolute", width: `${100 / c.s}%`, height: `${100 / c.s}%`, left: `${(-100 * c.x) / c.s}%`, top: `${(-100 * c.y) / c.s}%` }} />
+      </View> : null}
+    </>
+  );
 }
 
 export function SubjectArt({ id, width, height, radius, placeholder, style, testID, defer }: {

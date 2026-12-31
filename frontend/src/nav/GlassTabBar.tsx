@@ -13,7 +13,7 @@ import { GlassSurface, tapFeedback } from "@/src/glass/Glass";
 import { DropletLens, useDroplet, useLiquidPress } from "@/src/glass/liquid";
 import { Icon, IconName } from "@/src/icons/Icon";
 import { phoenixRaise, TAB_BAR_GAP, TAB_BAR_H, usePhoenixSize } from "@/src/nav/tabSpace";
-import { fonts, selectRed, useTheme } from "@/src/theme";
+import { fonts, quizKey, selectRed, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { SilentBoundary } from "@/src/boot/Stability";
 
@@ -74,12 +74,13 @@ export function GlassTabBar({ state, emitter, navigateToTab }: BottomTabBarProps
             if (route.name === PHOENIX_ROUTE) {
               return (
                 <Pressable key={route.key} testID={`tab-${route.name}`} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} accessibilityLabel="Quiz, Rapid Fire" onPress={onPress} style={styles.item}>
-                  {/* Phase 141 (REQ-14106): the raised Quiz key is the dock's one accent - a plain red circle, a hairline rim and
-                      one soft shadow, with a white line icon (was the animated liquid orb in a droplet ring) */}
+                  {/* Phase 141 r2 (REQ-14113): the raised Quiz key - a static red glass circle with a light hairline rim, one
+                      soft neutral shadow (no glow halo) and a white line icon (was the animated liquid orb in a droplet ring) */}
                   <View testID="tab-quiz-orb" style={[styles.phoenix, styles.key, { width: phoenix, height: phoenix, borderRadius: phoenix / 2 }]}>
                     <Icon name="bolt" size={Math.round(phoenix * 0.4)} strokeWidth={1.8} color={selectRed.label} />
                   </View>
-                  <T testID={`tab-${route.name}-label`} variant="caption" tone={on ? "primary" : "secondary"} numberOfLines={1} style={[styles.label, styles.quiz]}>Quiz</T>
+                  {/* "QUIZ" in its original gold again (the light bar's deeper gold reads at 4.5:1), no glow */}
+                  <T testID={`tab-${route.name}-label`} variant="caption" numberOfLines={1} style={[styles.label, styles.quiz, { color: quizKey.label[scheme === "dark" ? "dark" : "light"] }]}>QUIZ</T>
                 </Pressable>
               );
             }
@@ -120,6 +121,6 @@ const styles = StyleSheet.create({
   flat: { height: TAB_BAR_H, alignSelf: "flex-end" },
   phoenix: { marginBottom: 3 },
   label: { fontSize: 11, lineHeight: 14 },
-  quiz: { fontFamily: fonts.semibold },
-  key: { alignItems: "center", justifyContent: "center", backgroundColor: selectRed.fill, borderWidth: 1, borderColor: "rgba(255,255,255,0.35)", boxShadow: "0 8px 20px -8px rgba(211,38,58,0.55)" },
+  quiz: { fontFamily: fonts.bold, letterSpacing: 0.6 },
+  key: { alignItems: "center", justifyContent: "center", backgroundColor: selectRed.fill, borderWidth: 1, borderColor: "rgba(255,255,255,0.55)", boxShadow: "0 6px 16px -8px rgba(20,24,40,0.45)" },
 });

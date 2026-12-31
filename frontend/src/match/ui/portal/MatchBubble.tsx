@@ -82,10 +82,9 @@ export function MatchBubble({ portal, col, ring, running, slot }: { portal: Port
 /** The art layers inside the ring face. */
 const InfinityFace = memo(function InfinityFace({ spin, paused }: { spin: boolean; paused: boolean }) {
   const [still, setStill] = useState(false); // the turning layers never show before the still art is in
-  const { colors } = useTheme();
   return (
     <>
-      <BubbleFace testID="match-bubble-art" id="match" onLoad={() => setStill(true)} placeholder={<Text allowFontScaling={false} style={[styles.ph, { color: colors.onSurface }]}>∞</Text>} />
+      <BubbleFace testID="match-bubble-art" id="match" onLoad={() => setStill(true)} placeholder={<Text allowFontScaling={false} style={styles.ph}>∞</Text>} />
       {spin && still ? <Spin paused={paused} /> : null}
     </>
   );
@@ -135,7 +134,7 @@ function Badge({ text, quiet }: { text: string; quiet: boolean }) {
 const styles = StyleSheet.create({
   item: { alignItems: "center", gap: 10 },
   label: { textAlign: "center", height: 32, lineHeight: 16 },
-  ph: { fontSize: 26, lineHeight: 30, fontFamily: fonts.bold }, // Phase 141: monochrome (ink from the theme at use)
+  ph: { fontSize: 26, lineHeight: 30, color: "#8C5BE0", fontFamily: fonts.bold },
   badgeWrap: { position: "absolute", top: -7, right: -12 },
   badge: { height: 17, paddingHorizontal: 7, borderRadius: radius.pill, borderWidth: 1, justifyContent: "center" },
   badgeOn: { backgroundColor: "#0B7F83", borderColor: "#FFFFFF" },

@@ -27,8 +27,18 @@ const ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flas
 
 /** The icon-kit star (Icon "star" geometry), filled gold → pink: the Formula bubble's placeholder and offline face. */
 export function FormulaStar({ size = 22 }: { size?: number }) {
-  const { colors } = useTheme(); // Phase 141: a monochrome line star (was a gold → pink gradient star)
-  return <Icon name="star" size={size} strokeWidth={1.8} color={colors.onSurface} />;
+  // Phase 141 revision 2: the original gold → pink star again (static)
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Defs>
+        <SvgGradient id="formula-star" x1="0" y1="0" x2="1" y2="1">
+          <Stop offset="0" stopColor="#F7C948" />
+          <Stop offset="1" stopColor="#F2589B" />
+        </SvgGradient>
+      </Defs>
+      <Path d="M12 2.8l2.84 5.76 6.36.92-4.6 4.49 1.08 6.33L12 17.31l-5.68 2.99 1.08-6.33-4.6-4.49 6.36-.92z" fill="url(#formula-star)" stroke="#E9A23B" strokeWidth={0.8} strokeLinejoin="round" />
+    </Svg>
+  );
 }
 
 /** Phase 63a-WOW: the ring as a glass droplet: a specular cap over the top of the disc and a bright highlight dot. */

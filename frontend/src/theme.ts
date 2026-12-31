@@ -125,99 +125,101 @@ const dark = {
 
 const light: typeof dark = {
   name: "light",
-  // Phase 141 (REQ-14101..14106): CRED-like clean glass. A plain near-white page, big plain near-black labels, quiet grey
-  // secondary text, ONE red accent for state, glass = translucent white + one hairline rim + one soft shadow.
-  surface: "#F7F8FA",
-  onSurface: "#121418",
-  surfaceSecondary: "rgba(255,255,255,0.72)",
-  onSurfaceSecondary: "#121418",
+  // Phase 141 revision 2 (REQ-14113/14114): Apple-style clear glass on a calm plain page, with the original colour design
+  // back - the royal-blue headings and text, the blue accent and main action. Glass = a near-transparent white fill, one
+  // thin light hairline, one soft shadow (no sheen, highlight or inner shade).
+  surface: "#F2F4F8",
+  onSurface: "#15161B",
+  surfaceSecondary: "rgba(255,255,255,0.6)",
+  onSurfaceSecondary: "#15161B",
   surfaceTertiary: "#FFFFFF",
-  onSurfaceTertiary: "#121418",
-  surfaceInverse: "#121418",
+  onSurfaceTertiary: "#15161B",
+  surfaceInverse: "#15161B",
   onSurfaceInverse: "#FFFFFF",
-  brand: "#D3263A",
-  brandPrimary: "#D3263A",
+  // the original accent #5D78EA, one shade deeper so it reads at 4.5:1 as text on the page and the glass
+  brand: "#4A63D6",
+  brandPrimary: "#4A63D6",
   onBrandPrimary: "#FFFFFF",
-  brandSecondary: "#D3263A",
+  brandSecondary: "#4A63D6",
   onBrandSecondary: "#FFFFFF",
-  brandTertiary: "rgba(211,38,58,0.08)",
-  onBrandTertiary: "#B01E30",
-  success: "#D3263A",
+  brandTertiary: "rgba(93,120,234,0.10)",
+  onBrandTertiary: "#3F57C2",
+  success: "#4A63D6",
   onSuccess: "#FFFFFF",
-  warning: "#D3263A",
+  warning: "#4A63D6",
   onWarning: "#FFFFFF",
-  error: "#D3263A",
+  error: "#4A63D6",
   onError: "#FFFFFF",
-  info: "#D3263A",
+  info: "#4A63D6",
   onInfo: "#FFFFFF",
-  border: "rgba(18,20,24,0.10)",
-  borderStrong: "rgba(18,20,24,0.16)",
-  divider: "rgba(18,20,24,0.07)",
-  muted: "#5C616E",
+  border: "rgba(30,45,110,0.10)",
+  borderStrong: "rgba(30,45,110,0.16)",
+  divider: "rgba(30,45,110,0.07)",
+  muted: "#5A6285",
   onBrand: "#FFFFFF",
 
-  // plain, high-contrast labels (all >= 4.5:1 on #F7F8FA and on the white glass)
-  text: "#121418",
-  textLarge: "#121418",
+  // the original royal blue, with a softer royal blue-slate below it (all >= 4.5:1 on the page and the glass)
+  text: "#2341B0",
+  textLarge: "#2341B0",
   textHalo: "transparent",
-  textSecondary: "#454A56",
-  textTertiary: "#5C616E",
-  iconMuted: "#3A3F4B",
-  ctaBg: "#121418",
-  ctaText: "#FFFFFF",
-  // main action: a plain black pill (the reference's "INSTANT" pill), white label
-  ctaFillTop: "#121418",
-  ctaFill: "#121418",
-  ctaRim: "#121418",
+  textSecondary: "#3B4C86",
+  textTertiary: "#4A5A8E",
+  iconMuted: "#4B4E58",
+  ctaBg: "#2341B0",
+  ctaText: "#F4F6FB",
+  // main action: the original royal-blue pill, white label (flat: no gloss or glow)
+  ctaFillTop: "#2341B0",
+  ctaFill: "#2341B0",
+  ctaRim: "#2341B0",
   ctaGlow: "rgba(0,0,0,0)",
-  ctaLabel: "#FFFFFF",
-  inputText: "#121418",
+  ctaLabel: "#F4F6FB",
+  inputText: "#14267A",
 
-  // one plain page colour (no gradient, no art)
-  bgTop: "#F7F8FA",
-  bgMid: "#F7F8FA",
-  bgBottom: "#F7F8FA",
+  // one plain calm page colour (no gradient, no art)
+  bgTop: "#F2F4F8",
+  bgMid: "#F2F4F8",
+  bgBottom: "#F2F4F8",
   bgDiagonal: false,
-  glowCool: "#F7F8FA",
+  glowCool: "#F2F4F8",
   glowCoolOpacity: 0,
   glowSoft: "#FFFFFF",
   glowSoftOpacity: 0,
 
-  // clean glass: translucent white fill, one hairline rim, one soft shadow (no sheen, highlight or inner shade)
-  glassTop: "rgba(255,255,255,0.78)",
-  glassBottom: "rgba(255,255,255,0.78)",
+  // clear glass: a near-transparent white fill, one thin light hairline, one soft shadow
+  glassTop: "rgba(255,255,255,0.55)",
+  glassBottom: "rgba(255,255,255,0.55)",
   glassHighlight: "rgba(255,255,255,0)",
-  rim: "rgba(18,20,24,0.08)",
-  rimBright: "rgba(18,20,24,0.12)",
+  rim: "rgba(30,45,110,0.09)",
+  rimBright: "rgba(30,45,110,0.13)",
   innerLight: "rgba(255,255,255,0)",
-  shadow: "rgba(18,20,24,0.08)",
+  shadow: "rgba(30,40,80,0.08)",
   lensTop: "#FFFFFF",
   lensBottom: "#FFFFFF",
-  lensRim: "rgba(18,20,24,0.10)",
-  track: "rgba(18,20,24,0.04)",
-  hairline: "rgba(18,20,24,0.10)",
-  barFill: "rgba(255,255,255,0.86)",
-  barFillStill: "rgba(255,255,255,0.97)",
+  lensRim: "rgba(30,45,110,0.10)",
+  track: "rgba(30,45,110,0.05)",
+  hairline: "rgba(30,45,110,0.10)",
+  barFill: "rgba(255,255,255,0.8)",
+  barFillStill: "rgba(255,255,255,0.96)",
   keyFill: "#FFFFFF",
   blurTint: "light",
 
   glassGloss: "rgba(255,255,255,0)",
-  rimHi: "rgba(18,20,24,0.08)",
-  rimLo: "rgba(18,20,24,0.08)",
+  rimHi: "rgba(30,45,110,0.09)",
+  rimLo: "rgba(30,45,110,0.09)",
   innerShade: "rgba(0,0,0,0)",
-  dropShadow: "rgba(18,20,24,0.14)",
-  orbA: "#F7F8FA",
-  orbB: "#F7F8FA",
-  orbC: "#F7F8FA",
+  dropShadow: "rgba(30,40,80,0.14)",
+  orbA: "#F2F4F8",
+  orbB: "#F2F4F8",
+  orbC: "#F2F4F8",
   orbOpacity: 0,
-  storyRing: ["#D9DBE1", "#D9DBE1"],
+  storyRing: ["#7F95F0", "#B8A2F2", "#FFB0C8", "#FFC6A4"],
   blush: "#FFFFFF",
   blushFill: 0,
   blushRim: 0,
 
   orbCore: "#FFFFFF",
-  orbEdge: "#D9DBE1",
-  objectLine: "rgba(18,20,24,0.42)",
+  orbEdge: "#B8C3E6",
+  objectLine: "rgba(21,22,27,0.42)",
   ring: null,
   peek: null,
   sapphire: "#2B4FD0",
@@ -246,8 +248,7 @@ export const storyRing = {
   band: ["#FDCB52", "#FA7E1E", "#D62976", "#962FBF"] as readonly string[], // Phase 36a2: Instagram-like gold → orange → magenta → purple
   gloss: "rgba(255,255,255,0.28)", ray: "rgba(255,255,255,0.85)", clear: "rgba(255,255,255,0)",
   /** each ring's bold icon colour on navy's lucent droplet */
-  // Phase 141: monochrome line icons on the clean ring faces (were one colour per subject)
-  icon: { Physics: "#FFFFFF", Chemistry: "#FFFFFF", Maths: "#FFFFFF", Botany: "#FFFFFF", Zoology: "#FFFFFF", Dream: "#FFFFFF", Biology: "#FFFFFF" } as Record<string, string>,
+  icon: { Physics: "#62C8FF", Chemistry: "#C9A2FF", Maths: "#FFB45C", Botany: "#6EE59B", Zoology: "#FF7D93", Dream: "#FFC6A0", Biology: "#6EE59B" } as Record<string, string>,
   /** Phase 36a2: the Home face is a glossy pearl water droplet. Light: a translucent pearl-white body; navy: lucent
    *  glass with a pearl sheen (never a dark disc). `tint` is each subject's faint colour, `iconLight` its deeper icon. */
   pearl: {
@@ -255,7 +256,7 @@ export const storyRing = {
     dark: { top: "rgba(255,255,255,0.22)", bottom: "rgba(190,205,255,0.09)", spec: "rgba(255,255,255,0.7)", reflect: "rgba(255,255,255,0.3)", edge: "rgba(0,0,20,0.35)", tint: 0.26 },
   },
   tint: { Physics: "rgba(60,150,230,1)", Chemistry: "rgba(140,90,220,1)", Maths: "rgba(240,140,60,1)", Botany: "rgba(60,180,110,1)", Zoology: "rgba(230,90,120,1)", Biology: "rgba(60,180,110,1)", Dream: "rgba(220,110,150,1)" } as Record<string, string>,
-  iconLight: { Physics: "#121418", Chemistry: "#121418", Maths: "#121418", Botany: "#121418", Zoology: "#121418", Biology: "#121418", Dream: "#121418" } as Record<string, string>,
+  iconLight: { Physics: "#1D63A8", Chemistry: "#6236AD", Maths: "#A84E12", Botany: "#1C7040", Zoology: "#A82C4A", Biology: "#1C7040", Dream: "#A33E64" } as Record<string, string>,
 };
 
 /** Phase 36a: Home's three Rank cards in coloured glass: Cut off light-teal, Rank (World) blood-red with white text,
@@ -306,21 +307,22 @@ export type Palette = typeof dark;
 // The classic `dark` above stays for Rank's app chrome and Rapid Fire's few shared screens.
 export const navy: Palette = {
   ...dark, name: "navy",
-  // Phase 141: one deep near-black navy page, clean white-on-dark glass (fill + one rim + one shadow), plain white
-  // labels, quiet grey secondary text, ONE red accent for state.
+  // Phase 141 revision 2: one calm deep near-black navy page, Apple-style clear white-on-dark glass (a near-transparent
+  // fill + one soft light hairline + one shadow) and the original colours back: white headings, the periwinkle accent,
+  // the royal-blue main action (flat, no glow).
   surface: "#0A0E1A", onSurface: "#FFFFFF", surfaceSecondary: "rgba(255,255,255,0.06)", onSurfaceSecondary: "#FFFFFF", surfaceTertiary: "#161B2A", onSurfaceTertiary: "#FFFFFF",
   surfaceInverse: "#F4F5F8", onSurfaceInverse: "#0A0E1A",
-  brand: "#FF6B78", brandPrimary: "#FF6B78", onBrandPrimary: "#0A0E1A", brandSecondary: "#FF6B78", onBrandSecondary: "#0A0E1A", brandTertiary: "rgba(255,107,120,0.12)", onBrandTertiary: "#FF8F99",
-  success: "#FF6B78", warning: "#FF6B78", error: "#FF6B78", info: "#FF6B78", onSuccess: "#0A0E1A", onWarning: "#0A0E1A", onError: "#0A0E1A", onInfo: "#0A0E1A", onBrand: "#0A0E1A",
-  border: "rgba(255,255,255,0.12)", borderStrong: "rgba(255,255,255,0.2)", divider: "rgba(255,255,255,0.08)", muted: "#A6ACBA",
-  text: "#FFFFFF", textLarge: "#FFFFFF", textHalo: "transparent", textSecondary: "#CDD1DC", textTertiary: "#A6ACBA", iconMuted: "#CDD1DC",
-  ctaBg: "#F4F5F8", ctaText: "#0A0E1A", ctaFillTop: "#F4F5F8", ctaFill: "#F4F5F8", ctaRim: "#F4F5F8", ctaGlow: "rgba(0,0,0,0)", ctaLabel: "#0A0E1A", inputText: "#FFFFFF",
+  brand: "#A9BCFF", brandPrimary: "#A9BCFF", onBrandPrimary: "#141B45", brandSecondary: "#A9BCFF", onBrandSecondary: "#141B45", brandTertiary: "rgba(169,188,255,0.12)", onBrandTertiary: "#DFE4FF",
+  success: "#A9BCFF", warning: "#A9BCFF", error: "#A9BCFF", info: "#A9BCFF", onSuccess: "#141B45", onWarning: "#141B45", onError: "#141B45", onInfo: "#141B45", onBrand: "#141B45",
+  border: "rgba(255,255,255,0.14)", borderStrong: "rgba(255,255,255,0.22)", divider: "rgba(255,255,255,0.08)", muted: "#C4C9E5",
+  text: "#FFFFFF", textLarge: "#FFFFFF", textHalo: "transparent", textSecondary: "#DFE4FF", textTertiary: "#C4C9E5", iconMuted: "#DFE4FF",
+  ctaBg: "rgba(169,188,255,0.12)", ctaText: "#DFE4FF", ctaFillTop: "#2363EB", ctaFill: "#2363EB", ctaRim: "#2363EB", ctaGlow: "rgba(0,0,0,0)", ctaLabel: "#FFFFFF", inputText: "#FFFFFF",
   bgTop: "#0A0E1A", bgMid: "#0A0E1A", bgBottom: "#0A0E1A", bgDiagonal: false, glowCool: "#0A0E1A", glowCoolOpacity: 0, glowSoft: "#0A0E1A", glowSoftOpacity: 0,
-  glassTop: "rgba(255,255,255,0.06)", glassBottom: "rgba(255,255,255,0.06)", glassHighlight: "rgba(255,255,255,0)", rim: "rgba(255,255,255,0.12)", rimBright: "rgba(255,255,255,0.18)",
+  glassTop: "rgba(255,255,255,0.05)", glassBottom: "rgba(255,255,255,0.05)", glassHighlight: "rgba(255,255,255,0)", rim: "rgba(255,255,255,0.14)", rimBright: "rgba(255,255,255,0.2)",
   innerLight: "rgba(255,255,255,0)", shadow: "rgba(0,0,0,0.45)", lensTop: "rgba(255,255,255,0.14)", lensBottom: "rgba(255,255,255,0.14)", lensRim: "rgba(255,255,255,0.22)",
-  track: "rgba(255,255,255,0.05)", hairline: "rgba(255,255,255,0.12)", barFill: "rgba(22,27,42,0.9)", barFillStill: "rgba(22,27,42,0.97)", keyFill: "#161B2A",
-  glassGloss: "rgba(255,255,255,0)", rimHi: "rgba(255,255,255,0.12)", rimLo: "rgba(255,255,255,0.12)", innerShade: "rgba(0,0,0,0)", dropShadow: "rgba(0,0,0,0.55)",
-  orbA: "#0A0E1A", orbB: "#0A0E1A", orbC: "#0A0E1A", orbOpacity: 0, storyRing: ["rgba(255,255,255,0.2)", "rgba(255,255,255,0.2)"],
+  track: "rgba(255,255,255,0.05)", hairline: "rgba(255,255,255,0.14)", barFill: "rgba(22,27,42,0.9)", barFillStill: "rgba(22,27,42,0.97)", keyFill: "#161B2A",
+  glassGloss: "rgba(255,255,255,0)", rimHi: "rgba(255,255,255,0.14)", rimLo: "rgba(255,255,255,0.14)", innerShade: "rgba(0,0,0,0)", dropShadow: "rgba(0,0,0,0.55)",
+  orbA: "#0A0E1A", orbB: "#0A0E1A", orbC: "#0A0E1A", orbOpacity: 0, storyRing: ["#A9BCFF", "#8C72E0", "#5CB8D0"],
   blush: "#0A0E1A", blushFill: 0, blushRim: 0, orbCore: "#C9D5FF", orbEdge: "#262B3D", objectLine: "rgba(235,238,255,0.55)",
   ring: null, peek: null,
   // Jewels: no red in navy. Ruby (errors, losses, streaks, third place) becomes a warm amber; gold is the reference's dot.
@@ -388,45 +390,47 @@ export const pearl = { light: { top: "rgba(255,255,255,0.95)", blush: "rgba(255,
 // Phase 34e Water Glass (the owner's pick, Lab D) on the real study screens: a water-glass sheet over a pearl-aqua
 // page. JEE: the deep water-teal sheet (white text). NEET: a light baby-pink + light-teal sheet (deep ink); in navy
 // both are luminous glass with white text, the tints only as glows and rims. Insides add a whisper of champagne yellow.
-// Phase 141 (REQ-14102): the water-glass sheets became clean glass. Light: translucent white + a hairline rim, near-black
-// ink (pale); dark: white-on-dark glass, white ink (deep). No tinted sheet, refraction band, caustic or exam glow.
+// Phase 141 (REQ-14102): the water-glass sheets became clean glass. Light: translucent white + a hairline rim; dark:
+// white-on-dark glass, white ink (deep). No tinted sheet, refraction band, caustic or exam glow.
+// Revision 2 (REQ-14113/14114): clearer (more transparent) glass with a thin light hairline, and the original colours
+// back in the ink (deep blue-slate), the chosen chips and the insides' teal (JEE) / pink (NEET) hue.
 type Tri = readonly [string, string, string];
 export type WaterInk = { on: string; soft: string; faint: string; track: string };
-const LW: Tri = ["rgba(255,255,255,0.8)", "rgba(255,255,255,0.8)", "rgba(255,255,255,0.8)"];
-const DW: Tri = ["rgba(255,255,255,0.06)", "rgba(255,255,255,0.06)", "rgba(255,255,255,0.06)"];
-const LR = "rgba(18,20,24,0.10)", DR = "rgba(255,255,255,0.12)";
+const LW: Tri = ["rgba(255,255,255,0.6)", "rgba(255,255,255,0.6)", "rgba(255,255,255,0.6)"];
+const DW: Tri = ["rgba(255,255,255,0.05)", "rgba(255,255,255,0.05)", "rgba(255,255,255,0.05)"];
+const LR = "rgba(30,45,110,0.10)", DR = "rgba(255,255,255,0.14)";
 export const water = {
   sheet: { light: { JEE: LW, NEET: LW }, dark: { JEE: DW, NEET: DW } } as Record<"light" | "dark", Record<"JEE" | "NEET", Tri>>,
   rim: { light: { JEE: LR, NEET: LR }, dark: { JEE: DR, NEET: DR } },
   /** the one soft shadow under a light sheet */
-  lift: "0 8px 24px -12px rgba(18,20,24,0.22)",
+  lift: "0 8px 24px -14px rgba(30,40,80,0.2)",
   /** Phase 36c: the dim behind the shared glass sheet */
   scrim: { light: "rgba(18,20,24,0.32)", dark: "rgba(0,0,0,0.6)" },
   ink: {
-    deep: { on: "#FFFFFF", soft: "#CDD1DC", faint: "rgba(255,255,255,0.16)", track: "rgba(255,255,255,0.06)" },
-    pale: { on: "#121418", soft: "#454A56", faint: "rgba(18,20,24,0.10)", track: "rgba(18,20,24,0.04)" },
+    deep: { on: "#FFFFFF", soft: "#DFE4FF", faint: "rgba(255,255,255,0.16)", track: "rgba(255,255,255,0.06)" },
+    pale: { on: "#1F3B5C", soft: "#3B4C86", faint: "rgba(31,59,92,0.12)", track: "rgba(31,59,92,0.05)" },
   } as Record<"deep" | "pale", WaterInk>,
   refraction: { deep: "rgba(255,255,255,0)", pale: "rgba(255,255,255,0)" },
   caustic: { deep: { thread: "rgba(255,255,255,0)", ripple: "rgba(255,255,255,0)" }, pale: { thread: "rgba(255,255,255,0)", ripple: "rgba(255,255,255,0)" } },
   confetti: ["#2BA6B5", "#F6B98A", "#E58DB0", "#F2C46B", "#8FD9CB"],
   pillGlow: { JEE: "none", NEET: "none" },
-  page: { light: ["#F7F8FA", "#F7F8FA", "#F7F8FA"], dark: ["#0A0E1A", "#0A0E1A", "#0A0E1A"] } as Record<"light" | "dark", Tri>,
+  page: { light: ["#F2F4F8", "#F2F4F8", "#F2F4F8"], dark: ["#0A0E1A", "#0A0E1A", "#0A0E1A"] } as Record<"light" | "dark", Tri>,
   glow: { light: { NEET: "rgba(255,255,255,0)", yellow: "rgba(255,255,255,0)" }, dark: { NEET: "rgba(255,255,255,0)", yellow: "rgba(255,255,255,0)" } },
   /** the chips: clean glass; the chosen one a plain ink outline */
   chip: {
-    light: { base: "rgba(255,255,255,0.8)", rim: LR, JEE: { fill: "rgba(18,20,24,0.06)", ink: "#121418" }, NEET: { fill: "rgba(18,20,24,0.06)", ink: "#121418" } },
-    dark: { base: "rgba(255,255,255,0.06)", rim: DR, JEE: { fill: "rgba(255,255,255,0.14)", ink: "#FFFFFF" }, NEET: { fill: "rgba(255,255,255,0.14)", ink: "#FFFFFF" } },
+    light: { base: "rgba(255,255,255,0.6)", rim: LR, JEE: { fill: "rgba(14,104,118,0.10)", ink: "#0C5A66" }, NEET: { fill: "rgba(232,120,160,0.12)", ink: "#8E2F5C" } },
+    dark: { base: "rgba(255,255,255,0.05)", rim: DR, JEE: { fill: "rgba(150,225,240,0.16)", ink: "#FFFFFF" }, NEET: { fill: "rgba(245,170,205,0.16)", ink: "#FFFFFF" } },
   },
   /** the Wit Card: one clean glass panel */
   card: {
-    light: { JEE: { base: "rgba(255,255,255,0.86)", deep: "rgba(255,255,255,0.86)", rim: LR, glow: "rgba(0,0,0,0)" }, NEET: { base: "rgba(255,255,255,0.86)", deep: "rgba(255,255,255,0.86)", rim: LR, glow: "rgba(0,0,0,0)" } },
-    dark: { JEE: { base: "rgba(255,255,255,0.06)", deep: "rgba(255,255,255,0.06)", rim: DR, glow: "rgba(0,0,0,0)" }, NEET: { base: "rgba(255,255,255,0.06)", deep: "rgba(255,255,255,0.06)", rim: DR, glow: "rgba(0,0,0,0)" } },
+    light: { JEE: { base: "rgba(255,255,255,0.66)", deep: "rgba(255,255,255,0.66)", rim: LR, glow: "rgba(0,0,0,0)" }, NEET: { base: "rgba(255,255,255,0.66)", deep: "rgba(255,255,255,0.66)", rim: LR, glow: "rgba(0,0,0,0)" } },
+    dark: { JEE: { base: "rgba(255,255,255,0.05)", deep: "rgba(255,255,255,0.05)", rim: DR, glow: "rgba(0,0,0,0)" }, NEET: { base: "rgba(255,255,255,0.05)", deep: "rgba(255,255,255,0.05)", rim: DR, glow: "rgba(0,0,0,0)" } },
   },
   bandUnder: { light: "rgba(255,255,255,0)", dark: "rgba(255,255,255,0)" },
-  /** the insides' hue: monochrome now (subject colours stay as small markers elsewhere) */
+  /** the insides' hue (start card, favourite rows): teal water for JEE, pink water for NEET (the wash only a whisper) */
   hue: {
-    light: { JEE: { stroke: "#121418", ink: "#121418", wash: "rgba(18,20,24,0.04)" }, NEET: { stroke: "#121418", ink: "#121418", wash: "rgba(18,20,24,0.04)" } },
-    dark: { JEE: { stroke: "#FFFFFF", ink: "#FFFFFF", wash: "rgba(255,255,255,0.06)" }, NEET: { stroke: "#FFFFFF", ink: "#FFFFFF", wash: "rgba(255,255,255,0.06)" } },
+    light: { JEE: { stroke: "#2BA6B5", ink: "#0C5A66", wash: "rgba(40,170,190,0.06)" }, NEET: { stroke: "#E58DB0", ink: "#8E2F5C", wash: "rgba(238,141,178,0.07)" } },
+    dark: { JEE: { stroke: "#86DDEA", ink: "#FFFFFF", wash: "rgba(134,221,234,0.07)" }, NEET: { stroke: "#F7B3CC", ink: "#FFFFFF", wash: "rgba(247,179,204,0.07)" } },
   } as Record<"light" | "dark", Record<"JEE" | "NEET", Hue>>,
 } as const;
 
@@ -468,16 +472,16 @@ export type LiquidTokens = {
 // Phase 141 (REQ-14102): the material is now clean glass only - a translucent fill, ONE hairline rim (rimOut) and ONE
 // soft shadow. The old sheen / caustic / specular / inner-rim / glow keys stay as transparent so callers keep compiling.
 const liquidLight: LiquidTokens = {
-  tint: "rgba(255,255,255,0.82)", tintBusy: "rgba(255,255,255,0.9)", fallback: "rgba(255,255,255,0.9)", solid: "#FFFFFF", nativeTint: "rgba(255,255,255,0.82)", scheme: "light",
-  spec: "rgba(255,255,255,0)", sheen: "rgba(255,255,255,0)", caustic: "rgba(255,255,255,0)", rimIn: "rgba(255,255,255,0)", rimOut: "rgba(18,20,24,0.10)",
-  shadow: "0 8px 24px -12px rgba(18,20,24,0.22)", shadowBusy: "0 10px 28px -12px rgba(18,20,24,0.26)",
-  lensTop: "#FFFFFF", lensBottom: "#FFFFFF", lensRim: "rgba(18,20,24,0.10)", lensSpec: "rgba(255,255,255,0)", lensInk: "#121418", lensGlow: "transparent",
-  lensShadow: "0 2px 8px -2px rgba(18,20,24,0.18)",
-  glow: "rgba(255,255,255,0)", track: "rgba(18,20,24,0.04)", trackRim: "rgba(18,20,24,0.10)", knob: "#FFFFFF",
+  tint: "rgba(255,255,255,0.72)", tintBusy: "rgba(255,255,255,0.84)", fallback: "rgba(255,255,255,0.84)", solid: "#FFFFFF", nativeTint: "rgba(255,255,255,0.72)", scheme: "light",
+  spec: "rgba(255,255,255,0)", sheen: "rgba(255,255,255,0)", caustic: "rgba(255,255,255,0)", rimIn: "rgba(255,255,255,0)", rimOut: "rgba(30,45,110,0.10)",
+  shadow: "0 8px 24px -12px rgba(30,40,80,0.2)", shadowBusy: "0 10px 28px -12px rgba(30,40,80,0.24)",
+  lensTop: "#FFFFFF", lensBottom: "#FFFFFF", lensRim: "rgba(30,45,110,0.10)", lensSpec: "rgba(255,255,255,0)", lensInk: "#1B2F8F", lensGlow: "transparent",
+  lensShadow: "0 2px 8px -2px rgba(30,40,80,0.18)",
+  glow: "rgba(255,255,255,0)", track: "rgba(30,45,110,0.05)", trackRim: "rgba(30,45,110,0.10)", knob: "#FFFFFF",
 };
 const liquidNavy: LiquidTokens = {
-  tint: "rgba(22,27,42,0.9)", tintBusy: "rgba(22,27,42,0.94)", fallback: "rgba(22,27,42,0.94)", solid: "#161B2A", nativeTint: "rgba(22,27,42,0.9)", scheme: "dark",
-  spec: "rgba(255,255,255,0)", sheen: "rgba(255,255,255,0)", caustic: "rgba(255,255,255,0)", rimIn: "rgba(255,255,255,0)", rimOut: "rgba(255,255,255,0.12)",
+  tint: "rgba(22,27,42,0.82)", tintBusy: "rgba(22,27,42,0.9)", fallback: "rgba(22,27,42,0.9)", solid: "#161B2A", nativeTint: "rgba(22,27,42,0.82)", scheme: "dark",
+  spec: "rgba(255,255,255,0)", sheen: "rgba(255,255,255,0)", caustic: "rgba(255,255,255,0)", rimIn: "rgba(255,255,255,0)", rimOut: "rgba(255,255,255,0.14)",
   shadow: "0 10px 28px -12px rgba(0,0,0,0.6)", shadowBusy: "0 12px 30px -12px rgba(0,0,0,0.7)",
   lensTop: "rgba(255,255,255,0.12)", lensBottom: "rgba(255,255,255,0.12)", lensRim: "rgba(255,255,255,0.2)", lensSpec: "rgba(255,255,255,0)", lensInk: "#FFFFFF", lensGlow: "transparent",
   lensShadow: "0 2px 8px -2px rgba(0,0,0,0.5)",
