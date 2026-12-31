@@ -496,6 +496,6 @@ export const liquidRadius = { bar: 32, sheet: 28, control: 999, chip: 18 } as co
 /** Blur per surface: native (expo-blur intensity, 1–100) and web (CSS px, with saturate). */
 export const liquidBlur = { bar: 42, sheet: 46, control: 28, web: { bar: 20, sheet: 24, control: 12 }, saturate: 1.8, androidReduction: 3.2 } as const;
 
-/** Phase 138 (REQ-13817): Match's red "Select chapter" button - the owner asked for red; the same in light and dark
- *  (white on #D3263A is 5.0:1). */
-export const selectRed = { fill: "#D3263A", rim: "#F0707C", label: "#FFFFFF", glow: "rgba(211,38,58,0.35)" } as const;
+/** Phase 138 (REQ-13817): Match's red "Select chapter" button - the owner asked for red; the same in light and dark.
+ *  P141r2-fix: one shade deeper (#D3263A -> #C8231B): white on it is 5.66:1, so its small subtitle passes too. */
+export const selectRed = { fill: "#C8231B", rim: "#F0707C", label: "#FFFFFF", glow: "rgba(200,35,27,0.35)" } as const;

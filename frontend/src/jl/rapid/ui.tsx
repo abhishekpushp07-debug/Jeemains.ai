@@ -1,10 +1,12 @@
-import React, { useCallback, useId } from "react";
+import React, { useCallback, useEffect, useId } from "react";
+import { loadAsync } from "expo-font";
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { setStatusBarStyle } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useReducedMotion } from "react-native-reanimated";
 import * as Base from "@/src/jl/components/ui";
+import { RF_FONTS } from "@/src/fonts/files";
 import { PaletteContext, rapidColors as colors } from "@/src/jl/theme";
 import { ScreenMotion } from "@/src/jl/motion";
 import { RaisedButton } from "./arena";
@@ -18,6 +20,9 @@ export type { IconName } from "@/src/jl/components/ui";
 let rapidFocus = 0;
 export function withRapid<P extends object>(Screen: React.ComponentType<P>, opts: { banner?: boolean } = {}) {
   function RapidScreen(props: P) {
+    // P141r2-fix: an RF screen asks for its faces at once (the root loads them 2.5 s after launch; a cold open straight
+    // into RF used to wait for that); loadAsync is a no-op once they are in
+    useEffect(() => { void loadAsync(RF_FONTS).catch(() => undefined); }, []);
     useFocusEffect(useCallback(() => {
       rapidFocus++; setStatusBarStyle("light");
       return () => { rapidFocus = Math.max(0, rapidFocus - 1); if (!rapidFocus) setStatusBarStyle("dark"); };

@@ -221,3 +221,22 @@ attachment bhul jao. Ekdum Apple UI." The CRED reference is dropped; UI commit *
 - Rank's own screens (`src/jl`) keep their own design system. The Rapid Fire question card keeps its dark card art.
 - Match stays light in dark mode, as before.
 - Not run on a physical Android / iOS device: checked on the web build, the live web preview and the Android export only.
+
+## Revision 2 follow-up (tester iteration_152)
+- **Contrast fix**: the red control was `selectRed` (#D3263A), and its small subtitle carried opacity 0.9. That made the subtitle
+  white at 0.9 on #D3263A, measured at 4.38:1. The red is now one shade deeper, **#C8231B**, shared with the Quiz key. The
+  subtitle is full white again.
+  - Measured live on the preview, light and dark: "Select chapter" (18 px) and "No chapter chosen yet · 75 available" (12 px)
+    are both **5.66:1**. The white icons on the control have the same ratio.
+- **Rapid Fire font**: not new from Phase 141 or Revision 2 (no font code was touched in either).
+  - Rapid Fire uses Figtree (`src/jl/theme.ts` fonts). On the web its faces load 2.5 s after launch (Phase 102,
+    `app/_layout.tsx` whenCalm → loadAsync(RF_FONTS)). Each family was a bare "Figtree-800" with no fallback.
+  - So on a cold open straight into Rapid Fire, or a slow dev asset server (Metro `?unstable_path` assets), the browser drew
+    its default serif until Figtree arrived. A warm session shows Figtree, which matches my screenshots.
+  - Fix, with no new font files:
+    - On the web, every Rapid Fire family now falls back to the app's Geist (loaded at boot) and then to sans-serif, for
+      example `Figtree-800, Geist-700, sans-serif`. The mono faces fall back to ui-monospace.
+    - Each Rapid Fire screen also calls loadAsync(RF_FONTS) when it opens (a no-op once loaded).
+    - Phones keep the bare names (they already fall back to the system sans-serif).
+  - Verified live with the Figtree files blocked: the question screen renders in Geist (sans), not serif.
+- Checks: tsc 0 errors; worklet check passed (492 files); Android export (`--no-bytecode`) built.

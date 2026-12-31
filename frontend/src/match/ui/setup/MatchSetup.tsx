@@ -129,7 +129,7 @@ function Setup() {
           <Icon name="book" size={20} color={selectRed.label} />
           <View style={{ flex: 1 }}>
             <T variant="headline" style={{ color: selectRed.label }}>Select chapter</T>
-            <T testID="match-chosen-count" variant="caption" numberOfLines={1} style={{ color: selectRed.label, opacity: 0.9 }}>
+            <T testID="match-chosen-count" variant="caption" numberOfLines={1} style={{ color: selectRed.label }}>
               {chosen.length ? `${chosen.length} chapter${chosen.length === 1 ? "" : "s"} chosen · ${chosen.slice(0, 2).map((id) => names[id]).join(", ")}${chosen.length > 2 ? ` +${chosen.length - 2}` : ""}` : `No chapter chosen yet · ${order.length} available`}
             </T>
           </View>

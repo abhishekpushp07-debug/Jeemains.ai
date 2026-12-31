@@ -523,14 +523,20 @@ export const rapidSubjectColor = (s?: string) => s === "Physics" ? rapidColors.c
   : s === "Chemistry" ? rapidColors.custom_subjectChemistry : s === "English" ? rapidColors.custom_subjectEnglish
   : s === "Logical Reasoning" ? rapidColors.custom_subjectReasoning : s === "Biology" ? "#34D399" /* NEET Biology (Wit Cards) */ : rapidColors.custom_subjectMaths;
 
+// P141r2-fix: on the web the Rapid Fire faces load after launch (Phase 102), and a bare "Figtree-800" fell back to the
+// browser's default serif until they arrived (a cold open straight into RF, or a slow asset server). Each family now
+// names the app's own Geist (loaded at boot) and then sans-serif as its web fallbacks; phones keep the bare name (they
+// already fall back to the system sans-serif).
+const rf = (face: string, geist: string, mono = false) =>
+  (Platform.OS === "web" ? `${face}, ${mono ? "ui-monospace, monospace" : `${geist}, sans-serif`}` : face);
 export const fonts = {
-  regular: "Figtree-400",
-  medium: "Figtree-500",
-  semibold: "Figtree-600",
-  bold: "Figtree-700",
-  heavy: "Figtree-800",
-  mono: "RobotoMono-700",
-  monoRegular: "RobotoMono-400",
+  regular: rf("Figtree-400", "Geist-400"),
+  medium: rf("Figtree-500", "Geist-500"),
+  semibold: rf("Figtree-600", "Geist-600"),
+  bold: rf("Figtree-700", "Geist-700"),
+  heavy: rf("Figtree-800", "Geist-700"),
+  mono: rf("RobotoMono-700", "", true),
+  monoRegular: rf("RobotoMono-400", "", true),
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 };
