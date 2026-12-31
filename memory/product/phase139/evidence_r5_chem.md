@@ -50,3 +50,12 @@ Everything below is pending in the preview DB. Nothing is published. A full publ
   EQUAL; Match goldens + P134/P134b/P136/P139/P140 suites 59 passed, 5 skipped.
 - Preview API: catalog NEET Physics 29/29, Chemistry 21/21; sessions start (201) and deal full decks at every level up to each
   chapter's content ceiling (deck = 3 / 4 / 5 by level); above the ceiling the level is capped by design.
+
+## P152 (iteration_152 fixes, $0) — release mr-124369e0366c
+- Beyond NCERT source lines: all 325 published NEET tagged sets hand-mapped to their own chapter's NMC 2026 topic
+  (`features/match/beyond152.py`, decisions `beyond152_hand.json`, result `beyond152_plan.json`): 279 retagged to
+  "NMC NEET 2026 syllabus · <topic> (<specific ref>)"; 46 quarantined as not in the NMC 2026 syllabus (p-block compound
+  chemistry 34, plus 12 single topics). Vague words dropped; refs kept only when specific.
+- Two-thing anchors: Nichrome and Manganin tile → "Resistivity: relatively high"; Vinylic and aryl halides tile →
+  "Halogen on an sp² carbon". 97 Physics/Chemistry two-thing anchors swept; no other tile true for only one member.
+- NEET live 1398 → 1352; every chapter ≥ 9. Guard test `tests/test_phase152.py`.
