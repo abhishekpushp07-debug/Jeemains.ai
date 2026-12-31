@@ -18,7 +18,7 @@ def test_catalog_portal_off():
 def test_rf_flows_answer_and_match_absent_from_rf_boards():
     a = guest("rfa")
     rival_duel(a)
-    solo(a, 20, 0.0)
+    solo(a, 40, 0.0)  # P140 tv7: level 40 (>= 6 moves)
     rf_snap = rf_snapshot(a)
     with c() as x:
         r = x.post(BASE + "/rf/duels", json={"exam": "JEE", "picks": [{"subject": "Physics", "chapter": CH}], "mode": "invite", "count": 30,

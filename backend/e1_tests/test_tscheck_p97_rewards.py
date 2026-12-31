@@ -14,7 +14,7 @@ def test_solo_clear_pays_table_once_rf_untouched():
     a = guest("rw")
     pid_of(a)
     before, rf0 = prof(a), rf_snapshot(a)
-    s, body, res, sid = solo(a, 20, 0.0)
+    s, body, res, sid = solo(a, 40, 0.0)  # P140 tv7: level 40 (a perfect level-20 clear can be < 6 moves = "too short")
     assert s == 200, body
     rw, v = body["reward"], body["result"]
     assert v["cleared"] and v["elapsed_ms"] >= 20000

@@ -68,7 +68,8 @@ def botlog(cfg, seed, mistake=0.0, mean=900):
     return log, out["result"]
 
 
-def solo(h, level=20, mistake=0.0, seed=None, mean=900):
+def solo(h, level=40, mistake=0.0, seed=None, mean=900):
+    # P140 tv7: level 40, not 20, so a perfect bot always needs >= 6 moves (a shorter clear pays nothing: "too short")
     """start + finish one verified 2.0.0 round; returns (status, body, verified)"""
     with c() as x:
         s = x.post(M + "/sessions", json={"chapter_id": CH, "level": level, "rules_version": "2.0.0"}, headers=h)
@@ -93,7 +94,7 @@ def backdate_room(rid, secs):
     db["match_rooms"].update_one({"room_id": rid}, {"$set": {"start_at": st - timedelta(seconds=secs), "ends_at": datetime.now(timezone.utc) + timedelta(seconds=90)}})
 
 
-def pair(a, b, level=20):
+def pair(a, b, level=40):  # P140 tv7: level 40 so a perfect bot needs >= 6 moves (shorter clears pay nothing)
     with c() as x:
         r = x.post(D + "/invite", json={"chapter_ids": [CH], "level": level}, headers=a)
         assert r.status_code == 201, r.text
@@ -103,7 +104,7 @@ def pair(a, b, level=20):
         return j.json()
 
 
-def human_duel(a, b, level=20, b_forfeits=True):
+def human_duel(a, b, level=40, b_forfeits=True):  # P140 tv7: level 40 (>= 6 moves; shorter clears pay 0)
     """a plays a clean verified round; b forfeits (a wins). returns (a_reward, b_reward, view)"""
     v = pair(a, b, level)
     did = v["duel_id"]

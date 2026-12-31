@@ -15,10 +15,14 @@ from pathlib import Path
 
 from features.match import neet134b as W
 
-HERE = Path("/app/memory/product/phase139/work/r4")
+import os
+R5 = os.environ.get("NEET_ROUND") == "r5"  # phase 139 round 5 (owner REQ-13915): the 16 NEET Physics chapters at 0 live, $20
+HERE = Path("/app/memory/product/phase139/work/" + ("r5" if R5 else "r4"))
 PLAN = HERE / "plan.json"
 PBLOCK = "neet-chem-12-p-block-elements"
-SLICES = {"pblock": 4.5, "physics_pilot": 2.0, "physics": 10.5, "chem_zoo": 7.0}  # p-Block 3 -> 4.5 after the guard fix (see GUARD_FIX)  # + the $0.75 reserve = $24.75 of $25
+HR = "p139 r5 hand review" if R5 else "p139 r4 hand review"
+R5_TARGET, R5_FIRST = 12, 1.2  # aim 12 so hand-review refusals still leave >= 10; first pass $1.20 a chapter, then a top-up pass
+SLICES = {"physics5": 19.25, "physics5_topup": 19.25, "pblock": 4.5, "physics_pilot": 2.0, "physics": 10.5, "chem_zoo": 7.0}  # p-Block 3 -> 4.5 after the guard fix (see GUARD_FIX)  # + the $0.75 reserve = $24.75 of $25
 PHYS_NOTE = """
 - Physics: a unit, direction, condition or formula tile is fine ("SI unit: N m² C⁻¹", "Torque ⟂ to p and E", "Field is
   conservative"), but never a worked-example number (a specific body's mass, charge or answer) or a many-digit constant."""
@@ -40,7 +44,7 @@ LEAD_NOTE = """
 
 
 def setup():
-    W.BUCKET, W.CAP, W.REL, W.WORK = "neet-match-emergent-r4", 25.0, "p139-neet-r4", HERE
+    W.BUCKET, W.CAP, W.REL, W.WORK = ("neet-match-emergent-r5", 20.0, "p139-neet-r5", HERE) if R5 else ("neet-match-emergent-r4", 25.0, "p139-neet-r4", HERE)
     W.WRITER_MODEL, W.PENDING, W.PHYS_RELAX, W.LIVE_ST = W.OPUS, True, True, ["published", "pending"]
     W.WRITER_LIMITS = W.WRITER_LIMITS.replace("Every tile must be a fact the NCERT chapter itself teaches.",
                                               "Every tile must be a fact its source card states (NCERT, or in-syllabus beyond NCERT).")
@@ -57,6 +61,10 @@ def _live(ch: str) -> int:
 def queue() -> list:
     """[(slice, chapter, subject, target, budget)] in root's order"""
     d, order = W.db(), dict(W.chapter_order())
+    if R5:  # nearest-to-yield first: the chapters with the most source cards
+        zero = [(ch, s) for ch, s in order.items() if s == "Physics" and _live(ch) == 0]
+        zero.sort(key=lambda x: -len(W.cards(d, x[0])))
+        return [("physics5", ch, s, R5_TARGET, R5_FIRST) for ch, s in zero] + [("physics5_topup", ch, s, R5_TARGET, 0.9) for ch, s in zero]
     low = sorted([(ch, s) for ch, s in order.items() if _live(ch) < W.MIN_LIVE], key=lambda x: -_live(x[0]))
     phys = [x for x in low if x[1] == "Physics"]
     del d
@@ -82,12 +90,12 @@ def next_one() -> dict:
     st = json.loads(PLAN.read_text()) if PLAN.exists() else {"done": [], "slice_usd": {}, "queue": [list(x) for x in queue()]}
     PLAN.write_text(json.dumps(st, indent=1))  # the queue is frozen at the first call
     for sl, ch, sub, target, budget in st["queue"]:
-        if ch in st["done"]:
+        if (f"{sl}:{ch}" if R5 else ch) in st["done"] or (R5 and sl.endswith("topup") and _live(ch) >= target):
             continue
         used = max(st["slice_usd"].get(sl, 0.0), _slice_usd(st, sl))  # the checkpoints count a pass that was stopped mid-chapter
         left = min(budget, SLICES[sl] - used, W.CAP - W.RESERVE - W.spent())
         if left < 0.4:
-            st["done"].append(ch)
+            st["done"].append(f"{sl}:{ch}" if R5 else ch)
             st.setdefault("skipped", {})[ch] = f"slice {sl} at ${used:.2f} of ${SLICES[sl]:.2f}"
             PLAN.write_text(json.dumps(st, indent=1))
             continue
@@ -108,10 +116,10 @@ def next_one() -> dict:
             W.WRITER_LIMITS = lim0
         du = round(W.spent() - u0, 4)
         st["slice_usd"][sl] = round(used + du, 4)
-        st["done"].append(ch)
-        st.setdefault("chapters", {})[ch] = {"slice": sl, "usd": du, "live_before": n0, "live_after": _live(ch)}
+        st["done"].append(f"{sl}:{ch}" if R5 else ch)
+        st.setdefault("chapters", {})[f"{sl}:{ch}" if R5 else ch] = {"slice": sl, "usd": du, "live_before": n0, "live_after": _live(ch)}
         PLAN.write_text(json.dumps(st, indent=1))
-        return {"chapter": ch, **st["chapters"][ch], "spent": W.spent()}
+        return {"chapter": ch, **st["chapters"][f"{sl}:{ch}" if R5 else ch], "spent": W.spent()}
     st["state"] = "done"
     PLAN.write_text(json.dumps(st, indent=1))
     return {"state": "done", "spent": W.spent()}
@@ -150,11 +158,11 @@ def publish(decisions: dict) -> dict:
             gone = set(dec[5:].split("|"))
             keep = [f for f in keep if f["text"] not in gone]
             d[W.SIDE].insert_one({"set_id": sid, "chapter_id": x["chapter_id"], "release": W.REL, "at": now,
-                                  "quarantined_facts": [{"text": t, "why": "p139 r4 hand review"} for t in gone]})
+                                  "quarantined_facts": [{"text": t, "why": HR} for t in gone]})
             n["tiles_dropped"] += len(gone)
         if dec.startswith("refuse:") or len(keep) < 2:
             d[W.SETS].update_one({"set_id": sid}, {"$set": {"status": "quarantined", "fact_pool": keep, "quarantine": {
-                "at": now, "release": W.REL, "why": ["p139 r4 hand review: " + (dec[7:] if dec.startswith("refuse:") else "under 2 tiles")]}}})
+                "at": now, "release": W.REL, "why": [HR + ": " + (dec[7:] if dec.startswith("refuse:") else "under 2 tiles")]}}})
             log["quarantined"].append(sid)
             n["refused"] += 1
         else:
@@ -163,7 +171,7 @@ def publish(decisions: dict) -> dict:
             lr = {} if row_lr else {"level_reason": "NCERT fact"}
             for f in keep:  # every fact item needs its own level_reason too
                 f.setdefault("level_reason", row_lr or "NCERT fact")
-            d[W.SETS].update_one({"set_id": sid}, {"$set": {"status": "published", "fact_pool": keep, "reviewed": {"at": now, "by": "p139 r4 hand review"}, **lr}})
+            d[W.SETS].update_one({"set_id": sid}, {"$set": {"status": "published", "fact_pool": keep, "reviewed": {"at": now, "by": HR}, **lr}})
             log.setdefault("published", []).append(sid)
             n["published"] += 1
         log["pending"] = [y for y in log.get("pending", []) if y != sid]

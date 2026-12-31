@@ -1,22 +1,17 @@
 {
  "release": "p151-wc-gates",
  "at": "2026-12-31T16:17:21.149455+00:00",
- "fixes": [],
- "quarantine": [
+ "fixes": [
   {
    "col": "witcards",
    "id": "wc-bio12-srifp-pyq-003",
-   "why": [
-    "beyond-NCERT term 'pseudogamy' in a P62h NCERT-clean chapter (test_no_beyond_ncert_terms_srfp_rh)"
-   ],
-   "before": {
-    "hidden": false,
-    "hidden_reason": null
-   },
-   "chapters": [
-    "neet-bio-12-sexual-reproduction-in-flowering-plants"
-   ]
-  },
+   "field": "core",
+   "before": "This process of entry is distinct from pseudogamy, which is the development of an embryo from an egg that is stimulated by pollination but is not actually fertilised.",
+   "after": "",
+   "why": "beyond-NCERT 'pseudogamy' clause removed (P62h NCERT-clean chapter); the card stays served (its story slide too)"
+  }
+ ],
+ "quarantine": [
   {
    "col": "witcards",
    "id": "wc-phy11-w-v3-114",

@@ -16,6 +16,9 @@ def src():
 # --- Iteration 80 re-baseline: stale expectations superseded by later phases ---
 import pytest as _pt
 _STALE = {
+ "test_tscheck_p95_logcap.py::test_portal_flags_off": "Phase 139 iteration_150: root turned NEET Match ON in preview (portal.json NEET true); tests/test_phase139.py::test_neet_portal_on_only_playable_chapters_open checks the new state",
+ "test_tscheck_p96_regression.py::test_catalog_portal_off": "Phase 139 iteration_150: root turned NEET Match ON in preview (portal.json NEET true); tests/test_phase139.py::test_neet_portal_on_only_playable_chapters_open checks the new state",
+ "test_tscheck_p97_rf_gating.py::test_catalog_portal_off": "Phase 139 iteration_150: root turned NEET Match ON in preview (portal.json NEET true); tests/test_phase139.py::test_neet_portal_on_only_playable_chapters_open checks the new state",
  "test_tscheck_p23_badla_art.py::test_badla_guest_refused_and_account_shape": "Later phase: /rf/badla accepts X-Guest-Id (returns empty list) by design",
  "test_tscheck_p31_detail.py::test_cutoffs_match_rank_tools": "Phase 58: engineering v2 hides sections with no verified fact ('about' may be absent)",
  "test_tscheck_p31_index.py::test_index": "College count grew via Phases 44-54 batches (424 vs 379)",
