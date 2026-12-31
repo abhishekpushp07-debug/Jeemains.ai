@@ -69,10 +69,11 @@ def _fail(h):
 
 def _fail_once(h):
     with c() as x:
-        s = x.post(M + "/sessions", json={"chapter_id": CH, "level": 40, "rules_version": "2.0.0"}, headers=h).json()
+        s = x.post(M + "/sessions", json={"chapter_id": CH, "level": 60, "rules_version": "2.0.0"}, headers=h).json()
         MADE["sessions"].append(s["session_id"])
         log, _ = botlog(s["config"], "f", 0.0)
-        log = dict(log, moves=log["moves"][:12], ms=[2500] * 12)
+        # P140 tv7 (less ice): 12 perfect moves can clear the board now; 7 moves (>= the 6-move minimum) x 3 s stays unfinished
+        log = dict(log, moves=log["moves"][:7], ms=[3000] * 7)
         db["match_sessions"].update_one({"session_id": s["session_id"]}, {"$set": {"created_at": datetime.now(timezone.utc) - timedelta(seconds=120)}})
         return x.post(f"{M}/sessions/{s['session_id']}/finish", json={"log": log}, headers=h).json()
 

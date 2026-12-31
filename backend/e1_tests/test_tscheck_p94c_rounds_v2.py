@@ -27,7 +27,7 @@ def play2(cfg, sets, seed=7, max_n=400):
         ch = "ULDR"[int(x * 4)]
         r, _ = step(r, ch, 80, c)
         mv += ch
-    return r, {"rules_version": "2.0.0", "config": cfg, "moves": mv, "ms": [80] * len(mv), "tail_ms": 0 if r["over"] else 100, "timeouts": []}
+    return r, {"rules_version": cfg["rules_version"], "config": cfg, "moves": mv, "ms": [80] * len(mv), "tail_ms": 0 if r["over"] else 100, "timeouts": []}
 
 
 def fin(g, sid, log):
@@ -44,7 +44,7 @@ def test_start_fields_and_genuine_finish():
     r = start2(g, 17)
     assert r.status_code == 201, r.text[:300]
     d = r.json()
-    assert d["rules_version"] == "2.0.0" and d["time_limit_s"] == 46 and d["round_no"] == 0
+    assert d["rules_version"] == "3.0.0" and d["time_limit_s"] == 300 and d["round_no"] == 0  # P140 tv7: fresh rounds 3.0.0, 300 s flat
     assert d["deck_set_ids"] and len(d["deck_set_ids"]) == 3 and "best" in d and len(d["sets"]) == 3
     best = None
     for seed in range(1, 40):

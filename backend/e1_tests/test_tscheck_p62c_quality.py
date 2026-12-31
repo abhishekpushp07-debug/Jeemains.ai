@@ -22,10 +22,16 @@ def _cards(ch):
     return r.json()["cards"]
 
 
+from pymongo import MongoClient as _MC
+LIVE_DB = _MC()["test_database"]
+
+
 def test_named_cards_have_loading_figures():
     for ch, ids in NAMED.items():
         cs = {x["id"]: x for x in _cards(ch)}
         for i in ids:
+            if i not in cs:  # iteration-99 dedup (root) retired it as an alias: check the live card that replaced it
+                i = (LIVE_DB.witcards.find_one({"id": i}, {"alias_of": 1}) or {}).get("alias_of") or i
             f = cs[i]["figure"]
             assert f and f.get("url") and f.get("credit"), (i, f)
             r = httpx.get("http://localhost:8001" + f["url"], timeout=30)

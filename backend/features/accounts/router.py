@@ -1,5 +1,6 @@
 """Pockets a–k: accounts API. Phone + 4-digit PIN, recovery code (no SMS), opaque bearer sessions.
 Errors are {"detail": "..."} with the exact words of the spec; 429 carries Retry-After."""
+import asyncio
 import logging
 import ipaddress
 from datetime import datetime, timedelta, timezone
@@ -17,6 +18,7 @@ from features.accounts.security import (PHONE, PIN, check_secret, clean_phone, h
                                         norm_code, token_hash, valid_name)
 
 log = logging.getLogger("accounts")
+_late: set = set()  # iteration_151: late purge tasks, held so they are not garbage-collected mid-run
 # Phase 109: other modules register uid -> their own id mappers (Match player ids) so the account purge never imports them
 PURGE_ID_HOOKS: list = []
 router = APIRouter(tags=["accounts"])
@@ -413,6 +415,9 @@ async def delete_account(body: DeleteIn, authorization: Optional[str] = Header(N
         log.info("account purge %s", removed)
     except Exception:  # the account itself is already erased; a purge hiccup must not undo that
         log.exception("account purge failed")
+    from features.accounts.purge import late_purge
+    _late.add(t := asyncio.create_task(late_purge(acc["_id"])))  # iteration_151: catch writes already in flight
+    t.add_done_callback(_late.discard)
     return {"ok": True, "message": "Your account is deleted"}
 
 

@@ -24,10 +24,13 @@ NESTED = ("uid", "user_id", "account_id", "player_id", "fid", "bid", "guest_id",
 def test_deleted_student_leaves_nothing_personal_anywhere():
     db = MongoClient(MONGO_URL)[DB_NAME]
     phone, gid = free_phone(), "t117del" + uuid.uuid4().hex[:10]
+    # iteration_151: a name unique to this run. With the fixed "Del Sweep", the sweep below also matched the live (never
+    # deleted) account of an earlier run that stopped before its delete step, and reported that account's own profile.
+    name = "Del Sweep " + "".join(chr(97 + b % 26) for b in uuid.uuid4().bytes[:5])
     c = httpx.Client(base_url=API, timeout=30, headers={"X-Real-IP": f"203.1.{uuid.uuid4().int % 250}.{uuid.uuid4().int % 250}"})
     g = {"X-Guest-Id": gid}
     assert c.post("/match/v1/sessions", headers=g, json={"chapter_id": CH, "level": 1, "rules_version": "2.0.0"}).status_code == 201  # guest-era play
-    r = c.post("/account/create", json={"name": "Del Sweep", "phone": phone, "pin": "5172", "pin2": "5172", "exam": "JEE", "guest_id": gid})
+    r = c.post("/account/create", json={"name": name, "phone": phone, "pin": "5172", "pin2": "5172", "exam": "JEE", "guest_id": gid})
     assert r.status_code == 201, r.text
     h = {"Authorization": f"Bearer {r.json()['token']}"}
     aid = db.accounts.find_one({"phone": phone, "deleted_at": None})["_id"]
@@ -42,14 +45,14 @@ def test_deleted_student_leaves_nothing_personal_anywhere():
     assert all(s in (200, 201) for s in made.values()), made
     from features.accounts.router import PURGE_ID_HOOKS
     uids = [f"a:{aid}", f"g:{gid}"]
-    ids = uids + [hk(u) for hk in PURGE_ID_HOOKS for u in uids] + [gid, str(aid), aid, phone, "Del Sweep"]
+    ids = uids + [hk(u) for hk in PURGE_ID_HOOKS for u in uids] + [gid, str(aid), aid, phone, name]
     assert c.post("/account/delete", headers=h, json={"pin": "5172", "confirm": "DELETE"}).status_code == 200
     left = {}
     for name in db.list_collection_names():
         if name in SKIP or name.startswith("system."):
             continue
         q = {"$or": [{f: {"$in": ids}} for f in NESTED] + [{"_id": {"$in": ids}}, {"_id": {"$regex": "^(" + "|".join(uids) + "):"}},
-                                                         {"phone": phone}, {"name": "Del Sweep"}]}
+                                                         {"phone": phone}, {"name": name}]}
         n = db[name].count_documents(q, limit=5)
         if n:
             left[name] = n

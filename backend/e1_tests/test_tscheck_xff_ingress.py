@@ -1,6 +1,7 @@
 """JRN-109 via the real ingress (preview URL). Afterwards run seed_test to clear per-IP limits."""
 import httpx, random, subprocess
-PUB = "https://witcards-jee--7dwx0gi8.preview.emergentagent.com/api"
+# iteration_151: the preview host changed; read the app's own public backend URL instead of an old hard-coded host (which 404s)
+PUB = next(l.split("=", 1)[1].strip() for l in open("/app/frontend/.env") if l.startswith("EXPO_PUBLIC_BACKEND_URL=")) + "/api"
 
 
 def test_forged_xff_does_not_bypass_ip_limit():

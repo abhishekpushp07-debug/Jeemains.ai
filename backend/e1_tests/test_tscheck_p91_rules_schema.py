@@ -22,4 +22,8 @@ def test_schema_validates_all_sets_and_packs():
             if not (cur := d.get("next_cursor")): break
         for x in pack(ch)["sets"]:
             errs = list(v.iter_errors(x)); assert not errs, (x["set_id"], str(errs[0])[:200])
-    assert n == 76
+    # P91 pilot had 76 sets in these two chapters; later JEE content releases grew them (counts follow match_v1_chapters)
+    from pymongo import MongoClient
+    import os
+    m = MongoClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017"))[os.environ.get("DB_NAME", "test_database")]
+    assert n == sum(m.match_v1_chapters.find_one({"chapter_id": ch})["set_count"] for ch in (CH_P, CH_C)) >= 76

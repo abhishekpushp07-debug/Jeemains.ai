@@ -27,8 +27,12 @@ def test_tn_75_separate_and_suffix_kept():
     for k, v in j["printed_ranks"].items(): assert any(re.fullmatch(r"\d+[A-Z]", s) for s in v)
     assert "TN068|MBBS|7.5 % Govt school reservation|SC|R2" in j["printed_ranks"]
     assert not [x for x in j["rows"] if "7.5" in x[2] and x[4] != "R2"]
+# iteration_151: superseded by P130b/P130c (root-approved). A state with no official file now serves an "andaza" estimate,
+# clearly marked (source_kind andaza, chip "Andaza · official nahi"), never official rows; RJ is official since P130b.
+def _off_ok(j):
+    return j["link"].startswith("https://") and "rows" not in j and (j["status"] == "not_published" or (j["status"] == "andaza" and j["source_kind"] == "andaza" and "official nahi" in j["chip"]))
 def test_ka_not_published():
-    j = httpx.get(B, params={"state": "KA"}).json(); assert j["status"] == "not_published" and j["link"].startswith("https://") and "rows" not in j
+    j = httpx.get(B, params={"state": "KA"}).json(); assert _off_ok(j), j.get("status")
 @pytest.mark.parametrize("q", [{"state": "ZZ"}, {"state": "TN", "round": "R9"}, {"state": "TN", "course": "XX"}, {"state": "TN", "round": "S1"}])
 def test_unknown_never_500(q): assert httpx.get(B, params=q).status_code < 500
 @pytest.mark.parametrize("q", ["state=TN", "state=TN&course=BDS", "state=TN&round=R2"])

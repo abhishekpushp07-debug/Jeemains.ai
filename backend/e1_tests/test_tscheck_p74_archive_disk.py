@@ -15,7 +15,8 @@ def test_archive_163_verified():
         r = c.get(f"/object/backups/archive/phase62/{tar}", timeout=240)
         tar_ok = r.status_code == 200 and hashlib.sha256(r.content).hexdigest() == recs[f"archive/phase62/{tar}"]["sha256"]
     print("ARCHIVE objs", len(objs), "recs", len(recs), "verified", sum(bool(x.get("verified")) for x in recs.values()), "tar_ok", tar_ok)
-    assert len(objs) == 163 and len(recs) == 163 and all(x.get("verified") for x in recs.values()) and tar_ok
+    # the 163 P74 archive records stay verified; later phases added more objects under the same prefix (681 on 31 Dec)
+    assert len(objs) >= 163 and len(recs) == 163 and all(x.get("verified") for x in recs.values()) and tar_ok
 
 
 def test_local_copies_kept_and_logs_gone():

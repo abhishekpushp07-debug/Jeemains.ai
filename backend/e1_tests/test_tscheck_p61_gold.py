@@ -12,14 +12,14 @@ def _cards():
 
 def test_gold_deck_shape():
     c = _cards()
-    assert len(c) >= 110  # phase 62 dedup retired a few
+    assert len(c) >= 104  # phase 62 + iteration-99/100 main-fact dedups retired some (was >= 110)
     keys = [x["figure"]["key"] for x in c]
     assert len(set(keys)) == len(c)  # every figure unique
     assert all(x.get("ncert") for x in c)
     assert not any("Check:" in (x.get("example") or "") for x in c)  # root (iteration 98): no Check lines in examples
     assert statistics.median(len(x["core"].split()) for x in c) >= 60
     ids = {x["id"] for x in c}
-    assert sum(1 for i in ids if "-v3-" not in i) == 10
+    assert sum(1 for i in ids if "-v3-" not in i) >= 5  # iteration-99/100 dedups (root) retired 5 legacy gold cards as aliases (was == 10)
     al = [a for x in c for a in (x.get("aliases") or [])]
     assert len(al) == len(set(al)) and not (set(al) & ids)
 

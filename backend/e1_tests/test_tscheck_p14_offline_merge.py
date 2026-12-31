@@ -1,11 +1,11 @@
 import httpx
-from rf_helpers import API, LOM, guest, rid, sprint
+from rf_helpers import API, LOM, guest, registered, rid, sprint
 from p14_helpers import play, profile
 from acc_helpers import c as acc_client, make, H, drop
 
 
 def test_offline_rewards_once():
-    h = guest()
+    h = registered(guest())
     with httpx.Client(timeout=30) as c:
         s = sprint(c, guest())
         body = {"request_id": rid(), "exam": "JEE", "picks": LOM, "card_ids": [x["id"] for x in s["cards"]],

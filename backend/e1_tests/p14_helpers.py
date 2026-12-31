@@ -1,5 +1,5 @@
 import httpx
-from rf_helpers import API, LOM, guest, rid
+from rf_helpers import API, LOM, age, guest, rid
 
 
 def play(c, h, pattern, mode=None):
@@ -9,6 +9,7 @@ def play(c, h, pattern, mode=None):
     s = c.post(f"{API}/rf/sessions", headers=h, json=body)
     assert s.status_code == 200, s.text[:300]
     s = s.json()
+    age(s["id"])
     res = []
     for x, o in zip(s["cards"], pattern):
         if o == "c":

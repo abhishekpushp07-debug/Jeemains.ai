@@ -108,7 +108,9 @@ def test_cup_night_card_data_and_neet_closed():
         assert j["content"]["subject"] in ("Physics", "Chemistry", "Mathematics") and len(j["content"]["chapter_ids"]) == 3
         assert j["content"]["label"].startswith(f"Tonight: {j['content']['subject']} · ")
         ne = x.get(CU + "/night", params={"exam": "NEET"}, headers=h)
-        assert ne.status_code == 404 and "not_available" in ne.text, ne.text
+        # Phase 139 (iteration_150): the NEET portal is ON, so the NEET cup night is served like JEE (it was closed while off)
+        neet_on = httpx.get(f"{M}/catalog").json()["features"]["portal"]["NEET"]
+        assert (ne.status_code == 200) if neet_on else (ne.status_code == 404 and "not_available" in ne.text), ne.text
     assert (db["rf_cup_nights"].count_documents({}), db["rf_night_seats"].count_documents({})) == rf0
     print("NIGHT", j["phase"], j["content"]["label"])
 

@@ -38,7 +38,8 @@ def test_flow_steps_clean():
             if sp.get("family") != "flow":
                 continue
             for s in sp.get("steps", []):
-                if s.startswith("Check:") or re.search(r"[\^_{}\\]", s) or dangle.search(s.strip()):
+                # iteration_151: '|x| ≥ a' ends in the variable a after an operator, not the article 'a' (a false positive)
+                if s.startswith("Check:") or re.search(r"[\^_{}\\]", s) or (dangle.search(s.strip()) and not re.search(r"[≥≤<>=±+−×÷]\s*a$", s.strip())):
                     bad.append((x["id"], s))
     assert bad == [], bad
 

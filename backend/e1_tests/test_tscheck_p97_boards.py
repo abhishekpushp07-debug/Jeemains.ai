@@ -64,13 +64,13 @@ def test_all_india_top100_and_you():
         jr = x.get(B + "/all-india", params={"exam": "JEE"}, headers=real_viewer).json()
     assert any(r.get("you") for r in j["top"]) or j["me"]["rank"], j["me"]
     assert not any(r.get("you") for r in jr["top"] if False)
-    xa = db["match_exam_xp"].find_one({"_id": f"{uid(a)}:JEE"})["xp"]
+    xa = db["match_exam_xp"].find_one({"_id": f"{uid(a)}:JEE@3"})  # P140: the 3.0.0 period rows carry "@3"["xp"]
     print("AI_ME", j["me"], "real top n", len(jr["top"]))
     assert j["exam"] == "JEE" and len(j["top"]) <= 100
     assert "me" in j and "rank" in j["me"]
     xs = [r["xp"] for r in j["top"]]
     assert xs == sorted(xs, reverse=True)
-    row = db["match_exam_xp"].find_one({"_id": f"{uid(a)}:JEE"})
+    row = db["match_exam_xp"].find_one({"_id": f"{uid(a)}:JEE@3"})  # P140: the 3.0.0 period rows carry "@3"
     assert row and row["test_player"] is True  # tscheck guests are QA players: only the test board ever counts them
     qa_names = {p.get("name") for p in db["rf_profiles"].find({"uid": uid(a)}, {"name": 1})}
     real_uids = {r["uid"] for r in db["match_exam_xp"].find({"exam": "JEE", "test_player": {"$ne": True}}, {"uid": 1})}

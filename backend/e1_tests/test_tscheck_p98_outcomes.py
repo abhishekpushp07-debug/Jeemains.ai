@@ -33,7 +33,8 @@ def test_outcomes_over_10_rounds_match_replay():
             assert x["box"] == 1 and x["due_day"] == plus(today, 1) and x["last_result"] == o["sets"][x["set_id"]]
         assert db[LR.FACTS].count_documents({"player_id": pid(h)}) == len(o["facts"])
         before = list(db[LR.FACTS].find({"player_id": pid(h)}, {"_id": 0, "seen": 1, "set_id": 1, "fact_id": 1}))
-        assert finish(h, s, log).status_code == 409
+        d2 = finish(h, s, log)  # P113: the same log again is an idempotent duplicate (200, duplicate: true), never a second count
+        assert d2.status_code == 200 and d2.json().get("duplicate") is True, d2.text
         assert list(db[LR.FACTS].find({"player_id": pid(h)}, {"_id": 0, "seen": 1, "set_id": 1, "fact_id": 1})) == before
         assert all(f["seen"] == 1 for f in before)
     assert rounds >= 10
@@ -63,7 +64,7 @@ def test_leitner_moves_via_api():
     db[LR.SRS].update_one({"player_id": pid(h), "set_id": a}, {"$set": {"box": 2}})
     for n in range(8):
         s2 = start(h, level=95).json()
-        log2, _ = botlog(s2["config"], f"p98u{n}", 0.9)
+        log2, _ = botlog(s2["config"], f"p98u{n}", 0.9, mean=7000)  # P140 tv7: 300 s rounds; a slow player runs out the clock
         o2 = LR.outcomes(log2, sets_of(s2["config"]))
         bad = [k for k, v in o2["sets"].items() if v == "unfinished"]
         if bad:

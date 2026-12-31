@@ -1,5 +1,11 @@
 import uuid
-from acc_helpers import c, make, drop, H
+from acc_helpers import c, make, drop, H, DB
+
+
+def live(i):
+    """P61/P62: a retired card id is stored as the live card that replaced it (witcards.alias_of)"""
+    d = DB.witcards.find_one({"id": i}, {"alias_of": 1})
+    return (d or {}).get("alias_of") or i
 
 FAV = ["wc-phy11-lom-01", "wc-phy11-lom-02"]
 SEEN = ["wc-phy11-lom-01", "wc-phy11-lom-02", "wc-phy11-lom-03"]
@@ -14,7 +20,7 @@ def test_guest_marks_merge_once_on_signin():
     assert r.status_code == 200, r.text
     tok = r.json()["token"]
     m = cl.get("/me/witcards", headers=H(tok)).json()
-    assert sorted(m["fav_cards"]) == FAV and sorted(m["seen"]) == SEEN, m
+    assert sorted(m["fav_cards"]) == sorted(live(x) for x in FAV) and sorted(m["seen"]) == SEEN, m
     # repeat with same guest id and extra marks: nothing added
     r = cl.post("/account/signin", json={"phone": p, "pin": "1234", "guest_id": gid, "fav_cards": FAV + ["wc-phy11-lom-09"], "seen": SEEN + ["wc-phy11-lom-09"]})
     tok2 = r.json()["token"]

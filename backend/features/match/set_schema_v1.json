@@ -264,6 +264,20 @@
   },
   "batch_id": {
    "type": "string"
+  },
+  "beyond_ncert": {
+   "description": "phase 139: display-only 'Beyond NCERT' flag of a NEET set taught from a standard source inside the NMC syllabus; the engine ignores it",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "source"
+   ],
+   "properties": {
+    "source": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
   }
  },
  "allOf": [

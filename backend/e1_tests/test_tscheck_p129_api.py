@@ -22,11 +22,17 @@ def test_on_states_source_privacy(st, q):
         assert not re.search(r"\b(JAPJIT|KHUSHNEEN|RALHAN|SEERAT|SIMARMEET|VAMIKA)\b", t), "candidate name leaked"
         assert "rollno" not in t.lower() and "mno" not in t.lower()
 
-@pytest.mark.parametrize("st", ["RJ", "UP"])
+# iteration_151: superseded by P130b/P130c (root-approved). A state with no official file now serves an "andaza" estimate,
+# clearly marked (source_kind andaza, chip "Andaza · official nahi"), never official rows; RJ is official since P130b.
+def _off_ok(j):
+    return j["link"].startswith("https://") and "rows" not in j and (j["status"] == "not_published" or (j["status"] == "andaza" and j["source_kind"] == "andaza" and "official nahi" in j["chip"]))
+
+
+@pytest.mark.parametrize("st", ["UP"])
 @pytest.mark.parametrize("q", [None, "R1"])
 def test_off_states_not_published(st, q):
     j = httpx.get(B, params={"state": st, **({"round": q} if q else {})}).json()
-    assert j["status"] == "not_published" and j["link"].startswith("https://") and "rows" not in j
+    assert _off_ok(j), j.get("status")
 
 def test_register_rejects_rajugneet():
     md = open("/app/memory/product/phase125/register.md").read()

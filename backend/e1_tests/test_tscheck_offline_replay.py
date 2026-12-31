@@ -1,12 +1,16 @@
 """JRN-499 / JRN-500: offline sprint replay counts once; sign-up after offline carries once (HTTP against running server)."""
 import os
 import random
+import sys
 import uuid
+from datetime import datetime, timezone
 
 import httpx
 from pymongo import MongoClient
 
 B = "http://localhost:8001/api"
+sys.path.insert(0, os.path.dirname(__file__))
+from rf_helpers import registered  # noqa: E402
 DB = MongoClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017"))[os.environ.get("DB_NAME", "test_database")]
 
 
@@ -28,7 +32,8 @@ def batch():
     res = [{"card_id": c["id"], "outcome": "correct", "choice": c["answer"], "ms": 4000} for c in cards[:5]]
     res.append({"card_id": cards[5]["id"], "outcome": "incorrect", "choice": (cards[5]["answer"] + 1) % 4, "ms": 5000})
     return {"request_id": "tscheck-off-" + uuid.uuid4().hex[:12], "exam": "JEE", "card_ids": [c["id"] for c in cards],
-            "results": res, "played_at": "2026-12-20T10:00:00+05:30"}
+            # played just now: the server pays offline rounds played within the last 7 days only (a fixed date aged out)
+            "results": res, "played_at": datetime.now(timezone.utc).isoformat()}
 
 
 def prof(h):
@@ -39,7 +44,7 @@ def prof(h):
 
 
 def test_replay_counts_once():
-    h = {"X-Guest-Id": "t19tscheck" + uuid.uuid4().hex[:10]}
+    h = registered({"X-Guest-Id": "t19tscheck" + uuid.uuid4().hex[:10]})
     b = batch()
     r1 = httpx.post(f"{B}/rf/sessions/offline", headers=h, json=b)
     assert r1.status_code == 200, r1.text
@@ -52,7 +57,7 @@ def test_replay_counts_once():
 
 def test_signup_after_offline_carries_once():
     gid = "t19tscheck" + uuid.uuid4().hex[:10]
-    g = {"X-Guest-Id": gid}
+    g = registered({"X-Guest-Id": gid})
     for _ in range(2):
         assert httpx.post(f"{B}/rf/sessions/offline", headers=g, json=batch()).status_code == 200
     gc, gx, _, gs = prof(g)

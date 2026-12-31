@@ -118,7 +118,9 @@ def human_duel(a, b, level=20, b_forfeits=True):
     return ga["result"]["reward"], gb["result"]["reward"], ga
 
 
-def rival_duel(h, level=20, mistake=0.0, forfeit=False):
+def rival_duel(h, level=40, mistake=0.0, forfeit=False):
+    # P140 tv7 (less ice): a perfect bot can clear a level-20 board in < 6 moves, which pays nothing ("too short", the
+    # anti-farm minimum); level 40 always takes >= 6 moves, so every scripted rival game pays as these tests expect
     import random
     with c() as x:
         r = x.post(D + "/quick-match", json={"chapter_ids": [CH], "level": level, "rival": True}, headers=h)

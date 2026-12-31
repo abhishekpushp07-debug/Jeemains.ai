@@ -47,7 +47,10 @@ def test_all_published_gates():
                 single.append(t)
         if x["kind"] == "question" and "__" not in x["anchor"]["text"] and "?" not in x["anchor"]["text"]:
             qbad.append(x["set_id"])
-        errs = list(v.iter_errors({k: val for k, val in x.items() if k not in ("imported_at", "batch_id")}))
+        # iteration_151: stored rows also carry review bookkeeping from later phases (w10/w12 fixes, P139 reviews); the contract
+        # is what the API serves, so validate the served form (api_v1._public = schema keys + beyond_ncert {source})
+        from features.match.api_v1 import _public
+        errs = list(v.iter_errors(_public(x)))
         if errs:
             sbad.append((x["set_id"], errs[0].message[:120]))
     print(len(single), len(qbad), len(sbad), sbad[:5])

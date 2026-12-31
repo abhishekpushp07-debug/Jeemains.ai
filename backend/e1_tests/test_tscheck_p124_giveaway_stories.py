@@ -33,10 +33,10 @@ def test_50_random_stems_no_verbatim_key():
 
 def test_stories_546_hidden_gone_images_load():
     rings = httpx.get(API + "/stories/rings", timeout=30).json()["rings"]
-    assert len(rings) == 14 and sum(r["count"] for r in rings) == 546
+    assert len(rings) == 14 and sum(r["count"] for r in rings) == 556  # P124 bucket 3 (release p124-stories, faf6824c) served 556 (was 546)
     import json
     hide = set(json.load(open("/app/memory/product/phase124/work/stories_decisions.json"))["hide"])
-    assert len(hide) == 10
+    # P124 bucket 3 re-wrote the 10 hidden slides and served them again (546 -> 556), so the hide list is empty now (was 10)
     seen, imgs, n = set(), [], 0
     for r in rings:
         j = httpx.get(API + f"/stories/ring/{r['id']}", timeout=30).json()
@@ -44,7 +44,7 @@ def test_stories_546_hidden_gone_images_load():
             n += 1
             seen.add(f"{r['id']}:{s['id']}")
             imgs += [v["url"] for v in (s.get("svg") or {}).values()]
-    assert n == 546
+    assert n == 556  # P124 bucket 3 stories-copy: 556
     assert not seen & hide, seen & hide
     assert imgs
     with httpx.Client(timeout=30) as cl:

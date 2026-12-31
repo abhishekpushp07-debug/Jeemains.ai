@@ -35,6 +35,20 @@ def stem_gives_key(c: dict) -> bool:
 def scan(d) -> list:
     return [c for c in d["content_cards"].find({"wc.served": True}, {"_id": 0, "id": 1, "prompt": 1, "options": 1, "answer": 1, "wc": 1}) if stem_gives_key(c)]
 
+def cascade_copies(d, master: str, event: str, why: list, at: str) -> list:
+    """iteration_151: a stored copy of the same question (wc.duplicate_of = master) was unserved only because the master
+    is served. Once the master is quarantined, the copy has the same fault: it gets the same removal reason, and it no
+    longer points at an unserved master (no orphan duplicates)."""
+    out = []
+    for x in d["content_cards"].find({"wc.duplicate_of": master, "wc.served": False}, {"_id": 0, "id": 1, "wc.removed": 1}):
+        d["content_cards"].update_one({"id": x["id"]}, {"$set": {"wc.duplicate_of": None, "wc.removed": {"at": at, "reason": f"{event}: " + "; ".join(why) + f" (same question as {master}; copy, iteration_151)"},
+                                                                 "wc.synced.at": at},
+                                                        "$push": {"wc.history": {"at": at, "event": f"{event} (copy of {master})", "why": why}}})
+        out.append({"col": "content_cards", "id": x["id"], "why": why, "before": {"wc": {"served": False, "duplicate_of": master, "removed": x["wc"].get("removed")}},
+                    "copy_of": master, "chapters": []})  # never served: no chapter loses a live card
+    return out
+
+
 
 def apply(release: str) -> dict:
     d = db()
@@ -55,6 +69,8 @@ def apply(release: str) -> dict:
         for ch in chs:
             live[ch] -= 1
         log["quarantine"].append({"col": "content_cards", "id": c["id"], "why": why, "before": {"wc": {"served": True, "removed": c["wc"].get("removed")}}, "chapters": chs})
+        log["quarantine"] += cascade_copies(d, c["id"], f"{release} quarantine", why, at)
+
     LOGS.mkdir(parents=True, exist_ok=True)
     (LOGS / f"{release}.json").write_text(json.dumps(log, ensure_ascii=False, default=str))
     diff = export(release)

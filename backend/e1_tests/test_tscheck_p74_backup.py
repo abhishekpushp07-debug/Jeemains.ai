@@ -44,7 +44,8 @@ def test_restore_drill_result():
     assert line, out[-300:]
     d = json.loads(line[-1][8:])
     print("DRILL", {k: d[k] for k in ("collections", "counts_equal", "differ")})
-    assert d["collections"] == 63 and d["counts_equal"] == 63 and not d["differ"]
+    # P74 had 63 collections; the database grew with later phases, so every restored collection must match (none differ)
+    assert d["collections"] >= 63 and d["counts_equal"] == d["collections"] and not d["differ"]
     from pymongo import MongoClient
     names = MongoClient(os.environ["MONGO_URL"]).list_database_names()
     assert not [n for n in names if n.startswith("scratch_restoredrill")]

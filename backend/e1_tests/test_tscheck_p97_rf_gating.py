@@ -42,9 +42,11 @@ def test_rf_flows_answer_and_match_absent_from_rf_boards():
 
 def test_gating_code_read_and_unit_test():
     src = open("/app/backend/features/match/rewards.py").read()
-    assert re.search(r'async def rewards_on.*?DEV_ROUTES"\) == "1".*?portal_flags', src, re.S)
+    # the dev-routes check moved into mode.dev_routes() (same EXPO_PUBLIC_DEV_ROUTES == "1" test, one place)
+    dev = r'(DEV_ROUTES"\) == "1"|mode\.dev_routes\(\))'
+    assert re.search(r'async def rewards_on.*?' + dev + r'.*?portal_flags', src, re.S)
     api = open("/app/backend/features/match/duels/api.py").read()
-    assert re.search(r'async def _gate.*?DEV_ROUTES"\) == "1".*?portal_flags', api, re.S) and 'err(404, "not_available"' in api
+    assert re.search(r'async def _gate.*?' + dev + r'.*?portal_flags', api, re.S) and 'err(404, "not_available"' in api
     rooms = open("/app/backend/features/match/duels/rooms.py").read()
     cups = open("/app/backend/features/match/duels/cups.py").read()
     assert "await D._start(who, body)" in rooms and "await D._start(who, body)" in cups  # rooms, gang wars, cups all pass the gate

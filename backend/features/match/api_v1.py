@@ -8,6 +8,7 @@ import json
 import os
 import secrets
 import uuid
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from typing import Literal, Optional
 
@@ -30,6 +31,16 @@ SCHEMA = json.load(open(os.path.join(HERE, "set_schema_v1.json")))
 SESSION_TTL = timedelta(hours=24)
 MAX_LOG = 5000  # swipes incl. no-ops; a game ends within 1,000 changed moves
 PUBLIC = {"_id": 0, "imported_at": 0, "batch_id": 0, "migrated_from": 0}
+_SCHEMA_KEYS = set(json.load(open(Path(__file__).with_name("set_schema_v1.json")))["properties"]) - {"imported_at", "batch_id", "migrated_from"}
+
+
+def _public(x: dict) -> dict:
+    """iteration_151: /sets serves exactly the published set schema. Review bookkeeping on the stored row (pending, reviewed,
+    w10_fixed_at, audit_note, ...) never leaks into the API, and beyond_ncert is reduced to its display {source}."""
+    out = {k: v for k, v in x.items() if k in _SCHEMA_KEYS}
+    if x.get("beyond_ncert"):
+        out["beyond_ncert"] = {"source": x["beyond_ncert"]["source"]}
+    return out
 ERR = lambda code, msg: {"error": {"code": code, "message": msg}}  # noqa: E731
 
 
@@ -123,7 +134,7 @@ async def sets(request: Request, chapter: str = Query(..., examples=["jee-phy-11
             return err(400, "bad_cursor", "cursor is not valid")
         q["$or"] = [{"level": {"$gt": c[0]}}, {"level": c[0], "set_id": {"$gt": c[1]}}]
         q["level"]["$gte"] = max(level_min, c[0])
-    items = await get_db()[SETS].find(q, PUBLIC).sort([("level", 1), ("set_id", 1)]).limit(limit + 1).to_list(limit + 1)
+    items = [_public(x) for x in await get_db()[SETS].find(q, PUBLIC).sort([("level", 1), ("set_id", 1)]).limit(limit + 1).to_list(limit + 1)]
     more = len(items) > limit
     items = items[:limit]
     body = {"chapter": chapter, "schema": "match-set-v1", "content_hash": ch["content_hash"], "count": len(items), "items": items,
@@ -142,7 +153,7 @@ async def pack(request: Request, chapter: str):
     if (nm := _not_modified(request, tag)):
         return nm
     p = await get_db()[PACKS].find_one({"content_hash": ch["content_hash"]}, {"_id": 0})
-    sets_ = [{k: v for k, v in x.items() if k not in PUBLIC} for x in p["sets"]]
+    sets_ = [_public(x) for x in p["sets"]]  # iteration_151: the stored pack rows keep review bookkeeping; serve the schema only
     body = {"chapter": chapter, "rules_version": RULES_VERSION, "schema": "match-set-v1", "version": ch["content_hash"],
             "content_ceiling": ch["content_ceiling"], "sets": sets_}
     raw = gzip.compress(json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8"), mtime=0)

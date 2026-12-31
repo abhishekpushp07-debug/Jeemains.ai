@@ -24,8 +24,12 @@ def test_br_round_sources():
     rk = {x["key"]: x for x in httpx.get(B, params={"state": "BR"}).json()["rounds"]}
     for k, doc in [("R2", "SOCRANK"), ("R3", "REV_UGMAC25_TOCRANK"), ("STRAY", "SVR_OCRANK")]:
         assert doc in rk[k]["title"] and doc in rk[k]["source"] and rk[k]["title"].startswith("BCECEB") and rk[k]["dated"]
+# iteration_151: superseded by P130b/P130c (root-approved). A state with no official file now serves an "andaza" estimate,
+# clearly marked (source_kind andaza, chip "Andaza · official nahi"), never official rows; RJ is official since P130b.
+def _off_ok(j):
+    return j["link"].startswith("https://") and "rows" not in j and (j["status"] == "not_published" or (j["status"] == "andaza" and j["source_kind"] == "andaza" and "official nahi" in j["chip"]))
 def test_gj_not_published():
-    j = httpx.get(B, params={"state": "GJ"}).json(); assert j["status"] == "not_published" and j["link"].startswith("https://") and "rows" not in j
+    j = httpx.get(B, params={"state": "GJ"}).json(); assert _off_ok(j), j.get("status")
 @pytest.mark.parametrize("q", [{"state": "ZZ"}, {"state": "WB", "round": "R9"}, {"state": "MH", "course": "XX"}, {}, {"state": "<script>"}])
 def test_unknown_never_500(q):
     assert httpx.get(B, params=q).status_code < 500

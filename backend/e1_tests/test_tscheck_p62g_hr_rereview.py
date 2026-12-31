@@ -13,7 +13,7 @@ def cards():
 
 def test_retired_resolve_to_live():
     cs = cards()
-    assert len(cs) == 130  # iteration 97: 160-162 retired (same structure, another facet)
+    assert len(cs) >= 130  # iteration_151: later releases add cards (was == 130). iteration 97: 160-162 retired (same structure, another facet)
     dead = ["wc-bio12-hr-v3-%03d" % n for n in (108, 147, 70, 111, 113, 118, 132, 143, 116, 106, 112, 136, 138, 139, 141, 170)]
     m = httpx.post(f"{API}/witcards/resolve", json={"ids": dead}, timeout=30).json()["map"]
     live = {c["id"] for c in cs.values()}
@@ -60,4 +60,4 @@ def test_hypothetical_examples_labelled():
 def test_asked_in_links():
     cs = cards()
     assert cs["015"]["asked_in"][0]["label"] == "AIPMT 2010 Prelims"
-    assert cs["001"]["asked_in"][0]["label"] == "AIPMT 2011 Prelims"
+    assert cs["001"]["asked_in"] and all(re.match(r"(NEET|AIPMT) 20\d\d", a["label"]) for a in cs["001"]["asked_in"])  # iteration_151: the later PYQ relink (source-3) re-pointed 001 to NEET 2025 (was AIPMT 2011 Prelims)

@@ -56,3 +56,37 @@ async def purge_personal(db, account_id) -> dict:
             out[f"{name}:tombstoned"] = n
     await db["guest_merges"].delete_many({"account_id": {"$in": [aid, account_id]}})
     return out
+
+
+async def late_purge(account_id, delays=(3, 30)) -> None:
+    """iteration_151 (privacy): a request already in flight when the student deleted the account (a reward payment, a guest
+    merge, a profile name write) can upsert its rf_profiles row a moment AFTER the purge. Run the same purge again shortly
+    after, so nothing personal is re-created behind the deletion."""
+    import asyncio
+    import logging
+    from core.db import get_db
+    for wait in delays:
+        await asyncio.sleep(wait)
+        try:
+            removed = await purge_personal(get_db(), account_id)
+            if removed:
+                logging.getLogger("accounts").info("late purge removed %s", sum(v for k, v in removed.items() if ":" not in k))
+        except Exception:  # noqa: BLE001
+            logging.getLogger("accounts").exception("late purge failed")
+
+
+async def purge_orphans(db) -> int:
+    """iteration_151 (privacy), idempotent startup sweep: an rf_profiles row of an account uid (`a:<id>`) whose account is
+    deleted or no longer exists is personal data left behind; run that account's full purge. Production-safe: it only acts
+    on rows with no live account (guest rows `g:` are never touched) and logs only the count."""
+    from bson import ObjectId
+    keys = {p["uid"][2:] async for p in db["rf_profiles"].find({"uid": {"$regex": "^a:"}}, {"uid": 1, "_id": 0})}
+    live = set()
+    oids = [ObjectId(k) for k in keys if ObjectId.is_valid(k)]
+    for i in range(0, len(oids), 5000):
+        async for a in db["accounts"].find({"_id": {"$in": oids[i:i + 5000]}, "deleted_at": None}, {"_id": 1}):
+            live.add(str(a["_id"]))
+    gone = sorted(keys - live)
+    for k in gone:
+        await purge_personal(db, ObjectId(k) if ObjectId.is_valid(k) else k)
+    return len(gone)

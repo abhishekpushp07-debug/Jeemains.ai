@@ -156,6 +156,12 @@ async def _warm_routes() -> None:
         await cx.get("/api/__warm_routes__")
 
 
+async def _purge_orphans():
+    from features.accounts.purge import purge_orphans
+    n = await purge_orphans(get_db())
+    logging.getLogger("startup").warning("purge_orphans: %d rf_profiles row(s) of deleted or missing accounts purged", n)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     # R1 hardening (CTO 22 Dec): no startup step may stop the app from serving. Each index build is tried on its own and logged;
@@ -183,6 +189,7 @@ async def lifespan(_: FastAPI):
     _release_task.append(asyncio.create_task(guarded("trophy", trophy_mod.ensure_indexes(get_db()))))  # its indexes + backfill (RF code unchanged)
     _release_task.append(asyncio.create_task(guarded("college_release", asyncio.to_thread(_college_release_in_thread))))  # Phase 43c, off the loop
     _release_task.append(asyncio.create_task(_content_release()))  # R1: after a grace period, off the event loop
+    _release_task.append(asyncio.create_task(guarded("purge_orphans", _purge_orphans())))  # iteration_151: privacy sweep, count only
     # Phase 102 part 2 (P3): full (gen 2) garbage collections were the longest event-loop pauses left under load (up to
     # ~220 ms at 0.25 CPU), mostly re-scanning the long-lived objects of imports and warm caches. gc.freeze() moves the
     # objects alive at that moment out of future collections (no object is freed or changed). Run at 20 s, 1 and 3 minutes,

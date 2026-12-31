@@ -158,7 +158,12 @@ def publish(decisions: dict) -> dict:
             log["quarantined"].append(sid)
             n["refused"] += 1
         else:
-            d[W.SETS].update_one({"set_id": sid}, {"$set": {"status": "published", "fact_pool": keep, "reviewed": {"at": now, "by": "p139 r4 hand review"}}})
+            # iteration_151: level_reason is required by the set schema; a writer reply that dropped it gets the plain default
+            row_lr = (d[W.SETS].find_one({"set_id": sid}, {"level_reason": 1}) or {}).get("level_reason")
+            lr = {} if row_lr else {"level_reason": "NCERT fact"}
+            for f in keep:  # every fact item needs its own level_reason too
+                f.setdefault("level_reason", row_lr or "NCERT fact")
+            d[W.SETS].update_one({"set_id": sid}, {"$set": {"status": "published", "fact_pool": keep, "reviewed": {"at": now, "by": "p139 r4 hand review"}, **lr}})
             log.setdefault("published", []).append(sid)
             n["published"] += 1
         log["pending"] = [y for y in log.get("pending", []) if y != sid]

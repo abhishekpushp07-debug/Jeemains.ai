@@ -73,11 +73,12 @@ def test_finish_duplicate_and_conflict(live_db):
     s = r.json()
     sid = s["session_id"]
     try:
-        live_db["match_sessions"].update_one({"session_id": sid}, {"$set": {"created_at": datetime.now(timezone.utc) - timedelta(seconds=200)}})
         lim = s["config"]["time_limit_s"] * 1000
+        # the scripted round runs out the clock 5 times (+15 s each); backdate the start past that (P140: 300 s rounds)
+        live_db["match_sessions"].update_one({"session_id": sid}, {"$set": {"created_at": datetime.now(timezone.utc) - timedelta(seconds=lim / 1000 + 5 * 15 + 60)}})
         tos = [-(-(lim + k * 15_000) // 80) - 1 for k in range(5)]
         n = tos[-1] + 1
-        log = {"rules_version": "2.0.0", "config": s["config"], "moves": "Z" * n, "ms": [80] * n, "tail_ms": 0, "timeouts": tos}
+        log = {"rules_version": s["config"]["rules_version"], "config": s["config"], "moves": "Z" * n, "ms": [80] * n, "tail_ms": 0, "timeouts": tos}
         url = f"{BASE}/match/v1/sessions/{sid}/finish"
         a = requests.post(url, json={"log": log}, headers=g, timeout=30)
         assert a.status_code == 200, a.text

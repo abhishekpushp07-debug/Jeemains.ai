@@ -5,7 +5,8 @@ import subprocess
 import httpx
 from p74_common import KEY, live
 
-EXPO = "https://witcards-jee--7dwx0gi8.expo.preview.emergentagent.com"
+# iteration_151: the preview host changed; read the app's own packager URL instead of an old hard-coded host
+EXPO = next(l.split("=", 1)[1].strip() for l in open("/app/frontend/.env") if l.startswith("EXPO_PACKAGER_PROXY_URL="))
 
 
 def test_secret_counts_zero():

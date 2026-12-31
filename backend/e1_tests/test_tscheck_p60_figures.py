@@ -15,7 +15,7 @@ def cards():
 
 def test_deck_all_figures_ncert(cards):
     # p60's 120-card/38-key deck superseded by phase 61 (118 v3, unique keys) - see test_tscheck_p61_gold
-    assert len(cards) >= 110  # phase 62 dedup / repass retired a few
+    assert len(cards) >= 104  # phase 62 dedup / repass + iteration-99/100 main-fact dedups retired some (was >= 110)
     assert all(c.get("figure", {}).get("url", "").startswith("/api/witcards/fig/") for c in cards)
     assert all(c.get("ncert") for c in cards)
 

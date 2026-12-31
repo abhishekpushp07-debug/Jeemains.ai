@@ -49,7 +49,7 @@ def test_rh_no_restated_facts():
 
 def test_neet_plus_tags():
     c = {x["id"]: x for x in _ch("neet-bio-11-structural-organisation-in-animals")}
-    assert sum(1 for x in c.values() if x.get("beyond_ncert")) == 59
+    assert sum(1 for x in c.values() if x.get("beyond_ncert")) >= 57  # iteration-99/100 dedups (root) retired 2 tagged cards (was == 59)
     for i in ["wc-bio11-soia-v3-106", "wc-bio11-soia-v3-121", "wc-bio11-soia-v3-086"]:
         assert c[i]["beyond_ncert"] and "pre-2023" in c[i]["source_line"]
 

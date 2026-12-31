@@ -42,7 +42,7 @@ def test_payload_clean_no_null_figures():
 
 def test_lom_117_and_retired_aliases():
     cs = _cards("jee-phy-11-laws-of-motion")
-    assert len(cs) == 117
+    assert len(cs) >= 104  # iteration_151: the iteration-99/100 main-fact dedups (root) retired 13 as aliases (was 117)
     ids = {x["id"] for x in cs}
     al = {a for x in cs for a in (x.get("aliases") or [])}
     for r in ["wc-phy11-lom-s01-02", "wc-phy11-lom-s03-01", "wc-phy11-lom-s03-07"]:

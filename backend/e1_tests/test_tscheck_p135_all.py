@@ -57,9 +57,11 @@ def test_five_answers_scored_once(acct):
 
 
 def test_personal_private_no_store_and_isolation():
+    # the perf135 seeded students were deleted at "close phase 135" (test_credentials.md); use two throwaway accounts
     cl = c()
-    ta = cl.post("/account/signin", json={"phone": "6000000391", "pin": "3519"}).json()["token"]
-    tb = cl.post("/account/signin", json={"phone": "6000000352", "pin": "4628"}).json()["token"]
+    (_, da), (_, db_) = make(cl), make(cl)
+    ta, tb = da["token"], db_["token"]
+    cl.put("/me", headers=H(ta), json={"name": "Perf Student A"})
     for path in ("/me", "/rf/profile", "/rf/history?exam=JEE", "/me/witcards", "/rf/players/me", "/colleges/dream/me"):
         ra, rb = cl.get(path, headers=H(ta)), cl.get(path, headers=H(tb))
         assert ra.status_code == 200 and rb.status_code == 200, path
@@ -67,12 +69,11 @@ def test_personal_private_no_store_and_isolation():
             cc = r.headers.get("cache-control", "")
             assert "private" in cc and "no-store" in cc, (path, cc)
     assert cl.get("/me", headers=H(tb)).json()["name"] != "Perf Student A"
+    drop(cl, ta, "1234"); drop(cl, tb, "1234")
 
 
 def test_rf_session_post_cache_control():
     cl = c()
-    tb = cl.post("/account/signin", json={"phone": "6000000352", "pin": "4628"}).json()["token"]
-    r = cl.get("/rf/sessions/nonexistent-tscheck", headers=H(tb))
     # create response is personal: check on a throwaway account
     cl2 = c(); p, d = make(cl2)
     try:

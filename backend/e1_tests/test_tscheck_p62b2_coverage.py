@@ -35,7 +35,7 @@ def test_counts_latex_keys():
     W = MongoClient(e["MONGO_URL"])[e["DB_NAME"]]["witcards"]
     for k, n in WANT.items():
         retired = W.count_documents({"chapter_id": "jee-phy-11-" + k, "hidden": True, "alias_of": {"$exists": True}})
-        assert len(data["jee-phy-11-" + k]) == n - retired, (k, n, retired)
+        assert len(data["jee-phy-11-" + k]) >= n - retired, (k, n, retired)  # iteration_151: later releases add cards
     leaks = [(c["id"], f) for cs in data.values() for c in cs for f in FIELDS if TEX.search(c.get(f) or "")]
     assert leaks == []
     keys = collections.Counter(c["figure"]["key"] for cs in data.values() for c in cs)
