@@ -750,7 +750,7 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
             (good if len(keep) >= 2 else bad).append(x)
         # Phase 136 guard: an NCERT-only import - a set from a "Beyond NCERT" card is never published (the card pool already skips them)
         src = {c["id"]: c for c in d["witcards"].find({"id": {"$in": [c for x in good for c in x["source_card_ids"]]}}, {"_id": 0, "id": 1, "ncert": 1})}
-        beyond = [x for x in good if not all(ncert_only(src.get(c, {})) for c in x["source_card_ids"])]
+        beyond = [x for x in good if not all(ncert_only(src.get(c, {}), ch) for c in x["source_card_ids"])]
         good = [x for x in good if x not in beyond]
         bad += beyond
         rep = importer.import_batch(good, OWNER, db=d, batch_id=REL, reason=REL) if good else {"imported": 0, "rejected": []}
@@ -760,7 +760,7 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
             if x["set_id"] not in rejected:
                 log["published"].append(x["set_id"])
         for x in bad + [x for x in good if x["set_id"] in rejected]:
-            why = "Beyond NCERT source card (NEET Match is NCERT-only)" if x in beyond else rejected.get(x["set_id"]) or "under 2 checked facts"
+            why = "source card outside rationalised NCERT / NEET practical units (NCERT-only guard)" if x in beyond else rejected.get(x["set_id"]) or "under 2 checked facts"
             x.update(status="quarantined", quarantine={"at": now(), "release": REL, "why": [why]})
             d[SETS].replace_one({"set_id": x["set_id"]}, x, upsert=True)
             log["quarantined"].append(x["set_id"])

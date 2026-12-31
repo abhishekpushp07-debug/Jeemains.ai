@@ -98,3 +98,31 @@ Physics has 7 of 29 chapters playable: 75 live sets across 29 chapters. About 22
   - **Fix:** `content_audit.fix_duplicates` no longer writes, and adds no history row, when the fallback is the current figure. That was the cause of the 27 history-only rows.
   - **Test:** two cycles give 0 new rows and bundlecheck ALL EQUAL.
   - **Live check:** a postgate cycle after the restart added 0 rows to the 27 cards.
+
+## Root policy (31 Dec): rationalised NCERT + NEET practical units, $0
+- **Rule 1, pre-2023 edition (25 live sets; 2 also cite the lab manual):** 9 kept and 15 quarantined.
+  - **Kept, each with an `ncert_review.note` naming its place in the current rationalised book:**
+    - aofp-067, aofp-073, aofp-089 and aofp-095 → Biology XI Ch 6, 6.1.1 and 6.1.2.2;
+    - mofp-083 → Ch 5, 5.2.1, and mofp-069 → Ch 5, 5.3.1;
+    - mofp-096 → Ch 5, 5.5, from the textbook, not lab-manual-only;
+    - soia-142 → Ch 7, 7.1.4 and Ch 18, 18.2.1;
+    - soia-100 → Ch 7, 7.1.1.
+  - **Quarantined, reason "removed from rationalised NCERT":**
+    - tlw-056, -060, -065 and -063: Living World 1.1 "What is Living?" was deleted;
+    - all 11 pbe sets: the p-Block Elements chapter is not in the 2023-24 Chemistry XI/XII books.
+  - The chapter neet-chem-12-p-block-elements (in the NMC syllabus) now has 0 live sets.
+- **Rule 2, lab manual (26 live sets; 1 counted under rule 1 already):** 19 kept, the 1 counted under rule 1, and 6 quarantined.
+  - **Kept:**
+    - 9 in Principles related to practical chemistry (prtpc-184, 194, 257, 308, 312, 053, 185, 272, 291);
+    - 9 in Experimental Skills (es-044, 245, 001, 010, 043, 102, 211, 264, 034);
+    - mofp-096, which is in the textbook.
+  - **Quarantined, reason "lab manual, outside NEET practical units":**
+    - mofp-126 (floral description);
+    - prtpc-092 (sols), prtpc-063 (calorimetry) and prtpc-062 (enthalpy of solution);
+    - es-015 (an activity, not a listed experiment).
+- **Guard (`neet134.ncert_only`):** the writer and the import refuse cards that are Beyond NCERT or from an old edition. They also refuse lab-manual cards outside `neet-phy-12-experimental-skills` and `neet-chem-12-principles-related-to-practical-chemistry`. A live set whose card the guard would refuse must carry the manual note (tested).
+- **Result:**
+  - 587 live and 1,984 quarantined.
+  - 52/82 chapters playable: Physics 5/29 (68 sets), Chemistry 16/21 (173), Botany 17/17 (190), Zoology 14/15 (156).
+  - Release mr-0e244b25a616; integrity118 587/587, 1984/1984, 82/82, portal false.
+  - bundlecheck ALL EQUAL; goldens ALL PASS; tests 38 passed, 6 skipped.

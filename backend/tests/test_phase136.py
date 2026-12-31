@@ -83,7 +83,15 @@ def test_ncert_only_guard_card_pool_and_live_pool():
     d = W.db()
     pool = neet134.cards(d, "neet-bio-11-breathing-and-exchange-of-gases")
     assert pool and all(neet134.ncert_only(c) for c in pool)
-    sets = list(d[W.SETS].find({"chapter_id": {"$regex": "^neet-"}, "status": "published"}, {"source_card_ids": 1}))
+    sets = list(d[W.SETS].find({"chapter_id": {"$regex": "^neet-"}, "status": "published"}, {"source_card_ids": 1, "chapter_id": 1, "ncert_review": 1}))
     cm = {c["id"]: c for c in d["witcards"].find({"id": {"$in": [c for s in sets for c in s["source_card_ids"]]}}, {"id": 1, "ncert": 1})}
-    assert all(neet134.ncert_only(cm.get(c, {})) for s in sets for c in s["source_card_ids"])
-    assert "ncert_only(src.get(c, {}))" in Path(W.__file__).read_text()  # the import step refuses them too
+    assert not [s for s in sets for c in s["source_card_ids"] if neet134.BEYOND.search(str(cm.get(c, {}).get("ncert") or ""))]
+    # an old-edition / lab-manual card the guard would refuse is live only after the manual check, with its current location noted
+    odd = [s for s in sets if not all(neet134.ncert_only(cm.get(c, {}), s["chapter_id"]) for c in s["source_card_ids"])]
+    assert all((s.get("ncert_review") or {}).get("note") for s in odd), [s["_id"] for s in odd if not s.get("ncert_review")][:5]
+    assert "ncert_only(src.get(c, {}), ch)" in Path(W.__file__).read_text()  # the import step refuses them too
+    # root (31 Dec): the rationalised edition only, and lab-manual cards only for the NEET practical units
+    assert not neet134.ncert_only({"ncert": "NCERT (pre-2023 edition), 1.1 What is 'Living'?"})
+    assert not neet134.ncert_only({"ncert": "NCERT Biology Lab Manual (XI), Exercise 11"}, "neet-bio-11-morphology-of-flowering-plants")
+    assert neet134.ncert_only({"ncert": "NCERT Physics Lab Manual (Class XI), Exp 1"}, "neet-phy-12-experimental-skills")
+    assert neet134.ncert_only({"ncert": "NCERT Chemistry Lab Manual, 1.5"}, "neet-chem-12-principles-related-to-practical-chemistry")

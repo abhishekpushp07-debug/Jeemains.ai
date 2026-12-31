@@ -51,13 +51,22 @@ def chapters() -> dict:
 BEYOND = re.compile(r"beyond\s+ncert", re.I)
 
 
-def ncert_only(c: dict) -> bool:
-    return not BEYOND.search(str(c.get("ncert") or ""))
+PRE = re.compile(r"pre-20\d\d", re.I)  # root (31 Dec): NEET follows the rationalised NCERT (2023-24 on)
+LAB = re.compile(r"lab\s+manual", re.I)
+PRACTICAL = ("experimental-skills", "principles-related-to-practical-chemistry")  # NEET's practical units
+
+
+def ncert_only(c: dict, ch: str | None = None) -> bool:
+    """a card a NEET set may come from: NCERT, the rationalised edition (an old-edition card needs a manual check, so the
+    writer never takes one), and a lab-manual card only for the NEET practical units."""
+    n = str(c.get("ncert") or "")
+    ch = ch or next((x for x in (c.get("links") or []) if str(x).startswith("neet-")), "")
+    return not BEYOND.search(n) and not PRE.search(n) and not (LAB.search(n) and not any(p in ch for p in PRACTICAL))
 
 
 def cards(d, ch: str) -> list:
     return [c for c in d["witcards"].find({"links": ch, "exams": "NEET", "hidden": {"$ne": True}, "alias_of": {"$in": [None, ""]}}, {"_id": 0})
-            if not check_witcard(c) and ncert_only(c)]
+            if not check_witcard(c) and ncert_only(c, ch)]
 
 
 LEAD = re.compile(r"^(?:and|but|so|thus|hence|which|that|because|while|whereas|it|they|this|these|also|i\.e\.|e\.g\.)\s+", re.I)
