@@ -64,9 +64,10 @@ def test_coverage_counts():
     """P134's close (721 live) was cut to 111 by its guard2 follow-up, then all superseded by the P134b writer (root 30 Dec)
     (222 live after the close fix and the full review, release p134b-neet-writer). Counts as of the P134b close (30 Dec, $39.29 of $40)."""
     from_db = Counter(s["chapter_id"] for s in _live())
-    assert sum(from_db.values()) == 222
-    assert len([c for c, n in from_db.items() if n >= 6]) == 22 and len([c for c, n in from_db.items() if n >= 9]) == 13
-    assert D.match_v1_sets.count_documents({"chapter_id": {"$regex": "^neet-"}, "status": "quarantined"}) == 1478
+    # Phase 136 (31 Dec): round 3 on the Emergent key ($38.88 of $40) + the main agent's full manual review
+    assert sum(from_db.values()) == 621
+    assert len([c for c, n in from_db.items() if n >= 6]) == 56 and len([c for c, n in from_db.items() if n >= 9]) == 55
+    assert D.match_v1_sets.count_documents({"chapter_id": {"$regex": "^neet-"}, "status": "quarantined"}) == 1950
 
 
 def test_coverage_report_per_level_with_coming_soon_exists():
@@ -92,8 +93,8 @@ def test_budget_bundle_release_log():
     rel = json.load(open(f"{W}/release.json"))
     assert len(rel["published"]) == 0 and len(rel["quarantined"]) == 1067  # root 30 Dec: all of P134 superseded by P134b
     w = json.load(open("/app/memory/product/phase134b/work/release.json"))
-    assert len(set(w["published"])) == 222
-    assert D.match_v1_sets.count_documents({"set_id": {"$in": w["published"]}, "status": "published"}) == 222
+    assert len(set(w["published"])) == 621  # Phase 136
+    assert D.match_v1_sets.count_documents({"set_id": {"$in": w["published"]}, "status": "published"}) == 621
     from features.match import neet134b
     assert neet134b.spent() <= neet134b.CAP == 40.0
     p = subprocess.run(["python", "/app/memory/product/phase118/bundlecheck118.py"], cwd="/app/backend", capture_output=True, text=True, timeout=250)

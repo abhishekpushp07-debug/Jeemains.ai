@@ -60,13 +60,14 @@ def load(d):
     from features.match.conflicts import CONFLICTS, pair_id
     rows = []
     for ln in (Path(__file__).parent / "siblings_reviewed.txt").read_text().splitlines():
-        if ln.strip():
+        if ln.strip() and not ln.startswith("#"):
             ids, why = ln.split("|", 1)
             a, b = sorted("mf-neetw-wc-" + x for x in ids.split())
             rows.append((a, b, why.strip()))
     live = {s["set_id"]: s["chapter_id"] for s in d[SETS].find({"set_id": {"$in": [x for r in rows for x in r[:2]]}, "status": "published"}, {"set_id": 1, "chapter_id": 1})}
     bad = [r for r in rows if r[0] not in live or r[1] not in live or live[r[0]] != live[r[1]]]
-    assert not bad, bad
+    assert not [r for r in bad if r[0] in live and r[1] in live], bad  # cross-chapter pairs are a mistake
+    rows = [r for r in rows if r not in bad]  # Phase 136: a pair whose set was quarantined since stays as it is
     now = datetime.now(timezone.utc)
     ops = [UpdateOne({"pair_id": pair_id(a, b)}, {"$set": {"pair_id": pair_id(a, b), "chapter_id": live[a], "a": a, "b": b, "reasons": [f"sibling anchors: {why}"],
                                                          "sources": ["p134b:sibling"], "active": True}, "$setOnInsert": {"at": now}}, upsert=True) for a, b, why in rows]

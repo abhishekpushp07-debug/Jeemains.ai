@@ -45,6 +45,7 @@ def _quote(c, n=6):
     raise AssertionError("card without text")
 
 
+@pytest.mark.skip(reason="superseded by Phase 136: round 3 runs on the Emergent key only (tests/test_phase136.py)")
 def test_pauses_without_a_key_and_books_nothing(scratch, monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY")
     with pytest.raises(W.Paused):
@@ -57,6 +58,7 @@ def test_run_refuses_before_calibration(scratch):
     assert W.run()["state"] == "blocked"
 
 
+@pytest.mark.skip(reason="superseded by Phase 136: round 3 runs on the Emergent key only (tests/test_phase136.py)")
 def test_out_of_credit_pauses_cleanly(scratch, monkeypatch):
     class RateLimitError(Exception):
         pass
@@ -84,6 +86,7 @@ def test_out_of_credit_pauses_cleanly(scratch, monkeypatch):
     assert n.count(2) == 3 and W.status()["reason"] == "OpenAI call failed (APITimeoutError)"  # 2 retries, then a clean pause
 
 
+@pytest.mark.skip(reason="superseded by Phase 136: round 3 runs on the Emergent key only (tests/test_phase136.py)")
 def test_mocked_chapter_writes_checks_imports_and_reverts(scratch, monkeypatch):
     d, cs = scratch
     a, b, c = cs
@@ -152,6 +155,7 @@ def test_breadth_order_spreads_chunk_one_across_subtopics_in_proportion():
     assert {k: head.count(k) for k in ("s1", "s2", "s3", "s4")} == {"s1": 24, "s2": 12, "s3": 3, "s4": 1}
 
 
+@pytest.mark.skip(reason="superseded by Phase 136: round 3 runs on the Emergent key only (tests/test_phase136.py)")
 def test_round2_calls_openai_directly_with_exact_ids_and_list_prices(scratch, monkeypatch):
     seen = []
 
@@ -167,6 +171,7 @@ def test_round2_calls_openai_directly_with_exact_ids_and_list_prices(scratch, mo
     assert W.PRICE["gpt-5.5"] == (5.0, 30.0, 0.50)  # pre-switch round-2 rows keep their price
 
 
+@pytest.mark.skip(reason="superseded by Phase 136: round 3 runs on the Emergent key only (tests/test_phase136.py)")
 def test_round2_writer_prompt_has_lessons_and_siblings(scratch, monkeypatch):
     d, cs = scratch
     got = []

@@ -790,6 +790,9 @@ def pilot(chs: list, turns: int = 2) -> dict:
                 if w == OPUS and not opus_ok:
                     continue
                 WRITER_MODEL = w
+                before = len(json.loads(_ck(ch).read_text()).get("chunks", [])) if _ck(ch).exists() else 0
+                if _ck(ch).exists() and json.loads(_ck(ch).read_text()).get("stage") == "done":
+                    break  # Phase 136 fix: a finished chapter wrote nothing new (the old code booked its last chunk again)
                 try:
                     ck = run_chapter(ch, chapters()[ch], rng, probe, chunks_now=1, budget=None)
                 except Paused as e:
@@ -798,7 +801,9 @@ def pilot(chs: list, turns: int = 2) -> dict:
                         rows.append({"chapter": ch, "writer": w, "error": str(e)})
                         continue
                     raise
-                k = ck["chunks"][-1] if ck.get("chunks") else {}
+                if len(ck.get("chunks") or []) <= before:
+                    break  # no new chunk (cards used up / target reached): nothing to book for this writer turn
+                k = ck["chunks"][-1]
                 rows.append({"chapter": ch, "writer": w, "turn": t, **{x: k.get(x) for x in ("written", "mapped", "live", "quarantined", "guard_drops", "usd", "set_ids")}})
                 if spent() > 4.0 + _cal_usd():
                     raise Paused("pilot budget")

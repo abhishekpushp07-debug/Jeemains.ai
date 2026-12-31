@@ -36,8 +36,10 @@ def _latex_fix(t: str) -> str:
 
 
 def _fig(W, c, spec, why):
-    if c.get("figure_locked") and spec.get("family") != ((c["figure_locked"].get("figure") or {}).get("spec") or {}).get("family", (c["figure_locked"].get("figure") or {}).get("family")):
-        return False  # root (iteration 100): a named fix owns this figure
+    if c.get("figure_locked"):
+        # root (iteration 100): a named fix owns this figure. Phase 136: same family too - the worked-angle pass read
+        # sin(-30°) as 30° and flipped the two locked trig figures (tf-v3-116/-168) back every postgate cycle (278 history rows)
+        return False
     fig = store_spec(spec, "Drawn by Wit Cards from the card")
     if not fig:
         return False
