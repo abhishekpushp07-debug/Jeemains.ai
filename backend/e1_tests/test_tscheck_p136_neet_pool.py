@@ -17,10 +17,15 @@ def test_limits_and_invisible_chars():
 
 
 def test_coverage_matches_doc():
-    assert R["live"] == 587 and R["playable"] == 52
-    s = R["subj"]
-    assert (s["Physics"][0], s["Chemistry"][0], s["Botany"][0], s["Zoology"][0]) == (5, 16, 17, 14), s
-    assert sum(v[1] for v in s.values()) == 587
+    """P139 (iteration_149): no frozen counts - the pool changes by reviewed releases (P139 v2 restores/quarantines, round 4).
+    The audit's live count and per-subject playable chapters must equal the DB and the integrity118 release record."""
+    db = MongoClient()["test_database"]
+    live = db.match_v1_sets.count_documents({"chapter_id": {"$regex": "^neet-"}, "status": "published"})
+    assert R["live"] == live and sum(v[1] for v in R["subj"].values()) == live
+    assert R["playable"] == sum(v[0] for v in R["subj"].values())
+    import json
+    rel = set(json.load(open("/app/memory/product/phase134/work/release.json"))["published"]) | set(json.load(open("/app/memory/product/phase134b/work/release.json"))["published"])
+    assert db.match_v1_sets.count_documents({"set_id": {"$in": sorted(rel)}, "status": "published"}) == live
 
 
 def test_spend_r3_under_cap_and_no_direct_openai_anthropic():
@@ -31,21 +36,20 @@ def test_spend_r3_under_cap_and_no_direct_openai_anthropic():
 
 
 def test_policy_sweep_beyond_lab_pre2023():
-    import re
+    """P139 v2 NEET-plus rule (replaces the retired NCERT-only sweep): no live set from a not_in_neet card; every live set whose card
+    is Beyond NCERT / a NEET PYQ / pre-2023 / a lab manual outside the practical units carries the Beyond NCERT tag with a source."""
     db = MongoClient()["test_database"]
     PRACT = {"neet-phy-12-experimental-skills", "neet-chem-12-principles-related-to-practical-chemistry"}
     bad = []
     for s in A.sets:
         ids = set(s["source_card_ids"]) | {f["source_card_id"] for f in s["fact_pool"]}
+        tag = (s.get("beyond_ncert") or {}).get("source", "").strip()
         for cid in ids:
             c = db.witcards.find_one({"id": cid}) or db.content_cards.find_one({"id": cid}) or {}
             n = str(c.get("ncert"))
-            note = (s.get("ncert_review") or {}).get("note", "")
-            pre = "pre-2023" in n
-            if "pyq" in cid or (c.get("beyond_ncert") and not pre):
-                bad.append(("beyond", s["set_id"]))
-            if pre and not re.search(r"rationalised NCERT .*Ch \d+", note):
-                bad.append(("pre2023-no-note", s["set_id"]))
-            if "Lab Manual" in n and s["chapter_id"] not in PRACT and "textbook" not in note:
-                bad.append(("lab-outside", s["set_id"]))
+            if c.get("not_in_neet"):
+                bad.append(("not_in_neet", s["set_id"]))
+            beyond = "pyq" in cid or c.get("beyond_ncert") or "pre-2023" in n or n.startswith("Beyond") or ("Lab Manual" in n and s["chapter_id"] not in PRACT)
+            if beyond and not tag and not c.get("ncert_review"):
+                bad.append(("untagged", s["set_id"]))
     assert bad == [], bad

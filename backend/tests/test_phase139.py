@@ -68,3 +68,29 @@ def test_spend_within_cap_and_emergent_only():
     usd = sum(r["usd"] for r in d[W.SPEND].find({"bucket": T.CHECK_BUCKET}, {"usd": 1}))
     assert usd <= T.CHECK_CAP
     assert set(d[W.SPEND].distinct("model", {"bucket": T.CHECK_BUCKET})) <= {W.SONNET, W.HAIKU, W.OPUS}
+
+
+def test_iteration_149_fixes():
+    import re
+    d = W.db()
+    live = list(d[SETS].find({"chapter_id": {"$regex": "^neet-"}, "status": "published"}, {"_id": 0, "set_id": 1, "source_card_ids": 1, "beyond_ncert": 1}))
+    bey = re.compile(r"pre-2023|Beyond|PYQ|NEET 20|question", re.I)
+    for s in live:
+        cards = list(d["witcards"].find({"id": {"$in": s.get("source_card_ids") or []}}, {"_id": 0, "ncert": 1, "beyond_ncert": 1, "not_in_neet": 1, "ncert_review": 1}))
+        assert not any(c.get("not_in_neet") for c in cards), s["set_id"]
+        if any((c.get("beyond_ncert") or bey.search(str(c.get("ncert", "")))) and not c.get("ncert_review") for c in cards):
+            assert (s.get("beyond_ncert") or {}).get("source"), s["set_id"]
+    st = {x["set_id"]: x["status"] for x in d[SETS].find({"set_id": {"$in": ["mf-neetw-wc-bio11-pgad-v3-007", "mf-neetw-wc-chem12-e-v3-086"]}}, {"set_id": 1, "status": 1})}
+    assert set(st.values()) == {"quarantined"}
+    assert d[SETS].find_one({"set_id": "mf-neetw-wc-chem12-apae-v3-126"})["beyond_ncert"]["source"]
+    from features.match.conflicts import pair_id
+    assert d["match_conflicts"].find_one({"pair_id": pair_id("mf-neetw-wc-bio11-rip-v3-001", "mf-neetw-wc-bio11-rip-v3-003"), "active": True})
+    assert d["match_conflicts"].count_documents({"reasons": {"$regex": "iteration_149"}, "active": True}) == 7
+
+
+def test_autosolve_hook_is_preview_only():
+    src = Path("/app/frontend/src/devRoutes.ts").read_text()
+    assert 'PREVIEW_DEV = process.env.EXPO_PUBLIC_DEV_ROUTES === "1" && PREVIEW_BACKEND' in src
+    play = Path("/app/frontend/src/match/ui/game/PlayScreen.tsx").read_text()
+    assert "PREVIEW_DEV && m.phase === \"playing\" ? <PressScale testID=\"match-dev-autosolve\"" in play and 'p.autosolve !== "1"' in play
+    assert "if (!PREVIEW_DEV) return;" in Path("/app/frontend/src/match/ui/game/useMatchGame.ts").read_text()

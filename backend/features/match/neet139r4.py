@@ -1,0 +1,162 @@
+"""Phase 139 STEPS C + D (root, 31 Dec): NEET Match round 4. Writer Opus 5.5 -> Haiku 5.5 first pass -> Sonnet 5.5 strict (tiered)
+-> the v2 NEET-plus tile check (tilecheck139.gate) on every new set; direct Emergent only, bucket neet-match-emergent-r4, cap $25.
+New sets are a separate PENDING release (status "pending", not in any pack) until the builder's hand review publishes them, so
+root's running review sample stays stable. Order: p-Block to >= 10 live -> Physics (round-3 yield diagnosis; <= $2 pilot on the
+two nearest chapters; then nearest-to-playable) -> the remaining Chemistry and Zoology chapters. One chapter per process
+(litellm leaks threads per asyncio.run).
+    cd /app/backend && set -a && . ./.env && set +a && python3 -m features.match.neet139r4 next|status|publish <ids.json>
+Round-3 Physics diagnosis (side log): 254 of 597 guard drops were "too few content words" - unit / direction / formula tiles such as
+"SI unit: N m² C⁻¹", "Makes p parallel to E", "Field is conservative"; Physics live sets cost ~$0.17 each vs ~$0.08 elsewhere.
+Fix: PHYS_RELAX (>= 2 content words, or a formula, passes for Physics; the tile check drops worked-example numbers) + the writer note.
+"""
+import json
+import sys
+from pathlib import Path
+
+from features.match import neet134b as W
+
+HERE = Path("/app/memory/product/phase139/work/r4")
+PLAN = HERE / "plan.json"
+PBLOCK = "neet-chem-12-p-block-elements"
+SLICES = {"pblock": 4.5, "physics_pilot": 2.0, "physics": 10.5, "chem_zoo": 7.0}  # p-Block 3 -> 4.5 after the guard fix (see GUARD_FIX)  # + the $0.75 reserve = $24.75 of $25
+PHYS_NOTE = """
+- Physics: a unit, direction, condition or formula tile is fine ("SI unit: N m² C⁻¹", "Torque ⟂ to p and E", "Field is
+  conservative"), but never a worked-example number (a specific body's mass, charge or answer) or a many-digit constant."""
+PB_NOTE = """
+- p-Block (owner rule): write group trends, anomalous first-element behaviour, oxidation states, inert-pair effect, and the standard
+  compounds that show them: hydrides, halides, oxides, oxoacids (structures, acidity), interhalogens, xenon fluorides/oxides,
+  allotropes. Never industrial process steps or conditions (Ostwald, Haber, Contact), lab preparation recipes or uses lists."""
+
+
+# GUARD_FIX (31 Dec, after $2.29 of p-Block gave 0 sets): Opus wrote sound trend/compound tiles, but 86 died on "too few content
+# words" (symbol tiles), 66 on a weak lead ("Has ...", "Unlike ..."), and the strict checker judged old-NCERT cards "as NCERT states
+# it". Fixes: the symbol relax covers Chemistry too; the writer note forbids weak leads; the checker note sets the NEET-plus scope.
+SCOPE_NOTE = """
+- SCOPE (NEET 2026, owner policy): a source card may be the pre-2023 NCERT edition or a standard source beyond NCERT inside the NMC
+  syllabus. correct = true by standard textbook chemistry, biology or physics; never mark a tile wrong or ungrounded only because the
+  current rationalised NCERT does not print it - judge it against its source card."""
+LEAD_NOTE = """
+- Never start a tile with Has, Is, Are, Unlike, Like, It, Also, Only, Both or The: write "Two C–C bond lengths", "Permanent, unlike SO₂"."""
+
+
+def setup():
+    W.BUCKET, W.CAP, W.REL, W.WORK = "neet-match-emergent-r4", 25.0, "p139-neet-r4", HERE
+    W.WRITER_MODEL, W.PENDING, W.PHYS_RELAX, W.LIVE_ST = W.OPUS, True, True, ["published", "pending"]
+    W.WRITER_LIMITS = W.WRITER_LIMITS.replace("Every tile must be a fact the NCERT chapter itself teaches.",
+                                              "Every tile must be a fact its source card states (NCERT, or in-syllabus beyond NCERT).")
+    if SCOPE_NOTE not in W.CHECKER_NOTE:
+        W.CHECKER_NOTE += SCOPE_NOTE
+        W.WRITER_LIMITS += LEAD_NOTE
+    HERE.mkdir(parents=True, exist_ok=True)
+
+
+def _live(ch: str) -> int:
+    return W.db()[W.SETS].count_documents({"chapter_id": ch, "status": {"$in": ["published", "pending"]}})
+
+
+def queue() -> list:
+    """[(slice, chapter, subject, target, budget)] in root's order"""
+    d, order = W.db(), dict(W.chapter_order())
+    low = sorted([(ch, s) for ch, s in order.items() if _live(ch) < W.MIN_LIVE], key=lambda x: -_live(x[0]))
+    phys = [x for x in low if x[1] == "Physics"]
+    del d
+    q = [("pblock", PBLOCK, "Chemistry", 12, 3.0)]
+    q += [("physics_pilot", ch, s, 12, 1.0) for ch, s in phys[:2]]
+    q += [("physics", ch, s, 12, 2.0) for ch, s in phys[2:]]
+    q += [("chem_zoo", ch, s, 12, 2.0) for ch, s in low if s in ("Chemistry", "Zoology", "Botany") and ch != PBLOCK]
+    return q
+
+
+def next_one() -> dict:
+    import random
+    setup()
+    st = json.loads(PLAN.read_text()) if PLAN.exists() else {"done": [], "slice_usd": {}, "queue": [list(x) for x in queue()]}
+    PLAN.write_text(json.dumps(st, indent=1))  # the queue is frozen at the first call
+    for sl, ch, sub, target, budget in st["queue"]:
+        if ch in st["done"]:
+            continue
+        used = st["slice_usd"].get(sl, 0.0)
+        left = min(budget, SLICES[sl] - used, W.CAP - W.RESERVE - W.spent())
+        if left < 0.4:
+            st["done"].append(ch)
+            st.setdefault("skipped", {})[ch] = f"slice {sl} at ${used:.2f} of ${SLICES[sl]:.2f}"
+            PLAN.write_text(json.dumps(st, indent=1))
+            continue
+        lim0 = W.WRITER_LIMITS
+        W.WRITER_LIMITS += PB_NOTE if ch == PBLOCK else PHYS_NOTE if sub == "Physics" else ""
+        u0, n0 = W.spent(), _live(ch)
+        try:
+            W.run_chapter(ch, sub, random.Random(1394), {"n": 0, "miss": 0, "escalated": False}, target=target, budget=left)
+        except W.Paused as e:
+            st["paused"] = str(e)
+        finally:
+            W.WRITER_LIMITS = lim0
+        du = round(W.spent() - u0, 4)
+        st["slice_usd"][sl] = round(used + du, 4)
+        st["done"].append(ch)
+        st.setdefault("chapters", {})[ch] = {"slice": sl, "usd": du, "live_before": n0, "live_after": _live(ch)}
+        PLAN.write_text(json.dumps(st, indent=1))
+        return {"chapter": ch, **st["chapters"][ch], "spent": W.spent()}
+    st["state"] = "done"
+    PLAN.write_text(json.dumps(st, indent=1))
+    return {"state": "done", "spent": W.spent()}
+
+
+def status() -> dict:
+    setup()
+    d = W.db()
+    st = json.loads(PLAN.read_text()) if PLAN.exists() else {}
+    pend = d[W.SETS].count_documents({"chapter_id": {"$regex": "^neet-"}, "status": "pending"})
+    return {"spent": W.spent(), "cap": W.CAP, "pending": pend, "done": len(st.get("done", [])), "chapters": st.get("chapters", {}), "paused": st.get("paused")}
+
+
+def listing(ch: str | None = None) -> list:
+    """the pending sets for the hand review: [set_id, anchor, tiles, beyond source]"""
+    q = {"chapter_id": ch or {"$regex": "^neet-"}, "status": "pending"}
+    return [[x["set_id"], x["anchor"]["text"], [f["text"] for f in x["fact_pool"]], (x.get("beyond_ncert") or {}).get("source")]
+            for x in W.db()[W.SETS].find(q, {"_id": 0}).sort("set_id", 1)]
+
+
+def publish(decisions: dict) -> dict:
+    """the hand review: {set_id: "ok" | "drop:<tile>|<tile>" | "refuse:<why>"}; ok/drop publish (>= 2 tiles left), refuse quarantines.
+    Every pending set needs a decision. Then the release record, the touched chapters' packs and the Match release export."""
+    setup()
+    d, now = W.db(), W.now()
+    pend = {x["set_id"]: x for x in d[W.SETS].find({"chapter_id": {"$regex": "^neet-"}, "status": "pending"}, {"_id": 0})}
+    miss = sorted(set(pend) - set(decisions))
+    if miss:
+        raise SystemExit(f"{len(miss)} pending sets have no hand decision, e.g. {miss[:3]}")
+    log, n, chs = W._log(), {"published": 0, "refused": 0, "tiles_dropped": 0}, set()
+    for sid, dec in decisions.items():
+        x = pend.get(sid)
+        if not x:
+            continue
+        chs.add(x["chapter_id"])
+        keep = x["fact_pool"]
+        if dec.startswith("drop:"):
+            gone = set(dec[5:].split("|"))
+            keep = [f for f in keep if f["text"] not in gone]
+            d[W.SIDE].insert_one({"set_id": sid, "chapter_id": x["chapter_id"], "release": W.REL, "at": now,
+                                  "quarantined_facts": [{"text": t, "why": "p139 r4 hand review"} for t in gone]})
+            n["tiles_dropped"] += len(gone)
+        if dec.startswith("refuse:") or len(keep) < 2:
+            d[W.SETS].update_one({"set_id": sid}, {"$set": {"status": "quarantined", "fact_pool": keep, "quarantine": {
+                "at": now, "release": W.REL, "why": ["p139 r4 hand review: " + (dec[7:] if dec.startswith("refuse:") else "under 2 tiles")]}}})
+            log["quarantined"].append(sid)
+            n["refused"] += 1
+        else:
+            d[W.SETS].update_one({"set_id": sid}, {"$set": {"status": "published", "fact_pool": keep, "reviewed": {"at": now, "by": "p139 r4 hand review"}}})
+            log.setdefault("published", []).append(sid)
+            n["published"] += 1
+        log["pending"] = [y for y in log.get("pending", []) if y != sid]
+    W._save_log(log)
+    for ch in sorted(chs):
+        W.refresh_chapter(d, ch)
+    return n
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "publish":
+        print(json.dumps(publish(json.loads(Path(sys.argv[2]).read_text()))))
+    else:
+        print(json.dumps({"next": next_one, "status": status}[sys.argv[1]](), indent=1, default=str)[:3000])

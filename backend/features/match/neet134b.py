@@ -271,7 +271,7 @@ def to_sets(ch: str, subject: str, raw: dict, cm: dict, taken: dict, quarantine:
             t = INVIS.sub("", str(f.get("tile") or "")).strip()
             q = str(f.get("source_quote") or "")
             ak = set(lint.akey(a).split())
-            why = (tile_fault(t, ROOT_LEAD) or ("source_quote not verbatim in the card" if not q or q not in src else "")
+            why = (_tf(t, subject) or ("source_quote not verbatim in the card" if not q or q not in src else "")
                    or ("giveaway: repeats the anchor's words" if ak and ak & {w for w in lint.akey(t).split() if len(w) > 3} else "")
                    or ("fact flags" if lint.fact_flags(t) else "") or ("" if _fits(t, 28) else "tile too long"))
             if why:
@@ -658,9 +658,27 @@ def rescue(subject: str, items: list, ch: str) -> dict:
     return {str(t.get("id")): INVIS.sub("", str(t.get("tile") or "")).strip() for t in raw.get("tiles") or [] if isinstance(t, dict) and t.get("tile")}
 
 
+# Phase 139 round 4 (STEPS C+D): new sets go to a separate pending release (status "pending", not in packs) until the builder's
+# hand review publishes them; Physics tiles that are formulas or two-content-word statements pass the content-word floor (the v2
+# tile check then drops worked-example numbers). Both off by default (rounds 1-3 unchanged); features/match/neet139r4.py turns them on.
+PENDING, PHYS_RELAX = False, False
+LIVE_ST = ["published"]
+
+
+def _tf(t: str, subject: str = "") -> str:
+    f = tile_fault(t, ROOT_LEAD)
+    if f == "too few content words" and PHYS_RELAX and subject in ("Physics", "Chemistry"):
+        # round 4: symbol tiles ("Order: B > Tl > Ga > Al > In", "Tl: poor 4f and 5d shielding", "SI unit: N m² C⁻¹") pass
+        from features.match.neet134 import _content_words
+        cw = len(_content_words(t))
+        if cw >= 2 or re.search(r"[=∝⟂→<>≥≤]", t) or (cw >= 1 and len(re.findall(r"\b[A-Z][a-z]?[₀-₉]*\b", t)) >= 2):
+            return ""
+    return f
+
+
 def _guard_tile(t: str, a: str, q: str, src: str, subject: str) -> str:
     ak = set(lint.akey(a).split())
-    return (tile_fault(t, ROOT_LEAD) or ("source_quote not verbatim in the card" if not q or q not in src else "")
+    return (_tf(t, subject) or ("source_quote not verbatim in the card" if not q or q not in src else "")
             or ("giveaway" if ak and ak & {w for w in lint.akey(t).split() if len(w) > 3} else "")
             or ("fact flags" if lint.fact_flags(t) else "") or ("" if _fits(t, 28) else "tile too long"))
 
@@ -677,7 +695,7 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
     meta = syllabus_chapters()[ch]
     cs = breadth_order(cards(d, ch))
     cm = {c["id"]: c for c in cs}
-    live = list(d[SETS].find({"chapter_id": ch, "status": "published"}, {"_id": 0}))
+    live = list(d[SETS].find({"chapter_id": ch, "status": {"$in": LIVE_ST}}, {"_id": 0}))
     done_cards = {c for k in ck["chunks"] for c in k["cards"]}
     allowed = {c["id"] for c in cs[:CHUNK * max_chunks]}
     s0 = spent() - sum(k.get("usd", 0) for k in ck["chunks"])
@@ -763,7 +781,10 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
         log = _log()
         for x in good:
             if x["set_id"] not in rejected:
-                log["published"].append(x["set_id"])
+                log.setdefault("pending" if PENDING else "published", []).append(x["set_id"])
+        if PENDING:  # round 4: imported, then held out of the packs until the hand review
+            d[SETS].update_many({"set_id": {"$in": [x["set_id"] for x in good if x["set_id"] not in rejected]}, "status": "published"},
+                                {"$set": {"status": "pending", "pending": {"release": REL, "at": now()}}})
         for x in bad + [x for x in good if x["set_id"] in rejected]:
             why = ("source card outside the NMC NEET 2026 syllabus" if x in beyond else x.pop("_check_why", None) or rejected.get(x["set_id"])
                    or "under 2 checked facts")
@@ -780,7 +801,7 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
         done_cards |= {c["id"] for c in chunk}
         _ck(ch).write_text(json.dumps(ck, indent=1))
         refresh_chapter(d, ch)
-        live = list(d[SETS].find({"chapter_id": ch, "status": "published"}, {"_id": 0}))
+        live = list(d[SETS].find({"chapter_id": ch, "status": {"$in": LIVE_ST}}, {"_id": 0}))
         if chunks_now is not None:  # Phase 136 pilot: one chunk per writer turn; the chapter is not done
             chunks_now -= 1
             if chunks_now <= 0 and len(live) < target:

@@ -14,6 +14,7 @@ import { GlassCard, PressScale, RoundButton } from "@/src/glass/Glass";
 import type { Dir } from "@/src/match/engine";
 import { WorldScreen, useWorld } from "@/src/match/ui/World";
 import { DEV_ROUTES } from "@/app/design-lab";
+import { PREVIEW_DEV } from "@/src/devRoutes";
 import { GlossyCTA } from "@/src/kit/feedback";
 import { clampLevel } from "@/src/match/state/levels";
 import { TILE } from "@/src/match/tilefit";
@@ -54,7 +55,7 @@ export function PlayScreen() {
 const GAP = 150; // ms between applied swipes; a faster swipe waits (at most 1 queued, a newer one replaces it)
 
 function Play() {
-  const p = useLocalSearchParams<{ chapter_ids?: string; level?: string; names?: string; forceTrap?: string; resume?: string; revise?: string; replay?: string }>();
+  const p = useLocalSearchParams<{ chapter_ids?: string; level?: string; names?: string; forceTrap?: string; resume?: string; revise?: string; replay?: string; autosolve?: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -80,6 +81,11 @@ function Play() {
     if (!__DEV__ || !DEV_ROUTES || p.forceTrap !== "1" || forced.current || m.phase !== "playing") return;
     forced.current = true; setTimeout(() => { if (!m.forceTrap()) setNoTrap(true); }, 1500); // dev: after the pack (the trap search's content) loads
   }, [p.forceTrap, m.phase, m]);
+  const solved = useRef(false);
+  useEffect(() => { // preview dev (iteration_149): /match/play?...&autosolve=1 solves the round once the board is up
+    if (!PREVIEW_DEV || p.autosolve !== "1" || solved.current || m.phase !== "playing") return;
+    solved.current = true; setTimeout(m.solve, 1200);
+  }, [p.autosolve, m.phase, m]);
   const book = useRef(new ColourBook()).current;
   const col = useMemo(() => (m.s ? book.update(m.s) : null), [m.s, book]); // v4: anchor hues + fact hint/decor hues
   const names = useMemo(() => { try { return JSON.parse(p.names ?? "{}") as Record<string, string>; } catch { return {}; } }, [p.names]);
@@ -178,6 +184,9 @@ function Play() {
           {m.practice ? <View testID="match-practice-badge" style={[styles.badge, { borderColor: colors.hairline, backgroundColor: colors.glassTop }]}><T variant="caption" style={{ color: colors.text }}>Practice · not scored</T></View> : null}
           {__DEV__ && DEV_ROUTES && m.phase === "playing" ? <PressScale testID="match-dev-force-trap" accessibilityRole="button" accessibilityLabel="Dev: force a trap" onPress={() => { if (!m.forceTrap()) setNoTrap(true); }} style={[styles.badge, { borderColor: colors.hairline, backgroundColor: colors.glassTop }]}>
             <T variant="caption" style={{ color: colors.text }}>{noTrap ? "No trap in this pack" : "Force trap"}</T>
+          </PressScale> : null}
+          {PREVIEW_DEV && m.phase === "playing" ? <PressScale testID="match-dev-autosolve" accessibilityRole="button" accessibilityLabel="Dev: auto-solve this round" onPress={m.solve} style={[styles.badge, { borderColor: colors.hairline, backgroundColor: colors.glassTop }]}>
+            <T variant="caption" style={{ color: colors.text }}>Auto-solve</T>
           </PressScale> : null}
           {m.phase === "playing" ? <PressScale testID="match-pause" accessibilityRole="button" accessibilityLabel="Pause" onPress={() => setPaused(true)} style={[styles.pause, { borderColor: colors.hairline, backgroundColor: colors.glassTop }]}>
             <View style={[styles.bar, { backgroundColor: colors.text }]} /><View style={[styles.bar, { backgroundColor: colors.text }]} />

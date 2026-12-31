@@ -11,7 +11,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useAccount } from "@/src/account/AccountProvider";
-import { capFor, deckContent, type Dir, type Entry, type Event, finishRound, makeRoundConfig, MIN_DELTA_MS, openRound, replayRound, type Round, type RoundConfig, type RoundEvent, type RoundLog, type Session, type SetDef, startRound, step, summary, type Summary, tick } from "@/src/match/engine";
+import { capFor, deckContent, type Dir, type Entry, type Event, finishRound, makeRoundConfig, MIN_DELTA_MS, openRound, replayRound, type Round, type RoundConfig, type RoundEvent, type RoundLog, move, type Session, type SetDef, startRound, step, summary, type Summary, tick } from "@/src/match/engine";
+import { PREVIEW_DEV } from "@/src/devRoutes";
 import { clearResumeIf, loadResume, roundLogOf, saveHead, saveLog, sendEnded } from "@/src/match/state/resume";
 import { roundEnd, sendRoundEnd } from "@/src/match/state/events";
 import { feel } from "@/src/match/state/feel";
@@ -328,6 +329,30 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
     if (autoT.current) clearTimeout(autoT.current);
     go();
   }, []);
+  /** PREVIEW_DEV ONLY (iteration_149): auto-solve - a greedy two-step look-ahead on the pure engine picks each swipe (most sets
+   *  completed, then score, then fewest tiles), entered through the normal path 120 ms apart, so the round, its learned cards and
+   *  the server's verify all run as in real play. */
+  const solve = useCallback(() => {
+    if (!PREVIEW_DEV) return;
+    const D = ["U", "L", "D", "R"] as const, DIR: Record<(typeof D)[number], Dir> = { U: "up", L: "left", D: "down", R: "right" };
+    const val = (s: Session) => s.completed.length * 1e6 + s.score * 10 - s.board.filter(Boolean).length;
+    const go = () => {
+      const r0 = rRef.current, cur = g.current;
+      if (!r0 || r0.over || ended.current || !cur) return;
+      let best: (typeof D)[number] = "U", bv = -Infinity;
+      for (const a of D) {
+        const s1 = move(r0.session, DIR[a], cur.content).session;
+        if (s1 === r0.session || JSON.stringify(s1.board) === JSON.stringify(r0.session.board)) continue;
+        let v = val(s1);
+        for (const b of D) v = Math.max(v, val(move(s1, DIR[b], cur.content).session) - 1);
+        if (v > bv) { bv = v; best = a; }
+      }
+      enterRef.current(best);
+      autoT.current = setTimeout(go, 120);
+    };
+    if (autoT.current) clearTimeout(autoT.current);
+    go();
+  }, []);
   /** DEV ONLY: run the clock to the next time-out now (adds the missing round time). The log stays self-consistent, but
    *  its clock then runs ahead of the wall clock, so the server rejects it (bad_timer) - the tampered-timer test seam. */
   const devTimeout = useCallback(() => {
@@ -380,7 +405,7 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
     tiles: { total: x?.tilesTotal ?? 0, left: x?.tilesLeft ?? 0, cleared: x?.over === "cleared" }, score: x?.score ?? 0,
     best: Math.max(best?.score ?? 0, 0), status, outcome: result?.round ?? null, source: practice ? "practice" : "server",
   };
-  return { revised, phase, err, s: x?.session ?? null, fx, toast, learned, result, practice, single, ceiling, game: g, swipe, auto, forceTrap, quit, again: begin, setDeal: (ids: string[] | null) => { dealRef.current = ids; }, dismissToast: () => setToast(null), round, undo, hint: useHint, devTimeout };
+  return { revised, phase, err, s: x?.session ?? null, fx, toast, learned, result, practice, single, ceiling, game: g, swipe, auto, solve, forceTrap, quit, again: begin, setDeal: (ids: string[] | null) => { dealRef.current = ids; }, dismissToast: () => setToast(null), round, undo, hint: useHint, devTimeout };
 }
 
 function learnedOf(byId: Map<string, SetDef>, set: string, s: Session): Learned {

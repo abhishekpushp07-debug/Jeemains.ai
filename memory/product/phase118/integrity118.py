@@ -140,11 +140,15 @@ NEET_CH = {"chapter_id": {"$regex": "^neet-"}}
 _rel134 = json.loads(Path("/app/memory/product/phase134/work/release.json").read_text())
 _p134b = Path("/app/memory/product/phase134b/work/release.json")  # P134b writer release (mf-neetw-…), on top of P134's
 _rel134b = json.loads(_p134b.read_text()) if _p134b.exists() else {"published": [], "quarantined": []}
+_p139r4 = Path("/app/memory/product/phase139/work/r4/release.json")  # P139 round 4: a pending release (published after hand review)
+_rel139r4 = json.loads(_p139r4.read_text()) if _p139r4.exists() else {"published": [], "quarantined": [], "pending": []}
+_rel134b = {"published": _rel134b["published"] + _rel139r4.get("published", []), "quarantined": _rel134b["quarantined"] + _rel139r4.get("quarantined", [])}
 _pub = sorted(set(_rel134["published"]) | set(_rel134b["published"]))
 sn = Counter(x["status"] for x in db.match_v1_sets.find(NEET_CH, {"status": 1}))
 out["p134-neet-match"] = {"published_expected": len(_pub), "published": sn.get("published", 0),
                           "on_drifted": db.match_v1_sets.count_documents({"set_id": {"$in": _pub}, "status": {"$ne": "published"}}),
                           "quarantined_expected": len(set(_rel134["quarantined"]) | set(_rel134b["quarantined"])), "quarantined": sn.get("quarantined", 0),
+                          "pending_expected": len(_rel139r4.get("pending", [])), "pending": sn.get("pending", 0),
                           "chapters": db.match_v1_chapters.count_documents(NEET_CH),
                           "chapter_hash_equals_its_live_sets": sum(1 for c in db.match_v1_chapters.find(NEET_CH, {"_id": 0}) if content_hash(
                               list(db.match_v1_sets.find({"chapter_id": c["chapter_id"], "status": "published"}, {"_id": 0}))) == c["content_hash"]),
