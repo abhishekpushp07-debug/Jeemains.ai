@@ -781,7 +781,7 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
         log = _log()
         for x in good:
             if x["set_id"] not in rejected:
-                log.setdefault("pending" if PENDING else "published", []).append(x["set_id"])
+                (lambda L: L.append(x["set_id"]) if x["set_id"] not in L else None)(log.setdefault("pending" if PENDING else "published", []))
         if PENDING:  # round 4: imported, then held out of the packs until the hand review
             d[SETS].update_many({"set_id": {"$in": [x["set_id"] for x in good if x["set_id"] not in rejected]}, "status": "published"},
                                 {"$set": {"status": "pending", "pending": {"release": REL, "at": now()}}})

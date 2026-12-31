@@ -59,9 +59,10 @@ def cls_of(v: str) -> tuple:
     return (c, v[1:].strip()) if c and c in "NBDU" else ("U", v)
 
 
-def judge(ch: str, items: list, model: str, tag: str, size: int = 30) -> dict:
-    """items [(key, text)] of one chapter -> {key: (class, note)}; a missing answer counts as U"""
-    m, out = MAP[ch], {}
+def judge(ch: str, items: list, model: str, tag: str, size: int = 30, _retry: bool = True) -> dict:
+    """items [(key, text)] of one chapter -> {key: (class, note)}; a missing answer counts as U. Items the reply skipped
+    (blank "unsure") are asked once more on their own (iteration_151 watch)"""
+    m, out, miss = MAP[ch], {}, []
     for i in range(0, len(items), size):
         part = items[i:i + size]
         txt = W.ask(model, PROMPT.format(chapter=m["title"], book=book(ch), units="; ".join(m["units"]), topics=m["topics"],
@@ -70,6 +71,10 @@ def judge(ch: str, items: list, model: str, tag: str, size: int = 30) -> dict:
         v = dict(re.findall(r'"(\d+)"\s*:\s*"([^"]*)"', txt or ""))  # pairs, so a cut-off reply loses only its tail
         for k, (key, _) in enumerate(part):
             out[key] = cls_of(str(v.get(str(k + 1), "U")))
+            if str(k + 1) not in v:
+                miss.append(part[k])
+    if miss and _retry:
+        out.update(judge(ch, miss, model, tag, size, _retry=False))
     return out
 
 

@@ -16,11 +16,12 @@ from pathlib import Path
 from features.match import neet134b as W
 
 import os
-R5 = os.environ.get("NEET_ROUND") == "r5"  # phase 139 round 5 (owner REQ-13915): the 16 NEET Physics chapters at 0 live, $20
-HERE = Path("/app/memory/product/phase139/work/" + ("r5" if R5 else "r4"))
+CHEMREUSE = os.environ.get("NEET_ROUND") == "chemreuse"  # user-approved JEE->NEET Chemistry reuse: own bucket, $13 cap
+R5 = os.environ.get("NEET_ROUND") == "r5" or CHEMREUSE  # phase 139 round 5 (owner REQ-13915): the 16 NEET Physics chapters at 0 live, $20
+HERE = Path("/app/memory/product/phase139/work/" + ("chemreuse" if CHEMREUSE else "r5" if R5 else "r4"))
 PLAN = HERE / "plan.json"
 PBLOCK = "neet-chem-12-p-block-elements"
-HR = "p139 r5 hand review" if R5 else "p139 r4 hand review"
+HR = "p139 chem-reuse hand review" if CHEMREUSE else "p139 r5 hand review" if R5 else "p139 r4 hand review"
 R5_TARGET, R5_FIRST = 12, 1.2  # aim 12 so hand-review refusals still leave >= 10; first pass $1.20 a chapter, then a top-up pass
 SLICES = {"physics5": 19.25, "physics5_topup": 19.25, "pblock": 4.5, "physics_pilot": 2.0, "physics": 10.5, "chem_zoo": 7.0}  # p-Block 3 -> 4.5 after the guard fix (see GUARD_FIX)  # + the $0.75 reserve = $24.75 of $25
 PHYS_NOTE = """
@@ -44,7 +45,7 @@ LEAD_NOTE = """
 
 
 def setup():
-    W.BUCKET, W.CAP, W.REL, W.WORK = ("neet-match-emergent-r5", 20.0, "p139-neet-r5", HERE) if R5 else ("neet-match-emergent-r4", 25.0, "p139-neet-r4", HERE)
+    W.BUCKET, W.CAP, W.REL, W.WORK = ("neet-match-chem-reuse", 13.0, "p139-neet-chemreuse", HERE) if CHEMREUSE else ("neet-match-emergent-r5", 20.0, "p139-neet-r5", HERE) if R5 else ("neet-match-emergent-r4", 25.0, "p139-neet-r4", HERE)
     W.WRITER_MODEL, W.PENDING, W.PHYS_RELAX, W.LIVE_ST = W.OPUS, True, True, ["published", "pending"]
     W.WRITER_LIMITS = W.WRITER_LIMITS.replace("Every tile must be a fact the NCERT chapter itself teaches.",
                                               "Every tile must be a fact its source card states (NCERT, or in-syllabus beyond NCERT).")
@@ -62,7 +63,8 @@ def queue() -> list:
     """[(slice, chapter, subject, target, budget)] in root's order"""
     d, order = W.db(), dict(W.chapter_order())
     if R5:  # nearest-to-yield first: the chapters with the most source cards
-        zero = [(ch, s) for ch, s in order.items() if s == "Physics" and _live(ch) == 0]
+        # after the JEE->NEET reuse (jee2neet139) only the Physics chapters still under target get written
+        zero = [(ch, s) for ch, s in order.items() if s == "Physics" and _live(ch) < R5_TARGET]
         zero.sort(key=lambda x: -len(W.cards(d, x[0])))
         return [("physics5", ch, s, R5_TARGET, R5_FIRST) for ch, s in zero] + [("physics5_topup", ch, s, R5_TARGET, 0.9) for ch, s in zero]
     low = sorted([(ch, s) for ch, s in order.items() if _live(ch) < W.MIN_LIVE], key=lambda x: -_live(x[0]))
@@ -200,7 +202,7 @@ def regate(ch: str | None = None) -> dict:
             d[W.SETS].update_one({"set_id": g["set_id"]}, {"$set": {"status": "pending", "fact_pool": g["fact_pool"], "pending": {"release": W.REL, "at": W.now(), "via": "regate"},
                                                                   **({"beyond_ncert": g["beyond_ncert"]} if g.get("beyond_ncert") else {})}, "$unset": {"quarantine": ""}})
             log["quarantined"] = [x for x in log["quarantined"] if x != g["set_id"]]
-            log.setdefault("pending", []).append(g["set_id"])
+            (lambda L: L.append(g["set_id"]) if g["set_id"] not in L else None)(log.setdefault("pending", []))
             n["pending"] += 1
     W._save_log(log)
     return n
