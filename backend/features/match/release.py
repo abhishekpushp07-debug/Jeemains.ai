@@ -60,7 +60,7 @@ def _write(path: Path, lines: list) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-SHIP_NEET = True  # P134 release flag: NEET's own Match content travels with the code; the NEET portal stays OFF (allow_neet absent)
+SHIP_NEET = True  # P134 release flag: NEET's own Match content travels with the code; P139 (iteration_150): portal.json opens NEET
 
 
 def export(db) -> dict:
@@ -84,7 +84,8 @@ def export(db) -> dict:
     release = "mr-" + _sha("".join(files[n]["sha256"] for n in sorted(files)))[:12]
     man = {"release": release, "exported_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "exam": "JEE", "files": files,
            "dealable_chapters": dict(sorted(subjects.items())), "published_sets": sum(1 for s in sets if s.get("status") == "published" and s["chapter_id"].startswith("jee-")),
-           "neet": {"dealable_chapters": dict(sorted(neet.items())), "portal": "off",
+           "neet": {"dealable_chapters": dict(sorted(neet.items())),
+                    "portal": "on" if PORTAL.exists() and (lambda w: w.get("NEET") and w.get("allow_neet"))(json.loads(PORTAL.read_text())) else "off",
                     "published_sets": sum(1 for s in sets if s.get("status") == "published" and s["chapter_id"].startswith("neet-"))}}
     (DIR / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True) + "\n")
     if not PORTAL.exists():

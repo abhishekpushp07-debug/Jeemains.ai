@@ -68,6 +68,10 @@ async def catalog(request: Request):
     flags = await portal_flags(get_db())  # phase 95 (REQ-9501/9502): server-driven Home portals, default off; flipping it changes the ETag
     if not flags["NEET"]:  # P134: NEET's own content stays out of the catalog (Home keeps "Match · Soon") until the portal opens
         rows = [r for r in rows if r.get("exam") != "NEET"]
+    from features.match.portal import NEET_MIN_LIVE, neet_soon
+    for r in rows:  # P139: a NEET chapter under 9 live sets is listed as Coming soon (set_count 0; its count kept in live_sets)
+        if neet_soon(r):
+            r.update(live_sets=r["set_count"], set_count=0, coming_soon=True, opens_at=NEET_MIN_LIVE)
     tag = _etag("catalog", RULES_VERSION, json.dumps(flags, sort_keys=True), *[r["content_hash"] for r in rows])
     if (nm := _not_modified(request, tag)):
         return nm
@@ -77,7 +81,8 @@ async def catalog(request: Request):
         subjects.setdefault(meta["exam"], {}).setdefault(meta["subject"], [])
     for r in rows:
         subjects.setdefault(r.get("exam") or "JEE", {}).setdefault(r.get("subject") or "Other", []).append(
-            {k: r.get(k) for k in ("chapter_id", "title", "class", "set_count", "question_sets", "content_ceiling", "content_hash")})
+            {**{k: r.get(k) for k in ("chapter_id", "title", "class", "set_count", "question_sets", "content_ceiling", "content_hash")},
+             **{k: r[k] for k in ("coming_soon", "live_sets", "opens_at") if k in r}})
     exams = [{"exam": e, "set_count": sum(c["set_count"] for ch in subs.values() for c in ch),
               "subjects": [{"subject": s, "set_count": sum(c["set_count"] for c in ch), "chapters": ch} for s, ch in subs.items()]} for e, subs in subjects.items()]
     return JSONResponse({"rules_version": RULES_VERSION, "features": {"multi_chapter": True, "portal": flags}, "exams": exams}, headers={"ETag": tag})
@@ -223,6 +228,9 @@ async def start_session(body: StartIn, authorization: Optional[str] = Header(Non
         ch = await _chapter(cid)
         if not ch or not ch.get("set_count"):
             return err(404, "unknown_chapter", f"no Match content for chapter {cid}")
+        from features.match.portal import neet_soon, soon_error
+        if neet_soon(ch):
+            return err(409, "chapter_coming_soon", soon_error(ch))
         chs.append(ch)
     packs = [{"chapter": ch["chapter_id"], "content_hash": ch["content_hash"],
               "sets": (await get_db()[PACKS].find_one({"content_hash": ch["content_hash"]}, {"_id": 0, "sets": 1}))["sets"]} for ch in chs]

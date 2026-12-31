@@ -55,6 +55,17 @@ _flags_memo: list = [0.0, None]  # Phase 105: (monotonic time, flags) of the las
 FLAGS_TTL_S = 5.0  # a flip by the orchestrator shows within 5 s; every catalog read was one Mongo round trip before
 
 
+NEET_MIN_LIVE = 9  # P139 (root, iteration_150): a NEET chapter opens at 9 live sets; below it is "Coming soon" and refused
+
+
+def neet_soon(ch: dict) -> bool:
+    return ch.get("exam") == "NEET" and int(ch.get("set_count") or 0) < NEET_MIN_LIVE
+
+
+def soon_error(ch: dict) -> str:
+    return f"{ch['chapter_id']} is Coming soon: {int(ch.get('set_count') or 0)} live sets, NEET Match opens a chapter at {NEET_MIN_LIVE}"
+
+
 async def neet_hidden(db=None, dev_ok: bool = True) -> bool:
     """P134 (REQ-13409): NEET's own Match content is in the DB/release while the NEET portal is OFF; until it opens no API serves it.
     dev_ok: the preview's dev override (DEV_ROUTES=1, never production) may open sessions/packs for a JRN-13402 check."""

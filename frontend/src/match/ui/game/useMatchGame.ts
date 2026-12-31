@@ -330,7 +330,7 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
     go();
   }, []);
   /** PREVIEW_DEV ONLY (iteration_149): auto-solve - a greedy two-step look-ahead on the pure engine picks each swipe (most sets
-   *  completed, then score, then fewest tiles), entered through the normal path 120 ms apart, so the round, its learned cards and
+   *  completed, then score, then fewest tiles), entered through the normal path 600 ms apart, so the round, its learned cards and
    *  the server's verify all run as in real play. */
   const solve = useCallback(() => {
     if (!PREVIEW_DEV) return;
@@ -348,7 +348,7 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
         if (v > bv) { bv = v; best = a; }
       }
       enterRef.current(best);
-      autoT.current = setTimeout(go, 120);
+      autoT.current = setTimeout(go, 600); // ~600 ms a move (iteration_150) so every learned card renders for the tester
     };
     if (autoT.current) clearTimeout(autoT.current);
     go();

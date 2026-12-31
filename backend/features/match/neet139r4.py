@@ -67,6 +67,15 @@ def queue() -> list:
     return q
 
 
+def _ck_usd(ch: str) -> float:
+    p = W._ck(ch)
+    return sum(k.get("usd", 0) for k in json.loads(p.read_text())["chunks"]) if p.exists() else 0.0
+
+
+def _slice_usd(st: dict, sl: str) -> float:
+    return round(sum(_ck_usd(q[1]) for q in st["queue"] if q[0] == sl), 4)
+
+
 def next_one() -> dict:
     import random
     setup()
@@ -75,7 +84,7 @@ def next_one() -> dict:
     for sl, ch, sub, target, budget in st["queue"]:
         if ch in st["done"]:
             continue
-        used = st["slice_usd"].get(sl, 0.0)
+        used = max(st["slice_usd"].get(sl, 0.0), _slice_usd(st, sl))  # the checkpoints count a pass that was stopped mid-chapter
         left = min(budget, SLICES[sl] - used, W.CAP - W.RESERVE - W.spent())
         if left < 0.4:
             st["done"].append(ch)
@@ -86,7 +95,8 @@ def next_one() -> dict:
         W.WRITER_LIMITS += PB_NOTE if ch == PBLOCK else PHYS_NOTE if sub == "Physics" else ""
         u0, n0 = W.spent(), _live(ch)
         try:
-            W.run_chapter(ch, sub, random.Random(1394), {"n": 0, "miss": 0, "escalated": False}, target=target, budget=left)
+            had = _ck_usd(ch)  # run_chapter's budget is the chapter's cumulative round-4 spend: add this pass's allowance to it
+            W.run_chapter(ch, sub, random.Random(1394), {"n": 0, "miss": 0, "escalated": False}, target=target, budget=had + left)
         except W.Paused as e:
             st["paused"] = str(e)
         finally:

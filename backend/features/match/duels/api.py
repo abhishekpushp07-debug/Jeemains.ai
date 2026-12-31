@@ -93,7 +93,8 @@ async def _scope(ids: list):
     chs = []
     for cid in ids:
         ch = await db[CHAPTERS].find_one({"chapter_id": cid, "set_count": {"$gt": 0}}, {"_id": 0})
-        if not ch or (ch.get("exam") == "NEET" and await neet_hidden()):  # P134: NEET content waits for its portal
+        from features.match.portal import neet_soon
+        if not ch or (ch.get("exam") == "NEET" and await neet_hidden()) or neet_soon(ch):  # P134 portal; P139 under 9 live = Coming soon
             return None
         chs.append(ch)
     packs = [{"chapter": c["chapter_id"], "content_hash": c["content_hash"], "sets": (await db[PACKS].find_one({"content_hash": c["content_hash"]}, {"_id": 0, "sets": 1}))["sets"]}

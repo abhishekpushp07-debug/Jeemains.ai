@@ -43,15 +43,17 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
   const portal = usePortal("JEE"); // Phase 95: while the server switch is on for JEE, JEE's subject rings are Match portals
   const jee = (usePrefs().exam ?? "JEE") === "JEE";
   const portals = jee && portal.state !== "off";
+  const neetPortal = usePortal("NEET"); // Phase 139 (iteration_150): NEET Match is on - its "Soon" ring becomes the Match bubble
+  const neetOn = !jee && neetPortal.state !== "off";
   // L2: JEE's English and LR rings close the row ("Soon" until they have stories). They sit off screen at the row's end,
   // so they mount just after Home's first paint (the shine's ring count includes them from the start).
   const after = useAfterFirstPaint();
-  const later = jee ? LATER : NEET_LATER;
+  const later = jee ? LATER : neetOn ? [] : NEET_LATER;
   // Phase 104: ⭐ Formula first, then Dream, then (JEE with the portal on / resting) ONE ∞ Match bubble in place of the
   // three portals, else the story rings; the shine visits them in that order (slot i of n)
   const subj = portals ? 1 : stories.length;
   const lead = 1 + (dream ? 1 : 0);
-  const n = lead + subj + later.length;
+  const n = lead + subj + later.length + (neetOn ? 1 : 0);
   return (
     <ScrollView
       testID="home-stories-row"
@@ -85,6 +87,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
         </PressScale>
         );
       })}
+      {neetOn ? <MatchBubble portal={neetPortal} col={col} ring={ring} running={running} slot={{ i: lead + subj, n }} /> : null}
       {after && later.map((l, j) => (
         <PressScale key={l.id} testID={`story-ring-${l.id}`} accessibilityRole="button" accessibilityLabel={`${l.name}. ${l.note ?? STORIES_SOON_NOTE}`}
           onPress={() => { tapFeedback(); note(l.note ?? STORIES_SOON_NOTE); }} style={[styles.item, { width: col }]}>

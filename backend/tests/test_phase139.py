@@ -94,3 +94,33 @@ def test_autosolve_hook_is_preview_only():
     play = Path("/app/frontend/src/match/ui/game/PlayScreen.tsx").read_text()
     assert "PREVIEW_DEV && m.phase === \"playing\" ? <PressScale testID=\"match-dev-autosolve\"" in play and 'p.autosolve !== "1"' in play
     assert "if (!PREVIEW_DEV) return;" in Path("/app/frontend/src/match/ui/game/useMatchGame.ts").read_text()
+
+
+def test_neet_portal_on_only_playable_chapters_open():
+    """iteration_150: NEET Match ON in preview; a NEET chapter opens at 9 live sets, the rest are Coming soon and refused (409)"""
+    import httpx
+    pj = json.loads(Path("/app/backend/data/match_release/portal.json").read_text())
+    assert pj == {"JEE": True, "NEET": True, "allow_neet": True}
+    assert json.loads(Path("/app/backend/data/match_release/manifest.json").read_text())["neet"]["portal"] == "on"
+    from features.match.portal import NEET_MIN_LIVE
+    h = {"X-Guest-Id": "tscheck-p139-portal"}
+    with httpx.Client(base_url="http://localhost:8001/api/match/v1", timeout=30) as c:
+        cat = c.get("/catalog", headers=h).json()
+        assert cat["features"]["portal"] == {"JEE": True, "NEET": True}
+        neet = [ch for e in cat["exams"] if e["exam"] == "NEET" for s in e["subjects"] for ch in s["chapters"]]
+        live = {x["chapter_id"]: x["set_count"] for x in W.db()[CHAPTERS].find({"exam": "NEET"}, {"chapter_id": 1, "set_count": 1})}
+        for ch in neet:
+            if live[ch["chapter_id"]] < NEET_MIN_LIVE:
+                assert ch["set_count"] == 0 and ch["coming_soon"] and ch["live_sets"] == live[ch["chapter_id"]]
+            else:
+                assert ch["set_count"] == live[ch["chapter_id"]] and "coming_soon" not in ch
+        soon = next(k for k, n in live.items() if 0 < n < NEET_MIN_LIVE)
+        ok = next(k for k, n in live.items() if n >= NEET_MIN_LIVE)
+        r = c.post("/sessions", json={"chapter_id": soon, "level": 10, "rules_version": "3.0.0"}, headers=h)
+        assert r.status_code == 409 and r.json()["error"]["code"] == "chapter_coming_soon"
+        r = c.post("/sessions", json={"chapter_ids": [ok, soon], "level": 10, "rules_version": "3.0.0"}, headers=h)
+        assert r.status_code == 409
+        r = c.post("/sessions", json={"chapter_id": ok, "level": 10, "rules_version": "3.0.0"}, headers=h)
+        assert r.status_code == 201 and r.json()["config"]["tuning"] == 7
+        W.db()["match_sessions"].delete_many({"player_id": {"$regex": "tscheck-p139-portal"}})
+    assert sum(1 for n in live.values() if n >= NEET_MIN_LIVE) >= 35

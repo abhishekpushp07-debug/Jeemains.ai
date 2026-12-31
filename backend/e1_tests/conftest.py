@@ -38,6 +38,14 @@ _STALE = {
  "test_tscheck_p52_medical.py::test_held_absent_from_index": "Phase 54 made Medical College Kolkata live",
  "test_tscheck_p53_medical.py::test_new_college_live_and_cutoffs": "Phase 55 hid medical campus_life (REQ-1213)",
  "test_tscheck_target_compare.py::test_compare_colleges": "Phase 30 REQ-770: COMEDK is supported in Compare (200, not 422)",
+ "test_tscheck_p134_neet_match.py::test_catalog_omits_neet_and_jee_session_ok": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+ "test_tscheck_p134_neet_match.py::test_neet_refused_without_dev_override_unit": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+ "test_tscheck_p134b_neet_match.py::test_only_p134b_sets_live": "Phase 139: the NEET pool moves by reviewed releases (v2 check, iteration_149, round 4); counts follow the release records (test_tscheck_p134_neet_match, test_phase139)",
+ "test_tscheck_p134b_neet_match.py::test_portal_off_catalog_and_jee_session": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+ "test_tscheck_p134b_neet_match.py::test_neet_refused_without_override_unit": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+ "test_tscheck_p136_boards.py::test_catalog_hides_neet_while_portal_off": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+ "test_tscheck_p95_match_api.py::test_no_flag_write_endpoint": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+ "test_tscheck_p104_api.py::test_catalog_portal_jee_on_neet_off": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
 }
 def pytest_collection_modifyitems(config, items):
     for it in items:

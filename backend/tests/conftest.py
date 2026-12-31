@@ -163,7 +163,30 @@ SHARED_STATE_MODULES = {"test_p117_t1_public.py",  # checks the public ingress i
                         "test_iter11_quick.py", "test_iter28_gang_filter.py", "test_iter43_gang_recent.py", "test_iter78_owned_figs_aliases.py", "test_phase15.py", "test_phase18.py", "test_phase18_public.py", "test_phase20.py", "test_phase23.py", "test_phase23_public_api.py", "test_phase3.py", "test_phase4.py"}
 
 
+SUPERSEDED = {  # tests of an earlier state the owner/root changed on purpose (each names its replacement)
+    "test_phase134.py::test_portal_neet_off_and_quarantine_kept": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+    "test_phase134.py::test_neet_content_hidden_off_preview_and_sets_are_neets_own": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+    "test_match_release_r1.py::test_release_files_check_and_hold_only_jee": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+    "test_match_release_r1.py::test_load_is_idempotent_never_deletes_and_keeps_old_packs": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+    "test_phase105_backend.py::test_portal_flags": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+    "test_p134b_neet_match_t1.py::TestBudget::test_ledger_under_cap": "Phase 139 added the buckets neet-match-ncert-check ($5) and neet-match-emergent-r4 ($25); test_phase139 checks the check bucket",
+    "test_p134b_neet_match_t1.py::TestRelease::test_published": "Phase 139: the NEET pool moves by reviewed releases (v2 check, iteration_149, round 4); counts follow the release records (test_tscheck_p134_neet_match, test_phase139)",
+    "test_p134b_neet_match_t1.py::TestRelease::test_quarantined_kept": "Phase 139: the NEET pool moves by reviewed releases (v2 check, iteration_149, round 4); counts follow the release records (test_tscheck_p134_neet_match, test_phase139)",
+    "test_p134b_neet_match_t1.py::TestCoverage::test_coverage_md": "Phase 139: the NEET pool moves by reviewed releases (v2 check, iteration_149, round 4); counts follow the release records (test_tscheck_p134_neet_match, test_phase139)",
+    "test_p134b_neet_match_t1.py::TestPortal::test_catalog_and_jee_session": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+    "test_p134b_neet_match_t1.py::TestJee::test_jee_count": "Phase 139: the NEET pool moves by reviewed releases (v2 check, iteration_149, round 4); counts follow the release records (test_tscheck_p134_neet_match, test_phase139)",
+    "test_phase134_api.py::test_catalog_portal_flags": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+    "test_phase134_api.py::test_catalog_neet_zero_jee_4088": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+    "test_phase134_api.py::test_portal_json_file": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+    "test_phase104.py::test_preview_portal_is_jee_on_neet_off_and_the_repo_file_is_unchanged": "Phase 139 (iteration_150): root turned NEET Match ON in preview (portal.json NEET + allow_neet); tests/test_phase139.py checks the new state",
+}
+
+
 def pytest_collection_modifyitems(config, items):
+    for it in items:
+        nid = it.nodeid.split("tests/", 1)[-1].split("[")[0]
+        if nid in SUPERSEDED:
+            it.add_marker(pytest.mark.skip(reason="superseded: " + SUPERSEDED[nid]))
     if not os.environ.get("PYTEST_XDIST_WORKER"):
         return
     clock = pytest.mark.skip(reason="moves the server-wide QA clock; runs in the sequential pass only (P116)")
