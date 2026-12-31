@@ -170,3 +170,24 @@ def test_cup_duels_play_3(H):
     c = H.db["match_cups"].find_one({"cup_id": cid})
     assert c["period"] == "3.0.0"
     del cups, asyncio
+
+
+def test_time_bonus_cap_3_only():
+    """REQ-14010: 3.0.0 bonus = min(2 x leftover s, pair points), 0 if pair points <= 0; 2.0.0 uncapped"""
+    g3, g2 = json.load(open(G3)), json.load(open(G2))
+    capped = 0
+    for v in g3:
+        r, _, _ = replay_round(v["log"], parity.CONTENT[v["content"]], keep_events=False)
+        if r["over"] != "cleared":
+            assert r["timeBonus"] == 0 and "pairPoints" not in r
+            continue
+        pair = sum(c["points"] for c in r["session"]["completed"])
+        raw = TIME_BONUS_PER_S * (max(0, r["limitMs"] - r["elapsedMs"]) // 1000)
+        assert r["pairPoints"] == pair and r["timeBonus"] == min(raw, max(0, pair)) and r["timeBonusCapped"] == (raw > max(0, pair))
+        capped += r["timeBonusCapped"]
+    assert capped >= 10
+    for v in g2:
+        r, _, _ = replay_round(v["log"], parity.CONTENT[v["content"]], keep_events=False)
+        assert "pairPoints" not in r and "timeBonusCapped" not in r
+        if r["over"] == "cleared":
+            assert r["timeBonus"] == TIME_BONUS_PER_S * (max(0, r["limitMs"] - r["elapsedMs"]) // 1000)

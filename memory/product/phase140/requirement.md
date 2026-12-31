@@ -19,6 +19,8 @@ Reading (interpreted):
 - REQ-14007 [where] Where a leaderboard or Boards ranking mixes rounds, the system shall report whether old and new scores remain fair to compare. If not, it shall start the new rules with a fresh board period or show the rules version (interpreted).
 - REQ-14008 [always] The system shall update the golden vectors on purpose for the new numbers, with a written diff of the old and new values. All other scoring stays the same.
 - REQ-14009 [always] The system shall keep the look, the motion, the Phase 137 crash fixes and the Phase 138 chapter chooser unchanged.
+- REQ-14010 [always] (owner, 31 Dec, after seeing the score mix) The time bonus shall never exceed the points earned from correct pairs in that round: time_bonus = min(2 × leftover seconds, pair points). A round with no pair points gets no time bonus. Applies to rules 3.0.0 / tv7, which has not been published yet.
+- REQ-14011 [always] (owner, 31 Dec) The game stays easy. The 300 s clock and the 60 % smaller wall are kept as they are.
 
 ## Quality requirements
 ```

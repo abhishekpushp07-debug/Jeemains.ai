@@ -23,6 +23,7 @@ export type Round = {
   elapsedMs: number; baseMs: number; limitMs: number; timeouts: number; lives0: number;
   undoLeft: 0 | 1; hintLeft: 0 | 1; tilesTotal: number; tilesLeft: number;
   over: false | "cleared" | "lives"; stars: 0 | 1 | 2 | 3; timeBonus: number; score: number;
+  pairPoints?: number; timeBonusCapped?: boolean; // 3.0.0 only (REQ-14010): the cap and whether it bit
 };
 const L2D: Record<string, Dir> = { U: "up", D: "down", L: "left", R: "right" };
 
@@ -60,6 +61,11 @@ function settle(r: Round): Round {
   if (out.over === "cleared") {
     const leftMs = Math.max(0, out.limitMs - out.elapsedMs);
     bonus = TIME_BONUS_PER_S * Math.floor(leftMs / 1000);
+    if ((r.session.tv ?? 0) >= 7) { // REQ-14010: rules 3.0.0 caps the time bonus at the round's pair points (0 when they are <= 0)
+      const pair = r.session.completed.reduce((n, c) => n + c.points, 0);
+      out.pairPoints = pair; out.timeBonusCapped = bonus > Math.max(0, pair);
+      bonus = Math.min(bonus, Math.max(0, pair));
+    }
     const lost = out.lives0 - r.session.lives;
     stars = lost === 0 && leftMs * 2 >= out.baseMs ? 3 : lost <= 1 ? 2 : 1;
   }

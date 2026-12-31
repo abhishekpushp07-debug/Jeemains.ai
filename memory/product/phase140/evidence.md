@@ -77,3 +77,31 @@ a 2.6-6 s/swipe player with 60 % mistakes cleared 30/30 rounds. Only a ~9 s/swip
 2. API: `POST /api/match/v1/sessions {"chapter_id": "jee-phy-11-laws-of-motion", "level": 30, "rules_version": "3.0.0"}` with `X-Guest-Id: tscheck-<you>` gives `config.tuning 7, time_limit_s 300`.
 3. Duel: Match, then Duel, then Quick match (a practice rival joins after 20 s). Cups: Match, then Cups, then "Cup of 4". The caption shows "Cups season from …".
 4. Boards: Match, then Boards. League and All India show "season from …".
+
+## REQ-14010/14011: time bonus cap (owner decision, in place inside 3.0.0 / tv7)
+- 3.0.0 round end: `time_bonus = min(2 x leftover s, pair_points)`, and 0 if pair_points <= 0. pair_points = the sum of `session.completed[].points`, the points for completed sets (splash x combo x level). Trap −20 and hint −10 are not counted.
+- Mirrored in `v2.ts` / `v2.py`. A tv7 Round also carries `pairPoints` and `timeBonusCapped`. 2.0.0 rounds have neither and stay uncapped (86/86 unchanged).
+- Result screen, same label style: "Time bonus +90 (max = pair points)" when the cap bit, else the old "Time bonus +N (Ns left)".
+- The 300 s clock and the 40 % wall are unchanged (REQ-14011).
+- tv7 data already in preview: 2 finished + 7 open sessions and 2 duels, all test guests. Their logs still replay (no rule check fails). The stored results of the 2 finished ones keep their uncapped score; nothing re-scores finished rounds. The open ones finish with the cap.
+
+golden_rules_v3.json re-recorded on purpose: the same 94 logs and categories. 72 round hashes changed (every cleared round now has `pairPoints`); the cap bit in 53. TS == Python 94/94. Stars are the same in all 94.
+| cat | v3 score before → after cap | bonus after |
+|---|---|---|
+| clear_1star | 119 → 119 | 12 |
+| clear_2star | 323.5 → 219 | 109.5 |
+| clear_3star | 613 → 187 | 96 |
+| hint_ok | 619.5 → 182 | 96 |
+| trap | 607 → 337 | 176 |
+| undo_ok | 611.5 → 192 | 96 |
+| undo_refused | 678 → 352 | 176 |
+| fail_lives / timeout | unchanged (24 / 45.5) | 0 |
+
+Score mix after the cap (route sim, 100 rounds per row):
+| L | pair | bonus | bonus share | clear | 3-star | cap bit |
+|---|---|---|---|---|---|---|
+| 1 | 90 | 90 | 50 % | 1.00 | 0.93 | 96 % |
+| 30 | 117 | 117 | 50 % | 0.97 | 0.96 | 97 % |
+| 70 | 204 | 204 | 50 % | 0.88 | 0.95 | 100 % |
+| 100 | 320 | 300 | 50 % | 0.91 | 0.88 | 81 % |
+(2.0.0 for reference: bonus share 14 / 35 / 39 / 35 %.) For nearly every cleared round, score = 2 x pair points.

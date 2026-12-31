@@ -12,7 +12,7 @@ export type Status = { key: number; kind: StatusKind; title: string };
 export type Stars = 0 | 1 | 2 | 3;
 /** The round's end as shown: the server-verified values when verified, else the phone's (practice / unverified). */
 export type RoundOutcome = { outcome: "cleared" | "failed"; stars: Stars; score: number; timeBonus: number; best: number; nextLevel: number; livesLost: number; leftS: number;
-  verified: boolean; client: { score: number; stars: Stars }; error?: string };
+  verified: boolean; client: { score: number; stars: Stars }; error?: string; bonusCapped?: boolean /* 3.0.0: the bonus hit its pair-points cap */ };
 
 export const STATUS: Record<StatusKind, string> = { start: "READY", moved: "TILE MOVED", matched: "MATCHED!", trap: "TRAP", life: "LIFE LOST", time: "+15s", hint: "HINT", undo: "UNDONE" };
 export const tipFor = (_level?: number) => "Match each fact to its formula"; // v5.3: colours never hint, at any level

@@ -211,7 +211,7 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
     const sum = summary(fin.session, cur.content);
     const client = { score: fin.score, stars: fin.stars };
     const leftS = Math.floor(Math.max(0, fin.limitMs - fin.elapsedMs) / 1000), lost = fin.lives0 - fin.session.lives;
-    let out: RoundOutcome = { outcome: fin.over === "cleared" ? "cleared" : "failed", stars: fin.stars, score: fin.score, timeBonus: fin.timeBonus, best: Math.max(best?.score ?? 0, fin.score), nextLevel: cur.config.level, livesLost: lost, leftS, verified: false, client };
+    let out: RoundOutcome = { outcome: fin.over === "cleared" ? "cleared" : "failed", stars: fin.stars, score: fin.score, timeBonus: fin.timeBonus, best: Math.max(best?.score ?? 0, fin.score), nextLevel: cur.config.level, livesLost: lost, leftS, verified: false, client, ...(fin.timeBonusCapped ? { bonusCapped: true } : {}) };
     const levels: Result["levels"] = [];
     let reward: Reward | null = null; // phase 97 (REQ-9709)
     const base = { summary: sum, practice: !cur.sid, traps: fin.session.traps.map((t) => ({ set: t.set, factId: t.factId, trapSet: t.trapSet })), revise: revisedRef.current };

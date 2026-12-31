@@ -189,15 +189,15 @@ export function mixV3(n: number) {
   for (const rules of ["2.0.0", "3.0.0"]) for (const L of [1, 30, 70, 100]) {
     RULES = rules;
     const pair: number[] = [], bonus: number[] = [], share: number[] = [], el: number[] = [], ice: number[] = [];
-    let clr = 0, tot = 0, t3 = 0;
+    let clr = 0, tot = 0, t3 = 0, cap = 0;
     for (const key of Object.keys(C)) for (let seed = 1; seed <= n; seed++) {
       const { log } = simRound(C[key], key, L, seed * 7919 + L, seed, "route");
       const { round, events } = replayRound(log, C[key]);
       tot++; const tb = round.timeBonus, pp = round.score - tb;
       ice.push(events.flat().filter((e) => e.t === "spawn" && e.kind === "ice").length);
-      if (round.over === "cleared") { clr++; t3 += round.stars === 3 ? 1 : 0; pair.push(pp); bonus.push(tb); share.push(round.score ? tb / round.score : 0); el.push(round.elapsedMs / 1000); }
+      if (round.over === "cleared") { clr++; cap += round.timeBonusCapped ? 1 : 0; t3 += round.stars === 3 ? 1 : 0; pair.push(pp); bonus.push(tb); share.push(round.score ? tb / round.score : 0); el.push(round.elapsedMs / 1000); }
     }
-    out.push({ rules, L, rounds: tot, clear_rate: +(clr / tot).toFixed(2), three_star: +(t3 / Math.max(1, clr)).toFixed(2), median_pair_points: med(pair), median_time_bonus: med(bonus), median_bonus_share: med(share), median_elapsed_s: med(el), median_ice_events: med(ice) });
+    out.push({ rules, L, rounds: tot, clear_rate: +(clr / tot).toFixed(2), three_star: +(t3 / Math.max(1, clr)).toFixed(2), median_pair_points: med(pair), median_time_bonus: med(bonus), median_bonus_share: med(share), median_elapsed_s: med(el), median_ice_events: med(ice), bonus_capped: +(cap / Math.max(1, clr)).toFixed(2) });
   }
   RULES = r0;
   return out;

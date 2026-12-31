@@ -67,6 +67,10 @@ def _settle(r: dict) -> dict:
     if out["over"] == "cleared":
         left_ms = max(0, out["limitMs"] - out["elapsedMs"])
         bonus = TIME_BONUS_PER_S * (left_ms // 1000)
+        if s.get("tv", 0) >= 7:  # REQ-14010: rules 3.0.0 caps the time bonus at the round's pair points (0 when they are <= 0)
+            pair = sum(c["points"] for c in s["completed"])
+            out["pairPoints"], out["timeBonusCapped"] = pair, bonus > max(0, pair)
+            bonus = min(bonus, max(0, pair))
         lost = out["lives0"] - s["lives"]
         stars = 3 if lost == 0 and left_ms * 2 >= out["baseMs"] else 2 if lost <= 1 else 1
     out["timeBonus"], out["stars"] = bonus, stars

@@ -40,7 +40,7 @@ export function Results({ r, byId, learned, names, onOpen, hasCard, onCard, onNe
           {[1, 2, 3].map((n) => <PopStar key={n} on={(ro.stars ?? 0) >= n} i={n} reduce={reduce} />)}
         </View> : <View testID="match-results-hearts" style={styles.stars}>{Array.from({ length: 5 }, (_, i) => <Heart key={i} on={false} size={26} reduce={reduce} />)}</View>}
         <Text testID="match-results-score" allowFontScaling={false} style={[styles.score, { color: w.deep }]}>{String(score)}</Text>
-        {ro.timeBonus ? <T testID="match-results-bonus" variant="label" style={{ color: w.ink }}>{`Time bonus +${ro.timeBonus} (${ro.leftS}s left)`}</T> : null}
+        {ro.timeBonus ? <T testID="match-results-bonus" variant="label" style={{ color: w.ink }}>{ro.bonusCapped ? `Time bonus +${ro.timeBonus} (max = pair points)` : `Time bonus +${ro.timeBonus} (${ro.leftS}s left)`}</T> : null}
         {ro ? <T testID="match-results-best" variant="caption" style={{ color: w.inkSoft }}>{`BEST ${ro.best.toLocaleString("en-US")}`}</T> : null}
         <T testID="match-results-verified" variant="caption" tone="secondary">
           {r.practice ? "Practice · not scored" : r.checking ? "Checking with the server…" : ro.verified ? (same ? "Verified by the server: equal to your game" : `Verified by the server (your phone said ${ro.client.score}, ${ro.client.stars}★)`) : r.error ?? "Not verified"}
