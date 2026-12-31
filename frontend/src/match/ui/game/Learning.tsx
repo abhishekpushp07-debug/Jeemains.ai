@@ -65,10 +65,14 @@ const LearnedBody = memo(function LearnedBody({ l, src, queued }: { l: Learned; 
     <View testID="match-learned-card" style={[styles.lc, styles.noTouch, { borderColor: w.deep, backgroundColor: colors.surface }]}>
       <View style={styles.lcHead}>
         <T variant="eyebrow" style={{ color: w.accentText, letterSpacing: 1.2 }}>LEARNED</T>
+        {l.beyond ? <View testID="match-learned-card-beyond-ncert" style={[styles.beyond, { borderColor: colors.borderStrong, backgroundColor: colors.brandTertiary }]}>
+          <T variant="caption" numberOfLines={1} style={{ color: colors.onBrandTertiary }}>Beyond NCERT</T>
+        </View> : null}
         {queued ? <T testID="match-learned-card-queued" variant="caption" tone="tertiary">{`+${queued} more`}</T> : null}
       </View>
       <T testID="match-learned-card-anchor" variant="label" numberOfLines={1} style={{ color: colors.text, fontFamily: fonts.bold }}>{l.anchor}</T>
       {l.why ? <T testID="match-learned-card-why" variant="caption" numberOfLines={2} tone="secondary">{l.why}</T> : null}
+      {l.beyond ? <T testID="match-learned-card-beyond-source" variant="caption" numberOfLines={1} tone="tertiary">{`Source: ${l.beyond}`}</T> : null}
       {src || l.cards.length ? <T testID="match-learned-card-source" variant="caption" numberOfLines={1} tone="tertiary">{src ? `From: ${src}` : "From your Wit Cards"}</T> : null}
     </View>
   );
@@ -170,6 +174,7 @@ const styles = StyleSheet.create({
   lcWrap: { position: "absolute", top: 6, left: 8, right: 8, alignItems: "center", zIndex: 30 },
   lc: { paddingHorizontal: 14, paddingVertical: 8, gap: 2, maxWidth: 360, minWidth: 220, borderRadius: 18, borderWidth: 1.5, shadowColor: "#000", shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 6 }, // solid: legible over tiles
   lcHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 8 },
+  beyond: { flexShrink: 0, borderWidth: 1, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 }, // phase 139: the Wit Cards "Beyond NCERT" flag, static
   nWrap: { position: "absolute", zIndex: 25, alignItems: "center", justifyContent: "center" },
   nUp: { top: -6, left: 0, right: 0 }, nDown: { bottom: -6, left: 0, right: 0 }, nLeft: { left: -6, top: 0, bottom: 0 }, nRight: { right: -6, top: 0, bottom: 0 },
   nDot: { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center", shadowColor: "#000", shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 3 } },

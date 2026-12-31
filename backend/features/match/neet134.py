@@ -66,7 +66,8 @@ def ncert_only(c: dict, ch: str | None = None) -> bool:
 
 def cards(d, ch: str) -> list:
     return [c for c in d["witcards"].find({"links": ch, "exams": "NEET", "hidden": {"$ne": True}, "alias_of": {"$in": [None, ""]}}, {"_id": 0})
-            if not check_witcard(c) and ncert_only(c, ch)]
+            if not check_witcard(c) and not c.get("not_in_neet")]  # P139 (REQ-13907): NEET-plus cards inside the NMC 2026 syllabus are
+    # allowed (the retired P136 rule was ncert_only); the tile check at import keeps N/B tiles only and tags B sets Beyond NCERT
 
 
 LEAD = re.compile(r"^(?:and|but|so|thus|hence|which|that|because|while|whereas|it|they|this|these|also|i\.e\.|e\.g\.)\s+", re.I)

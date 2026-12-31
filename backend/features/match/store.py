@@ -34,8 +34,12 @@ def now() -> str:
 
 
 def engine_view(x: dict) -> dict:
-    """The fields the engine reads (both engines consume exactly this), in a stable form."""
-    return {k: x.get(k) for k in ENGINE_KEYS}
+    """The fields the engine reads (both engines consume exactly this), in a stable form. Phase 139: a NEET-plus set also carries
+    beyond_ncert {source} (display only, the engine ignores it); absent on every other set, so their packs and hashes are unchanged."""
+    v = {k: x.get(k) for k in ENGINE_KEYS}
+    if x.get("beyond_ncert"):
+        v["beyond_ncert"] = {"source": x["beyond_ncert"]["source"]}
+    return v
 
 
 def content_hash(sets: list) -> str:

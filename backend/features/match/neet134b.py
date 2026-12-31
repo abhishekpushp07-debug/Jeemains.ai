@@ -748,10 +748,15 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
             for i, f in enumerate(keep):
                 f["fact_id"] = f"{x['set_id']}.f{i + 1}"
             (good if len(keep) >= 2 else bad).append(x)
-        # Phase 136 guard: an NCERT-only import - a set from a "Beyond NCERT" card is never published (the card pool already skips them)
-        src = {c["id"]: c for c in d["witcards"].find({"id": {"$in": [c for x in good for c in x["source_card_ids"]]}}, {"_id": 0, "id": 1, "ncert": 1})}
-        beyond = [x for x in good if not all(ncert_only(src.get(c, {}), ch) for c in x["source_card_ids"])]
+        # Phase 139 (REQ-13907) replaces the retired P136 NCERT-only guard: a card outside the NMC 2026 syllabus (not_in_neet) never
+        # publishes; every remaining tile needs class N or B from the calibrated tile check (this round's bucket); B -> beyond_ncert tag.
+        src = {c["id"]: c for c in d["witcards"].find({"id": {"$in": [c for x in good for c in x["source_card_ids"]]}}, {"_id": 0, "id": 1, "not_in_neet": 1})}
+        beyond = [x for x in good if any(src.get(c, {}).get("not_in_neet") for c in x["source_card_ids"])]
         good = [x for x in good if x not in beyond]
+        if good:
+            from features.match import tilecheck139
+            good, unchecked = tilecheck139.gate(good, ch, model=SONNET)
+            bad += unchecked
         bad += beyond
         rep = importer.import_batch(good, OWNER, db=d, batch_id=REL, reason=REL) if good else {"imported": 0, "rejected": []}
         rejected = {r["set_id"]: r.get("why") for r in rep.get("rejected") or [] if isinstance(r, dict)}
@@ -760,7 +765,8 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
             if x["set_id"] not in rejected:
                 log["published"].append(x["set_id"])
         for x in bad + [x for x in good if x["set_id"] in rejected]:
-            why = "source card outside rationalised NCERT / NEET practical units (NCERT-only guard)" if x in beyond else rejected.get(x["set_id"]) or "under 2 checked facts"
+            why = ("source card outside the NMC NEET 2026 syllabus" if x in beyond else x.pop("_check_why", None) or rejected.get(x["set_id"])
+                   or "under 2 checked facts")
             x.update(status="quarantined", quarantine={"at": now(), "release": REL, "why": [why]})
             d[SETS].replace_one({"set_id": x["set_id"]}, x, upsert=True)
             log["quarantined"].append(x["set_id"])

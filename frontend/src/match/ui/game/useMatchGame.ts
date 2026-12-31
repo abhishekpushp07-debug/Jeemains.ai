@@ -22,7 +22,7 @@ import { maxEntries } from "@/src/match/state/logCap";
 import { localDeck, type RoundOutcome, type Status, type StatusKind, statusOf, useAppActive, useRunClock } from "@/src/match/state/round";
 
 export type Toast = { key: number; kind: "trap" | "rescue"; title: string; lines: string[] };
-export type Learned = { set: string; anchor: string; facts: string[]; why: string; cards: string[] };
+export type Learned = { set: string; anchor: string; facts: string[]; why: string; cards: string[]; beyond?: string };
 // P113: `checking` = shown at once from the phone's own replay while the server verifies
 export type Result = { summary: Summary; practice: boolean; error?: string; checking?: boolean; levels: { chapter: string; from: number; to: number }[]; round: RoundOutcome; reward?: Reward | null;
   traps: { set: string; factId: string; trapSet: string }[]; revise: boolean }; // 98: traps in summary order (set = the set the fact belongs to); revise round // reward: the server's, never computed here
@@ -386,7 +386,8 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false, 
 function learnedOf(byId: Map<string, SetDef>, set: string, s: Session): Learned {
   const d0 = byId.get(set);
   return { set, anchor: d0?.anchor.text ?? "", facts: (s.facts[set] ?? []).map((f) => d0?.fact_pool.find((x) => x.fact_id === f)?.text ?? ""),
-    why: d0?.learned_line || d0?.anchor.why || "", cards: (d0 as { source_card_ids?: string[] } | undefined)?.source_card_ids ?? [] };
+    why: d0?.learned_line || d0?.anchor.why || "", cards: (d0 as { source_card_ids?: string[] } | undefined)?.source_card_ids ?? [],
+    ...(d0?.beyond_ncert ? { beyond: d0.beyond_ncert.source } : {}) };
 }
 
 const norm = (x: string) => x.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");

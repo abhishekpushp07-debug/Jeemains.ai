@@ -120,7 +120,7 @@ def to_v1(x: dict) -> dict:
     pre = x["set_id"].split("-", 1)[0]
     by = "rapid-fire-served" if pre == "mq" else "pilot-verifier-q1q2q3"
     out = {k: x[k] for k in ("set_id", "chapter_id", "subject", "exams", "kind", "anchor", "level", "level_reason", "fact_pool", "lookalike_key",
-                             "source_card_ids", "source_quotes") if k in x}
+                             "source_card_ids", "source_quotes", "beyond_ncert") if k in x}  # beyond_ncert: P139 NEET-plus tag
     out["anchor"] = {k: v for k, v in x["anchor"].items() if k in ("text", "level", "why", "peek")}
     out["anchor"]["text"] = lint.notation(out["anchor"]["text"])[0]  # W3 $0 notation repair (ΔₐHᶿ -> ΔₐH°); quotes stay verbatim
     out["fact_pool"] = [dict({k: v for k, v in f.items() if k in ("fact_id", "text", "peek", "level", "level_reason", "type", "trap", "source_quote")},

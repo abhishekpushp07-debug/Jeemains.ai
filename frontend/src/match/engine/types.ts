@@ -17,6 +17,7 @@ export type SetDef = {
   level: number; // 1-100
   lookalike_key?: string | null;
   trap_key?: string | null;
+  beyond_ncert?: { source: string }; // phase 139: a NEET-plus set (beyond NCERT, inside the NMC 2026 syllabus) - display only
   learned_line?: string; // served by the API (anchor.why, else a fallback) - the UI never renders an empty why // tv2: a verified confusable-but-distinct pair; seated together from L31, wrong contact = trap
 };
 
