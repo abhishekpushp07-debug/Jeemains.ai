@@ -160,10 +160,12 @@ async def award_match(db, uid: str, ref: str, kind: str, exam: Optional[str], v:
         from features.match.boards import is_test_player
         test = await is_test_player(uid, p.get("name"))
         week = week_of(now)
-        await db[WEEK].update_one({"_id": f"{uid}:{week}"}, {"$set": {"uid": uid, "week": week, "exam": exam, "test_player": test},
+        from features.match import period  # phase 140: rows of the 3.0.0 period ("@3"); older rows stay frozen
+        await period.start_ts()
+        await db[WEEK].update_one({"_id": period.key(f"{uid}:{week}")}, {"$set": {"uid": uid, "week": week, "exam": exam, "test_player": test, "period": period.CURRENT},
                                                             "$inc": {"xp": px, "wins": int(bool(won)), "games": 1, "clears": int(bool(v and v.get("cleared") and not reason))}}, upsert=True)
         if exam:
-            await db[EXAM_XP].update_one({"_id": f"{uid}:{exam}"}, {"$set": {"uid": uid, "exam": exam, "test_player": test}, "$inc": {"xp": px, "wins": int(bool(won))}}, upsert=True)
+            await db[EXAM_XP].update_one({"_id": period.key(f"{uid}:{exam}")}, {"$set": {"uid": uid, "exam": exam, "test_player": test, "period": period.CURRENT}, "$inc": {"xp": px, "wins": int(bool(won))}}, upsert=True)
     before, after = level_of(p.get("xp", 0) - px), level_of(p.get("xp", 0))
     reward = {"paid": bool(px or pc or gems), "xp": px, "coins": pc, "diamonds": gems, "zero_reason": reason if not (px or pc) else None,
               "capped": reason == "daily cap", "reason": reason, "run": run, "won": bool(won) if won is not None else None,

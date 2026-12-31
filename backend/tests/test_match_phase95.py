@@ -159,20 +159,22 @@ async def test_v2_log_cap_is_the_legal_maximum_and_has_its_own_code(api):
     r = await c.post("/sessions", json={"chapter_id": CH, "level": 100, "rules_version": "2.0.0"}, headers=G1)
     assert r.status_code == 201, r.text
     s = r.json()
-    assert max_entries(s["config"]) == 2550
+    B = s["config"]["time_limit_s"] * 1000  # phase 140: rules 3.0.0 = 300 s flat (2.0.0 L100 was 129 s -> 2,550 entries)
+    cap = (B + 5 * 15_000) // 80
+    assert max_entries(s["config"]) == cap == 4687
     db[SESSIONS].update_one({"session_id": s["session_id"]}, {"$set": {"created_at": datetime.now(timezone.utc) - timedelta(seconds=400)}})
     # Z = a legal entry that changes nothing once used; time-out k crosses at the entry whose 80 ms passes 129 s + (k - 1) x 15 s
-    tos = [-(-(129_000 + k * 15_000) // 80) - 1 for k in range(5)]
-    log = lambda n: {"rules_version": "2.0.0", "config": s["config"], "moves": "Z" * n, "ms": [80] * n, "tail_ms": 0, "timeouts": [t for t in tos if t < n]}  # noqa: E731
-    over = await c.post(f"/sessions/{s['session_id']}/finish", json={"log": log(2551)}, headers=G1)
+    tos = [-(-(B + k * 15_000) // 80) - 1 for k in range(5)]
+    log = lambda n: {"rules_version": s["config"]["rules_version"], "config": s["config"], "moves": "Z" * n, "ms": [80] * n, "tail_ms": 0, "timeouts": [t for t in tos if t < n]}  # noqa: E731
+    over = await c.post(f"/sessions/{s['session_id']}/finish", json={"log": log(cap + 1)}, headers=G1)
     assert over.status_code == 422 and over.json()["error"]["code"] == "log_too_long", over.text
-    at_cap = await c.post(f"/sessions/{s['session_id']}/finish", json={"log": log(2550)}, headers=G1)
+    at_cap = await c.post(f"/sessions/{s['session_id']}/finish", json={"log": log(cap)}, headers=G1)
     assert at_cap.json()["error"]["code"] != "log_too_long"  # past the 5th time-out (189 s) entries are illegal, but not "too long"
-    n = (129_000 + 4 * 15_000) // 80 + 1  # the entry whose 80 ms crosses the 5th limit (189 s) ends the round on lives
+    n = tos[-1] + 1  # the entry whose 80 ms crosses the 5th limit (189 s) ends the round on lives
     ok = await c.post(f"/sessions/{s['session_id']}/finish", json={"log": log(n)}, headers=G1)
     assert ok.status_code == 200, ok.text
     v = ok.json()["result"]
-    assert (v["over"], v["timeouts"], v["cleared"], v["lives_left"]) == ("lives", tos, False, 0) and n == 2363
+    assert (v["over"], v["timeouts"], v["cleared"], v["lives_left"]) == ("lives", tos, False, 0) and n == 4500
 
 
 def crossings(log, C):
@@ -209,7 +211,7 @@ def test_v2_dropping_noop_swipes_keeps_the_result_when_their_ms_moves_to_the_nex
             s0 = r["session"]
             r, _ = step(r, e, t, content)
             moves.append(e); ms.append(t); noop.append(e in "UDLR" and r["session"] is s0)
-        full = {"rules_version": "2.0.0", "config": cfg, "moves": "".join(moves), "ms": ms, "tail_ms": 120}
+        full = {"rules_version": cfg["rules_version"], "config": cfg, "moves": "".join(moves), "ms": ms, "tail_ms": 120}
         full["timeouts"] = crossings(full, C)
         cm, cms, carry = [], [], 0
         for e, t, n in zip(moves, ms, noop):

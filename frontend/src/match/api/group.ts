@@ -46,5 +46,7 @@ export type NightNotice = { id: string; exam: string; start_ts: number; time_lab
 
 export type LeagueRow = { name: string; xp: number; wins: number; rank: number; you: boolean; prize?: number | null };
 export type LeagueWeek = { week: string; active: number; empty: boolean; rows: LeagueRow[]; me?: LeagueRow | null; frozen_ts?: number };
-export type LeagueView = { this_week: LeagueWeek; last_week: LeagueWeek | null; prize: number | null; claimed: boolean };
-export type AllIndia = { exam: string; top: { rank: number; name: string; xp: number; wins: number; you: boolean }[]; me: { rank: number | null; xp: number; wins: number }; cached_s: number };
+/** Phase 140: Boards + Cups periods follow the Match rules; 3.0.0 opened a fresh one (older periods stay frozen). */
+export type Period = { rules_version: string; start_ts: number; start_label: string };
+export type LeagueView = { this_week: LeagueWeek; last_week: LeagueWeek | null; prize: number | null; claimed: boolean; period?: Period };
+export type AllIndia = { exam: string; top: { rank: number; name: string; xp: number; wins: number; you: boolean }[]; me: { rank: number | null; xp: number; wins: number }; cached_s: number; period?: Period };

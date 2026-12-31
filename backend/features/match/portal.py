@@ -105,7 +105,7 @@ async def history(limit: int = Query(5, ge=1, le=50, description="last N finishe
         return err(401, "unauthorized", "sign in or open the app as a guest first")
     db = get_db()
     await _indexes(db)
-    q = {"player_id": who["player_id"], "status": "finished", "config.rules_version": "2.0.0", **({"chapter_ids": chapter} if chapter else {})}
+    q = {"player_id": who["player_id"], "status": "finished", "config.rules_version": {"$in": ["2.0.0", "3.0.0"]}, **({"chapter_ids": chapter} if chapter else {})}
     rows = await db[SESSIONS].find(q, {"_id": 0, "session_id": 1, "chapter_ids": 1, "config.level": 1, "verified": 1, "finished_at": 1, "replay_of": 1}).sort("finished_at", -1).limit(limit).to_list(limit)
     bq = {"player_id": who["player_id"], **({"chapter_key": {"$regex": f"(^|,){re.escape(chapter)}(,|$)"}} if chapter else {})}
     bests = await db[BEST].find(bq, {"_id": 0, "chapter_key": 1, "score": 1, "stars": 1, "level": 1, "at": 1}).sort("at", -1).limit(200).to_list(200)
@@ -126,7 +126,7 @@ async def round_review(session_id: str, authorization: Optional[str] = Header(No
     if not who:
         return err(401, "unauthorized", "sign in or open the app as a guest first")
     db = get_db()
-    r = await db[SESSIONS].find_one({"session_id": session_id, "player_id": who["player_id"], "status": "finished", "config.rules_version": "2.0.0"},
+    r = await db[SESSIONS].find_one({"session_id": session_id, "player_id": who["player_id"], "status": "finished", "config.rules_version": {"$in": ["2.0.0", "3.0.0"]}},
                                     {"_id": 0, "session_id": 1, "chapter_ids": 1, "config": 1, "verified": 1, "finished_at": 1, "content_hashes": 1, "replay_of": 1})
     if not r:
         return err(404, "not_found", "no such round of yours")
@@ -157,7 +157,7 @@ class EventIn(BaseModel):
                               "sets_completed": ["mf-wc-phy11-lom-v3-001"], "sets_unfinished": [], "offline": False}]})
     kind: Literal["round_end"] = "round_end"
     session_id: Optional[str] = Field(None, pattern=r"^m[rs]_[0-9a-f]{32}$", description="the server round, if any (offline practice has none)")
-    rules_version: Literal["2.0.0"] = "2.0.0"
+    rules_version: Literal["2.0.0", "3.0.0"] = "3.0.0"
     chapter_ids: list[str] = Field(min_length=1, max_length=5)
     level: int = Field(ge=1, le=100)
     cleared: bool

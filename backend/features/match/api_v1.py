@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from core.db import get_db
 from features.match.engine import RULES_VERSION, MatchError, canon, make_config, replay, start, summary
 from features.match.engine.v1 import RULES_TUNING
+from features.match.engine.v2 import RULES_TUNING as TIMED, RULES_V2  # phase 140: timed rules 2.0.0 (tv6) + 3.0.0 (tv7)
 from features.match import multi, rounds
 from features.match.identity import NoPlayer, player
 from features.match.store import CHAPTERS, PACKS, SESSIONS, SETS, syllabus_chapters
@@ -153,9 +154,9 @@ async def schema():
 @router.get("/rules", summary="The Match rules document and its semver",
             responses={200: {"content": {"application/json": {"example": {"rules_version": "1.0.1", "tuning": 5, "supported": {"1.0.0": 4, "1.0.1": 5}, "sha256": "…", "text": "# Match rules v1.0.1 …"}}}}})
 async def rules(version: Optional[str] = Query(None, description='"2.0.0" for the timed-round rules (RULES_v2.md)')):
-    if version == "2.0.0":
+    if version in TIMED:
         t = open(os.path.join(os.path.dirname(__file__), "RULES_v2.md"), encoding="utf-8").read()
-        return {"rules_version": "2.0.0", "tuning": 6, "supported": {**RULES_TUNING, "2.0.0": 6}, "format": "markdown", "sha256": hashlib.sha256(t.encode()).hexdigest(), "text": t}
+        return {"rules_version": version, "tuning": TIMED[version], "supported": {**RULES_TUNING, **TIMED}, "format": "markdown", "sha256": hashlib.sha256(t.encode()).hexdigest(), "text": t}
     return {"rules_version": RULES_VERSION, "tuning": RULES_TUNING[RULES_VERSION], "supported": RULES_TUNING, "format": "markdown", "sha256": hashlib.sha256(RULES_TEXT.encode()).hexdigest(), "text": RULES_TEXT}
 
 
@@ -210,10 +211,10 @@ async def start_session(body: StartIn, authorization: Optional[str] = Header(Non
         return err(401, "unauthorized", "sign in or open the app as a guest first")
     replay = None
     if body.replay_of:  # phase 120b (REQ-12003): the same round again, as practice
-        replay = await get_db()[SESSIONS].find_one({"session_id": body.replay_of, "player_id": who["player_id"], "config.rules_version": "2.0.0", "status": "finished"}, {"_id": 0})
+        replay = await get_db()[SESSIONS].find_one({"session_id": body.replay_of, "player_id": who["player_id"], "config.rules_version": {"$in": list(TIMED)}, "status": "finished"}, {"_id": 0})
         if not replay:
             return err(404, "not_found", "no such round of yours")
-        body.chapter_id, body.chapter_ids, body.level, body.rules_version, body.revise = None, replay["chapter_ids"], replay["config"]["level"], "2.0.0", None
+        body.chapter_id, body.chapter_ids, body.level, body.rules_version, body.revise = None, replay["chapter_ids"], replay["config"]["level"], RULES_V2, None
     if (body.chapter_id is None) == (body.chapter_ids is None):
         return err(422, "chapter_required", "pass exactly one of chapter_id or chapter_ids (1-5)")
     ids = sorted(set(body.chapter_ids or [body.chapter_id]))
@@ -232,7 +233,7 @@ async def start_session(body: StartIn, authorization: Optional[str] = Header(Non
         level = min(body.level, *[int(ch.get("content_ceiling") or 100) for ch in chs])
         cfg = make_config(secrets.randbits(32), level, ids[0], content_hash=multi.combined_hash(packs, excluded), chapter_ids=ids, excluded_set_ids=excluded)
         content = multi.merged(packs, excluded)
-    if body.rules_version == "2.0.0":
+    if body.rules_version in TIMED:  # phase 140: "2.0.0" or "3.0.0" asks for a timed round; new rounds play RULES_V2
         return await rounds.start(who, ids, chs, cfg, content, level, revise=bool(body.revise), replay=replay)
     if body.revise:
         return err(422, "revise_needs_v2", 'revise rounds are rules 2.0.0 timed rounds (rules_version "2.0.0")')
@@ -277,7 +278,7 @@ async def finish_session(session_id: str, body: FinishIn, authorization: Optiona
     if doc["player_id"] != who["player_id"]:
         return err(403, "forbidden", "this session belongs to another player")
     if doc["status"] != "open":
-        if doc["config"].get("rules_version") == "2.0.0" and doc["status"] == "finished":
+        if doc["config"].get("rules_version") in TIMED and doc["status"] == "finished":
             return await rounds.duplicate(doc, body.log, who)  # Phase 113 (REQ-11310): the same log again -> the first answer
         return err(409, "already_finished", "this session was already finished")
     exp = doc["expires_at"] if doc["expires_at"].tzinfo else doc["expires_at"].replace(tzinfo=timezone.utc)
@@ -285,7 +286,7 @@ async def finish_session(session_id: str, body: FinishIn, authorization: Optiona
         return err(410, "expired", "sessions must be finished within 24 h")
     log = body.log
     want = doc["config"]["rules_version"]
-    if want == "2.0.0":
+    if want in TIMED:
         return await rounds.finish(doc, log, who)
     if log.get("rules_version") != want or (log.get("config") or {}).get("rules_version") != want:
         return err(409, "rules_version_mismatch", f"log rules {log.get('rules_version')}, this session plays rules {want}")

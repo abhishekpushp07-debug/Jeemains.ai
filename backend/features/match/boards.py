@@ -13,7 +13,7 @@ from fastapi import APIRouter, Header
 from core.db import get_db
 from features.daily import clock as dclock
 from features.daily.daily import is_test
-from features.match import identity, rewards
+from features.match import identity, period, rewards
 from features.match.duels import api as D
 from features.trophy.trophy import week_of
 
@@ -32,9 +32,19 @@ async def circle(uid: str, week: str) -> list:
     return (await db["match_league_circle"].find_one({"_id": f"{uid}:{week}"}))["uids"]
 
 
+async def _old(week: str) -> bool:
+    """phase 140: a week that ended before the 3.0.0 period started reads (and stays) in the old, frozen period"""
+    return week < week_of(await period.start_ts())
+
+
+def _sfx(old: bool) -> str:
+    return "" if old else period.SUFFIX
+
+
 async def standings(uid: str, week: str) -> dict:
     uids = await circle(uid, week)
-    st = {d["uid"]: d async for d in get_db()["match_week_stats"].find({"_id": {"$in": [f"{u}:{week}" for u in uids]}})}
+    sfx = _sfx(await _old(week))
+    st = {d["uid"]: d async for d in get_db()["match_week_stats"].find({"_id": {"$in": [f"{u}:{week}{sfx}" for u in uids]}})}
     names = await identity.names(uids)
     rows = sorted(({"uid": u, "name": (names.get(u) or {}).get("name") or "Player", "xp": st.get(u, {}).get("xp", 0), "wins": st.get(u, {}).get("wins", 0)} for u in uids),
                   key=lambda r: (-r["xp"], -r["wins"], r["name"]))
@@ -47,12 +57,17 @@ async def standings(uid: str, week: str) -> dict:
 
 async def final_of(uid: str, week: str) -> dict:
     db = get_db()
-    f = await db["match_league_final"].find_one({"_id": f"{uid}:{week}"}, {"_id": 0})
+    fid = f"{uid}:{week}{_sfx(await _old(week))}"
+    f = await db["match_league_final"].find_one({"_id": fid}, {"_id": 0})
     if not f:
         f = {**await standings(uid, week), "uid": uid, "frozen_ts": time.time()}
-        await db["match_league_final"].update_one({"_id": f"{uid}:{week}"}, {"$setOnInsert": f}, upsert=True)
-        f = await db["match_league_final"].find_one({"_id": f"{uid}:{week}"}, {"_id": 0})
+        await db["match_league_final"].update_one({"_id": fid}, {"$setOnInsert": f}, upsert=True)
+        f = await db["match_league_final"].find_one({"_id": fid}, {"_id": 0})
     return f
+
+
+async def _ref(week: str) -> str:
+    return f"match:league:{week}{_sfx(await _old(week))}"
 
 
 @router.get("/league", summary="This week's Match Friends League (weekly Match XP, then wins) and last week's frozen final + your prize")
@@ -64,9 +79,9 @@ async def league(authorization: Optional[str] = Header(None), x_guest_id: Option
         return D.err(404, "not_available", "Match boards are not open yet")
     now = await dclock.now()
     last = await final_of(who["uid"], week_of(now - 7 * 86400))
-    claimed = await get_db()["rf_awards"].find_one({"uid": who["uid"], "ref": f"match:league:{last['week']}"}) is not None
+    claimed = await get_db()["rf_awards"].find_one({"uid": who["uid"], "ref": await _ref(last["week"])}) is not None
     return {"this_week": await standings(who["uid"], week_of(now)), "last_week": {k: v for k, v in last.items() if k != "uid"},
-            "prize": (last["me"] or {}).get("prize", 0), "claimed": claimed}
+            "prize": (last["me"] or {}).get("prize", 0), "claimed": claimed, "period": await period.info()}
 
 
 @router.post("/league/claim", summary="Collect last week's top-3 prize (150 / 100 / 50 coins) once")
@@ -80,7 +95,7 @@ async def claim(authorization: Optional[str] = Header(None), x_guest_id: Optiona
     prize = (last["me"] or {}).get("prize", 0)
     if not prize:
         return D.err(409, "no_prize", "No prize this time. Finish in the top 3 of a league with at least 3 active players.")
-    ref = f"match:league:{last['week']}"
+    ref = await _ref(last["week"])
     if await get_db()["rf_awards"].find_one({"uid": who["uid"], "ref": ref}):
         return D.err(409, "already_claimed", "You already collected this prize.")
     r = await rewards.award_match(get_db(), who["uid"], ref, "league", None, None, table=(0, prize), gems={}, uncapped=True)
@@ -114,20 +129,20 @@ async def all_india(exam: Literal["JEE", "NEET"] = "JEE", authorization: Optiona
     if not await D._gate(exam):
         return D.err(404, "not_available", "Match boards are not open for this exam yet")
     test = await is_test_player(who["uid"])
-    k = (exam, test)
+    k = (exam, test, period.CURRENT)
     if k not in _cache or time.monotonic() - _cache[k][0] > CACHE_S:
-        q = {"exam": exam, "xp": {"$gt": 0}, "test_player": test}
+        q = {"exam": exam, "xp": {"$gt": 0}, "test_player": test, "period": period.CURRENT}  # phase 140: this period's XP only
         top = [d async for d in get_db()["match_exam_xp"].find(q, {"_id": 0, "uid": 1, "xp": 1, "wins": 1}).sort([("xp", -1), ("uid", 1)]).limit(100)]
         names = await identity.names([d["uid"] for d in top])
         _cache[k] = (time.monotonic(), [{"rank": i + 1, "name": (names.get(d["uid"]) or {}).get("name") or "Player", "xp": d["xp"], "wins": d.get("wins", 0), "_uid": d["uid"]}
                                         for i, d in enumerate(top)])
     rows = _cache[k][1]
-    mine = await get_db()["match_exam_xp"].find_one({"_id": f"{who['uid']}:{exam}"}) or {}
+    mine = await get_db()["match_exam_xp"].find_one({"_id": period.key(f"{who['uid']}:{exam}")}) or {}
     xp = mine.get("xp", 0)
-    q = {"exam": exam, "xp": {"$gt": 0}, "test_player": test}
+    q = {"exam": exam, "xp": {"$gt": 0}, "test_player": test, "period": period.CURRENT}
     rank = (1 + await get_db()["match_exam_xp"].count_documents({**q, "xp": {"$gt": xp}}) + await get_db()["match_exam_xp"].count_documents({**q, "xp": xp, "uid": {"$lt": who["uid"]}})) if xp else None
     return {"exam": exam, "top": [{**{k_: v for k_, v in r.items() if k_ != "_uid"}, "you": r["_uid"] == who["uid"]} for r in rows],
-            "me": {"rank": rank, "xp": xp, "wins": mine.get("wins", 0)}, "cached_s": CACHE_S}
+            "me": {"rank": rank, "xp": xp, "wins": mine.get("wins", 0)}, "cached_s": CACHE_S, "period": await period.info()}
 
 
 async def backfill_test_players(db) -> dict:

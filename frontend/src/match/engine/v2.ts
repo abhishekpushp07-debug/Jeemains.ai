@@ -5,10 +5,13 @@ import { capFor, deckWindow, move, newGame } from "./engine";
 import type { Dir, Event, Session, SetDef, Tile } from "./types";
 import { MatchError, type SessionConfig } from "./v1";
 
-export const RULES_V2 = "2.0.0" as const;
-export const TUNING_V2 = 6 as const;
+export const RULES_V2 = "3.0.0" as const; // Phase 140: 300 s rounds + the wall at 40 % (tuning 7) for new rounds
+export const TUNING_V2 = 7 as const;
+/** every rules version a round may carry -> its tuning; an older round (a replay, a duel started before) plays its own rules */
+export const RULES_TUNING: Record<string, 6 | 7> = { "2.0.0": 6, "3.0.0": 7 };
+export const timeLimitS = (rules: string, level: number) => (rules === "2.0.0" ? 29 + Math.max(1, Math.min(100, Math.round(level))) : 300);
 export const TIMEOUT_EXTEND_MS = 15000, MIN_DELTA_MS = 80, HINT_COST = 10, TIME_BONUS_PER_S = 2;
-export const timeLimitMs = (level: number) => (29 + Math.max(1, Math.min(100, Math.round(level)))) * 1000;
+export const timeLimitMs = (level: number, rules: string = RULES_V2) => timeLimitS(rules, level) * 1000;
 
 export type RoundConfig = SessionConfig & { deck_set_ids: string[]; round_no: number; time_limit_s: number };
 export type RoundLog = { rules_version: string; config: RoundConfig; moves: string; ms: number[]; tail_ms: number; timeouts: number[] };
@@ -24,17 +27,18 @@ export type Round = {
 const L2D: Record<string, Dir> = { U: "up", D: "down", L: "left", R: "right" };
 
 export function makeRoundConfig(p: { seed: number; level: number; chapter_id: string; deck_set_ids: string[]; round_no: number; content_hash?: string;
-  chapter_ids?: string[]; excluded_set_ids?: string[] }): RoundConfig {
+  chapter_ids?: string[]; excluded_set_ids?: string[]; rules?: string }): RoundConfig {
   const level = Math.max(1, Math.min(100, Math.round(p.level)));
-  return { rules_version: RULES_V2, tuning: TUNING_V2, rows: 5, cols: 5, lives: 5, seed: p.seed >>> 0, level, chapter_id: p.chapter_id,
+  const rules = p.rules ?? RULES_V2; // phase 140: a replay keeps its own rules (tv6 stays tv6)
+  return { rules_version: rules as typeof RULES_V2, tuning: RULES_TUNING[rules] as typeof TUNING_V2, rows: 5, cols: 5, lives: 5, seed: p.seed >>> 0, level, chapter_id: p.chapter_id,
     ...(p.content_hash ? { content_hash: p.content_hash } : {}),
     ...(p.chapter_ids && p.chapter_ids.length > 1 ? { chapter_ids: [...p.chapter_ids].sort(), excluded_set_ids: [...(p.excluded_set_ids ?? [])].sort() } : {}),
-    deck_set_ids: [...p.deck_set_ids].sort(), round_no: p.round_no, time_limit_s: 29 + level };
+    deck_set_ids: [...p.deck_set_ids].sort(), round_no: p.round_no, time_limit_s: timeLimitS(rules, level) };
 }
 
 function check(c: RoundConfig) {
-  if (c.rules_version !== RULES_V2) throw new MatchError("rules_version_mismatch", `log rules ${c.rules_version}, rounds play ${RULES_V2}`);
-  if (c.tuning !== TUNING_V2 || c.time_limit_s !== 29 + c.level || !Array.isArray(c.deck_set_ids) || !c.deck_set_ids.length) throw new MatchError("bad_config", "bad 2.0.0 config");
+  if (!(c.rules_version in RULES_TUNING)) throw new MatchError("rules_version_mismatch", `log rules ${c.rules_version}, rounds play ${RULES_V2}`);
+  if (c.tuning !== RULES_TUNING[c.rules_version] || c.time_limit_s !== timeLimitS(c.rules_version, c.level) || !Array.isArray(c.deck_set_ids) || !c.deck_set_ids.length) throw new MatchError("bad_config", "bad 2.0.0 config");
   if (!(c.rows >= 3 && c.rows <= 8 && c.cols >= 3 && c.cols <= 8 && c.lives >= 1 && c.lives <= 9 && c.level >= 1 && c.level <= 100)) throw new MatchError("bad_config", "config out of range");
 }
 
@@ -66,7 +70,7 @@ function settle(r: Round): Round {
 
 export function startRound(config: RoundConfig, content: SetDef[]): { round: Round; events: RoundEvent[] } {
   check(config);
-  const { session, events } = newGame(deckContent(config, content), { level: config.level, seed: config.seed, rows: config.rows, cols: config.cols, tuning: TUNING_V2, lives: config.lives });
+  const { session, events } = newGame(deckContent(config, content), { level: config.level, seed: config.seed, rows: config.rows, cols: config.cols, tuning: RULES_TUNING[config.rules_version], lives: config.lives });
   const base = config.time_limit_s * 1000;
   const r = settle({ session, prev: null, undoable: false, elapsedMs: 0, baseMs: base, limitMs: base, timeouts: 0, lives0: config.lives, undoLeft: 1, hintLeft: 1,
     tilesTotal: 0, tilesLeft: 0, over: false, stars: 0, timeBonus: 0, score: 0 });
@@ -134,7 +138,7 @@ export function finishRound(round: Round, tailMs: number): { round: Round; event
 
 /** Exact replay of a round log; the client's time-out indices must equal the recomputed crossings (bad_timer otherwise). */
 export function replayRound(log: RoundLog, content: SetDef[]): { round: Round; events: RoundEvent[][]; timeouts: number[] } {
-  if (log.rules_version !== RULES_V2 || log.config?.rules_version !== RULES_V2) throw new MatchError("rules_version_mismatch", `log rules ${log.rules_version}, rounds play ${RULES_V2}`);
+  if (!(log.rules_version in RULES_TUNING) || log.config?.rules_version !== log.rules_version) throw new MatchError("rules_version_mismatch", `log rules ${log.rules_version}, rounds play ${RULES_V2}`);
   if (!Array.isArray(log.ms) || log.ms.length !== log.moves.length) throw new MatchError("bad_moves", "one ms delta per entry");
   if (log.ms.some((m) => !Number.isInteger(m) || m < MIN_DELTA_MS) || !Number.isInteger(log.tail_ms) || log.tail_ms < 0) throw new MatchError("bad_timer", `deltas must be integers >= ${MIN_DELTA_MS} ms`);
   const c = deckContent(log.config, content);

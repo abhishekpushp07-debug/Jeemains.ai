@@ -69,6 +69,10 @@ export const TRAPS_FROM_V5 = 31;
 // to 5, nearest the level); the clock bounds the round, so no escalation ice. Band ice re-tuned for rounds (greedy sim, RULES_v2.md).
 export const TV6_ICE: { every: number; thaw: number }[] = [{ every: 2, thaw: 26 }, { every: 2, thaw: 31 }, { every: 2, thaw: 48 }]; // re-tune 21 Dec (RULES_v2.md)
 TUNING[6] = TUNING[5].map((b, i) => ({ upTo: b.upTo, spawn: [...b.spawn], anchorFirst: b.anchorFirst, far: b.far, lookalike: b.lookalike, ice: { ...TV6_ICE[i] } }));
+// Phase 140 (owner 31 Dec, "wall ko 60 % kam karo"): tv7 = tv6 with the wall at 40 %: per-move ice every 5th changed move (was 2),
+// thaw 10/12/19 (was 26/31/48; ICE_SCALE still applies), opening ice up to 6 tiles melting in 4 (was 14 / 10), trap frost 1 move (was 3).
+export const TV7_ICE: { every: number; thaw: number }[] = [{ every: 5, thaw: 10 }, { every: 5, thaw: 12 }, { every: 5, thaw: 19 }];
+TUNING[7] = TUNING[6].map((b, i) => ({ ...b, spawn: [...b.spawn], ice: { ...TV7_ICE[i] } }));
 /** tv6 deck + opening (root 21 Dec, rules 2.0.0 re-tune):
  *   perSet(L)  facts per set in the deck: 5 at L1-30, 4 from L31
  *   budgetPerS deck fact budget: total deck facts <= floor(budgetPerS x (29 + L)); trimmed one fact at a time from the set with
@@ -76,10 +80,12 @@ TUNING[6] = TUNING[5].map((b, i) => ({ upTo: b.upTo, spawn: [...b.spawn], anchor
  *   openFill / openMin  the opening deal seats every deck anchor, then deck facts up to openFill tiles; ice tops the board up
  *              to openMin tiles (ice counts). The rest spawns per move. */
 export const TV6 = { from31: 4, budgetPerS: 0.08 as number | null, openFill: 16, openMin: 14, openThaw: 10 as number | null };
+export const TV7 = { ...TV6, openMin: 6, openThaw: 4 as number | null }; // Phase 140: opening ice at 40 %
+export const TV7_FROST = 1; // Phase 140: trap frost 1 move (tv6: SCORE.frostMoves = 3); the -20 trap penalty is unchanged
 export const tv6PerSet = (L: number) => (L >= 31 ? TV6.from31 : MAX_DRAW);
 export const tv6Budget = (L: number) => (TV6.budgetPerS == null ? Infinity : Math.floor(TV6.budgetPerS * (29 + L)));
 export const TUNING_VERSION = 5 as const;
-type TV = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+type TV = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export const bandFor = (level: number, tv: TV = TUNING_VERSION): Band => TUNING[tv].find((b) => level <= b.upTo) as Band;
 const tvOf = (s: Session): TV => (s.tv ?? 0) as TV;
 const MIN_SETS_PER_CAP = 3; // too few eligible sets below cap x 3 -> widen (REQ-9016)
@@ -212,7 +218,7 @@ function slide(s: Session, dir: Dir, byId: Map<string, SetDef>): Slid {
       out.push({ tile: t, from: cell });
       if (last && line[out.length - 1] !== cell) {
         const hit = trapOf(last.tile, t);
-        if (hit && !hit.fact.frost) { hit.fact.frost = SCORE.frostMoves; trapped.push(hit); points += SCORE.trap; changed = true; }
+        if (hit && !hit.fact.frost) { hit.fact.frost = (s.tv ?? 0) >= 7 ? TV7_FROST : SCORE.frostMoves; trapped.push(hit); points += SCORE.trap; changed = true; }
         else events.push({ t: "bump", tile: t.id, into: last.tile.id, at: line[out.length - 1] });
       }
     }
@@ -362,7 +368,8 @@ export function newGame(content: SetDef[], opts: { level: number; seed: number; 
   if (tv >= 6) { // tv6: every deck anchor, then deck facts up to openFill tiles; ice tops up to openMin (safe seats only)
     const filled = () => s.board.filter(Boolean).length;
     while (filled() < TV6.openFill) { const e = spawn(s, byId, s.started.length < cap); if (!e) break; events.push(e); }
-    while (s.board.some(Boolean) && filled() < TV6.openMin) { const e = spawnIce(s, TV6.openThaw ?? (s.iceThaw as number), byId); if (!e) break; events.push(e); }
+    const O = tv >= 7 ? TV7 : TV6;
+    while (s.board.some(Boolean) && filled() < O.openMin) { const e = spawnIce(s, O.openThaw ?? (s.iceThaw as number), byId); if (!e) break; events.push(e); }
   } else for (let i = 0; i < cap * 2; i++) { const e = spawn(s, byId, i < cap); if (e) events.push(e); }
   if (!s.board.some(Boolean)) { s.over = "cleared"; events.push({ t: "over", reason: "cleared" }); }
   return { session: s, events };

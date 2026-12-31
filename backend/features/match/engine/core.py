@@ -71,6 +71,12 @@ TUNING[6] = [{"upTo": b["upTo"], "spawn": list(b["spawn"]), "anchorFirst": b["an
 # floor(budgetPerS x (29 + L)) trimmed from the set with the most facts; the opening seats every deck anchor, deck facts up to
 # openFill tiles, then ice (thaw openThaw, or the game's ice thaw) up to openMin tiles.
 TV6 = {"from31": 4, "budgetPerS": 0.08, "openFill": 16, "openMin": 14, "openThaw": 10}
+# Phase 140 (engine.ts TV7*): tv7 = tv6 with the wall at 40 % - ice every 5th changed move, thaw 10/12/19, opening ice up to 6
+# melting in 4, trap frost 1 move. Scores unchanged.
+TV7_ICE = [{"every": 5, "thaw": 10}, {"every": 5, "thaw": 12}, {"every": 5, "thaw": 19}]
+TUNING[7] = [{**b, "spawn": list(b["spawn"]), "ice": dict(TV7_ICE[i])} for i, b in enumerate(TUNING[6])]
+TV7 = {**TV6, "openMin": 6, "openThaw": 4}
+TV7_FROST = 1
 TUNING_VERSION = 5
 
 
@@ -274,7 +280,7 @@ def _slide(s, d, by_id):
             if last and line[len(out) - 1] != cell:
                 hit = trap_of(last[0], t)
                 if hit and not hit[0].get("frost"):
-                    hit[0]["frost"] = SCORE["frostMoves"]
+                    hit[0]["frost"] = TV7_FROST if s.get("tv", 0) >= 7 else SCORE["frostMoves"]
                     trapped.append(hit)
                     st["points"] += SCORE["trap"]
                     st["changed"] = True
@@ -448,8 +454,9 @@ def new_game(content, level, seed, rows=5, cols=5, tuning=TUNING_VERSION, lives=
             if not e:
                 break
             events.append(e)
-        while any(s["board"]) and filled() < TV6["openMin"]:
-            e = _spawn_ice(s, TV6["openThaw"] if TV6["openThaw"] is not None else s["iceThaw"], by_id)
+        o = TV7 if tv >= 7 else TV6
+        while any(s["board"]) and filled() < o["openMin"]:
+            e = _spawn_ice(s, o["openThaw"] if o["openThaw"] is not None else s["iceThaw"], by_id)
             if not e:
                 break
             events.append(e)

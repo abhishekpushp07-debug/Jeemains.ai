@@ -142,7 +142,7 @@ async def make_round(duel_id: str, ids: list, level: int):
 
 async def remembered(pid: str, key: str):
     """the player's level for a scope: their last finished timed round's next level"""
-    r = await get_db()[SESSIONS].find_one({"player_id": pid, "chapter_key": key, "status": "finished", "config.rules_version": "2.0.0"},
+    r = await get_db()[SESSIONS].find_one({"player_id": pid, "chapter_key": key, "status": "finished", "config.rules_version": {"$in": ["2.0.0", "3.0.0"]}},
                                           {"_id": 0, "config.level": 1, "verified.cleared": 1}, sort=[("finished_at", -1)])
     return None if not r else min(100, r["config"]["level"] + (1 if r["verified"]["cleared"] else 0))
 

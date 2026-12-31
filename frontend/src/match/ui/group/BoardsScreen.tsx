@@ -66,7 +66,7 @@ function League() {
   return (
     <FlatList testID="match-league-list" data={wk.empty ? [] : wk.rows} keyExtractor={(r) => `${r.rank}:${r.name}`} contentContainerStyle={{ gap: 6, paddingBottom: 20 }}
       ListHeaderComponent={<View style={{ gap: 8, marginBottom: 4 }}>
-        <T variant="caption" tone="secondary">{`Your friends by this week's Match XP, then wins · week ${wk.week}`}</T>
+        <T variant="caption" tone="secondary">{`Your friends by this week's Match XP, then wins · week ${wk.week}${v.period ? ` · season from ${v.period.start_label}` : ""}`}</T>
         {v.prize ? <GlassCard testID="match-league-claim-card" radius={20} style={styles.card}>
           <T variant="label" style={{ fontFamily: fonts.bold }}>{`Last week you made the top 3: ${v.prize} coins`}</T>
           <GlossyCTA testID="match-league-claim" label={done ? "Already claimed" : claim && !claim.startsWith("+") ? claim : claim || `Claim ${v.prize} coins`} busy={busy} disabled={busy || done || claim.startsWith("+")} onPress={() => void doClaim()} />
@@ -87,7 +87,7 @@ function India() {
   return (
     <View style={{ flex: 1, gap: 8 }}>
       <FlatList testID="match-india-list" style={{ flex: 1 }} data={v.top} keyExtractor={(r) => String(r.rank)} contentContainerStyle={{ gap: 6, paddingBottom: 12 }} initialNumToRender={20}
-        ListHeaderComponent={<T variant="caption" tone="secondary" style={{ marginBottom: 4 }}>{`Top 100 by Match XP · ${v.exam}`}</T>}
+        ListHeaderComponent={<T variant="caption" tone="secondary" style={{ marginBottom: 4 }}>{`Top 100 by Match XP · ${v.exam}${v.period ? ` · season from ${v.period.start_label}` : ""}`}</T>}
         ListEmptyComponent={<GlassCard testID="match-india-empty" radius={22} style={styles.card}><T variant="callout" tone="secondary">No one on the board yet. Verified Match games put you on it.</T></GlassCard>}
         renderItem={({ item }) => <Row testID={`match-india-row-${item.rank}`} rank={item.rank} name={item.name} xp={item.xp} wins={item.wins} you={item.you} />} />
       <Row testID="match-india-me" rank={v.me.rank ? `#${v.me.rank}` : "–"} name={v.me.rank ? `You: #${v.me.rank}` : "You: not ranked yet"} xp={v.me.xp} wins={v.me.wins} you />

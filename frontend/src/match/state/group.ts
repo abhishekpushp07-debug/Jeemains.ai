@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { DUEL_WS } from "@/src/match/api/duels";
-import type { AllIndia, CupView, Gang, GangRecord, GroupKind, LeagueView, NightNotice, NightView, OpenCup, OpenWar, RoomView } from "@/src/match/api/group";
+import type { AllIndia, CupView, Period, Gang, GangRecord, GroupKind, LeagueView, NightNotice, NightView, OpenCup, OpenWar, RoomView } from "@/src/match/api/group";
 import type { RoundLog } from "@/src/match/engine";
 import { DuelError, req } from "./duels";
 import type { Who } from "./api";
@@ -43,7 +43,7 @@ export const cups = {
   create: (w: Who, chapter_ids: string[], level: number, kind: "open" | "private", size: 4 | 8 | 16) => req<CupView>("", w, { chapter_ids, level, kind, size }, `${M}/cups`),
   get: (w: Who, id: string) => req<CupView>(`/${id}`, w, undefined, `${M}/cups`),
   join: (w: Who, id: string) => req<CupView>(`/${id}/join`, w, {}, `${M}/cups`),
-  open: (w: Who, size: 4 | 8 | 16) => req<{ cups: OpenCup[]; server_now: number }>(`/open?size=${size}`, w, undefined, `${M}/cups`),
+  open: (w: Who, size: 4 | 8 | 16) => req<{ cups: OpenCup[]; server_now: number; period?: Period }>(`/open?size=${size}`, w, undefined, `${M}/cups`),
   joinCode: (w: Who, code: string) => req<CupView>("/join-code", w, { code }, `${M}/cups`),
   leave: (w: Who, id: string) => req<CupView | { ok: boolean; status: "left" }>(`/${id}/leave`, w, {}, `${M}/cups`),
   night: (w: Who, exam: string) => req<NightView>(`/night?exam=${exam}`, w, undefined, `${M}/cups`),

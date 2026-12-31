@@ -32,7 +32,7 @@ def test_timer_integrity():
     to = next(x for x in g if x["cat"] == "timeout")
     r, _, tos = replay_round(to["log"], parity.CONTENT[to["content"]], keep_events=False)
     assert tos == to["log"]["timeouts"] and r["limitMs"] == r["baseMs"] + 15000 * len(tos)
-    assert time_limit_ms(1) == 30000 and time_limit_ms(100) == 129000
+    assert time_limit_ms(1, "2.0.0") == 30000 and time_limit_ms(100, "2.0.0") == 129000 and time_limit_ms(1) == 300000  # phase 140: 3.0.0 = 300 s
 
 
 def test_rotation_unseen_first_then_lru_and_failed_return():

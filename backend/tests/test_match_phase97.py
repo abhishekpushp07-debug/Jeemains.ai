@@ -225,7 +225,7 @@ async def test_match_payout_leaves_rf_exam_stats_week_stats_and_streak_byte_iden
     assert before == after
     p = prof(db, "D")
     assert p["xp"] > 900 and p["coins"] > 40 and p["diamonds"] == {"red": 1}
-    assert db["match_exam_xp"].find_one({"_id": f"{UID['D']}:JEE"})["xp"] == p["xp"] - 900
+    assert db["match_exam_xp"].find_one({"_id": f"{UID['D']}:JEE@3"})["xp"] == p["xp"] - 900  # phase 140: the 3.0.0 period's row
 
 
 @pytest.mark.asyncio

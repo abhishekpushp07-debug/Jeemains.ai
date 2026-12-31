@@ -11,6 +11,8 @@ import { makeRoundConfig, replayRound, startRound, step, finishRound, type Entry
 
 const DIR = "/app/frontend/src/match/engine/test";
 export const GOLDEN_RULES_V2 = `${DIR}/golden_rules_v2.json`;
+export const GOLDEN_RULES_V3 = `${DIR}/golden_rules_v3.json`; // phase 140: rules 3.0.0 / tuning 7 (300 s, the wall at 40 %)
+let RULES = process.env.V2_RULES || "3.0.0"; // the rules new sim rounds play (2.0.0 goldens stay as recorded)
 const sha = (s: string) => createHash("sha256").update(s, "utf8").digest("hex");
 const sets = (f: string): SetDef[] => JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8")).sets;
 export function contents(): Record<string, SetDef[]> {
@@ -61,7 +63,7 @@ const D2L: Record<Dir, Entry> = { up: "U", down: "D", left: "L", right: "R" };
 
 /** One simulated round: greedy swipes, ~1.5 s each (seeded jitter), an optional hint / undo, a short tail. */
 export function simRound(content: SetDef[], key: string, level: number, seed: number, roundNo: number, mode: "greedy" | "random" | "route" = "greedy", checkEvery = false) {
-  const config = makeRoundConfig({ seed, level, chapter_id: key, deck_set_ids: simDeck(content, level, roundNo), round_no: roundNo });
+  const config = makeRoundConfig({ seed, level, chapter_id: key, deck_set_ids: simDeck(content, level, roundNo), round_no: roundNo, rules: RULES });
   let { round } = startRound(config, content);
   let rng = seedState(seed ^ 0x9e3779b9);
   const rnd = (n: number) => { const [v, st] = pick(rng, n); rng = st; return v; };
@@ -77,7 +79,7 @@ export function simRound(content: SetDef[], key: string, level: number, seed: nu
       const d = mode === "greedy" ? greedy(round.session, content) : mode === "route" ? route(round.session, content, rnd) : (["up", "down", "left", "right"] as Dir[])[rnd(4)];
       e = d ? D2L[d] : "U";
     }
-    const t = THINK ? THINK : SWIPE - 400 + rnd(800) + (seed % 7 === 0 && i === 10 ? 40000 : 0); // some rounds idle once (a time-out)
+    const t = THINK ? THINK : SWIPE - 400 + rnd(800) + (seed % 7 === 0 && i === 10 ? (config.rules_version === "2.0.0" ? 40000 : 310000) : 0); // some rounds idle once (a time-out)
     const r = step(round, e, t, content);
     r.events.forEach((x) => { if (x.t === "timeout") timeouts.push(i); });
     moves += e; ms.push(t); round = r.round; all.push(r.events);
@@ -87,7 +89,7 @@ export function simRound(content: SetDef[], key: string, level: number, seed: nu
   const f = finishRound(round, tail);
   f.events.forEach((x) => { if (x.t === "timeout") timeouts.push(moves.length); });
   round = f.round;
-  const log: RoundLog = { rules_version: "2.0.0", config, moves, ms, tail_ms: tail, timeouts };
+  const log: RoundLog = { rules_version: config.rules_version, config, moves, ms, tail_ms: tail, timeouts };
   return { log, round, inv };
 }
 
@@ -137,8 +139,9 @@ const CATS: Record<string, Cat> = {
   unfinished: (_l, r) => !r.over,
 };
 
-export function recordV2() {
-  if (fs.existsSync(GOLDEN_RULES_V2)) { console.log("golden_rules_v2.json exists - not overwritten"); return; }
+export function recordV2(file = GOLDEN_RULES_V2, rules = "2.0.0") {
+  if (fs.existsSync(file)) { console.log(`${file} exists - not overwritten`); return; }
+  RULES = rules;
   const C = contents(), out: unknown[] = [], cnt: Record<string, number> = {};
   for (const key of Object.keys(C)) for (const L of [5, 20, 31, 45, 60, 75, 90, 100]) for (let seed = 1; seed <= 40; seed++) {
     for (const mode of ["greedy", "random"] as const) {
@@ -149,15 +152,15 @@ export function recordV2() {
       }
     }
   }
-  fs.writeFileSync(GOLDEN_RULES_V2, JSON.stringify(out));
-  console.log("golden_rules_v2:", out.length, JSON.stringify(cnt));
+  fs.writeFileSync(file, JSON.stringify(out));
+  console.log(file, out.length, JSON.stringify(cnt));
 }
 
-export function checkV2(ok: (c: boolean, m: string) => void) {
-  const C = contents(), g = JSON.parse(fs.readFileSync(GOLDEN_RULES_V2, "utf8")) as { cat: string; content: string; log: RoundLog; round_sha: string; events_sha: string }[];
+export function checkV2(ok: (c: boolean, m: string) => void, file = GOLDEN_RULES_V2) {
+  const C = contents(), g = JSON.parse(fs.readFileSync(file, "utf8")) as { cat: string; content: string; log: RoundLog; round_sha: string; events_sha: string }[];
   let bad = 0;
   for (const v of g) { const { round, events } = replayRound(v.log, C[v.content]); const d = dig(round, events); if (d.round_sha !== v.round_sha || d.events_sha !== v.events_sha) bad++; }
-  ok(bad === 0, `rules 2.0.0 goldens ${g.length - bad}/${g.length} (${new Set(g.map((v) => v.cat)).size} categories)`);
+  ok(bad === 0, `rules ${g[0].log.rules_version} goldens ${g.length - bad}/${g.length} (${new Set(g.map((v) => v.cat)).size} categories)`);
   // a tampered timer is refused
   const v = g.find((x) => x.log.moves.length > 3)!;
   const bad80 = { ...v.log, ms: v.log.ms.map((m, i) => (i === 1 ? 79 : m)) };
@@ -178,4 +181,24 @@ export function parityGenV2(n: number, file: string) {
   }
   fs.writeFileSync(file, lines.join("\n") + "\n");
   console.log("parity-gen-v2", lines.length, file);
+}
+
+/** Phase 140 --mix-v3 N: a typical round's score mix, rules 2.0.0 (tv6) vs 3.0.0 (tv7), at L1/30/70/100 (route sim, N seeds per content). */
+export function mixV3(n: number) {
+  const C = contents(), out: Record<string, unknown>[] = [], r0 = RULES;
+  for (const rules of ["2.0.0", "3.0.0"]) for (const L of [1, 30, 70, 100]) {
+    RULES = rules;
+    const pair: number[] = [], bonus: number[] = [], share: number[] = [], el: number[] = [], ice: number[] = [];
+    let clr = 0, tot = 0, t3 = 0;
+    for (const key of Object.keys(C)) for (let seed = 1; seed <= n; seed++) {
+      const { log } = simRound(C[key], key, L, seed * 7919 + L, seed, "route");
+      const { round, events } = replayRound(log, C[key]);
+      tot++; const tb = round.timeBonus, pp = round.score - tb;
+      ice.push(events.flat().filter((e) => e.t === "spawn" && e.kind === "ice").length);
+      if (round.over === "cleared") { clr++; t3 += round.stars === 3 ? 1 : 0; pair.push(pp); bonus.push(tb); share.push(round.score ? tb / round.score : 0); el.push(round.elapsedMs / 1000); }
+    }
+    out.push({ rules, L, rounds: tot, clear_rate: +(clr / tot).toFixed(2), three_star: +(t3 / Math.max(1, clr)).toFixed(2), median_pair_points: med(pair), median_time_bonus: med(bonus), median_bonus_share: med(share), median_elapsed_s: med(el), median_ice_events: med(ice) });
+  }
+  RULES = r0;
+  return out;
 }

@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 
 from features.match.engine.core import cap_for, content_ceiling, level_window
 from features.match.engine.v1 import MatchError
-from features.match.engine.v2 import RULES_V2, make_round_config, replay_round
+from features.match.engine.v2 import RULES_TUNING, RULES_V2, make_round_config, replay_round
 from core.db import get_db
 from features.match import rewards
 from features.match.store import SESSIONS
@@ -80,7 +80,7 @@ async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, leve
     db = get_db()
     key = ",".join(ids)
     pid = who["player_id"]
-    round_no = await db[SESSIONS].count_documents({"player_id": pid, "chapter_key": key, "config.rules_version": RULES_V2})
+    round_no = await db[SESSIONS].count_documents({"player_id": pid, "chapter_key": key, "config.rules_version": {"$in": list(RULES_TUNING)}})
     cap = cap_for(level)
     pool = await learning.dealable(content, db)  # phase 98a: paused sets are never dealt (the pinned pack still replays the deck)
     window = sorted(x["set_id"] for x in level_window(pool, min(level, content_ceiling(pool)), cap)["sets"]) if pool else []
@@ -98,11 +98,11 @@ async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, leve
         cmap = await conflict_map(window + head + spare, db)
     rich = rich_ids(pool, window, cap, ids)
     deck = sorted(head + rotate([w for w in window if w not in head], cap - len(head), seen, pid, key, level, round_no, cmap, head, spare, rich)) if len(head) < cap else sorted(head)
-    seed, note = _h(pid, key, level, round_no), None
+    seed, note, rules = _h(pid, key, level, round_no), None, RULES_V2
     if replay:  # phase 120b (REQ-12003/12007): the same deck and seed (= the same board); a set no longer live -> this chapter's current round
         old = replay["config"]
         if set(old["deck_set_ids"]) <= {x["set_id"] for x in pool}:
-            deck, seed, round_no = sorted(old["deck_set_ids"]), old["seed"], old["round_no"]
+            deck, seed, round_no, rules = sorted(old["deck_set_ids"]), old["seed"], old["round_no"], old["rules_version"]  # phase 140: a replay keeps its rules (tv6 stays tv6)
             if replay.get("content_hashes") != {ch["chapter_id"]: ch["content_hash"] for ch in chs}:
                 note = "Is chapter ka content update hua hai: wahi sets, naya version."
         else:
@@ -110,7 +110,7 @@ async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, leve
     if not deck:
         return _err(404, "no_deck", "no dealable sets at this level")
     cfg = make_round_config(seed, level, ids[0], deck, round_no, content_hash=cfg1.get("content_hash"),
-                            chapter_ids=cfg1.get("chapter_ids"), excluded_set_ids=cfg1.get("excluded_set_ids"))
+                            chapter_ids=cfg1.get("chapter_ids"), excluded_set_ids=cfg1.get("excluded_set_ids"), rules=rules)
     if revise:
         cfg["revise"] = True  # pinned: the finish compares the whole config (and duels' config_hash covers every key)
     now = datetime.now(timezone.utc)
@@ -121,7 +121,7 @@ async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, leve
                                    **({"replay_of": replay["session_id"]} if replay else {})})
     best = await db[BEST].find_one({"player_id": pid, "chapter_key": key}, {"_id": 0, "score": 1, "stars": 1, "level": 1})
     by = {x["set_id"]: x for x in content}
-    return JSONResponse({"session_id": sid, "seed": cfg["seed"], "config": cfg, "rules_version": RULES_V2, "time_limit_s": cfg["time_limit_s"],
+    return JSONResponse({"session_id": sid, "seed": cfg["seed"], "config": cfg, "rules_version": cfg["rules_version"], "time_limit_s": cfg["time_limit_s"],
                          "deck_set_ids": cfg["deck_set_ids"], "round_no": round_no, "best": best, "revise": revise, "revise_set_ids": sorted(head),
                          **({"replay_of": replay["session_id"], "replay_note": note} if replay else {}), "sets": [by[i] for i in cfg["deck_set_ids"]],
                          "expires_at": (now + SESSION_TTL).isoformat()}, status_code=201)
@@ -174,8 +174,9 @@ async def finish(doc: dict, log: dict, who: dict):
     from features.match import multi
     from features.match.store import PACKS
     db = get_db()
-    if log.get("rules_version") != RULES_V2 or (log.get("config") or {}).get("rules_version") != RULES_V2:
-        return _err(409, "rules_version_mismatch", f"log rules {log.get('rules_version')}, this session plays rules {RULES_V2}")
+    want = doc["config"]["rules_version"]  # phase 140: a round finishes under the rules it started with
+    if log.get("rules_version") != want or (log.get("config") or {}).get("rules_version") != want:
+        return _err(409, "rules_version_mismatch", f"log rules {log.get('rules_version')}, this session plays rules {want}")
     if log.get("config") != doc["config"]:
         return _err(422, "config_mismatch", "the log's config is not this round's (seed, level, deck are server-chosen)")
     if not isinstance(log.get("moves"), str):

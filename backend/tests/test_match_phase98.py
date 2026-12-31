@@ -201,12 +201,12 @@ def test_leitner_60_day_sim_over_200_sets_matches_the_rule():
 
 
 # ---------------------------------------------------------------------------------------------------------------- REQ-9801..9803 through the routes
-async def solo(c, db, k, level=60, revise=False, seed="s", mistake=0.6, ch=CH):
+async def solo(c, db, k, level=60, revise=False, seed="s", mistake=0.6, ch=CH, mean=2600):
     body = {"chapter_id": ch, "level": level, "rules_version": "2.0.0", **({"revise": True} if revise else {})}
     s = (await c.post("/sessions", json=body, headers=H[k])).json()
     if "session_id" not in s:
         return s, None
-    log = bot.play(s["config"], pack(db, ch), seed, mistake, 2600)["log"]
+    log = bot.play(s["config"], pack(db, ch), seed, mistake, mean)["log"]
     db["match_sessions"].update_one({"session_id": s["session_id"]}, {"$set": {"created_at": datetime.now(timezone.utc) - timedelta(seconds=900)}})
     return s, log
 
@@ -215,7 +215,7 @@ async def solo(c, db, k, level=60, revise=False, seed="s", mistake=0.6, ch=CH):
 async def test_verified_solo_finish_stores_replay_outcomes_box1_tomorrow_and_is_idempotent(env):
     c, db = env
     for n in range(60):
-        s, log = await solo(c, db, "A", level=(40, 95)[n % 2], seed=f"a{n}", ch=FX)
+        s, log = await solo(c, db, "A", level=(40, 95)[n % 2], seed=f"a{n}", ch=FX, mean=9000, mistake=0.8)  # phase 140: a slow, sloppy player runs out of the 300 s clock (unfinished sets)
         o = LR.outcomes(log, pack(db, FX))
         if n == 59 or (any(v == "trapped" for v in o["sets"].values()) and any(v == "unfinished" for v in o["sets"].values())):
             break

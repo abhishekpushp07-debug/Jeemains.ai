@@ -50,7 +50,7 @@ export type Session = {
   iceThaw?: number; // tv4: this game's derived ice thaw (band thaw x window-size scale)
   ceiling?: number; // tv4: set when the chosen level is above the chapter's content ceiling (content dealt from this level)
   idle?: number; // tv4: changed moves since the last merge / completion (escalation)
-  tv?: 1 | 2 | 3 | 4 | 5 | 6; // pressure-tuning version (6 = rules 2.0.0 rounds) (engine TUNING); absent = v0
+  tv?: 1 | 2 | 3 | 4 | 5 | 6 | 7; // pressure-tuning version (6 = rules 2.0.0 rounds, 7 = rules 3.0.0) (engine TUNING); absent = v0
   rows: number;
   cols: number;
   level: number;

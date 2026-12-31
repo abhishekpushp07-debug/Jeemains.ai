@@ -252,6 +252,7 @@ def test_module_boundary():
                                   "boards.py": ("features.daily", "features.daily.daily", "features.trophy.trophy"),  # 97c: dclock, is_test, week_of
                                   "cups.py": ("features.cups.clock", "features.cups.cups", "features.colleges"),  # 97c: RF cup clock/bracket/gem helpers (pure)
                                   "learning.py": ("features.daily",),
+                                  "period.py": ("features.daily",),  # phase 140: the Boards + Cups period start on the dclock (as boards.py)
                                   "release.py": ("features.colleges",),
                                   "portal.py": ("features.colleges",)}.get(f.name, ()):  # 97c: RF cup clock/bracket/gem helpers (pure)  # 96a social adapter; 97a reuses RF award helpers
                     bad.append(f"{f.name}: {m}")

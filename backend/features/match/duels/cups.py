@@ -28,7 +28,7 @@ from core.db import get_db
 from features.colleges import mode
 from features.cups.clock import IST, ist_time, qa_shift
 from features.cups.cups import BREAK_SECONDS, LOBBY_SECONDS, ROUND_NAMES, cup_gems
-from features.match import identity, rewards
+from features.match import identity, period, rewards
 from features.match.duels import api as D
 from features.match.store import CHAPTERS
 
@@ -56,7 +56,7 @@ def _rival(n: int) -> dict:
 
 
 def view(c: dict, pid: Optional[str]) -> dict:
-    out = {k: c.get(k) for k in ("cup_id", "kind", "status", "size", "exam", "chapter_ids", "level", "round", "champion", "night_id")}
+    out = {k: c.get(k) for k in ("cup_id", "kind", "status", "size", "exam", "chapter_ids", "level", "round", "champion", "night_id", "period")}
     out["players"] = [{"seat": i, "name": p["name"], "bot": p["bot"], "label": D.RIVAL if p["bot"] else None, "forfeit": p["forfeit"], "you": p["pid"] == pid}
                       for i, p in enumerate(c["players"])]
     out["rounds"] = [{"name": ROUND_NAMES.get(len(r), f"Round of {2 * len(r)}"),
@@ -180,7 +180,7 @@ async def tick(c: Optional[dict]) -> Optional[dict]:
 
 
 async def create_cup(who, kind: str, size: int, ids: list, level: int, exam: str, night_id: Optional[str] = None, players: Optional[list] = None) -> dict:
-    c = {"cup_id": "mc_" + uuid.uuid4().hex, "kind": kind, "status": "lobby", "size": size, "exam": exam, "chapter_ids": ids, "level": level, "night_id": night_id,
+    c = {"cup_id": "mc_" + uuid.uuid4().hex, "period": period.CURRENT, "kind": kind, "status": "lobby", "size": size, "exam": exam, "chapter_ids": ids, "level": level, "night_id": night_id,
          "code": "".join(secrets.choice(D.CODE_ABC) for _ in range(6)) if kind == "private" else None, "created_ts": time.time(),
          "lobby_ends_ts": time.time() + LOBBY_SECONDS.get(kind, 0), "players": players or [_seat_of(who, await D._name(who["uid"]))], "round": 0, "rounds": []}
     await get_db()[CUPS].insert_one(dict(c))
@@ -299,7 +299,7 @@ async def night(exam: Literal["JEE", "NEET"] = "JEE", authorization: Optional[st
     c = await get_db()[CUPS].find_one({"night_id": nid, "players.pid": who["player_id"]}, {"_id": 0, "cup_id": 1})
     phase = "before" if now < t["doors"] else "doors" if now < t["start"] else "live"
     return {"server_now": now, "night_id": nid, "exam": exam, "phase": phase, "doors_ts": t["doors"], "remind_ts": t["remind"], "start_ts": t["start"], "time_label": t["time_label"],
-            "doors_label": t["doors_label"], "content": await night_content(t["day"], exam), "seated": bool(s), "seats": await get_db()[NSEATS].count_documents({"night_id": nid}), "cup_id": c and c["cup_id"], "qa": t["qa"]}
+            "doors_label": t["doors_label"], "content": await night_content(t["day"], exam), "seated": bool(s), "seats": await get_db()[NSEATS].count_documents({"night_id": nid}), "cup_id": c and c["cup_id"], "qa": t["qa"], "period": await period.info()}
 
 
 @router.post("/night/join", summary="Take tonight's seat (doors open 30 min before; one seat per student per night)")
@@ -341,13 +341,13 @@ async def open_cups(size: Optional[int] = None, authorization: Optional[str] = H
         return D.err(401, "unauthorized", "sign in or open the app as a guest first")
     if size is not None and size not in SIZES:
         return D.err(422, "bad_size", "size is 4, 8 or 16")
-    q = {"kind": "open", "status": "lobby", "lobby_ends_ts": {"$gt": time.time()}, **({"size": size} if size else {})}
+    q = {"kind": "open", "status": "lobby", "period": period.CURRENT, "lobby_ends_ts": {"$gt": time.time()}, **({"size": size} if size else {})}  # phase 140
     out = []
     async for c in get_db()[CUPS].find(q, {"_id": 0}).sort("lobby_ends_ts", 1).limit(30):
         if len(c["players"]) < c["size"]:
             out.append({"cup_id": c["cup_id"], "size": c["size"], "exam": c["exam"], "chapter_ids": c["chapter_ids"], "level": c["level"], "players": len(c["players"]),
                         "host": c["players"][0]["name"] if c["players"] else None, "lobby_ends_ts": c["lobby_ends_ts"], "you_in": any(p["pid"] == who["player_id"] for p in c["players"])})
-    return {"cups": out, "server_now": time.time()}
+    return {"cups": out, "server_now": time.time(), "period": await period.info()}
 
 
 @router.post("/join-code", summary="Join a private cup by its code alone")

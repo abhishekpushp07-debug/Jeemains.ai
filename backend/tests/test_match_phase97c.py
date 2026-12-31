@@ -229,16 +229,16 @@ async def test_league_ranking_freeze_claim_once_and_empty_state(env):
 
 
 @pytest.mark.asyncio
-async def test_all_india_top_100_own_rank_and_qa_excluded(env):
+async def test_all_india_top_100_own_rank_and_qa_excluded(env):  # phase 140: rows of the 3.0.0 period ("@3" + period)
     c, db = env
     B._cache.clear()
-    db["match_exam_xp"].insert_many([{"_id": f"g:pytest-ai{n}:JEE", "uid": f"g:pytest-ai{n}", "exam": "JEE", "xp": 1000 + n, "wins": 1, "test_player": False} for n in range(105)])
-    db["match_exam_xp"].insert_many([{"_id": f"g:qa-ai{n}:JEE", "uid": f"g:qa-ai{n}", "exam": "JEE", "xp": 10 ** 6, "wins": 1, "test_player": True} for n in range(3)])
-    db["match_exam_xp"].insert_one({"_id": f"{UID['E']}:JEE", "uid": UID["E"], "exam": "JEE", "xp": 50, "wins": 0, "test_player": False})
+    db["match_exam_xp"].insert_many([{"_id": f"g:pytest-ai{n}:JEE@3", "uid": f"g:pytest-ai{n}", "exam": "JEE", "xp": 1000 + n, "wins": 1, "test_player": False, "period": "3.0.0"} for n in range(105)])
+    db["match_exam_xp"].insert_many([{"_id": f"g:qa-ai{n}:JEE@3", "uid": f"g:qa-ai{n}", "exam": "JEE", "xp": 10 ** 6, "wins": 1, "test_player": True, "period": "3.0.0"} for n in range(3)])
+    db["match_exam_xp"].insert_one({"_id": f"{UID['E']}:JEE@3", "uid": UID["E"], "exam": "JEE", "xp": 50, "wins": 0, "test_player": False, "period": "3.0.0"})
     v = (await c.get("/boards/all-india", params={"exam": "JEE"}, headers=H["E"])).json()
     assert len(v["top"]) == 100 and v["top"][0]["xp"] == 1104 and all(r["xp"] < 10 ** 6 for r in v["top"])
     assert v["me"] == {"rank": 106, "xp": 50, "wins": 0}
-    db["match_exam_xp"].update_one({"_id": f"{UID['E']}:JEE"}, {"$set": {"xp": 99999}})
+    db["match_exam_xp"].update_one({"_id": f"{UID['E']}:JEE@3"}, {"$set": {"xp": 99999}})
     assert (await c.get("/boards/all-india", params={"exam": "JEE"}, headers=H["E"])).json()["top"][0]["xp"] == 1104  # cached 20 s
 
 
@@ -249,11 +249,11 @@ async def test_tscheck_guests_are_test_players_on_match_boards_only(env):
     db["rf_profiles"].insert_one({"uid": "g:pytest-named", "name": "TSCheck Bot 7"})
     assert await B.is_test_player("g:tscheck-p97x") and await B.is_test_player("g:pytest-named")
     assert not await B.is_test_player(UID["B"]) and not await is_test("g:tscheck-p97x")  # RF's own rule unchanged
-    db["match_exam_xp"].insert_many([{"_id": f"{u}:JEE", "uid": u, "exam": "JEE", "xp": 10 ** 7, "wins": 0, "test_player": False} for u in ("g:tscheck-p97x", "g:pytest-named")]
-                                    + [{"_id": "g:pytest-real1:JEE", "uid": "g:pytest-real1", "exam": "JEE", "xp": 7, "wins": 0, "test_player": False}])
-    db["match_week_stats"].insert_one({"_id": "g:tscheck-p97x:w", "uid": "g:tscheck-p97x", "week": "w", "xp": 5, "test_player": False})
+    db["match_exam_xp"].insert_many([{"_id": f"{u}:JEE@3", "uid": u, "exam": "JEE", "xp": 10 ** 7, "wins": 0, "test_player": False, "period": "3.0.0"} for u in ("g:tscheck-p97x", "g:pytest-named")]
+                                    + [{"_id": "g:pytest-real1:JEE@3", "uid": "g:pytest-real1", "exam": "JEE", "xp": 7, "wins": 0, "test_player": False, "period": "3.0.0"}])
+    db["match_week_stats"].insert_one({"_id": "g:tscheck-p97x:w", "uid": "g:tscheck-p97x", "week": "w", "xp": 5, "test_player": False, "period": "3.0.0"})
     assert await B.backfill_test_players(_db()) == {"match_exam_xp": 2, "match_week_stats": 1}
-    assert db["match_exam_xp"].count_documents({"uid": "g:pytest-real1", "test_player": False}) == 1  # real rows untouched
+    assert db["match_exam_xp"].count_documents({"uid": "g:pytest-real1", "test_player": False, "period": "3.0.0"}) == 1  # real rows untouched
     B._cache.clear()
     real = (await c.get("/boards/all-india", params={"exam": "JEE"}, headers=H["B"])).json()["top"]
     assert all(r["xp"] < 10 ** 7 for r in real)

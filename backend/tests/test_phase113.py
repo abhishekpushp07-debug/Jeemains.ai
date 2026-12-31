@@ -47,11 +47,11 @@ async def _round(c, db):
     r = await c.post("/sessions", json={"chapter_id": CH, "level": 1, "rules_version": "2.0.0"}, headers=G)
     assert r.status_code == 201, r.text
     s = r.json()
-    db[SESSIONS].update_one({"session_id": s["session_id"]}, {"$set": {"created_at": datetime.now(timezone.utc) - timedelta(seconds=200)}})
+    db[SESSIONS].update_one({"session_id": s["session_id"]}, {"$set": {"created_at": datetime.now(timezone.utc) - timedelta(seconds=400)}})  # phase 140: 300 s rounds
     lim = s["config"]["time_limit_s"] * 1000
     tos = [-(-(lim + k * 15_000) // 80) - 1 for k in range(5)]
     n = tos[-1] + 1  # the entry that crosses the 5th limit ends the round on lives
-    return s, {"rules_version": "2.0.0", "config": s["config"], "moves": "Z" * n, "ms": [80] * n, "tail_ms": 0, "timeouts": tos}
+    return s, {"rules_version": s["config"]["rules_version"], "config": s["config"], "moves": "Z" * n, "ms": [80] * n, "tail_ms": 0, "timeouts": tos}
 
 
 @pytest.mark.asyncio

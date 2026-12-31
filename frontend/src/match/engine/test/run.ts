@@ -8,7 +8,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { checkRulesV1, parityGen, recordMulti, recordRulesV1, recordTrapSeeds } from "./rules_v1";
-import { checkV2, parityGenV2, recordV2, sweepV2, tuneV2 } from "./rules_v2";
+import { checkV2, GOLDEN_RULES_V3, mixV3, parityGenV2, recordV2, sweepV2, tuneV2 } from "./rules_v2";
 import { bandFor, drawFacts, TUNING, forceStuck, invariants, levelWindow, move, newGame, summary, type Dir, type Event, type Session, type SetDef, type Tile } from "../index";
 
 const DIRS: Dir[] = ["up", "down", "left", "right"];
@@ -347,8 +347,10 @@ if (args.includes("--record-multi")) { recordMulti(); process.exit(0); }
 if (args.includes("--tune-v2")) { console.log(JSON.stringify(tuneV2(Number(args[args.indexOf("--tune-v2") + 1] ?? 40)), null, 1)); process.exit(0); }
 if (args.includes("--sweep-v2")) { const k = args.indexOf("--sweep-v2"); sweepV2(Number(args[k + 1]), args[k + 2]); process.exit(0); }
 if (args.includes("--record-rules-v2")) { recordV2(); process.exit(0); }
+if (args.includes("--mix-v3")) { for (const r of mixV3(Number(args[args.indexOf("--mix-v3") + 1] ?? 20))) console.log(JSON.stringify(r)); process.exit(0); }
+if (args.includes("--record-rules-v3")) { recordV2(GOLDEN_RULES_V3, "3.0.0"); process.exit(0); }
 if (args.includes("--parity-gen-v2")) { const k = args.indexOf("--parity-gen-v2"); parityGenV2(Number(args[k + 1]), args[k + 2]); process.exit(0); }
-if (args.includes("--rules-v2")) { let f = 0; checkV2((c, m) => { console.log(c ? "PASS" : "FAIL", m); f += c ? 0 : 1; }); process.exit(f ? 1 : 0); }
+if (args.includes("--rules-v2")) { let f = 0; const ok = (c: boolean, m: string) => { console.log(c ? "PASS" : "FAIL", m); f += c ? 0 : 1; }; checkV2(ok); checkV2(ok, GOLDEN_RULES_V3); process.exit(f ? 1 : 0); }
 if (args.includes("--trap-seeds")) { recordTrapSeeds(); process.exit(0); }
 if (args.includes("--parity-gen")) { const k = args.indexOf("--parity-gen"); parityGen(Number(args[k + 1]), args[k + 2], Number(args[k + 3] ?? 0), Number(args[k + 4] ?? 1)); process.exit(0); }
 if (args.includes("--tune")) {

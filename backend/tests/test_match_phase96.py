@@ -138,7 +138,7 @@ async def test_invite_inbox_join_lower_level_and_same_config_over_50_duels(api):
     db["match_sessions"].insert_one({"player_id": identity.mp_of(UID["B"]), "chapter_key": CH, "status": "finished", "config": {"rules_version": "2.0.0", "level": 12},
                                      "verified": {"cleared": False}, "finished_at": datetime.now(timezone.utc)})
     j = (await c.post("/join", json={"code": r.json()["code"]}, headers=H["B"])).json()
-    assert j["level"] == 12 and j["config"]["time_limit_s"] == 29 + 12  # the lower remembered level
+    assert j["level"] == 12 and j["config"]["time_limit_s"] == 300  # the lower remembered level (phase 140: 3.0.0 = 300 s flat)
     assert (await c.get("/inbox", headers=H["B"])).json()["invites"] == []
     db["match_sessions"].delete_many({})
     hashes = set()

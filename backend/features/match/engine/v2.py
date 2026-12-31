@@ -4,8 +4,13 @@ import math
 from .core import move, new_game
 from .v1 import MatchError
 
-RULES_V2 = "2.0.0"
-TUNING_V2 = 6
+RULES_V2 = "3.0.0"  # Phase 140: 300 s rounds + the wall at 40 % (tuning 7) for new rounds
+TUNING_V2 = 7
+RULES_TUNING = {"2.0.0": 6, "3.0.0": 7}  # an older round (a replay, a duel started before) plays its own rules
+
+
+def time_limit_s(rules: str, level) -> int:
+    return 29 + _lvl(level) if rules == "2.0.0" else 300
 TIMEOUT_EXTEND_MS, MIN_DELTA_MS, HINT_COST, TIME_BONUS_PER_S = 15000, 80, 10, 2
 L2D = {"U": "up", "D": "down", "L": "left", "R": "right"}
 
@@ -14,26 +19,26 @@ def _lvl(level) -> int:
     return max(1, min(100, int(math.floor(level + 0.5))))
 
 
-def time_limit_ms(level) -> int:
-    return (29 + _lvl(level)) * 1000
+def time_limit_ms(level, rules: str = RULES_V2) -> int:
+    return time_limit_s(rules, level) * 1000
 
 
 def make_round_config(seed: int, level: int, chapter_id: str, deck_set_ids: list, round_no: int, content_hash: str | None = None,
-                      chapter_ids: list | None = None, excluded_set_ids: list | None = None) -> dict:
+                      chapter_ids: list | None = None, excluded_set_ids: list | None = None, rules: str = RULES_V2) -> dict:
     lv = _lvl(level)
-    c = {"rules_version": RULES_V2, "tuning": TUNING_V2, "rows": 5, "cols": 5, "lives": 5, "seed": seed & 0xFFFFFFFF, "level": lv, "chapter_id": chapter_id}
+    c = {"rules_version": rules, "tuning": RULES_TUNING[rules], "rows": 5, "cols": 5, "lives": 5, "seed": seed & 0xFFFFFFFF, "level": lv, "chapter_id": chapter_id}
     if content_hash:
         c["content_hash"] = content_hash
     if chapter_ids and len(chapter_ids) > 1:
         c["chapter_ids"], c["excluded_set_ids"] = sorted(chapter_ids), sorted(excluded_set_ids or [])
-    c.update(deck_set_ids=sorted(deck_set_ids), round_no=round_no, time_limit_s=29 + lv)
+    c.update(deck_set_ids=sorted(deck_set_ids), round_no=round_no, time_limit_s=time_limit_s(rules, lv))
     return c
 
 
 def _check(c: dict) -> None:
-    if c.get("rules_version") != RULES_V2:
+    if c.get("rules_version") not in RULES_TUNING:
         raise MatchError("rules_version_mismatch", f"log rules {c.get('rules_version')}, rounds play {RULES_V2}")
-    if c.get("tuning") != TUNING_V2 or c.get("time_limit_s") != 29 + c.get("level", 0) or not isinstance(c.get("deck_set_ids"), list) or not c["deck_set_ids"]:
+    if c.get("tuning") != RULES_TUNING[c["rules_version"]] or c.get("time_limit_s") != time_limit_s(c["rules_version"], c.get("level", 0)) or not isinstance(c.get("deck_set_ids"), list) or not c["deck_set_ids"]:
         raise MatchError("bad_config", "bad 2.0.0 config")
     if not (3 <= c["rows"] <= 8 and 3 <= c["cols"] <= 8 and 1 <= c["lives"] <= 9 and 1 <= c["level"] <= 100):
         raise MatchError("bad_config", "config out of range")
@@ -71,7 +76,7 @@ def _settle(r: dict) -> dict:
 
 def start_round(config: dict, content: list):
     _check(config)
-    s, ev = new_game(deck_content(config, content), config["level"], config["seed"], rows=config["rows"], cols=config["cols"], tuning=TUNING_V2, lives=config["lives"])
+    s, ev = new_game(deck_content(config, content), config["level"], config["seed"], rows=config["rows"], cols=config["cols"], tuning=RULES_TUNING[config["rules_version"]], lives=config["lives"])
     base = config["time_limit_s"] * 1000
     r = _settle({"session": s, "prev": None, "undoable": False, "elapsedMs": 0, "baseMs": base, "limitMs": base, "timeouts": 0, "lives0": config["lives"],
                  "undoLeft": 1, "hintLeft": 1, "tilesTotal": 0, "tilesLeft": 0, "over": False, "stars": 0, "timeBonus": 0, "score": 0})
@@ -146,7 +151,7 @@ def finish_round(r: dict, tail_ms: int):
 
 def replay_round(log: dict, content: list, keep_events: bool = True):
     """Exact replay; the log's time-out indices must equal the recomputed crossings (bad_timer). -> (round, events, timeouts)."""
-    if log.get("rules_version") != RULES_V2 or (log.get("config") or {}).get("rules_version") != RULES_V2:
+    if log.get("rules_version") not in RULES_TUNING or (log.get("config") or {}).get("rules_version") != log.get("rules_version"):
         raise MatchError("rules_version_mismatch", f"log rules {log.get('rules_version')}, rounds play {RULES_V2}")
     moves, ms, tail = log.get("moves"), log.get("ms"), log.get("tail_ms")
     if not isinstance(moves, str) or not isinstance(ms, list) or len(ms) != len(moves):

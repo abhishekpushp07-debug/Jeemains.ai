@@ -49,10 +49,10 @@ function Hub({ who, chosen, level, title }: { who: Who; chosen: string[]; level:
   const [busy, setBusy] = useState(""), [note, setNote] = useState(""), [inv, setInv] = useState(""), [off, setOff] = useState(false);
   const open = (id: string) => router.setParams({ cup: id, ...(title ? { title } : {}) } as never);
   const run = async (k: string, f: () => Promise<CupView>) => { setBusy(k); setNote(""); try { open((await f()).cup_id); } catch (e) { if (e instanceof DuelError && e.code === "not_available") setOff(true); else setNote(msg(e)); } finally { setBusy(""); } };
-  const [size, setSize] = useState<4 | 8 | 16>(4), [list, setList] = useState<OpenCup[] | null>(null), [skew, setSkew] = useState(0), [now, setNow] = useState(Date.now());
+  const [size, setSize] = useState<4 | 8 | 16>(4), [list, setList] = useState<OpenCup[] | null>(null), [skew, setSkew] = useState(0), [now, setNow] = useState(Date.now()), [period, setPeriod] = useState("");
   useEffect(() => { // 97u: public lobbies with a free seat, every 3 s; server_now corrects the phone's clock
     let on = true; setList(null);
-    const load = () => void cups.open(who, size).then((r) => { if (on) { setList(r.cups); setSkew(skewOf(r.server_now)); } }).catch((e) => { if (on) { setList([]); if (e instanceof DuelError && e.code === "not_available") setOff(true); } });
+    const load = () => void cups.open(who, size).then((r) => { if (on) { setList(r.cups); setSkew(skewOf(r.server_now)); if (r.period) setPeriod(r.period.start_label); } }).catch((e) => { if (on) { setList([]); if (e instanceof DuelError && e.code === "not_available") setOff(true); } });
     load(); const t = setInterval(load, 3000), k = setInterval(() => setNow(Date.now()), 1000);
     return () => { on = false; clearInterval(t); clearInterval(k); };
   }, [who, size]);
@@ -63,6 +63,7 @@ function Hub({ who, chosen, level, title }: { who: Who; chosen: string[]; level:
       <GlassCard testID="match-cups-open" radius={22} style={styles.card}>
         <T variant="eyebrow" style={{ color: w.accentText, letterSpacing: 1.4 }}>OPEN A CUP</T>
         <T variant="caption" tone="secondary">{chosen.length ? "A knockout of Match duels on your chapters. The lobby waits 40 s, then practice rivals fill the empty seats." : "Pick chapters in Match first: the cup plays them."}</T>
+        {period ? <T testID="match-cups-period" variant="caption" tone="secondary">{`Cups season from ${period}`}</T> : null}
         <View style={styles.btns}>{([4, 8, 16] as const).map((n) => (
           <GlossyCTA key={n} testID={`match-cup-open-${n}`} label={`Cup of ${n}`} busy={busy === `o${n}`} disabled={!chosen.length || !!busy} onPress={() => void run(`o${n}`, () => cups.create(who, chosen, level, "open", n))} style={{ flex: 1 }} />))}</View>
         <GlossyCTA testID="match-cup-private" label="Private cup of 4 (with a code)" busy={busy === "p"} disabled={!chosen.length || !!busy} onPress={() => void run("p", () => cups.create(who, chosen, level, "private", 4))} />

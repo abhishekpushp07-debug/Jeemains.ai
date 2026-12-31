@@ -2,6 +2,8 @@
 
 Owner decision, 21 Dec (phase 94c). Rules 1.0.x sessions still replay byte-identically under their own versions (tuning 4/5). Rules 2.0.0 is tuning 6.
 
+**Rules 3.0.0 (phase 140) is tuning 7:** the clock is a flat `300` seconds at every level (time-out mechanic unchanged: −1 life, +15 s); the wall (ice) is at 40 %: per-move ice every 5 moves (was 2), thaw 10/12/19 moves (was 26/31/48, ICE_SCALE still applied), opening ice to 6 tiles (was 14) with thaw 4 (was 10), trap frost 1 move (was 3). Scoring is unchanged (trap −20, time bonus 2/s). New rounds play 3.0.0; finished rounds, their replays and in-flight duels keep 2.0.0 / tuning 6.
+
 ## Round
 
 - **Deck.** A round is one finite deck, chosen by the server: `deck_set_ids` is the anchor cap (3 at L1-30, 4 at L31-70, 5 at L71-100). The deck holds those sets and their verified facts nearest the level: up to 5 per set at L1-30 and up to 4 per set from L31. A **deck fact budget** then caps the total at `floor(0.08 × (29 + L))` facts. It trims one fact at a time from the set with the most facts (ties: lowest set_id), never below a set's minimum (2, or 1 for a question). The trimmed fact is a seeded pick (seed ^ 0x5bd1e995), so over the rotation every verified fact is dealt. No other set joins mid-round.
