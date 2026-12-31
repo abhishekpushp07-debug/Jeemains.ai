@@ -36,3 +36,17 @@ Everything below is pending in the preview DB. Nothing is published. A full publ
 - Match goldens + P139/P140 suites: 45 passed.
 - quality.export dry diff: Match batch changes no Wit Card / Rapid Fire item; the bundle differs from the DB only by 6
   Wit Cards `aliases` (earlier suite fix), which ship with the next content export.
+
+## PUBLISHED to the preview release (31 Dec, root approval) — final
+- Hand decisions applied (r5 253 / chem 452), conflicts151 on live (81 pairs), Match release export.
+- Post-publish $0 check: the P134b grounding test (every tile names a NEET-linked, verified source card with a verbatim quote)
+  and the 24/28 board limits caught reused sets the rehearsal had not tested: 76 quarantined (19 anchors over 24, 57 with < 2
+  grounded tiles), 17 trimmed (17 tiles), 6 restored after their tile's source card id was re-attached from the set's own source
+  cards. 11 sets whose source card is pre-2023 / beyond NCERT got the Beyond NCERT tag with the card's source line.
+- Final: r5 237 + chemreuse 398 published; NEET live 763 → 1398. Physics 29/29 playable (motion-in-a-straight-line 9, the rest
+  ≥ 10), Chemistry 21/21. Release mr-1e2af4bd831f (portal on).
+- Content bundle: quality.export `p151-wc-aliases` (6 Wit Card alias fixes from the suite cleanup; 0 added / removed).
+- Checks: integrity118 p134-neet-match 1398/1398, quarantined 2565/2565, pending 0, 82/82 hashes, 0 drift; bundlecheck118 ALL
+  EQUAL; Match goldens + P134/P134b/P136/P139/P140 suites 59 passed, 5 skipped.
+- Preview API: catalog NEET Physics 29/29, Chemistry 21/21; sessions start (201) and deal full decks at every level up to each
+  chapter's content ceiling (deck = 3 / 4 / 5 by level); above the ceiling the level is capped by design.

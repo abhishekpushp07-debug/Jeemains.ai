@@ -68,7 +68,9 @@ def test_coverage_counts():
     # Phase 139 (iteration_149): counts follow the reviewed release records (P139 v2 + iteration_149 fixes; round 4 is pending)
     w = json.load(open("/app/memory/product/phase134b/work/release.json"))
     r4 = json.load(open("/app/memory/product/phase139/work/r4/release.json")).get("published", [])  # round 4, hand-reviewed batches
-    assert sum(from_db.values()) == len(set(w["published"]) | set(r4))
+    # P151 (31 Dec): round 5 Physics + the Chemistry JEE->NEET reuse, hand-reviewed and published to the preview release
+    r5 = [x for r in ("r5", "chemreuse") for x in json.load(open(f"/app/memory/product/phase139/work/{r}/release.json")).get("published", [])]
+    assert sum(from_db.values()) == len(set(w["published"]) | set(r4) | set(r5))
     assert len([c for c, n in from_db.items() if n >= 9]) >= 51
 
 
