@@ -42,12 +42,10 @@ export function GlossyCTA({ testID, label: text, onPress, icon, busy, done, done
       style={style}>
       <Animated.View style={[styles.cta, flat ? { backgroundColor: colors.glassTop, borderColor: colors.hairline, borderWidth: 1 }
         : { backgroundColor: colors.ctaFill, borderColor: colors.ctaRim, borderWidth: scheme === "dark" ? 1.5 : 0, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined, /* light: no glow (REQ-650) */ opacity: off && scheme !== "dark" ? 0.55 : 1 }, press]}>
-        {flat ? null : <LinearGradient pointerEvents="none" colors={[colors.ctaFillTop, colors.ctaFill]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[StyleSheet.absoluteFill, styles.round]} />}
+        {/* Phase 141 (REQ-14102): one plain fill - no top-to-bottom gradient, gloss cap or light sweep */}
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.round, { backgroundColor: colors.surface }, glow]}>
           <View style={[StyleSheet.absoluteFill, styles.round, { backgroundColor: colors.emeraldFill, borderColor: colors.emerald, borderWidth: 1 }]} />
         </Animated.View>
-        {flat ? null : <LinearGradient pointerEvents="none" colors={[scheme === "dark" ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.28)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[StyleSheet.absoluteFill, styles.round, { height: scheme === "dark" ? "28%" : "55%" }]} />}
-        <Animated.View pointerEvents="none" style={[styles.sweep, shine]} />
         <Animated.View style={[styles.row, face]}>
           {busy ? <ActivityIndicator color={label} /> : icon ? <Icon name={icon} size={17} color={label} strokeWidth={1.8} /> : null}
           <T variant="headline" numberOfLines={2} style={{ color: label, textAlign: "center", flexShrink: 1 }}>{text}</T>

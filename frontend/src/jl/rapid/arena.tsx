@@ -95,7 +95,7 @@ export function Panel({ children, style, testID, gold, flat, sparkles }: { child
 
 type Tone = "teal" | "wine" | "danger";
 const TONES: Record<Tone, { hi: string; face: string; lip: string; line: string; ink: string }> = {
-  teal: { hi: arena.tealHi, face: arena.teal, lip: arena.tealDeep, line: arena.tealOutline, ink: arena.text },
+  teal: { hi: arena.tealHi, face: arena.teal, lip: arena.tealDeep, line: arena.tealOutline, ink: "#0A0E1A" }, // Phase 141: dark ink on teal (7.6:1; white was 2.5:1)
   wine: { hi: arena.rim, face: arena.panelHi, lip: arena.panelEdge, line: arena.rim, ink: arena.text },
   danger: { hi: arena.panelHi, face: arena.panel, lip: arena.panelEdge, line: arena.danger, ink: arena.danger },
 };

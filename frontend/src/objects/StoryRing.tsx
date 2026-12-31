@@ -92,26 +92,24 @@ function Shine({ run, slot, w, h }: { run: boolean; slot: Slot; w: number; h: nu
 
 /** A round story ring: the turning band, the deep face (`face`: its two colours, top-left to bottom-right) with the
  *  children in its middle, a soft gloss on the face, and the passing shine. */
-export function StoryRing({ size, face, pearl, seen = false, running = true, slot, colorsOf, band = BAND, testID, children }: {
+/** Phase 141 (REQ-14104): the ring is one clean glass circle (fill + 1 hairline rim + 1 soft shadow under it) around
+ *  its face, and a small red dot while it has unread slides (`seen === false`). No turning band, pearl or shine. */
+export function StoryRing({ size, seen, testID, children }: {
   size: number; face?: readonly [string, string]; pearl?: string; seen?: boolean; running?: boolean; slot?: Slot; colorsOf?: readonly string[];
   band?: number; testID?: string; children?: React.ReactNode;
 }) {
-  const run = useRun(running, seen);
-  const colors = useBand(seen, colorsOf);
-  const inner = size - band * 2;
+  const { colors } = useTheme();
   return (
-    <View testID={testID} style={{ width: size, height: size, borderRadius: size / 2, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
-      <Spinning run={run} d={size} left={0} top={0} colors={colors} />
-      <View style={{ width: inner, height: inner, borderRadius: inner / 2, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
-        {pearl ? <Droplet tint={pearl} /> : face ? <Wash colors={face as [string, string]} start={{ x: 0.15, y: 0 }} end={{ x: 0.85, y: 1 }} style={StyleSheet.absoluteFill} /> : null}
+    <View testID={testID} style={{ width: size, height: size }}>
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: size / 2, boxShadow: `0 8px 20px -10px ${colors.dropShadow}` }]} />
+      <View style={{ width: size, height: size, borderRadius: size / 2, overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: colors.glassTop, borderWidth: 1, borderColor: colors.rim }}>
         {children}
-        {pearl ? null : <Wash pointerEvents="none" colors={[K.gloss, K.clear]} start={{ x: 0.2, y: 0.05 }} end={{ x: 0.5, y: 0.5 }} style={StyleSheet.absoluteFill} />}
-        {pearl ? <Specular /> : null}
       </View>
-      {slot ? <Shine run={run} slot={slot} w={size} h={size} /> : null}
+      {seen === false ? <View testID={testID ? `${testID}-dot` : "ring-new-dot"} pointerEvents="none" style={[ringDot.dot, { backgroundColor: colors.brand, borderColor: colors.surface }]} /> : null}
     </View>
   );
 }
+const ringDot = StyleSheet.create({ dot: { position: "absolute", top: 2, right: 2, width: 12, height: 12, borderRadius: 6, borderWidth: 2 } });
 
 const bg = (layers: string) => (WEB ? { backgroundImage: layers } : { experimental_backgroundImage: layers }) as ViewStyle;
 const tintA = (c: string, a: number) => c.replace(/[\d.]+\)$/, `${a})`);

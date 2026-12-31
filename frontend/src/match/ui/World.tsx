@@ -21,7 +21,7 @@ export function WorldScreen({ children, testID }: { children: React.ReactNode; t
     <WorldContext.Provider value={w}>
       <ThemeContext.Provider value={theme}>
         <View testID={testID} style={[styles.root, { backgroundColor: w.bg[1] }]}>
-          <Background w={w} />
+          {/* Phase 141 (REQ-14101): a plain page - no gradient, wave lines or bubbles */}
           <View testID={`match-world-${w.name}`} style={styles.fill}>{children}</View>
         </View>
       </ThemeContext.Provider>

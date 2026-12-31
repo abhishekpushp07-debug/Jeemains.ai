@@ -66,7 +66,8 @@ export const Field = forwardRef<ComponentRef<typeof TextInput>, FieldProps>(func
     <View style={{ gap: 6 }}>
       <T variant="callout" tone="secondary" nativeID={`${testID}-label`}>{label}</T>
       {/* Phase 36c: a glass field; focused, a luminous rim of the exam's water hue */}
-      <View style={[styles.field, { borderColor: focus ? hue.stroke : colors.hairline, boxShadow: focus ? `0 0 14px ${hue.wash.replace(/[\d.]+\)$/, "0.55)")}, inset 0 0 8px ${hue.wash.replace(/[\d.]+\)$/, "0.35)")}` : undefined }]}>
+      {/* Phase 141: focused = a plain ink rim (no glow) */}
+      <View style={[styles.field, { borderColor: focus ? hue.stroke : colors.hairline }]}>
         <LiquidMaterial radius={16} shadow={false} fill={colors.glassTop} />
         {prefix ? <T variant="body" tone="secondary" style={styles.prefix}>{prefix}</T> : null}
         <TextInput allowFontScaling={false} ref={ref} testID={testID} accessibilityLabel={label} placeholderTextColor={colors.textTertiary}

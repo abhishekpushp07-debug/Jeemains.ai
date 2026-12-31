@@ -20,6 +20,7 @@ import { radius, space, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import type { Slide } from "./api";
 import { StoryPage, type PageControls, type Shown } from "./StoryPage";
+import { slideExtras } from "./SlideCard";
 import { useInviteBusy } from "@/src/account/invite/Invite";
 import { useRouter } from "expo-router";
 import { ChooserSheet } from "@/src/kit/ChapterChooser";
@@ -44,9 +45,13 @@ export function Viewer({ stories, start, onClose, onRapid, initial, syl, onOutsi
   // Phase 138 (REQ-13807..13810): the "Chapter" tab's sheet, the strip's subject, and the slide each ring opens at next
   const [chooser, setChooser] = useState(false);
   const [goto, setGoto] = useState<Record<string, { id: string; n: number }>>(() => (initial ? { [initial.ring]: { id: initial.at, n: 1 } } : {}));
-  const held = touch || holding || chooser;
+  // Phase 141 (REQ-14103): the card's secondary extras (a second tag, the note) open behind "…"; open = the slide holds
+  const [more, setMore] = useState(false);
+  const held = touch || holding || chooser || more;
   const [shown, setShown] = useState<Shown>(null);
   const slide = shown?.slide ?? null;
+  const slideKey = slide?.id ?? "";
+  useEffect(() => { setMore(false); }, [slideKey]);
   const x = useSharedValue(index), at = useSharedValue(index), dy = useSharedValue(0), axis = useSharedValue(0);
   const chrome = useSharedValue(1), enter = useSharedValue(0);
   const page = useRef<PageControls | null>(null);
@@ -147,7 +152,7 @@ export function Viewer({ stories, start, onClose, onRapid, initial, syl, onOutsi
             {visible.map((k) => (
               <Face key={stories[k].id} k={k} x={x} W={W} still={still}>
                 <StoryPage ref={k === index ? page : undefined} story={stories[k]} active={k === index} held={held} chrome={chrome}
-                  onLeave={leave} onSlide={k === index ? setShown : noop} goto={goto[stories[k].id]} extraTop={TOP_ROWS} />
+                  onLeave={leave} onSlide={k === index ? setShown : noop} goto={goto[stories[k].id]} extraTop={TOP_ROWS} more={k === index && more} />
               </Face>
             ))}
           </View>
@@ -165,27 +170,36 @@ export function Viewer({ stories, start, onClose, onRapid, initial, syl, onOutsi
         <Animated.View style={[styles.foot, { paddingBottom: insets.bottom + space.lg }, foot]} pointerEvents="box-none">
           <View style={styles.buttons} onTouchStart={() => setTouch(true)} onTouchEnd={() => setTouch(false)} onTouchCancel={() => setTouch(false)}>
             {slide ? (
-              <PressScale testID="story-action" onPress={act} accessibilityRole="button" accessibilityLabel="Is chapter ka Rapid Fire"
-                style={[styles.cta, { backgroundColor: colors.ctaFill, borderColor: colors.ctaRim }]}>
-                <T variant="headline" numberOfLines={1} style={{ color: colors.ctaLabel }}>Is chapter ka Rapid Fire</T>
-                <Icon name="arrowRight" size={20} color={colors.ctaLabel} />
-              </PressScale>
+              <View style={styles.row2}>
+                <View style={styles.grow}><PressScale testID="story-action" onPress={act} accessibilityRole="button" accessibilityLabel="Is chapter ka Rapid Fire"
+                  style={[styles.cta, { backgroundColor: colors.ctaFill, borderColor: colors.ctaRim }]}>
+                  <T variant="headline" numberOfLines={1} style={{ color: colors.ctaLabel }}>Is chapter ka Rapid Fire</T>
+                  <Icon name="arrowRight" size={20} color={colors.ctaLabel} />
+                </PressScale></View>
+                {slideExtras(slide) ? (
+                  <PressScale testID="story-more" onPress={() => setMore((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: more }} aria-expanded={more}
+                    accessibilityLabel={more ? "Extra details band karo" : "Extra details dekho"}
+                    style={[styles.more, { backgroundColor: more ? colors.surfaceInverse : colors.glassTop, borderColor: colors.rimBright }]}>
+                    <View style={styles.dots}>{[0, 1, 2].map((d) => <View key={d} style={[styles.dotSmall, { backgroundColor: more ? colors.onSurfaceInverse : colors.onSurface }]} />)}</View>
+                  </PressScale>
+                ) : null}
+              </View>
             ) : <View style={styles.ctaSpace} />}
             {slide && (slide.card_id || shown?.next != null) ? (
               <View style={styles.row2}>
                 {slide.card_id ? (
-                  <PressScale testID="story-open-card" onPress={openCard} accessibilityRole="button" accessibilityLabel="Card kholo"
+                  <View style={styles.grow}><PressScale testID="story-open-card" onPress={openCard} accessibilityRole="button" accessibilityLabel="Card kholo"
                     style={[styles.cta2, styles.half, { backgroundColor: colors.glassTop, borderColor: colors.rimBright }]}>
                     <T variant="label" numberOfLines={1} style={{ color: colors.onSurface }}>Open card</T>
                     <Icon name="arrowRight" size={18} color={colors.onSurface} />
-                  </PressScale>
+                  </PressScale></View>
                 ) : null}
                 {shown?.next != null ? (
-                  <PressScale testID="story-action-2" onPress={nextChapter} accessibilityRole="button" accessibilityLabel="Agla chapter"
+                  <View style={styles.grow}><PressScale testID="story-action-2" onPress={nextChapter} accessibilityRole="button" accessibilityLabel="Agla chapter"
                     style={[styles.cta2, styles.half, { backgroundColor: colors.glassTop, borderColor: colors.rimBright }]}>
                     <T variant="label" numberOfLines={1} style={{ color: colors.onSurface }}>Agla chapter</T>
                     <Icon name="arrowRight" size={18} color={colors.onSurface} />
-                  </PressScale>
+                  </PressScale></View>
                 ) : null}
               </View>
             ) : null}
@@ -240,10 +254,14 @@ const styles = StyleSheet.create({
   rows: { position: "absolute", left: 0, right: 0, gap: space.sm, zIndex: 4 },
   closeBtn: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   foot: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space.lg, zIndex: 5 },
-  buttons: { gap: space.sm },
+  buttons: { gap: space.sm, width: "100%", maxWidth: 620, alignSelf: "center" },
   row2: { flexDirection: "row", gap: space.sm },
-  half: { flex: 1, paddingHorizontal: space.md },
+  half: { paddingHorizontal: space.md },
   cta: { minHeight: 56, borderRadius: radius.pill, borderWidth: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm, paddingHorizontal: space.xl },
   cta2: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm, paddingHorizontal: space.xl },
   ctaSpace: { minHeight: 56 },
+  grow: { flex: 1 },
+  more: { width: 56, height: 56, borderRadius: 28, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  dots: { flexDirection: "row", gap: 4 },
+  dotSmall: { width: 5, height: 5, borderRadius: 3 },
 });

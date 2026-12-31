@@ -27,28 +27,13 @@ const ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flas
 
 /** The icon-kit star (Icon "star" geometry), filled gold → pink: the Formula bubble's placeholder and offline face. */
 export function FormulaStar({ size = 22 }: { size?: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Defs>
-        <SvgGradient id="formula-star" x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor="#F7C948" />
-          <Stop offset="1" stopColor="#F2589B" />
-        </SvgGradient>
-      </Defs>
-      <Path d="M12 2.8l2.84 5.76 6.36.92-4.6 4.49 1.08 6.33L12 17.31l-5.68 2.99 1.08-6.33-4.6-4.49 6.36-.92z" fill="url(#formula-star)" stroke="#E9A23B" strokeWidth={0.8} strokeLinejoin="round" />
-    </Svg>
-  );
+  const { colors } = useTheme(); // Phase 141: a monochrome line star (was a gold → pink gradient star)
+  return <Icon name="star" size={size} strokeWidth={1.8} color={colors.onSurface} />;
 }
 
 /** Phase 63a-WOW: the ring as a glass droplet: a specular cap over the top of the disc and a bright highlight dot. */
-export function RingGloss({ size }: { size: number }) {
-  const d = size * 0.78, o = (size - d) / 2;
-  return (
-    <View pointerEvents="none" style={[styles.gloss, { left: o, top: o, width: d, height: d * 0.5, borderTopLeftRadius: d / 2, borderTopRightRadius: d / 2 }]}>
-      <LinearGradient colors={["rgba(255,255,255,0.38)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
-      <View style={[styles.glint, { left: d * 0.2, top: d * 0.1 }]} />
-    </View>
-  );
+export function RingGloss(_: { size: number }) {
+  return null; // Phase 141: removed decoration (the ring's gloss cap)
 }
 
 /** One Formula ring: the subject's bubble in Home's ring, labelled "Class 11" / "Class 12"; a tap opens the story viewer. */

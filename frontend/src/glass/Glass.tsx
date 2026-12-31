@@ -2,16 +2,14 @@
 // round icon button and a press-scale wrapper. Cards never blur: cheap translucent fills, a top highlight,
 // a hairline rim and a soft shadow. Live blur is used only by GlassSurface (tab bar, note sheet).
 import * as Haptics from "expo-haptics";
-import { LinearGradient } from "@/src/kit/Gradient";
 import { createContext, memo, useContext, useEffect, useRef, useState } from "react";
 import { Platform, Pressable, PressableProps, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import Animated, { Easing, SharedValue, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
-import Svg, { Defs, LinearGradient as SvgGradient, Rect, Stop } from "react-native-svg";
 
 import { Icon, IconName } from "@/src/icons/Icon";
 import { useMotion } from "@/src/motion/MotionProvider";
-import { type Hue, liquidOf, liquidRadius, pearl, radius as R, useTheme } from "@/src/theme";
-import { DomeLens, DropletLens, LiquidMaterial, PressGlow, SpecArc, Specular, Sweep, useDroplet, useLiquidFlags, useLiquidPress } from "@/src/glass/liquid";
+import { type Hue, liquidOf, liquidRadius, radius as R, useTheme } from "@/src/theme";
+import { DomeLens, DropletLens, LiquidMaterial, PressGlow, useDroplet, useLiquidFlags, useLiquidPress } from "@/src/glass/liquid";
 import { T } from "@/src/type/Text";
 
 /** true inside the story viewers (/stories/*, /chapter-stories/*): their presses keep the old 0.98 settle, no glass glow */
@@ -41,83 +39,26 @@ export function PressScale({ children, style, onPressIn, onPressOut, ...rest }: 
   );
 }
 
-/** "#RRGGBB" + alpha → rgba() */
-const hexA = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
-
-/** Bright 1 px gradient rim: strong at the top-left, fading to the bottom-right. Phase 27b (REQ-703): drawn at 100 % of a
- * box inset by half a pixel with the stroke spilling out by that half, which is the same picture as the old measured rect
- * but needs no layout pass; it still joins one frame after mount. */
-function GlassRim({ radius, blush }: { radius: number; blush?: boolean }) {
-  const { colors } = useTheme();
-  const id = `rim-${colors.name}${blush ? "-blush" : ""}`;
-  // Joins one frame after the card mounts (as the measured rim always did), so a screen's or list's mount frame stays light.
-  const [on, setOn] = useState(false);
-  useEffect(() => { const f = requestAnimationFrame(() => setOn(true)); return () => cancelAnimationFrame(f); }, []);
-  if (!on) return null;
-  return (
-    <View pointerEvents="none" style={styles.rimBox}>
-      <Svg width="100%" height="100%" style={styles.rimSvg}>
-        <Defs>
-          <SvgGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={colors.rimHi} />
-            <Stop offset="0.45" stopColor={colors.rimLo} />
-            <Stop offset="1" stopColor={blush ? colors.blush : colors.rimLo} stopOpacity={blush ? colors.blushRim : 1} />
-          </SvgGradient>
-        </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" rx={radius - 0.5} fill="none" stroke={`url(#${id})`} strokeWidth="1" />
-      </Svg>
-    </View>
-  );
-}
-
 /** The drop shadow on its own empty under-layer (REQ-651). A shadow or Android elevation on a translucent view that holds
  * text is drawn behind that text too (the owner's "shadow on Physics, Chemistry"), so text containers never carry one. */
 export function Under({ radius, shadow }: { radius: number; shadow: string }) {
   return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, boxShadow: shadow }]} />;
 }
 
-/** Lucid glass card (Revision 3): see-through fill, frost (live blur on iOS / web; on Android the backdrop is already
- * blurred light), a glossy reflection band near the top, a soft inner shade at the bottom, a gradient rim and a wide
- * soft drop shadow. */
-// Phase 63a: cards are content (REQ-6309): no live blur inside lists (Q-6301), the same lucid fill plus the Liquid Glass
-// specular top edge; Reduce Transparency puts a solid surface under the fill.
-export function GlassCard({ children, style, radius = R.xl, testID, blush, tint }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; radius?: number; testID?: string; blush?: boolean; tint?: Hue }) {
-  const { colors, scheme } = useTheme();
+/** Phase 141 (REQ-14102): the clean glass card. The card itself carries the translucent fill and ONE hairline rim; ONE
+ *  soft shadow sits on its own empty under-layer (REQ-651: a shadow never on a view that holds text). No sheen, glow,
+ *  inner highlight, coloured tint or gradient rim. `blush` and `tint` are accepted and ignored (no coloured tints).
+ *  Reduce Transparency: an opaque fill. */
+export function GlassCard({ children, style, radius = R.xl, testID }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; radius?: number; testID?: string; blush?: boolean; tint?: Hue }) {
+  const { colors } = useTheme();
   const { reduceTransparency, dev } = useLiquidFlags();
   const solid = reduceTransparency || dev === "solid";
   return (
-    <View testID={testID} style={[{ borderRadius: radius }, style]}>
-      <Under radius={radius} shadow={`0 22px 44px -18px ${colors.dropShadow}, 0 2px 8px -2px ${colors.shadow}`} />
-      <View style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }]} pointerEvents="none">
-        {solid ? <View style={[StyleSheet.absoluteFill, { backgroundColor: liquidOf(colors).solid }]} /> : null}
-        {/* Phase 63a-WOW: clear-glass refraction band and a bright top arc (no live blur in rows) */}
-        {solid ? null : <LinearGradient colors={["rgba(255,255,255,0)", liquidOf(colors).sheen, "rgba(255,255,255,0)"]} locations={[0.28, 0.44, 0.6]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />}
-        {solid ? null : <SpecArc radius={radius} color={liquidOf(colors).rimIn} width={1.4} inset={4} />}
-        <LinearGradient colors={[colors.glassTop, colors.glassBottom]} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={StyleSheet.absoluteFill} />
-        {blush ? <LinearGradient colors={["transparent", hexA(colors.blush, colors.blushFill)]} start={{ x: 0.2, y: 0.1 }} end={{ x: 0.95, y: 1 }} style={StyleSheet.absoluteFill} /> : null}
-        <LinearGradient colors={[colors.glassGloss, "transparent"]} locations={[0, 1]} start={{ x: 0, y: 0 }} end={{ x: 0.15, y: 0.42 }} style={StyleSheet.absoluteFill} />
-        <View testID={tint ? "glass-tint" : undefined} style={[StyleSheet.absoluteFill, { borderRadius: radius, boxShadow: `inset 0 -14px 22px -14px ${colors.innerShade}, inset 0 1px 0 ${colors.innerLight}` },
-          tint ? tintStyle(tint, scheme === "light", `inset 0 -14px 22px -14px ${colors.innerShade}, inset 0 1px 0 ${colors.innerLight}`) : null]} />
-        <Specular color={liquidOf(colors).spec} inset="12%" />
-      </View>
-      <GlassRim radius={radius} blush={blush} />
+    <View testID={testID} style={[{ borderRadius: radius, borderWidth: 1, borderColor: colors.rim, backgroundColor: solid ? liquidOf(colors).solid : colors.glassTop }, style]}>
+      <Under radius={radius} shadow={`0 10px 28px -14px ${colors.dropShadow}`} />
       {children}
     </View>
   );
-}
-
-/** Phase 34c: a whisper of colour inside the glass, on the card's own inner-light layer (no extra view): a faint wash
- *  of the hue from the top-left corner, the luminous hairline rim of the hue, a gentle inner glow of it and a pearl
- *  sheen (white, then a blush) along the top edge. Only on surfaces given a `tint`. */
-function tintStyle(tint: Hue, light: boolean, base: string): ViewStyle {
-  const a = (v: number) => tint.wash.replace(/[\d.]+\)$/, `${v})`);
-  const p = light ? pearl.light : pearl.dark;
-  const wash = `linear-gradient(135deg, ${tint.wash} 0%, rgba(255,255,255,0) 85%)`;
-  return {
-    borderWidth: 1, borderColor: a(light ? 0.28 : 0.24),
-    boxShadow: `${base}, inset 0 0 18px -8px ${a(0.35)}, inset 0 1px 0 ${p.top}, inset 0 2.5px 2px -1px ${p.blush}`,
-    ...((Platform.OS === "web" ? { backgroundImage: wash } : { experimental_backgroundImage: wash }) as ViewStyle),
-  };
 }
 
 /** Large Liquid Glass surface with real blur (tab bar, sheets, toasts): the shared material (Phase 63a). `busy`: it
@@ -191,28 +132,21 @@ export function Segmented<V extends string>({ options, value, onChange, size = "
 }
 
 /** The recessed clear-glass track of a segmented control or switch. */
-export const Track = memo(function Track({ radius, segments }: { radius: number; segments?: number }) {
+export const Track = memo(function Track({ radius }: { radius: number; segments?: number }) {
   const { colors } = useTheme();
   const t = liquidOf(colors);
-  const light = colors.name === "light";
   const { reduceTransparency, dev } = useLiquidFlags();
   const solid = reduceTransparency || dev === "solid";
-  // Phase 63e (owner's tab reference): a raised frosted glass bar made of glass segments: a lighter top face, a darker
-  // bottom bevel, a bright top-edge line, a dark hairline outline and thin bright seams between the segments
-  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden", backgroundColor: solid ? t.solid : light ? "rgba(255,255,255,0.62)" : "rgba(190,205,255,0.13)", borderWidth: 1, borderColor: light ? "rgba(30,50,110,0.22)" : "rgba(0,0,0,0.55)",
-    boxShadow: light ? "inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(30,50,110,0.12), 0 2px 8px -2px rgba(30,50,110,0.18)" : "inset 0 1px 0 rgba(255,255,255,0.42), inset 0 -2px 0 rgba(0,0,0,0.32), 0 3px 10px -3px rgba(0,0,0,0.45)" }]}>
-    {solid ? null : <LinearGradient colors={[light ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.14)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 0.55 }} style={StyleSheet.absoluteFill} />}
-    {solid || !segments ? null : Array.from({ length: segments - 1 }, (_, i) => <View key={i} style={[styles.seam, { left: `${((i + 1) / segments) * 100}%`, backgroundColor: light ? "rgba(255,255,255,1)" : "rgba(230,238,255,0.32)", boxShadow: light ? "1px 0 0 rgba(30,50,110,0.12)" : "1px 0 0 rgba(0,0,0,0.35)" }]} />)}
-    {solid ? null : <SpecArc radius={radius} color={light ? "#FFFFFF" : "rgba(235,242,255,0.7)"} width={1.2} inset={3} />}
-    {solid ? null : <Sweep delay={350} />}
-  </View>;
+  // Phase 141: a plain recessed track: one fill and one hairline rim (no bevel, seams, arc or sweep)
+  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, backgroundColor: solid ? t.solid : t.track, borderWidth: 1, borderColor: t.trackRim }]} />;
 });
 
 function SegOption<V extends string>({ o, on, size, radius, ink, glow, onPick, iconOn, iconOff }: { o: Option<V>; on: boolean; size: "sm" | "md"; radius: number; ink: string; glow: string; onPick: () => void; iconOn: string; iconOff: string }) {
   const fx = useLiquidPress();
   const { scheme } = useTheme();
   // refraction: the label under the lens brightens (navy / dark: white with a soft glow; light: no text shadow, REQ-651)
-  const lit = on && scheme !== "light" ? { color: ink, textShadowColor: glow, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } } : null;
+  const lit = on && scheme !== "light" ? { color: ink } : null; // Phase 141: no glow under the label
+  void glow;
   return (
     <Pressable
       testID={o.testID}
@@ -245,10 +179,8 @@ export function RoundButton({ icon, onPress, testID, accessibilityLabel, size = 
     <View style={{ margin: -(44 - size) / 2 }}>
       <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} onPressIn={fx.onIn} onPressOut={fx.onOut} style={{ padding: (44 - size) / 2 }}>
         <Animated.View style={[{ width: size, height: size, borderRadius: size / 2, alignItems: "center", justifyContent: "center" }, fx.squish]}>
-          {colors.name === "dark" ? <View style={[StyleSheet.absoluteFill, { borderRadius: size / 2, backgroundColor: colors.surfaceTertiary, borderWidth: 1, borderColor: colors.hairline, boxShadow: `inset 0 1px 0 ${colors.innerLight}, 0 4px 12px ${colors.shadow}` }]} />
-            : <LiquidMaterial radius={size / 2} />}
+          <LiquidMaterial radius={size / 2} />
           <Icon name={icon} size={19} color={colors.onSurface} />
-          {colors.name === "dark" ? null : <PressGlow style={fx.glow} radius={size / 2} />}
         </Animated.View>
       </Pressable>
     </View>
@@ -268,7 +200,4 @@ export function GlassPill({ children, style, testID }: { children: React.ReactNo
 const styles = StyleSheet.create({
   under: { flexDirection: "row", alignItems: "center", gap: 6 },
   magnify: { transform: [{ scale: 1.1 }] },
-  seam: { position: "absolute", top: "22%", bottom: "22%", width: 1 },
-  rimBox: { position: "absolute", left: 0.5, top: 0.5, right: 0.5, bottom: 0.5 },
-  rimSvg: { overflow: "visible" },
 });

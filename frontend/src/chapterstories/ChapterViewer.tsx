@@ -227,7 +227,7 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: BACKDROP }, backdrop]} />
       <Animated.View style={[styles.sheet, { backgroundColor: story.bg }, sheet]}>
         <ThemeContext.Provider value={STORY_THEME}>
-          <LinearGradient pointerEvents="none" colors={[story.glow[ex], "transparent"]} style={[styles.glow, { height: insets.top + 150 }]} />
+          {/* Phase 141 (REQ-14101): a plain page - the exam's top glow is gone */}
           <GestureDetector gesture={pan}>
             <View style={styles.fill}>
               {visible.map((k) => (

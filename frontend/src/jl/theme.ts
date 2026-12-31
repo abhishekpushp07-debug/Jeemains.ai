@@ -423,18 +423,19 @@ export const rankColors: ThemeColors = {
 // Rapid Fire is its own world: the Blood Red Arena. Academic tokens above never recolour it.
 // Shining blood red is the stage, teal is only for things you press, gold is only for wins, rewards and special frames.
 export const arena = {
-  bgTop: "#B0101E", bg: "#7C0913", bgDeep: "#45050C", mark: "#C2283A", vignette: "#140103", glow: "#FF3B4E",
-  // Cards and player rows are near-black cherry glass with a ruby rim, so they stand clear of the blood-red stage.
-  panel: "#16070A", panelHi: "#2B0C12", panelEdge: "#0A0304", rim: "#8E2231", rimHi: "#FF6B7A", bar: "#0D0406",
+  // Phase 141 (REQ-14101/14102): the stage is the app's one plain deep near-black navy (was shining blood red) and the
+  // cards are clean dark glass with one hairline rim; red stays only as the accent (rimHi, glow, mark).
+  bgTop: "#0A0E1A", bg: "#0A0E1A", bgDeep: "#0A0E1A", mark: "#C2283A", vignette: "#0A0E1A", glow: "#FF3B4E",
+  panel: "#141826", panelHi: "#1B2030", panelEdge: "#0A0E1A", rim: "#2A3042", rimHi: "#FF6B7A", bar: "#0D111C",
   teal: "#14B8A6", tealHi: "#3EE6D0", tealDeep: "#0B6F65", tealOutline: "#064E47",
   // the "+" buttons' fill: the same teal a shade deeper, so their white "+" reads at 3.18:1 (was 2.49 on `teal`)
   tealPlus: "#10A293",
   gold: "#FFD75E", goldDeep: "#C98A12", goldSoft: "rgba(255,215,94,0.16)",
-  aqua: "#9EF3E6", text: "#FFFFFF", muted: "#EBBFC6", faint: "#C9929C",
+  aqua: "#9EF3E6", text: "#FFFFFF", muted: "#CDD1DC", faint: "#A6ACBA", // Phase 141: neutral greys
   badge: "#FFE14D", badgeInk: "#3A0610", online: "#3DDC84", danger: "#FFB4B4", black: "#000000",
-  clear: "rgba(255,255,255,0)", sheen: "rgba(255,255,255,0.5)", gloss: "rgba(255,255,255,0.26)", shade: "rgba(0,0,0,0.45)", scrim: "rgba(20,2,6,0.86)",
+  clear: "rgba(255,255,255,0)", sheen: "rgba(255,255,255,0)", gloss: "rgba(255,255,255,0)", shade: "rgba(0,0,0,0.45)", scrim: "rgba(6,8,16,0.86)",
   // The shine: a band of light that crosses the stage, and the glassy top of every card.
-  shine: "rgba(255,255,255,0.12)", panelGloss: "rgba(255,255,255,0.08)", glint: "rgba(255,255,255,0.78)",
+  shine: "rgba(255,255,255,0)", panelGloss: "rgba(255,255,255,0)", glint: "rgba(255,255,255,0)", // Phase 141: no sheen / gloss / glint
 };
 // The five streak diamonds, and the lights used by entry effects.
 export const gemColors = { red: "#FF4D5E", blue: "#4D7CFF", emerald: "#2FD27A", gold: "#FFD75E", kohinoor: "#F4F8FF" };

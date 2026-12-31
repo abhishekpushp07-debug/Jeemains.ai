@@ -5,7 +5,6 @@
 // the name; it opens at the ring's first unread slide; a slide counts as read once it has been in front for 2 seconds
 // (holding it is reading it).
 import { GlassError } from "@/src/kit/WaterKit";
-import { LinearGradient } from "@/src/kit/Gradient";
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { cancelAnimation, Easing, ReduceMotion, runOnJS, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
@@ -16,7 +15,6 @@ import { Icon } from "@/src/icons/Icon";
 import { radius, space, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { chapterOf, firstUnread, SUBJECT_ICON, loadDoc, markRead, prefetchFormulas, ringDoc, useStoriesTick, type Slide } from "./api";
-import { Glow } from "./Glow";
 import { SlideCard } from "./SlideCard";
 
 export const SLIDE_MS: Record<Slide["kind"], number> = { formula: 7000, fact: 7000, concept: 9000 };
@@ -27,9 +25,9 @@ export type Shown = { slide: Slide; next: number | null } | null; // next: the f
 // Phase 138: `goto` = open this slide (a chapter picked in the chooser or the strip; n changes per pick); `extraTop` = the
 // viewer's tab row + chapter strip under the name
 type Props = { story: StoryItem; active: boolean; held: boolean; chrome: SharedValue<number>; onLeave: (dir: 1 | -1) => void; onSlide: (s: Shown) => void;
-  goto?: { id: string; n: number }; extraTop?: number };
+  goto?: { id: string; n: number }; extraTop?: number; more?: boolean };
 
-export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ story, active, held, chrome, onLeave, onSlide, goto, extraTop = 0 }, ref) {
+export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ story, active, held, chrome, onLeave, onSlide, goto, extraTop = 0, more = false }, ref) {
   const insets = useSafeAreaInsets();
   const { colors, scheme } = useTheme();
   const look = scheme === "dark" ? "navy" : "light";
@@ -78,20 +76,17 @@ export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ st
   }, [active, held, ready, slideId, ms, step, prog]);
   useEffect(() => { if (active) onSlide(ready && slide ? { slide, next: ch.next } : null); }, [active, ready, slide, ch.next, onSlide]);
   const chromeStyle = useAnimatedStyle(() => ({ opacity: chrome.value }));
-  const world = [colors.bgTop, colors.bgMid, colors.bgBottom] as const;
   const w0 = ch.start + Math.floor((i - ch.start) / BARS) * BARS, w1 = Math.min(ch.end, w0 + BARS);
   const bars = ready ? slides.slice(w0, w1).map((s, k) => ({ id: s.id, part: w0 + k < i ? 1 : w0 + k > i ? 0 : -1 })) : [{ id: "wait", part: -1 }];
 
   return (
     <View testID={`story-page-${story.id}`} style={[styles.fill, { backgroundColor: colors.surface }]}>
-      <LinearGradient colors={world} style={StyleSheet.absoluteFill} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} />
-      <Glow colors={[colors.orbA, colors.orbB]} id={story.id} rest={!active} />
       <Animated.View style={[styles.chrome, { paddingTop: insets.top + space.sm }, chromeStyle]} pointerEvents="none">
         <View testID="story-bars" style={styles.bars}>
           {bars.map((b, k) => <Bar key={b.id} testID={`story-bar-${k}`} part={b.part} prog={prog} track={colors.hairline} fill={colors.onSurface} />)}
         </View>
         <View style={styles.head}>
-          <View style={[styles.mini, { borderColor: colors.rimBright, backgroundColor: colors.glassTop }]}>
+          <View style={[styles.mini, { borderColor: colors.rim, backgroundColor: colors.glassTop }]}>
             <Icon name={SUBJECT_ICON[story.subject]} size={16} color={colors.iconMuted} />
           </View>
           <View style={styles.names}>
@@ -100,7 +95,7 @@ export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ st
           </View>
         </View>
       </Animated.View>
-      {ready && slide ? <SlideCard testID="story-slide" slide={slide} look={look} subject={story.subject} front={active} extraTop={extraTop} /> : failed ? (
+      {ready && slide ? <SlideCard testID="story-slide" slide={slide} look={look} subject={story.subject} front={active} extraTop={extraTop} more={active && more} /> : failed ? (
         <View style={styles.failWrap}><GlassError testID="story-error" textTestID="story-offline" text="Internet nahi mil raha. Net check karke Retry dabao." retry={{ label: "Retry", testID: "story-retry", onPress: () => setTick((t) => t + 1) }} /></View>
       ) : <Waiting />}
     </View>
@@ -132,7 +127,7 @@ const styles = StyleSheet.create({
   track: { flex: 1, height: 3, borderRadius: 2, overflow: "hidden" },
   fillBar: { position: "absolute", left: 0, top: 0, right: 0, bottom: 0, transformOrigin: "0% 50%" },
   head: { flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 44, paddingRight: 56 },
-  mini: { width: 32, height: 32, borderRadius: 16, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
+  mini: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   names: { flexShrink: 1 },
   waiting: { flex: 1, alignItems: "center", justifyContent: "center", gap: space.md },
   waitDisc: { width: 120, height: 120, borderRadius: 60, marginBottom: space.lg },

@@ -15,6 +15,8 @@ import { colors, shineColors } from "@/src/jl/theme";
 import { CALM, STILL, shineMoves, useShineLevel } from "./smooth";
 import { DotRim } from "./DotRim";
 
+const CLEAN = true; // Phase 141
+const RIM = "rgba(255,255,255,0.14)";
 const TURN = 4200, CYCLE = 3600, TWINKLE = 5200, CHANGE = 5600;
 const SPIN = css.keyframes({ from: { transform: [{ rotate: "0deg" }] }, to: { transform: [{ rotate: "360deg" }] } });
 // The same two colours the other way round fade in over the face and out again, so they keep changing places.
@@ -81,8 +83,11 @@ export function Shine({ children, radius, ring, tones, backdrop, edge = shineCol
   children: React.ReactNode; radius: number; ring: number; tones?: readonly [string, string, ...string[]]; backdrop?: React.ReactNode; edge?: readonly [string, string, ...string[]];
   gloss?: string; glint?: string; band?: number; part?: number; corner?: boolean; fill?: boolean; delay?: number; sparkles?: number; rest?: boolean; face?: StyleProp<ViewStyle>; dots?: string;
 }) {
+  // Phase 141 (REQ-14102/14109): always still and clean - no running edge, colour swap, gloss, glint or sparkles; the
+  // edge is ONE plain hairline rim
   const level = useShineLevel();
-  const still = useStill() || !!rest || level === STILL;
+  const wasStill = useStill() || !!rest || level === STILL;
+  const still = CLEAN || wasStill;
   const calm = level === CALM; // a phone that cannot keep up: only the glint still crosses
   useEffect(() => still ? undefined : shineMoves(), [still]);
   const turned = useMemo(() => tones ? [...tones].reverse() as unknown as typeof tones : null, [tones]);
@@ -98,20 +103,22 @@ export function Shine({ children, radius, ring, tones, backdrop, edge = shineCol
       {/* A square as wide as the face's diagonal turns behind it, so the five colours keep running round all four sides.
           It is sized from the measured box, so it sits in a layer pinned to the four sides: on Android a layer sized from
           onLayout could otherwise make its button taller, which re-measures bigger, without end (AITS, 9 Dec 2026). */}
-      {!ring ? null : box.w ? <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      {!ring ? null : <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: RIM }]} />}
+      {!ring || CLEAN ? null : box.w ? <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Animated.View style={[{ position: "absolute", width: d, height: d, left: (box.w - d) / 2, top: (box.h - d) / 2 },
           still || calm ? null : { animationName: SPIN, animationDuration: TURN, animationDelay: delay, animationIterationCount: "infinite", animationTimingFunction: "linear" }]}>
           <LinearGradient colors={edge} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         </Animated.View>
       </View> : <LinearGradient pointerEvents="none" colors={edge} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />}
       <View style={[styles.face, { borderRadius: Math.max(0, radius - ring) }, face]}>
+        {/* a toned face keeps its own colours (its words are inked for them); only the moving / glossy layers are gone */}
         {tones ? <LinearGradient pointerEvents="none" colors={tones} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} /> : backdrop}
         {/* Neighbours start a little apart, so the change travels along a row of pills like a slow wave. */}
         {still || calm || !turned ? null : <Animated.View pointerEvents="none" style={[styles.swap,
           { animationName: SWAP, animationDuration: CHANGE, animationDelay: delay * 3, animationIterationCount: "infinite", animationTimingFunction: "ease-in-out" }]}>
           <LinearGradient colors={turned} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         </Animated.View>}
-        {gloss ? <LinearGradient pointerEvents="none" colors={[gloss, colors.custom_clear]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.gloss} /> : null}
+        {gloss && !CLEAN ? <LinearGradient pointerEvents="none" colors={[gloss, colors.custom_clear]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.gloss} /> : null}
         {/* The glint is sized from the measured box too: the same pinned layer keeps it out of the face's own size. */}
         {path && glint ? <View pointerEvents="none" style={StyleSheet.absoluteFill}>
           <Animated.View style={[corner ? styles.cornerGlint : styles.glint, path.box, path.hidden,

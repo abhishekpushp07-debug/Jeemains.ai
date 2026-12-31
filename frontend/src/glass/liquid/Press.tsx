@@ -1,13 +1,12 @@
 // Phase 63a (REQ-6307, REQ-6308): the press response of every glass control: a gentle squish (about 0.96) and a soft
 // radial glow that blooms under the finger, then a spring back. UI thread. Reduce Motion: a simple dim fade, no glow.
 import { memo } from "react";
-import { type GestureResponderEvent, Platform, StyleSheet, View, type ViewStyle } from "react-native";
-import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import { type GestureResponderEvent } from "react-native";
+import { ReduceMotion, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 
 import { useMotion } from "@/src/motion/MotionProvider";
-import { liquidOf, useTheme } from "@/src/theme";
 
-const G = 46; // glow radius
+const G = 46; // where the (removed) glow centred under the finger
 const BACK = { damping: 15, stiffness: 280, mass: 0.7 };
 
 export function useLiquidPress(scale = 0.96) {
@@ -30,19 +29,5 @@ export function useLiquidPress(scale = 0.96) {
   return { onIn, onOut, squish, glow };
 }
 
-const css = (v: string) => (Platform.OS === "web" ? { backgroundImage: v } : { experimental_backgroundImage: v }) as ViewStyle;
-
-/** The glow layer, clipped to the control's shape. Put it last inside the pressed view. */
-export const PressGlow = memo(function PressGlow({ style, radius }: { style: ReturnType<typeof useAnimatedStyle>; radius: number }) {
-  const { colors } = useTheme();
-  const t = liquidOf(colors);
-  return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }]}>
-      <Animated.View style={[styles.glow, css(`radial-gradient(circle closest-side, ${t.glow} 0%, rgba(255,255,255,0) 100%)`), style]} />
-    </View>
-  );
-});
-
-const styles = StyleSheet.create({
-  glow: { position: "absolute", left: 0, top: 0, width: G * 2, height: G * 2, borderRadius: G },
-});
+/** Phase 141: the press glow is gone (decoration); kept as a no-op so callers keep compiling. */
+export const PressGlow = memo(function PressGlow(_: { style: ReturnType<typeof useAnimatedStyle>; radius: number }) { return null; });

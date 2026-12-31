@@ -39,7 +39,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
   useStoriesHome(stories, scheme === "dark" ? "navy" : "light");
   useStoriesTick();
   const col = Math.min(width / 4, 104); // the approved ring size; the fifth ring peeks in from the right (phase 103: capped, so a fold / tablet keeps the phone's spacing)
-  const ring = Math.min(70, Math.floor(col - 10));
+  const ring = Math.min(78, Math.floor(col - 8)); // Phase 141 (REQ-14104): larger soft circles
   const portal = usePortal("JEE"); // Phase 95: while the server switch is on for JEE, JEE's subject rings are Match portals
   const jee = (usePrefs().exam ?? "JEE") === "JEE";
   const portals = jee && portal.state !== "off";

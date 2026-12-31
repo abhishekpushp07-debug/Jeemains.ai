@@ -52,7 +52,7 @@ export function Badge({ testID, label, value, d, tone, frac, running, leftMs, li
   const ring = useAnimatedProps(() => ({ strokeDashoffset: C * (1 - p.get()) }));
   const st = useAnimatedStyle(() => ({ transform: [{ scale: pulse.get() }] }));
   return (
-    <Animated.View testID={testID} accessible accessibilityLabel={a11y} style={[{ width: d, height: d }, styles.badgeShadow, { shadowColor: tone[2], shadowOpacity: 0.55, shadowRadius: 12, shadowOffset: { width: 0, height: 5 } }, st]}>
+    <Animated.View testID={testID} accessible accessibilityLabel={a11y} style={[{ width: d, height: d }, styles.badgeShadow, { shadowColor: tone[2], shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 5 } }, st]}>
       <LinearGradient colors={[tone[0], tone[1]]} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: d / 2 }]} />
       <Svg width={d} height={d} style={StyleSheet.absoluteFill}>
         <Circle cx={d / 2} cy={d / 2} r={r} stroke={tone[2]} strokeWidth={6.5} fill="none" />
@@ -61,9 +61,7 @@ export function Badge({ testID, label, value, d, tone, frac, running, leftMs, li
         <Circle cx={d / 2} cy={d / 2} r={d / 2 - 0.8} stroke="#FFFFFF" strokeWidth={1.6} fill="none" />
         <Circle cx={d / 2} cy={d / 2} r={r - 4} stroke="rgba(255,255,255,0.55)" strokeWidth={1} fill="none" />
       </Svg>
-      <View pointerEvents="none" style={[styles.badgeGloss, { width: d * 0.7, height: d * 0.44, left: d * 0.15, top: d * 0.07, borderTopLeftRadius: d, borderTopRightRadius: d, borderBottomLeftRadius: d * 0.5, borderBottomRightRadius: d * 0.5 }]}>
-        <LinearGradient colors={GLOSS} style={StyleSheet.absoluteFill} />
-      </View>
+      {/* Phase 141: no gloss cap over the badge (its words stay >= 4.5:1 on the plain deep fill) */}
       <Text allowFontScaling={false} style={[styles.badgeLabel, { top: d * 0.16, fontSize: Math.max(8, d * 0.13) }]}>{label}</Text>
       <Text allowFontScaling={false} style={[styles.badgeValue, { fontSize: d * (value.length > 3 ? 0.27 : 0.33), marginTop: d * 0.1 }]}>{value}</Text>
     </Animated.View>
