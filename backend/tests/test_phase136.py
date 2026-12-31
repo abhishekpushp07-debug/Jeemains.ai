@@ -74,3 +74,16 @@ def test_sibling_pairs_loaded_and_neet_portal_off():
     assert d["match_conflicts"].count_documents({"sources": "p134b:sibling", "active": True}) >= 156
     flags = d["match_flags"].find_one({"_id": "portal"}) or d["match_flags"].find_one({}) or {}
     assert not flags.get("allow_neet")
+
+
+def test_ncert_only_guard_card_pool_and_live_pool():
+    """iteration_147: a "Beyond NCERT" card (the PYQ cards) never feeds a NEET set; no live set comes from one."""
+    from features.match import neet134
+    assert not neet134.ncert_only({"ncert": "Beyond NCERT - NEET 2018 question"}) and neet134.ncert_only({"ncert": "NCERT Biology XI, 4.2"})
+    d = W.db()
+    pool = neet134.cards(d, "neet-bio-11-breathing-and-exchange-of-gases")
+    assert pool and all(neet134.ncert_only(c) for c in pool)
+    sets = list(d[W.SETS].find({"chapter_id": {"$regex": "^neet-"}, "status": "published"}, {"source_card_ids": 1}))
+    cm = {c["id"]: c for c in d["witcards"].find({"id": {"$in": [c for s in sets for c in s["source_card_ids"]]}}, {"id": 1, "ncert": 1})}
+    assert all(neet134.ncert_only(cm.get(c, {})) for s in sets for c in s["source_card_ids"])
+    assert "ncert_only(src.get(c, {}))" in Path(W.__file__).read_text()  # the import step refuses them too

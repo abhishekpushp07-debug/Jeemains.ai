@@ -23,7 +23,7 @@ from content_build.quality import db
 from features.llm import provider
 from features.match import factory as v1, importer, lint
 from features.match import factory2 as f2
-from features.match.neet134 import CW_STOP, INVIS, _tok, anchor_fault, cards, chapters, short_term, tile_fault
+from features.match.neet134 import CW_STOP, INVIS, _tok, anchor_fault, cards, chapters, ncert_only, short_term, tile_fault
 from features.match.store import CHAPTERS, SETS, refresh_chapter, syllabus_chapters
 
 WORK = Path("/app/memory/product/phase134b/work")
@@ -748,6 +748,11 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
             for i, f in enumerate(keep):
                 f["fact_id"] = f"{x['set_id']}.f{i + 1}"
             (good if len(keep) >= 2 else bad).append(x)
+        # Phase 136 guard: an NCERT-only import - a set from a "Beyond NCERT" card is never published (the card pool already skips them)
+        src = {c["id"]: c for c in d["witcards"].find({"id": {"$in": [c for x in good for c in x["source_card_ids"]]}}, {"_id": 0, "id": 1, "ncert": 1})}
+        beyond = [x for x in good if not all(ncert_only(src.get(c, {})) for c in x["source_card_ids"])]
+        good = [x for x in good if x not in beyond]
+        bad += beyond
         rep = importer.import_batch(good, OWNER, db=d, batch_id=REL, reason=REL) if good else {"imported": 0, "rejected": []}
         rejected = {r["set_id"]: r.get("why") for r in rep.get("rejected") or [] if isinstance(r, dict)}
         log = _log()
@@ -755,7 +760,8 @@ def run_chapter(ch: str, subject: str, rng: random.Random, probe: dict, max_chun
             if x["set_id"] not in rejected:
                 log["published"].append(x["set_id"])
         for x in bad + [x for x in good if x["set_id"] in rejected]:
-            x.update(status="quarantined", quarantine={"at": now(), "release": REL, "why": [rejected.get(x["set_id"]) or "under 2 checked facts"]})
+            why = "Beyond NCERT source card (NEET Match is NCERT-only)" if x in beyond else rejected.get(x["set_id"]) or "under 2 checked facts"
+            x.update(status="quarantined", quarantine={"at": now(), "release": REL, "why": [why]})
             d[SETS].replace_one({"set_id": x["set_id"]}, x, upsert=True)
             log["quarantined"].append(x["set_id"])
         _save_log(log)

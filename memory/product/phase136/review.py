@@ -68,8 +68,8 @@ def apply():
     applied = set()  # (set, tile) once each: a later drop on an already-kept set still applies
     for r in d["match_neet_p134b_log"].find({"kind": "p136-review"}, {"decisions": 1}):
         for x in r["decisions"]:
-            applied |= {(x["set_id"], t) for t in x["tiles"]} if x["action"] == "drop tiles" else {(x["set_id"], None)}
-    dec = [x for x in dec if (x["set_id"], x["tile"]) not in applied and not (x["kind"] != "D" and (x["set_id"], None) in applied)]
+            applied |= {(x["set_id"], t) for t in x["tiles"]} if x["action"] == "drop tiles" else {(x["set_id"], x["action"][:1].upper())}
+    dec = [x for x in dec if (x["set_id"], x["tile"] if x["kind"] == "D" else x["kind"]) not in applied]  # a later Q on a kept set applies
     now = datetime.now(timezone.utc).isoformat()
     sets = {s["set_id"]: s for s in d[SETS].find({"set_id": {"$in": [x["set_id"] for x in dec]}}, {"_id": 0})}
     log, quar, drops = [], {}, {}

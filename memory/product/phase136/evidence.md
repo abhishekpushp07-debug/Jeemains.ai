@@ -78,3 +78,23 @@ Two chapters: neet-bio-11-biological-classification (Botany) and neet-bio-12-evo
 
 ## Gap (for the portal and Physics)
 Physics has 7 of 29 chapters playable: 75 live sets across 29 chapters. About 22 more chapters need roughly 6–9 sets each. At about 10 live per $ and about 20 % lost in review, that is roughly $20–25 more.
+
+## iteration_147 fixes (independent review 2/40 FAIL), $0, no AI calls
+- **Rule 1, NCERT-only.** I swept every live set by its source card's `ncert` field. The 5 sets whose card is "Beyond NCERT" are quarantined (baeog-pyq-001, ccai-pyq-001, epate-pyq-002, rip-pyq-002, mboi-pyq-004). No live set from such a card is left.
+  - **Guard, card pool:** `neet134.cards()` skips "Beyond NCERT" cards (`ncert_only`).
+  - **Guard, import:** the import step quarantines any set from such a card with the reason "Beyond NCERT source card".
+  - Both guards are covered by a test in `tests/test_phase136.py`.
+- **Rule 2, worked-example and exercise anchors** (whole pool, by hand): 7 sets quarantined.
+  - ecaf-154 (zero net internal force), ecaf-135, ecaf-066, ac-030, kt-093, kt-148, and e-105 ("Light year" in Evolution).
+  - No live tile quote sits only in a card's example block (checked by matching quotes against the card's fields).
+  - 24 live sets cite a pre-2023 NCERT edition and 19 cite the NCERT lab manuals. They were left live; that is a policy question for root.
+- **Rule 3, borderline tiles dropped:** srifp-202, oap-030, ce-051 and pbe-158. oap-030 and pbe-158 fell under 2 tiles and are quarantined.
+- **Result:**
+  - 607 live and 1,964 quarantined.
+  - 53/82 chapters playable: Physics 5/29 (69 sets), Chemistry 17/21 (187), Botany 17/17 (195), Zoology 14/15 (156).
+  - Release `mr-7cbc29cbb2e4`; integrity118 NEET 607/607, 1964/1964, 82/82, portal false.
+  - bundlecheck ALL EQUAL with no witcards re-export needed. Goldens ALL PASS; tests 38 passed, 6 skipped.
+- **Idempotency (commit 100da9ca):**
+  - **Fix:** `content_audit.fix_duplicates` no longer writes, and adds no history row, when the fallback is the current figure. That was the cause of the 27 history-only rows.
+  - **Test:** two cycles give 0 new rows and bundlecheck ALL EQUAL.
+  - **Live check:** a postgate cycle after the restart added 0 rows to the 27 cards.

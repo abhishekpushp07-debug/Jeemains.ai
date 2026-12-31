@@ -47,9 +47,17 @@ def chapters() -> dict:
     return {k: v["subject"] for k, v in syllabus_chapters().items() if v["exam"] == "NEET"}
 
 
+# Phase 136 (root, iteration_147): NEET Match is NCERT-only. A card marked "Beyond NCERT" (the PYQ cards) never feeds a set.
+BEYOND = re.compile(r"beyond\s+ncert", re.I)
+
+
+def ncert_only(c: dict) -> bool:
+    return not BEYOND.search(str(c.get("ncert") or ""))
+
+
 def cards(d, ch: str) -> list:
     return [c for c in d["witcards"].find({"links": ch, "exams": "NEET", "hidden": {"$ne": True}, "alias_of": {"$in": [None, ""]}}, {"_id": 0})
-            if not check_witcard(c)]
+            if not check_witcard(c) and ncert_only(c)]
 
 
 LEAD = re.compile(r"^(?:and|but|so|thus|hence|which|that|because|while|whereas|it|they|this|these|also|i\.e\.|e\.g\.)\s+", re.I)

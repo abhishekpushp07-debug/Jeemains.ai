@@ -57,14 +57,14 @@ class TestBudget:
 class TestRelease:
     def test_published(self, d, rel):
         ids = set(rel["published"])
-        assert len(ids) == 621 and all(i.startswith("mf-neetw-") for i in ids)
-        assert d.match_v1_sets.count_documents({"set_id": {"$in": list(ids)}, "status": "published"}) == 621
+        assert len(ids) == 607 and all(i.startswith("mf-neetw-") for i in ids)
+        assert d.match_v1_sets.count_documents({"set_id": {"$in": list(ids)}, "status": "published"}) == 607
 
     def test_quarantined_kept(self, d, rel):
         q = set(rel["quarantined"])
-        assert len(q) == 883
+        assert len(q) == 897
         docs = list(d.match_v1_sets.find({"set_id": {"$in": list(q)}}, {"_id": 0, "status": 1, "quarantine": 1}))
-        assert len(docs) == 883
+        assert len(docs) == 897
         assert all(x["status"] == "quarantined" and (x.get("quarantine") or {}).get("why") for x in docs)
 
     def test_release_log_has_no_duplicate_ids(self, rel):
@@ -129,13 +129,13 @@ class TestCoverage:
         rows = [r.split("|") for r in (W / "coverage.md").read_text().splitlines() if r.startswith("| ") and "neet-" in r]
         assert len(rows) == 82
         play = [r for r in rows if r[8].strip() == "playable"]
-        assert len(play) == 55
+        assert len(play) == 53
         assert all((int(r[3]) >= 9) == (r[8].strip() == "playable") for r in rows)
-        assert sum(int(r[3]) for r in rows) == 621
+        assert sum(int(r[3]) for r in rows) == 607
         live = {r[2].strip(): int(r[3]) for r in rows}
         db_live = {x["_id"]: x["n"] for x in d.match_v1_sets.aggregate([
             {"$match": {"chapter_id": {"$regex": "^neet-"}, "status": "published"}}, {"$group": {"_id": "$chapter_id", "n": {"$sum": 1}}}])}
-        assert sum(db_live.values()) == 621
+        assert sum(db_live.values()) == 607
         assert all(live[k] == db_live.get(k, 0) for k in live)
 
 
@@ -169,7 +169,7 @@ class TestJee:
         assert d.match_v1_sets.count_documents({"chapter_id": {"$regex": "^jee-"}, "status": "published"}) == 4088
         assert d.match_v1_sets.count_documents({"set_id": {"$regex": "^mf-neetw-"}, "chapter_id": {"$regex": "^jee-"}}) == 0
         m = json.loads(Path("/app/backend/data/match_release/manifest.json").read_text())
-        assert m["release"] == "mr-93cc55eb2a14" and m["published_sets"] == 4088
+        assert m["release"] == "mr-7cbc29cbb2e4" and m["published_sets"] == 4088
 
 
 # Chapter-wide two-fit: no identical tile text on two live NEET sets of one chapter
