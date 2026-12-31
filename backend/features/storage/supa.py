@@ -6,6 +6,7 @@ Missing key -> one log line "Supabase not configured" and every call returns Non
 or a request. Buckets (owner, 20 Dec 2026): public `witcards-media` (images only, <= 5 MB; empty but a test object in Phase 74),
 private `research-cache`, private `backups`."""
 import hashlib
+import time
 import logging
 import os
 import threading
@@ -88,12 +89,12 @@ def ensure_buckets() -> dict:
 
 
 # ---------- objects ----------
-def put(bucket: str, path: str, data: bytes, ctype: str = "application/octet-stream") -> bool:
+def put(bucket: str, path: str, data: bytes, ctype: str = "application/octet-stream", cache: str = "max-age=3600") -> bool:
     c = _c()
     if not c:
         return False
     try:
-        r = c.post(f"/object/{bucket}/{path}", content=data, headers={"Content-Type": ctype, "x-upsert": "true", "cache-control": "max-age=3600"})
+        r = c.post(f"/object/{bucket}/{path}", content=data, headers={"Content-Type": ctype, "x-upsert": "true", "cache-control": cache})
     except httpx.HTTPError as e:
         _say(f"upload to {bucket}", e=e)
         return False
@@ -103,12 +104,14 @@ def put(bucket: str, path: str, data: bytes, ctype: str = "application/octet-str
     return True
 
 
-def get(bucket: str, path: str, timeout: float = 30.0) -> Optional[bytes]:
+def get(bucket: str, path: str, timeout: float = 30.0, fresh: bool = False) -> Optional[bytes]:
+    """fresh: a one-off query string skips the storage edge cache (P151: after an overwrite the edge served the older copy
+    with cf-cache-status HIT even for no-cache objects; a unique query is a cache MISS and reads the stored bytes)"""
     c = _c()
     if not c:
         return None
     try:
-        r = c.get(f"/object/{bucket}/{path}", timeout=timeout)
+        r = c.get(f"/object/{bucket}/{path}", params={"v": f"{time.time_ns()}"} if fresh else None, timeout=timeout)
     except httpx.HTTPError as e:
         _say(f"read from {bucket}", e=e)
         return None
@@ -119,13 +122,21 @@ def get(bucket: str, path: str, timeout: float = 30.0) -> Optional[bytes]:
     return r.content
 
 
-def put_verified(bucket: str, path: str, data: bytes, ctype: str = "application/octet-stream", tries: int = 3) -> Optional[str]:
+def put_verified(bucket: str, path: str, data: bytes, ctype: str = "application/octet-stream", tries: int = 3, cache: str = "max-age=3600") -> Optional[str]:
     """Upload, read back, compare SHA-256; re-upload on a mismatch (REQ-7411/7412). Returns the SHA-256, or None."""
     want = hashlib.sha256(data).hexdigest()
     for _ in range(tries):
-        if put(bucket, path, data, ctype):
-            back = get(bucket, path)
-            if back is not None and hashlib.sha256(back).hexdigest() == want:
+        if put(bucket, path, data, ctype, cache=cache):  # iteration_151: a cached older copy made the read-back of an overwrite fail
+            for wait in (0, 3, 10):  # an overwrite can read back the edge's older copy for a moment: re-read before re-uploading
+                time.sleep(wait)
+                back = get(bucket, path, fresh=True)
+                if back is not None and hashlib.sha256(back).hexdigest() == want:
+                    return want
+            # the edge may keep serving an older cached copy for up to its max-age; the store's own record (MD5 eTag +
+            # size) proves what was written
+            d, _, name = path.rpartition("/")
+            meta = next((x.get("metadata") or {} for x in listing(bucket, d + "/") if x.get("name") == name), {})
+            if meta.get("size") == len(data) and meta.get("eTag", "").strip('"') == hashlib.md5(data).hexdigest():
                 return want
     return None
 

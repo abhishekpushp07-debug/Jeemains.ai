@@ -38,12 +38,30 @@ def env_prefix() -> str:
     e = os.environ.get("WITCARDS_ENV", "").strip().lower()
     if e in ("preview", "production"):
         return e
-    if os.environ.get("preview_endpoint") or _preview_container():
-        return "preview"
+    # iteration_151 (12-31 backup incident): the deployed app ships the repo's mobile/.env too, so the packager check said
+    # "preview" in production and its daily dump overwrote preview/daily/<date>/ files. The managed (non-localhost) MongoDB
+    # is checked FIRST: a deployed backend is "production" whatever its files say.
     from features.colleges import mode  # R1: the deployed app is told apart by its managed (non-localhost) MongoDB, no secret needed
     if mode.production():
         return "production"
+    if os.environ.get("preview_endpoint") or _preview_container():
+        return "preview"
     return "unknown-env"
+
+
+def verify(date: str, env: str | None = None) -> list:
+    """iteration_151: every part of a backup still matches its manifest SHA-256. Returns the bad paths ([] = good)."""
+    env = env or env_prefix()
+    raw = supa.get(BUCKET, f"{env}/daily/{date}/manifest.json", fresh=True)
+    if raw is None:
+        return ["manifest.json missing"]
+    bad = []
+    for meta in json.loads(raw)["collections"].values():
+        for p in meta["parts"]:
+            data = supa.get(BUCKET, p["path"], timeout=120, fresh=True)
+            if data is None or hashlib.sha256(data).hexdigest() != p["sha256"]:
+                bad.append(p["path"])
+    return bad
 
 
 def _preview_container() -> bool:
@@ -85,7 +103,7 @@ def export(date: str, root: str | None = None) -> dict:
             gz.close()
             data = buf.getvalue()
             path = f"{root}/{coll}.{part:03d}.jsonl.gz"
-            sha = supa.put_verified(BUCKET, path, data, "application/gzip")
+            sha = supa.put_verified(BUCKET, path, data, "application/gzip", cache="no-cache")
             if not sha:
                 raise RuntimeError(f"upload failed: {coll} part {part}")
             parts.append({"path": path, "sha256": sha, "bytes": len(data), "count": cnt[0]})
@@ -106,7 +124,7 @@ def export(date: str, root: str | None = None) -> dict:
             ship()
         man["collections"][coll] = {"count": n_all, "parts": parts}
     body = json.dumps(man, indent=1).encode()
-    if not supa.put_verified(BUCKET, f"{root}/manifest.json", body, "application/json"):
+    if not supa.put_verified(BUCKET, f"{root}/manifest.json", body, "application/json", cache="no-cache"):
         raise RuntimeError("manifest upload failed")
     return man
 
@@ -152,6 +170,13 @@ def tick(now: datetime | None = None, run=export) -> str:
     J.update_one({"_id": jid}, {"$set": {"tries": tries, "last_try": now.timestamp(), "state": "running"}}, upsert=True)
     try:
         man = run(date)
+        if run is export:  # iteration_151: a write race during the dump fails the try (retried; alert after 3)
+            bad = verify(date, env)
+            if bad:
+                raise RuntimeError(f"verify: {len(bad)} part(s) differ, first {bad[0]}")
+            prev = (now - timedelta(days=1)).strftime("%Y-%m-%d")  # and yesterday's set must still be intact (overwrite check)
+            if supa.get(BUCKET, f"{env}/daily/{prev}/manifest.json") is not None and (pbad := verify(prev, env)):
+                _alert(f"LANE-ALERT backup: Backup {env} {prev} no longer matches its manifest ({len(pbad)} part(s), first {pbad[0]})")
         gone = retention(env) if run is export else []
         if run is export:
             archive_copy()  # REQ-7428: new / changed checkpoints ride along with the daily backup
@@ -185,7 +210,7 @@ def drill(date: str | None = None, env: str | None = None) -> dict:
     if not date:
         dates = sorted({e["name"] for e in supa.listing(BUCKET, f"{env}/daily/") if not e.get("id")}, reverse=True)
         date = next((d for d in dates if supa.get(BUCKET, f"{env}/daily/{d}/manifest.json")), None)
-    man = json.loads(supa.get(BUCKET, f"{env}/daily/{date}/manifest.json"))
+    man = json.loads(supa.get(BUCKET, f"{env}/daily/{date}/manifest.json", fresh=True))
     scratch = f"scratch_restoredrill_{int(time.time())}"
     sdb = mdb(scratch)
     res, same = {}, 0
@@ -193,7 +218,7 @@ def drill(date: str | None = None, env: str | None = None) -> dict:
         for coll, meta in man["collections"].items():  # one collection at a time, dropped after its count check (low disk)
             n = 0
             for p in meta["parts"]:
-                data = supa.get(BUCKET, p["path"])
+                data = supa.get(BUCKET, p["path"], fresh=True)
                 if data is None or hashlib.sha256(data).hexdigest() != p["sha256"]:
                     raise RuntimeError(f"{p['path']}: missing or SHA-256 differs")
                 docs = [json_util.loads(ln) for ln in gzip.decompress(data).decode().splitlines() if ln]

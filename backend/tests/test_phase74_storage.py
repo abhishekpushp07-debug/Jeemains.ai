@@ -179,7 +179,7 @@ def test_backup_and_restore_drill_round_trip(monkeypatch):
     assert man["collections"][f"backupsrc_{TAG}"]["count"] == 250
     monkeypatch.setattr(supa, "listing", lambda b, p, limit=1000: [{"name": "2026-12-21"}])
     real_get = supa.get
-    monkeypatch.setattr(supa, "get", lambda b, p, timeout=30.0: real_get(b, p.replace(f"envx/daily", f"{PFX}/daily")))
+    monkeypatch.setattr(supa, "get", lambda b, p, timeout=30.0, fresh=False: real_get(b, p.replace(f"envx/daily", f"{PFX}/daily"), fresh=fresh))
     res = backup74.drill(env="envx")
     assert res["counts_equal"] == res["collections"] == 1 and not res["differ"]
     assert res["scratch_dropped"] not in MongoClient(os.environ["MONGO_URL"]).list_database_names()
