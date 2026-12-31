@@ -142,3 +142,10 @@
 - **Commit**: 0b40d426bb493612bd42842f63b4c06d72b91aa2 (working tree)
 - **Date**: 2026-12-22T06:43:57Z
 - **Files**: see /app/memory/product/phase97/report_97u.md (Follow-up 97u)
+
+## Phase 141 — simple clean glass UI (frontend /app/frontend)
+- **Commit**: d6beef0c (UI), 8abcd480 (exam cards + evidence)
+- **Date**: 2026-12-31
+- **Changes**: plain backgrounds; clean glass tokens + primitives (fill + 1 rim + 1 shadow, no blur); one red accent; bigger cleaner Wit Cards viewer with "…" extras; CRED-like Home circles; Quiz key plain red circle; Match / RF / Rank decoration trimmed
+- **Files modified**: see /app/memory/product/phase141/evidence.md ("Files touched")
+- **Checks**: check-worklets 0 findings; tsc 0; expo export android (--no-bytecode) + web OK; contrast 0 under 4.5:1 (648 nodes, 30 shots); J2 1766 → 1531 ms, Wit Cards open 1894 → 1714 ms (medians, 5 runs)
