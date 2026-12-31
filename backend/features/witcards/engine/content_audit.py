@@ -213,6 +213,21 @@ def audit() -> dict:
             "counts": dict(Counter({k: len(v) for k, v in issues.items()}))}
 
 
+def fix_duplicates(W, rep: dict, n: Counter) -> None:
+    """a chapter-duplicate figure -> its previous figure, else a text box; nothing is written when that IS the current figure."""
+    for ch, _first, cid, _k in rep["issues"].get("duplicate_figure", []):
+        d = W.find_one({"id": cid}, {"_id": 0})
+        prev = d.get("figure_prev") or {}
+        fb = prev if prev.get("key") and (prev.get("source_url") or prev.get("key")) != _k else fallbacks.text_box(d)
+        if fb and fb == d.get("figure"):
+            n["duplicate unchanged (skipped)"] += 1  # Phase 136 (root): idempotent - no write, no history row when nothing changes
+            continue
+        if fb:
+            W.update_one({"id": cid}, {"$set": {"figure": fb, "figure_prev": d.get("figure")},
+                                       "$push": {"figure_history": {"event": "audit: duplicate figure in chapter replaced"}}})
+            n["duplicate replaced"] += 1
+
+
 def fix(rep: dict) -> Counter:
     W, n = db()["witcards"], Counter()
     idx = importer.chapter_index()
@@ -243,14 +258,7 @@ def fix(rep: dict) -> Counter:
         fb = d.get("figure_prev") if (d.get("figure_prev") or {}).get("key") else fallbacks.text_box(d)
         W.update_one({"id": cid}, {"$set": {"figure": fb}} if fb else {"$unset": {"figure": ""}})
         n["empty figure replaced"] += 1
-    for ch, _first, cid, _k in rep["issues"].get("duplicate_figure", []):
-        d = W.find_one({"id": cid}, {"_id": 0})
-        prev = d.get("figure_prev") or {}
-        fb = prev if prev.get("key") and (prev.get("source_url") or prev.get("key")) != _k else fallbacks.text_box(d)
-        if fb:
-            W.update_one({"id": cid}, {"$set": {"figure": fb, "figure_prev": d.get("figure")},
-                                       "$push": {"figure_history": {"event": "audit: duplicate figure in chapter replaced"}}})
-            n["duplicate replaced"] += 1
+    fix_duplicates(W, rep, n)
     ww = lambda t: {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 3}  # noqa: E731
     for hid in rep["issues"].get("hidden_id_unresolved", []):  # alias the retired card to its closest live card in the same chapter
         h = W.find_one({"id": hid}, {"_id": 0, "title": 1, "core": 1, "chapter_id": 1})
