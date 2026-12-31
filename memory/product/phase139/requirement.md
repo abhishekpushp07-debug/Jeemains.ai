@@ -43,6 +43,8 @@ Start: 587 live NEET sets, 52/82 playable (Physics 5, Chemistry 16, Botany 17, Z
 - REQ-13912 [event] When the check and the hand confirmation are done, a fresh independent 40-set review is run on a new sample. If ≤ 1/40 fail under the corrected policy, the system shall turn NEET Match ON in preview: playable chapters can start, and the rest show "Coming soon".
 - REQ-13913 [unwanted] If the Emergent key reports a low balance, then the system shall pause with "Universal Key balance low", keep its checkpoints and book $0.
 - REQ-13914 [always] The system shall keep JEE Match, BITSAT and all other features unchanged. It ships one revertible release per step, with integrity118 + bundlecheck118 + goldens 86/86 passing.
+- REQ-13915 [always] (owner, 31 Dec: "Physics bhi banwa do, phir publish karenge") The system shall run writing round 5 for the 16 NEET Physics chapters still at 0 live sets, on a new bucket `neet-match-emergent-r5` with a hard cap of $20. It uses the same pipeline and hand review as round 4, and aims at every Physics chapter with ≥ 10 live sets.
+- REQ-13916 [always] (owner, 31 Dec: "JEE Mains ke Physics NEET mein kaam nahi aayega?") Before writing new Physics sets, the system shall reuse published JEE Physics Match sets that map to the same NCERT chapter. Reused sets keep their JEE source card as provenance, pass the NMC NEET 2026 syllabus scope, the $0 guards, the chapter-wide two-fit check, the v2 tile check and a hand review, and are imported as NEET copies. The JEE sets stay unchanged. Round 5 writes only for the chapters still under 10 sets, within the same $20 cap.
 
 ## Quality requirements
 ```

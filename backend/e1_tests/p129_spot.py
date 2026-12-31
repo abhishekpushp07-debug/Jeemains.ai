@@ -1,6 +1,6 @@
 """Independent P129 check (tester): MP + PB served rows vs official PDFs, header-driven readers."""
 import re, html, subprocess, collections, hashlib, httpx
-B = "http://localhost:8001/api/rank/neet/state"; D = "/tmp/p129/"
+B = "http://localhost:8001/api/rank/neet/state"; D = "/app/backend/data/rank/pdfs/p129/"
 def get(st, **p): return httpx.get(B, params={"state": st, **p}, timeout=60).json()
 def sha(f): return hashlib.sha256(open(D + f, "rb").read()).hexdigest()
 

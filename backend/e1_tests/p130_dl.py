@@ -1,6 +1,6 @@
 """P130 tester: own reader for MCC round PDFs (Delhi DU / IP / CW quotas), position-driven on pdftotext -layout."""
 import re, hashlib, subprocess, os
-D = "/tmp/sq/dl"
+D = "/app/backend/data/rank/pdfs/sq/dl"
 ROUNDS = ["R1", "R2", "R3", "STRAY", "SPECIAL"]
 HEAD = re.compile(r"^\s*(\d+)\s+(\d+)\s+(?=\S)")
 def sha(r): return hashlib.sha256(open(f"{D}/{r}.pdf", "rb").read()).hexdigest()

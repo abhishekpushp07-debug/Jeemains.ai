@@ -1,6 +1,6 @@
 """P130b tester: own header/position reader for Rajasthan board allotment PDFs (Wayback copies, SHA-checked)."""
 import re, subprocess, hashlib, json
-D = "/tmp/p130b"
+D = "/app/backend/data/rank/pdfs/p130b"
 FILES = {"STRAY": "RJ_R4", "R5": "RJ_R5", "SPECIAL": "RJ_R6"}
 REG = "/app/memory/product/phase125/register.json"
 SNO = re.compile(r"^\s{0,8}(\d+)\s+RM\d+\s")

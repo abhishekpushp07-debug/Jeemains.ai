@@ -1,6 +1,6 @@
 """Independent P128 check (tester): TN served rows vs official Selection Committee PDFs, header-driven."""
 import re, html, subprocess, collections, httpx
-B = "http://localhost:8001/api/rank/neet/state"; D = "/tmp/p128/"
+B = "http://localhost:8001/api/rank/neet/state"; D = "/app/backend/data/rank/pdfs/p128/"
 FILES = {("GQ", "R2"): "TN_24092025032122.pdf", ("GQ", "R3"): "TN_03112025085045.pdf",
          ("G75", "R2"): "TN_24092025032550.pdf", ("MQ", "R1"): "TN_18082025015708.pdf",
          ("MQ", "R2"): "TN_24092025031752.pdf", ("MQ", "STRAY"): "TN_17112025002649.pdf"}

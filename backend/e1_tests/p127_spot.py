@@ -1,6 +1,6 @@
 """Independent P127 spot-check (tester): MH and WB served rows vs official PDFs (header-driven)."""
 import random, re, subprocess, collections, httpx
-B = "http://localhost:8001/api/rank/neet/state"; D = "/tmp/p127/"
+B = "http://localhost:8001/api/rank/neet/state"; D = "/app/backend/data/rank/pdfs/p127/"
 MHF = {"R1": "MH_f40b0a296ef2-SellList-R1-MBBS-BDS.pdf", "R2": "MH_2577090363b8-SellList_R2-MBBS-BDS.pdf",
        "R3": "MH_fe327e403564-SellList_3-MBBS-BDS.pdf.pdf", "S1": "MH_e9ff169a1884-SellList_R4-MBBS-BDS.pdf",
        "S2": "MH_81f3e1989f56-SellList_R5-MBBS-BDS.pdf", "S3": "MH_7abf83276496-SelectionList_20R6-Web.pdf",
@@ -88,7 +88,7 @@ def wb_check(rnd, n=60, seed=127):
         res.append((ok, nm, r, (max(airs), min(airs), len(airs)) if airs else None))
     return res, len(recs), g
 
-BR_FALT = "/tmp/p127/br/BR_UGMAC25_FALT.pdf"
+BR_FALT = "/app/backend/data/rank/pdfs/p127/br/BR_UGMAC25_FALT.pdf"
 def br_r1_groups():
     t = subprocess.run(["pdftotext", "-layout", BR_FALT, "-"], capture_output=True, text=True).stdout
     g = collections.defaultdict(list); hdr = None

@@ -39,7 +39,7 @@ def test_fetch_text_excluded_ai_included():
 
 
 def test_restore_drill_result():
-    out = open("/tmp/drill74.out").read() if os.path.exists("/tmp/drill74.out") else ""
+    out = open("/app/memory/product/phase151/drill74.out").read() if os.path.exists("/app/memory/product/phase151/drill74.out") else ""
     line = [ln for ln in out.splitlines() if ln.startswith("DRILL74")]
     assert line, out[-300:]
     d = json.loads(line[-1][8:])

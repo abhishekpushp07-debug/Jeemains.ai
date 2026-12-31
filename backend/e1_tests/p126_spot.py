@@ -1,6 +1,6 @@
 """Independent spot-check P126 (tester): served rows vs official PDFs, header-aware."""
 import random, re, subprocess, httpx
-B="http://localhost:8001/api/rank/neet/state"; D="/tmp/p126/"
+B="http://localhost:8001/api/rank/neet/state"; D="/app/backend/data/rank/pdfs/p126/"
 BRF={"R2":"BR_UGMAC25_SOCRANK.pdf","R3":"BR_REV_UGMAC25_TOCRANK.pdf","STRAY":"BR_UGMAC25_SVR_OCRANK.pdf"}
 KLF={"P1":"KL_mbbs_lrank_final.pdf","P2":"KL_mbbs_lrank_p2_final.pdf","P3":"KL_mbbs_lrank_p3_final2.pdf"}
 def txt(f): return subprocess.run(["pdftotext","-layout",D+f,"-"],capture_output=True,text=True).stdout
