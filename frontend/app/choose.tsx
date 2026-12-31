@@ -77,12 +77,9 @@ export default function Choose() {
 function WaterChoice({ exam, testID, style, children }: { exam: Exam; testID: string; style: StyleProp<ViewStyle>; children: React.ReactNode }) {
   const { scheme } = useTheme();
   const h = water.hue[scheme === "light" ? "light" : "dark"];
-  const wash: [string, string, ...string[]] = exam === "JEE" ? [soft(h.JEE, 0.26), soft(h.JEE, 0.08), soft(h.JEE, 0.18)] : [soft(h.NEET, 0.3), soft(h.NEET, 0.06), soft(h.JEE, 0.22)];
   return (
     <GlassCard testID={testID} radius={22} tint={h[exam]} style={style}>
-      <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.wash]}>
-        <LinearGradient colors={wash} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      </View>
+      {/* Phase 141 (REQ-14102): one clean glass card - no tinted water wash */}
       {children}
     </GlassCard>
   );
