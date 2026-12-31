@@ -37,3 +37,34 @@ def test_no_playable_chapter_below_nine():
     from collections import Counter
     n = Counter(x["chapter_id"] for x in db.match_v1_sets.find(NEET, {"chapter_id": 1}))
     assert all(v >= 9 for v in n.values()) and len(n) == 82, sorted((v, k) for k, v in n.items())[:5]
+
+
+# P153: NMC 2026 scope sweep of every live NEET set + the nichrome source card
+OFF_SCOPE = {  # (chapter prefix, anchor words) the sweep found outside the chapter's NMC 2026 topics; none may be live
+    "neet-phy-12-nuclei": ("Activity R = λN",), "neet-phy-12-magnetism-and-matter": ("Meissner effect", "Earth's magnetic field"),
+    "neet-phy-12-alternating-current": ("LC oscillations",), "neet-phy-11-kinetic-theory": ("Dulong-Petit law",),
+    "neet-chem-12-coordination-compounds": ("[Fe(CO)₅]", "Stability constant βₙ"), "neet-chem-12-electrochemistry": ("Metallic corrosion",),
+    "neet-chem-11-structure-of-atom": ("Millikan oil drop", "Thomson model"), "neet-chem-12-the-d-and-f-block-elements": ("Mischmetall", "Ln + Dilute Acid"),
+}
+
+
+def test_off_scope_anchors_not_live():
+    live = [(ch, s["anchor"]["text"]) for ch, ws in OFF_SCOPE.items() for s in db.match_v1_sets.find({"chapter_id": ch, "status": "published"}, {"anchor": 1})
+            if s["anchor"]["text"] in ws]
+    assert not live, live
+
+
+def test_p153_quarantines_have_reasons_and_floor_holds():
+    q = list(db.match_v1_sets.find({"chapter_id": {"$regex": "^neet-"}, "quarantine.release": {"$in": ["p152-beyond-source", "p153-nmc-scope"]}},
+                                   {"quarantine": 1, "status": 1}))
+    assert len(q) >= 70 and all(x["status"] == "quarantined" and "NMC NEET 2026" in " ".join(x["quarantine"]["why"]) for x in q)
+
+
+def test_nichrome_card_and_rf_corrected():
+    c = db.witcards.find_one({"id": "wc-phy12-ce-v3-037"})
+    assert "Nichrome, with its high resistivity" in c["core"] and "is used in heating elements" in c["core"]
+    assert "makes them ideal for manufacturing standard resistors" not in c["core"] and c["ncert"].startswith("NCERT Physics XII, 3.8")
+    rf = db.content_cards.find_one({"id": "c1abf6ca-3dad-4a8d-a680-c708a85591f3"})
+    assert "nichrome in heating elements" in rf["explain"]
+    s = db.match_v1_sets.find_one({"set_id": "mf-neetw-wc-phy12-ce-v3-037"})
+    assert all(f["source_quote"] in c["core"] for f in s["fact_pool"])

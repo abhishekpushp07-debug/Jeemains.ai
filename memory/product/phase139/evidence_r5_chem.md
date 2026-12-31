@@ -59,3 +59,11 @@ Everything below is pending in the preview DB. Nothing is published. A full publ
 - Two-thing anchors: Nichrome and Manganin tile → "Resistivity: relatively high"; Vinylic and aryl halides tile →
   "Halogen on an sp² carbon". 97 Physics/Chemistry two-thing anchors swept; no other tile true for only one member.
 - NEET live 1398 → 1352; every chapter ≥ 9. Guard test `tests/test_phase152.py`.
+
+## P153 NMC 2026 scope sweep ($0) — release mr-8e863f0d422f
+- All 1352 live NEET sets reviewed by anchor against their own chapter's NMC topics; candidate sets read in full plus a tile
+  keyword scan (radioactivity, corrosion, carbonyls, Earth's magnetism, p-Block compounds …). 30 quarantined (reasons in
+  scope153_apply.py), 0 trims needed, 2 P152 quarantines restored (carboxylic-acid reactions are in the unit scope).
+- No chapter fell below 9. NEET live 1352 → 1324.
+- Wit Card wc-phy12-ce-v3-037 hand edit (core + insight) and Rapid Fire c1abf6ca explanation, content release p153-wc-nichrome
+  via quality.export (1 Wit Card + 1 Rapid Fire changed).
