@@ -149,3 +149,10 @@
 - **Changes**: plain backgrounds; clean glass tokens + primitives (fill + 1 rim + 1 shadow, no blur); one red accent; bigger cleaner Wit Cards viewer with "…" extras; CRED-like Home circles; Quiz key plain red circle; Match / RF / Rank decoration trimmed
 - **Files modified**: see /app/memory/product/phase141/evidence.md ("Files touched")
 - **Checks**: check-worklets 0 findings; tsc 0; expo export android (--no-bytecode) + web OK; contrast 0 under 4.5:1 (648 nodes, 30 shots); J2 1766 → 1531 ms, Wit Cards open 1894 → 1714 ms (medians, 5 runs)
+
+## Phase 141 revision 2 — Apple-style clear glass, original colours kept (frontend /app/frontend)
+- **Commit**: 2c8727b5 (UI), evidence commit follows ("P141r2: evidence …")
+- **Date**: 2026-12-31
+- **Changes**: Home 2-column tiles back with the owner's icons (icon-only cutouts of his tile art, assets/images/tiles, light + dark) and coloured live words on clear glass (fill + thin light hairline + one soft shadow); story-ring bubble art in a static thin ring; Rank objects in their card colours; red Quiz key + gold QUIZ; royal-blue headings / accent / CTA (navy: white + periwinkle); Match teal / pink inks + colour orbs; RF flat buttons + clear sheet; clearer glass tokens app-wide
+- **Files modified**: app/(tabs)/home.tsx, src/explore/ExploreGrid.tsx, src/home/{FeatureCard,StoriesRow}.tsx, src/jl/rapid/{arena,ui}.tsx, src/match/ui/{world.ts,portal/MatchBubble.tsx,setup/SubjectChips.tsx}, src/nav/GlassTabBar.tsx, src/objects/{GlassObjects,StoryRing}.tsx, src/stories/FormulaRings.tsx, src/theme.ts, src/witcards/SubjectArt.tsx, assets/images/tiles/* (18 webp)
+- **Checks**: worklets 0 findings; tsc 0; web + android (--no-bytecode) export OK; contrast 0 under 4.5:1 (231 nodes, shots/rev2); J2 1543 / 1529 ms, JW 1607 / 1585 ms (P141 after re-run 1535 / 1763)

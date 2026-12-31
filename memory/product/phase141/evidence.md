@@ -109,3 +109,115 @@ The last fix (choose.tsx, the first-run exam cards) landed after these runs; it 
 - Not run on a physical Android / iOS device; checked on the web build and the Android export only.
 - Some now-unused code stays in place (StoryRing's spin / shine helpers, World's Background, LiquidOrb) to keep the diff
   small; nothing renders it.
+
+# Revision 2 (owner, 31 Dec 23:28): Apple-style clear glass, original colours kept (REQ-14111..14115, JRN-14107..14109)
+
+Owner: "Colour design sab sahi hai tiles ka, bas clean transparent ho tiles, side se bas halka border. Mera pehle wala
+attachment bhul jao. Ekdum Apple UI." The CRED reference is dropped; UI commit **2c8727b5**.
+
+## What changed
+- **Home Explore tiles (REQ-14111/14112, JRN-14107)**: the original 2-column large rounded-square tiles are back. They use the
+  original gridLayout: the owner's tile shape, 3 columns at 560-1099 px and a shelf of 6 at 1100 px and up. Each tile is clear
+  glass: fill white 0.5 in light mode, white 0.035 in dark mode. It has one 1 px hairline, a faint line of the subject's colour
+  (alpha 0.22 light, 0.26 dark), and one very soft shadow. There is no bevel, frost, sparkle, wash, inner shade, gloss or glow.
+  The owner's colourful icons sit above the coloured word, and English and LR keep their "Soon" pill in the top-right corner.
+  Taps are unchanged: a subject opens /subject/..., a "Soon" tile shows the note. Both were checked on the live preview.
+- **How the icons were made**: the old tiles were the owner's bitmaps, with the bevelled frosted slab baked in together with the
+  icon and the printed word. Neither the repo, its git history nor the asset host has an icon-only file. So each icon is a
+  **cutout of the existing asset**, made by `cutout_r2.py` (numpy + PIL, settings in `cutout_r2.json`):
+  - It fits the slab's smooth inner background (a robust 2-D polynomial) and un-mixes every pixel against it, using
+    C = B + a(F - B). The icon's own colours are kept; nothing is redrawn or recoloured.
+  - It finds the icon as the biggest blob in the blurred difference map and drops the printed word. LR's word sits close to its
+    puzzle piece, so LR is cut just above the word.
+  - It crops one fixed 640/1600 window around each icon, so the icons keep their sizes relative to each other and to the tile
+    (the puzzle stays small and the atom stays large).
+  - Output is a 320 px webp with alpha. The light set reproduces the icon exactly on the white slab. The dark set uses a steeper
+    alpha (k = 26), so the pale glass icons keep their light colours on navy instead of turning see-through.
+  - The 18 files (9 icons × light/dark) are bundled in `assets/images/tiles/`. All 18 are in the Android export.
+- **Coloured words**: the printed word is now live text in the word's own colour, picked for ≥ 4.5:1 on the clear tile. Red is
+  #C8231B light / #FF7A6E dark, Zoology blue #1C66C4 / #8CC2FF, Botany green #23782A / #7FDB88. The words read as the owner's
+  tiles print them: Physics, Chemistry, Maths, English, LR, College (and Botany, Zoology, Profile for NEET).
+- **Image weight on Home** (the six tiles one exam shows), all ≤ before:
+
+  | | Before (Phase 140, `/api/art/v1/ca/1024` webps) | Revision 2 light | Revision 2 dark |
+  |---|---|---|---|
+  | JEE tiles | 177,074 B | 88,216 B | 84,950 B |
+  | NEET tiles | 164,152 B | 94,250 B | 89,086 B |
+
+  The bundle carries all 18 files: 262,492 B in total; one exam in one mode uses 85–94 KB of them.
+- **Original colours restored (REQ-14113/14115, JRN-14108)**:
+  - **Story rings**: the owner's bubble art is back (Formula star, Dream target, ∞ Match, English, LR, subjects). The Formula
+    star placeholder is gold → pink again and Match's ∞ is purple again.
+  - **Ring frame**: a clean thin ring (2.5 px band in the original colours, a calm grey once seen), a 2.5 px gap of the page,
+    then the face. It is drawn static: no turn, shine, gloss or glow (decorative motion stays off app-wide, REQ-13336). The red
+    unread dot from Phase 141 is gone. Rings are 70 px again.
+  - **Rank cards**: the glass objects are back with an `accent` prop in each card's original colour. Cut off is teal
+    #12808C / #5FD3E0, Rank World is blood red #C21D3D / #FF7D93, Target is tangerine #E0701A / #FFA24D. The cards themselves
+    stay clean glass (no coloured skin) and the dial's needle is still.
+  - **Quiz key**: a static red circle (#D3263A) with a light 1 px hairline, one soft neutral shadow (the red-tinted halo is gone)
+    and a white icon. "QUIZ" is in the original gold again (#9A6412 light, #FFC24D dark), with no glow.
+  - **Headings and text**: the light palette's text is the original royal blue again (#2341B0, #3B4C86, #4A5A8E), so "Good
+    evening", "Explore" and the card titles are blue. The accent is the original blue one shade deeper (#4A63D6, for 4.5:1) and
+    the main button is the royal-blue pill. Navy restores white headings, #DFE4FF / #C4C9E5 secondary text, the #A9BCFF accent
+    and a flat #2363EB main button.
+  - **Section titles**: "Explore" is a normal-case section title again, and the Rank cards' eyebrow lost its extra spacing.
+  - **Match**: the worlds' teal (JEE) and pink (NEET) inks, accents, bars, tabs and board hairline are back on the plain page.
+    The main button is a flat pill in the world's deep accent (#06737A / #B00C5C, white words ≥ 4.5:1). The subject tabs have
+    their colour orbs again (static gradient, white icon) and a thin rim in the subject's colour while chosen. The Phase 141
+    deep moves/time badges are kept for their contrast.
+  - **Wit Cards insides**: the teal / pink hue and the chosen-chip inks are back, and the water ink is the original deep
+    blue-slate.
+- **Apple style everywhere else (REQ-14114, JRN-14109)**:
+  - The light page is one calm #F2F4F8 (iOS grouped grey) and dark is one #0A0E1A.
+  - All glass is clearer, with a thin light hairline:
+    - light glassTop 0.78 → 0.55, Wit Card 0.86 → 0.66, water sheets 0.8 → 0.6, dock 0.82 → 0.72;
+    - dark fills 0.06 → 0.05, rims 0.12 → 0.14;
+    - light rims are a faint blue-grey (30,45,110 at 0.09-0.10).
+  - Rapid Fire buttons lost their raised lip, gradient face and text shadow (flat face, thin line). The RF sheet is clear dark
+    glass (#161B2A 0.96, white 0.14 hairline).
+  - Kept from Phase 141: no live blur, sheen, glow or sweeps; fill + one hairline + one shadow; the big Wit Cards viewer card
+    with "…" for extras. Phase 138's chooser and the Match engine and state were not touched.
+
+## Screenshots (after, `shots/rev2/`)
+- At 390 px, in light and dark: `<scheme>_390_home.png`, `_viewer.png`, `_match.png` (Match first screen),
+  `_rf-question.png` and `_sheet.png` (the Rapid Fire leave sheet).
+- At 760 px: `<scheme>_760_home.png`, plus `_760_viewer.png` as an extra.
+- These were taken with `shots141.mjs` on the exported web build, as a guest.
+- The Home Rank cards (the coloured objects) were checked by scrolling on the live preview. That shot is not saved in `rev2/`.
+
+## Contrast (`contrast141.py rev2` → `shots/rev2/contrast.json`)
+- **231 text nodes checked; 0 under 4.5:1.**
+- Not checked: text inside images (the wordmark, the owner's ring bubble pills and formula pictures). The Match setup's
+  disabled Quick Match / Challenge buttons sit at 50% opacity (disabled state) and are skipped by the check.
+
+## Timing (`j141.mjs`, Phase 135 method, 5 runs each, medians, guest)
+
+| Build | Home repeat open (J2) | Wit Cards open (JW) |
+|---|---|---|
+| Phase 141 after (reported then) | 1531 ms | 1714 ms |
+| Phase 141 after, re-run this session (`runs/p141after_recheck.json`) | 1535 ms | 1763 ms |
+| **Revision 2, run 1** (`runs/rev2.json`) | 1543 ms | 1607 ms |
+| **Revision 2, run 2** (`runs/rev2_run2.json`) | 1529 ms | 1585 ms |
+
+- **J2**: the same as Phase 141 within run-to-run noise. Revision 2 sits 6 ms under to 12 ms over the Phase 141 numbers, and the
+  runs spread over ±40 ms.
+- **JW**: faster.
+- The tile icons load after Home's first paint, as the owner art did before.
+
+## Checks
+- `node scripts/check-worklets.js`: **Worklet check passed (492 files)**, zero findings. No animation was added.
+- `tsc --noEmit -p .`: 0 errors.
+- `npx expo export --platform web`: exported (/tmp/p141r2/web).
+- `npx expo export --platform android --no-bytecode`: exported (/tmp/p141r2/android), with all 18 tile icons in its assets.
+- eslint on the touched files: 0 errors, 6 warnings. The warnings are unused helpers that were already unused before this
+  revision, and the duplicate expo-router import in home.tsx.
+- No dependencies, fonts, images or native config were added (the icons are cutouts of the owner's existing art). No backend,
+  data, tests or API changes.
+
+## Open
+- The cutouts are image processing, not the owner's own icon-only exports. The pale glass icons (English book + A, the College
+  cap) are faint by nature, as on his slabs; in dark mode they read lighter but stay delicate. If he has icon-only files, each
+  swap is one line in `ExploreGrid.tsx` (ART).
+- Rank's own screens (`src/jl`) keep their own design system. The Rapid Fire question card keeps its dark card art.
+- Match stays light in dark mode, as before.
+- Not run on a physical Android / iOS device: checked on the web build, the live web preview and the Android export only.
