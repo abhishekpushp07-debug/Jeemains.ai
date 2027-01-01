@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { shareLink } from "@/src/share/link";
 import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "@/src/kit/Gradient";
@@ -51,7 +52,7 @@ export function CrownShare({ s, onBack }: { s: CrownShareInfo; onBack: () => voi
   const [busy, setBusy] = useState(false), [note, setNote] = useState("");
   const caption = (s.cabinet ? `👑 I'm a ${s.crown.won}× Knockout Cup champion on Wit Cards Rapid Fire!\nLatest title: ${s.label}. Think you’re faster? Beat me!`
     : `👑 I just won my ${s.no === 1 ? "first" : ordinal(s.no)} ${s.night ? "Cup Night" : "Knockout Cup"} on Wit Cards Rapid Fire!\n${s.size} players · ${s.label}. Think you’re faster? Beat me!`)
-    + `${code ? `\nMy Friend Code: ${prettyCode(code)}` : ""}\nhttps://the website`;
+    + `${code ? `\nMy Friend Code: ${prettyCode(code)}` : ""}\n${shareLink()}`;
   const send = async () => {
     setBusy(true); setNote("");
     try { setNote((await shareCard(card, { caption, filename: "WitCards-Crown.png" })).note); }

@@ -181,3 +181,6 @@ store, captioned "Test photo: <college> campus (not this college)". They carry `
 
 ## Phase 135 heavy-user TEST accounts
 Deleted at "close phase 135" (30 Dec 2026); no perf135 logins exist any more.
+
+## Phase 144 (player report + block)
+- Uses the fixed TEST accounts test-1 (reporter / blocker) and test-2 (the second account, reported / blocked), plus test-3 for the daily-limit check. Phones and PINs are as listed above for test-1..test-3 (`features/accounts/test_accounts.py`). `tests/test_phase144_moderation.py` cleans the reports and blocks between them before and after each run.

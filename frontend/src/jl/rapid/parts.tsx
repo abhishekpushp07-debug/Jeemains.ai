@@ -1,4 +1,6 @@
 import React from "react";
+import { PlayerMenu } from "@/src/moderation/PlayerMenu";
+import { shownName, useBlocked } from "@/src/moderation/store";
 import { Pressable, StyleSheet, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useRouter } from "expo-router";
@@ -29,15 +31,20 @@ export function WingedFace({ p, diamonds, size = 104, testID }: { p: Person; dia
   </View>;
 }
 
-export function PersonRow({ p, sub, right, onPress, testID, selected }: { p: Person; sub?: string; right?: React.ReactNode; onPress?: () => void; testID?: string; selected?: boolean }) {
+export function PersonRow({ p, sub, right, onPress, testID, selected, menu = true }: { p: Person; sub?: string; right?: React.ReactNode; onPress?: () => void; testID?: string; selected?: boolean; menu?: boolean }) {
+  const { pids } = useBlocked(); // Phase 144: a blocked player reads "Blocked player"; "…" = Report / Block
+  const name = shownName(pids, p.pid, p.name || "Player");
+  const q = p as { you?: boolean; bot?: boolean };
+  const other = menu && !!p.pid && !q.you && !q.bot;
   return <Glitter testID={testID} radius={18} sparkles={1} inner={[styles.row, selected && styles.rowOn]}>
-    <Pressable onPress={onPress ? () => { tap(); onPress(); } : undefined} disabled={!onPress} accessibilityRole="button" accessibilityLabel={`${p.name || "Player"}${crownText(p.crown)}`} accessibilityState={{ selected: !!selected }} style={styles.rowMain}>
+    <Pressable onPress={onPress ? () => { tap(); onPress(); } : undefined} disabled={!onPress} accessibilityRole="button" accessibilityLabel={`${name}${crownText(p.crown)}`} accessibilityState={{ selected: !!selected }} style={styles.rowMain}>
       <Face p={p} />
       <View style={styles.flex}>
-        <NameLine name={p.name || "Player"} crown={p.crown} testID={testID ? `${testID}-crown` : undefined} />
+        <NameLine name={name} crown={p.crown} testID={testID ? `${testID}-crown` : undefined} />
         {sub ? <T w="bold" size={12} color={p.online ? arena.online : arena.muted} numberOfLines={1}>{sub}</T> : null}
       </View>
     </Pressable>
+    {other ? <PlayerMenu pid={p.pid as string} name={p.name || "Player"} testID={testID ? `${testID}-menu` : undefined} size={40} /> : null}
     {right}
   </Glitter>;
 }

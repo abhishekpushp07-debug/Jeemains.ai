@@ -243,6 +243,8 @@ async def add_friend(body: CodeIn, request: Request, authorization: Optional[str
     if them == uid:
         raise HTTPException(400, "That's your own code! Share it with a friend.")
     db = get_db()
+    if await blocked_between(uid, them):  # Phase 144 REQ-14406: no friend requests either way while blocked
+        raise HTTPException(403, "You can't add this player.")
     if not await are_friends(uid, them):
         for a in (uid, them):
             if await db["rf_friends"].count_documents({"uid": a}) >= MAX_FRIENDS:

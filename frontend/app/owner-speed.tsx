@@ -2,7 +2,8 @@
 // the owner opens /owner-speed and enters the admin token (OWNER_ADMIN_TOKEN). The token is kept in memory only.
 // Without a valid token the server answers 404 and this page shows nothing but the token box.
 import { useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Redirect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/src/theme";
@@ -14,7 +15,13 @@ type Err = { day: string; name: string; screen: string; surface: string; build: 
 
 const BASE = process.env.EXPO_PUBLIC_BACKEND_URL;
 
+/** Phase 144 (REQ-14402): never in a release native build (web keeps it, behind the owner token), whatever the env says. */
 export default function OwnerSpeed() {
+  if (Platform.OS !== "web" && !__DEV__) return <Redirect href="/" />;
+  return <OwnerSpeedScreen />;
+}
+
+function OwnerSpeedScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const [token, setToken] = useState("");

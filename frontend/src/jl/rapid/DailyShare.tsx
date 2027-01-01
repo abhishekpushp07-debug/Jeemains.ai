@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { shareLink } from "@/src/share/link";
 import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "@/src/kit/Gradient";
@@ -53,7 +54,7 @@ export function DailyShare({ result, onBack }: { result: DailyResult; onBack: ()
   const [busy, setBusy] = useState(false), [note, setNote] = useState("");
   const caption = `🔥 ${result.rank ? `I'm #${grouped(result.rank)} in India` : "I finished"} in today's Wit Cards All India Rapid Fire!\n`
     + `${result.correct}/${result.total} cards right in ${secs(result.ms)} · ${grouped(result.players)} player${result.players === 1 ? "" : "s"} today.\n`
-    + `Same ${result.total} PCM cards for every JEE student. Can you beat me?${code ? `\nMy Friend Code: ${prettyCode(code)}` : ""}\nhttps://the website`;
+    + `Same ${result.total} PCM cards for every JEE student. Can you beat me?${code ? `\nMy Friend Code: ${prettyCode(code)}` : ""}\n${shareLink()}`;
   const send = async () => {
     setBusy(true); setNote("");
     try { setNote((await shareCard(card, { caption, filename: "WitCards-All-India.png" })).note); }

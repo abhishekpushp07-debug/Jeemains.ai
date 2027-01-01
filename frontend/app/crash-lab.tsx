@@ -18,7 +18,7 @@ export default function CrashLab() {
   const [saved, setSaved] = useState(false);
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
-  if (process.env.EXPO_PUBLIC_DEV_ROUTES !== "1" || !PREVIEW_BACKEND) return <Redirect href="/" />;
+  if (!__DEV__ || process.env.EXPO_PUBLIC_DEV_ROUTES !== "1" || !PREVIEW_BACKEND) return <Redirect href="/" />; // Phase 144 REQ-14402: never in a release build
   if (boom) throw new Error("crash-lab: test render error");
   const fatal = () => {
     void noteFatalForTest(new Error("crash-lab: test fatal crash")).then(() => {

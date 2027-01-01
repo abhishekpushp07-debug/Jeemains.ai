@@ -1,5 +1,7 @@
 // Trophy Room boards (REQ-482, 490–497; the old app's Leagues.tsx and TrophyTab ranks): the All India XP board, the
 // Friends League (with last week's podium) and Gang War legends. Tapping a row opens that player's profile.
+import { PlayerMenu } from "@/src/moderation/PlayerMenu";
+import { shownName, useBlocked } from "@/src/moderation/store";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import Animated, { FadeInUp, FadeOut } from "react-native-reanimated";
@@ -54,16 +56,19 @@ function BoardRow({ r, sub, value, testID }: { r: Row; sub: string; value: strin
   const { colors } = useTheme();
   const router = useRouter();
   const medal = r.rank <= 3 && ((r.xp ?? r.score ?? 0) > 0) ? [colors.gold, colors.silver, colors.ruby][r.rank - 1] : null;
+  const { pids } = useBlocked();
+  const name = shownName(pids, r.pid, r.name); // Phase 144: "Blocked player" to the blocker
   return (
-    <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={`${r.name}, rank ${r.rank}`} onPress={() => router.push(`/rapid/player/${r.pid}`)}
+    <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={`${name}, rank ${r.rank}`} onPress={() => router.push(`/rapid/player/${r.pid}`)}
       style={[styles.row, r.you ? { backgroundColor: colors.sapphireFill, borderColor: colors.sapphire } : { borderColor: "transparent" }]}>
       <View style={styles.rank}>{medal ? <Icon name="medal" size={20} color={medal} filled /> : <T variant="label" tone="secondary" style={styles.num}>{`#${r.rank}`}</T>}</View>
       <Avatar avatar={r.avatar} frame={r.frame} size={36} />
       <View style={styles.flex}>
-        <NameWithCrown name={r.you ? `${r.name} (you)` : r.name} crown={r.crown} />
+        <NameWithCrown name={r.you ? `${r.name} (you)` : name} crown={r.crown} />
         <T variant="caption" tone="tertiary" numberOfLines={1}>{sub}</T>
       </View>
       <T variant="label" style={[styles.num, { color: r.you ? colors.sapphire : colors.text }]} numberOfLines={1}>{value}</T>
+      {!r.you && r.pid ? <PlayerMenu pid={r.pid} name={r.name} avatar={r.avatar} testID={`${testID}-menu`} size={40} /> : null}
     </PressScale>
   );
 }

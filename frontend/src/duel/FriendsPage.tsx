@@ -1,6 +1,7 @@
 // The arena's Gang tab is the Friends page in Phase 15 (the old app's GangTab / FriendCodeBox): your Friend Code with
 // Copy and WhatsApp share, add a friend by code (preview first), duel by a 6-character code, challenge up to 4 friends
 // to a match room, and the friends list (online first) with swipe actions to remove or block. Guests too (Phase 37a).
+import { PlayerMenu } from "@/src/moderation/PlayerMenu";
 import * as Clipboard from "expo-clipboard";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
@@ -166,6 +167,7 @@ function Signed() {
                 <View style={styles.online}><View style={[styles.dot, { backgroundColor: f.online ? colors.emerald : colors.hairline }]} /><T variant="caption" tone="tertiary">{f.online ? "Online" : "Offline"} · Level {f.level}</T></View>
               </View>
               <Icon name={on ? "check" : "bolt"} size={18} color={on ? colors.sapphire : colors.textTertiary} />
+              <PlayerMenu pid={f.pid} name={f.name} testID={`friend-menu-${f.pid}`} size={40} />
             </GlassCard>
           </SwipeRow>
         );

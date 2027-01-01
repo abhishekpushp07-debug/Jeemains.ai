@@ -230,6 +230,9 @@ async def create(body: CreateIn, request: Request):
     name, phone = (body.name or "").strip(), clean_phone(body.phone)
     if not valid_name(name):
         return fail(400, "Enter your name (2–30 letters)")
+    from features.moderation.router import name_is_abusive
+    if name_is_abusive(name):  # Phase 144 REQ-14410: the gang-name abuse blocklist
+        return fail(400, "Please pick a different name.")
     if not PHONE.match(phone):
         return fail(400, "Enter a valid 10-digit mobile number")
     problem = pin_problem(body.pin, body.pin2)

@@ -1,5 +1,7 @@
 // Match pieces (the old app's MatchParts / MatchResult, in Wit Cards glass): avatars, the entry show, the live score
 // strip and the result ("VICTORY" / "IT'S A TIE" / "GOOD FIGHT", tie-break and left-the-match lines, review, Badla).
+import { PlayerMenu } from "@/src/moderation/PlayerMenu";
+import { shownName, useBlocked } from "@/src/moderation/store";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
@@ -86,6 +88,7 @@ export function verdictOf(d: Duel): string {
 }
 
 export function MatchResult({ d, onAgain, onBack, onBadla, badlaBusy, badlaNote }: { d: Duel; onAgain: () => void; onBack: () => void; onBadla?: () => void; badlaBusy?: boolean; badlaNote?: string }) {
+  const { pids: blocked } = useBlocked(); // Phase 144: report / block the opponent; a blocked one reads "Blocked player"
   const { colors } = useTheme();
   const [review, setReview] = useState(false);
   const me = d.players.find((p) => p.you);
@@ -112,10 +115,11 @@ export function MatchResult({ d, onAgain, onBack, onBadla, badlaBusy, badlaNote 
             <T variant="label" tone="tertiary" style={styles.rank}>{ordinal(p.rank)}</T>
             <Avatar p={p} size={32} />
             <View style={styles.flex}>
-              <NameWithCrown name={p.you ? "You" : p.name} crown={p.crown} />
+              <NameWithCrown name={p.you ? "You" : shownName(blocked, p.pid, p.name)} crown={p.crown} />
               <T variant="caption" tone="tertiary" numberOfLines={1}>{p.bot ? "Practice rival" : p.forfeit ? "Left the match" : `Level ${p.level}${p.ms != null ? ` · ${(p.ms / 1000).toFixed(1)} s` : ""}`}</T>
             </View>
             <T variant="headline" style={{ color: p.you ? colors.sapphire : colors.textLarge }}>{p.score}</T>
+            {!p.you && !p.bot && p.pid ? <PlayerMenu pid={p.pid} name={p.name} testID={`duel-row-${k}-menu`} size={40} /> : null}
           </View>
         ))}
       </GlassCard>

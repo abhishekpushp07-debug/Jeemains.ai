@@ -69,6 +69,7 @@ export default function Me() {
           <GlassCard testID="me-account-card" style={styles.rows} tint={wHue}>
             <Row testID="me-change-name" icon="me" label="Change name" onPress={() => router.push("/rapid/player/me")} />
             <Row testID="me-change-pin" icon="lock" label="Change PIN" onPress={() => router.push("/change-pin")} />
+            <Row testID="me-blocked-players" icon="shield" label="Blocked players" onPress={() => router.push("/blocked-players")} />
             <Row testID="me-sign-out" icon="logout" label="Sign out" onPress={() => void signOut()} />
             <Row testID="me-delete-account" icon="trash" label="Delete account" onPress={() => router.push("/delete-account")} last />
           </GlassCard>

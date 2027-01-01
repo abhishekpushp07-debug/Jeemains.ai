@@ -98,7 +98,7 @@ function send() {
 
 /** once, from the root layout */
 export function startPerfMeter() {
-  if (started || !BASE) return;
+  if (started || !BASE || (Platform.OS !== "web" && !__DEV__)) return; // Phase 144 REQ-14403: no speed samples from release native builds
   started = true;
   try {
     if (WEB) {

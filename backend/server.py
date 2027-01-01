@@ -39,6 +39,8 @@ from features.home.router import router as home_router
 from features.home.service import seed_home_config
 from features.content import bootstrap as content_bootstrap
 from features.perf import router as perf_router, health as health_deep_router
+from features.moderation import router as moderation_mod
+moderation_router = moderation_mod.router
 
 
 _release_task: list = []
@@ -182,6 +184,7 @@ async def lifespan(_: FastAPI):
     for mod in (social_mod, gangs_mod, duels_mod, rooms_mod):
         await guarded(f"{mod.__name__}.indexes", mod.ensure_indexes(get_db()))
     await guarded("cups_indexes", cups_mod.ensure_indexes(get_db()))
+    await guarded("moderation_indexes", moderation_mod.ensure_indexes(get_db()))
     await guarded("invite_indexes", invite_mod.ensure_indexes(get_db()))
     await guarded("daily_indexes", daily_mod.ensure_indexes(get_db()))
     cups_mod.start_loop()  # Knockout Cups move on and Cup Night is drawn with no app open
@@ -314,7 +317,8 @@ app.include_router(telemetry.router, prefix="/api")
 app.include_router(perf_router, prefix="/api")  # Phase 106: real-phone speed meter
 app.include_router(health_deep_router, prefix="/api")  # Phase 107: /api/health/deep
 app.include_router(stories_router, prefix="/api")
-app.include_router(formula_router, prefix="/api")  # Phase 142: chapter-wise Formula (read-only, $0)
+app.include_router(formula_router, prefix="/api")
+app.include_router(moderation_router, prefix="/api")  # Phase 144: player report + block
 from features.legal.router import router as legal_router  # noqa: E402  Phase 71 (REQ-7106)
 app.include_router(legal_router, prefix="/api")
 from features.seo.router import router as seo_router  # noqa: E402  P116 (REQ-11609)

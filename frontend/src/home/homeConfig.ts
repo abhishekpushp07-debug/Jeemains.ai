@@ -1,5 +1,6 @@
 // Home config (pockets q + w, r3-j): the built-in Stories row, countdowns and share invite draw at once; the server's row from /api/app/home is
 // applied when it arrives and kept on the phone for the next offline start. Server down → built-in, no error.
+import { shareLink } from "@/src/share/link";
 import { useEffect, useState } from "react";
 
 import { getJson } from "@/src/net/api";
@@ -27,7 +28,7 @@ export const BUILT_IN_COUNTDOWN: Countdown[] = [
   { exam: "NEET", name: "NEET UG 2027", date: null, dateLabel: null, source: null, note: "Date abhi announce nahi hui", announcedOn: null },
 ];
 export const BUILT_IN_SHARE: ShareConfig = {
-  url: process.env.EXPO_PUBLIC_SHARE_URL ?? "",
+  url: shareLink(),
   message: {
     JEE: "JEE ki taiyari ke liye Wit Cards try karo: Rank, Rapid Fire aur Stories, ek hi calm app mein. {url}",
     NEET: "NEET ki taiyari ke liye Wit Cards try karo: Rank, Rapid Fire aur Stories, ek hi calm app mein. {url}",

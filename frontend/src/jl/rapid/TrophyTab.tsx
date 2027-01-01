@@ -1,4 +1,6 @@
 import React, { useCallback, useState } from "react";
+import { PlayerMenu } from "@/src/moderation/PlayerMenu";
+import { shownName, useBlocked } from "@/src/moderation/store";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { EXAM } from "@/src/jl/exam";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -35,6 +37,7 @@ function Ranks({ uid }: { uid: string }) {
 }
 
 function AllIndia({ uid }: { uid: string }) {
+  const { pids: blocked } = useBlocked(); // Phase 144: "…" = Report / Block; a blocked player reads "Blocked player"
   const router = useRouter();
   const board = useCached<any>(uid ? `u.${uid}.rfboard.${EXAM()}` : null, () => rf(`/trophy/board?exam=${EXAM()}`, uid), false);
   const reload = board.reload;
@@ -51,14 +54,15 @@ function AllIndia({ uid }: { uid: string }) {
       </View>
     </Panel> : null}
     {d?.items?.map((row: any) => <View key={row.rank}>
-      <Pressable testID={`rf-board-row-${row.rank}`} disabled={!row.pid} onPress={() => { tap(); router.push(go.player(row.pid)); }} accessibilityRole="button" accessibilityLabel={`Rank ${row.rank}, ${row.name}${crownText(row.crown)}`}><Glitter radius={18} sparkles={1} inner={[styles.row, row.you && styles.rowYou]}>
+      <Pressable testID={`rf-board-row-${row.rank}`} disabled={!row.pid} onPress={() => { tap(); router.push(go.player(row.pid)); }} accessibilityRole="button" accessibilityLabel={`Rank ${row.rank}, ${shownName(blocked, row.pid, row.name)}${crownText(row.crown)}`}><Glitter radius={18} sparkles={1} inner={[styles.row, row.you && styles.rowYou]}>
         <View style={[styles.medal, row.rank <= 3 && { backgroundColor: MEDAL[row.rank - 1], borderColor: arena.badgeInk }]}><T testID={`rf-board-rank-${row.rank}`} w="heavy" size={13} color={row.rank <= 3 ? arena.badgeInk : arena.muted}>{row.rank}</T></View>
         <Face p={row} size={40} />
         <View style={styles.flex}>
-          <View testID={`rf-board-name-${row.rank}`}><NameLine name={`${row.name}${row.you ? " (you)" : ""}`} crown={row.crown} size={14} testID={`rf-board-crown-${row.rank}`} /></View>
+          <View testID={`rf-board-name-${row.rank}`}><NameLine name={row.you ? `${row.name} (you)` : shownName(blocked, row.pid, row.name)} crown={row.crown} size={14} testID={`rf-board-crown-${row.rank}`} /></View>
           <T w="bold" size={11} color={arena.muted}>Level {row.level} · {row.wins} win{row.wins === 1 ? "" : "s"}</T>
         </View>
         <T testID={`rf-board-xp-${row.rank}`} w="heavy" size={13} color={arena.gold}>{row.xp} XP</T>
+        {row.pid && !row.you ? <PlayerMenu pid={row.pid} name={row.name} testID={`rf-board-menu-${row.rank}`} size={40} /> : null}
       </Glitter></Pressable>
     </View>)}
     {d && !d.items.length ? <Note testID="rf-board-empty">Nobody on the board yet. Play a sprint and take the first spot!</Note> : null}

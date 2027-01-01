@@ -101,7 +101,7 @@ export function MatchResult({ d, uid, historical, onDone }: { d: any; uid: strin
       {others.length ? <SectionTitle title={group ? "Players" : "Your rival"} /> : null}
       {others.map((p, i) => p.bot || !p.pid
         ? <PersonRow key={i} testID="duel-rival-practice" p={{ name: p.name, avatar: p.avatar, frame: p.frame }} sub="Practice rival" />
-        : <PersonRow key={p.pid} testID={`duel-player-${p.pid}`} p={{ name: p.name, avatar: p.avatar, frame: p.frame }} sub={`Level ${p.level ?? 1} · ${p.wins ?? 0} win${p.wins === 1 ? "" : "s"} · View profile`} onPress={() => open(p.pid!)}
+        : <PersonRow key={p.pid} testID={`duel-player-${p.pid}`} p={{ pid: p.pid, name: p.name, avatar: p.avatar, frame: p.frame }} sub={`Level ${p.level ?? 1} · ${p.wins ?? 0} win${p.wins === 1 ? "" : "s"} · View profile`} onPress={() => open(p.pid!)}
           right={friendPids.has(p.pid) ? <T testID={`duel-friend-${p.pid}`} w="heavy" size={12} color={arena.gold}>Friends ✓</T> : null} />)}
 
       <Jelly testID="duel-toggle-misses" accessibilityLabel={review ? "Hide the cards you missed" : `Review ${missed.length} missed cards`} disabled={!missed.length} onPress={() => setReview(!review)} style={styles.reviewToggle}>
