@@ -31,6 +31,8 @@ FACT_PCM = {  # hand-decided descriptive PCM chapters (REQ-14301), JEE and NEET 
 TRIVIA = re.compile(r"\b(discovered|discovery of|invented|named after|Nobel|coined|first (?:proposed|described|isolated)|proposed by|history|historical|in (?:1[6-9]|20)\d\d)\b", re.I)
 DUP_J = 0.42
 _nd = Path("/app/memory/product/phase143/not_dup.json")
+_rv = Path("/app/memory/product/phase143/review155.json")
+DROP = json.loads(_rv.read_text())["drop"] if _rv.exists() else {}  # iteration_155 hand review, one reason per card
 NOT_DUP = {tuple(x) for x in json.loads(_nd.read_text())} if _nd.exists() else set()  # hand check: lexical look-alikes that state different facts
 norm = lambda f: re.sub(r"\\[,;:!]|\s+|\\left|\\right", "", f or "")  # noqa: E731
 toks = lambda t: {w for w in re.sub(r"[^a-z0-9 ]", " ", t.lower()).split() if len(w) > 2}  # noqa: E731
@@ -74,6 +76,9 @@ for ch in chapter_index().values():
         is_formula = str(c.get("formula") or "").strip() and c.get("formula_svg") and c["id"] not in WEAK
         if is_formula or not str(c.get("gist") or "").strip():
             continue
+        if c["id"] in DROP:
+            stats["review_drop"] = stats.get("review_drop", 0) + 1
+            continue
         if TRIVIA.search(f"{c.get('title')} {c.get('gist')}"):
             stats["trivia"] += 1
             continue
@@ -100,15 +105,18 @@ for ch in chapter_index().values():
     by_topic = defaultdict(list)
     for c in kept:
         by_topic[order.get(key(c), 99)].append(c)
-    picks = [v[0] for _, v in sorted(by_topic.items(), key=lambda kv: rank(kv[1][0]))][:cap]  # coverage first, best topic first
-    rest = [c for c in kept if c not in picks]
-    picks += rest[: cap - len(picks)]
+    groups = [v for _, v in sorted(by_topic.items(), key=lambda kv: rank(kv[1][0]))]
+    picks = []  # iteration_155: round-robin over NCERT topics (best topic first), so no topic crowds the list
+    for r in range(max((len(v) for v in groups), default=0)):
+        picks += [v[r] for v in groups if r < len(v)]
+    picks = picks[:cap]
     picks.sort(key=rank)
     top[cid] = {"facts": [c["id"] for c in picks], "must_know": [c["id"] for c in picks[:10]] if kind[cid]["kind"] == "fact" else [],
                 "topics_with_facts": len(by_topic), "topics_covered": len({order.get(key(c), 99) for c in picks})}
 
 _ht = Path("/app/memory/product/phase143/hand_top.json")
 for _c, _ids in (json.loads(_ht.read_text())["chapters"] if _ht.exists() else {}).items():  # hand overrides (NMC scope)
+    _ids = [i for i in _ids if i not in DROP]
     top[_c].update(facts=_ids, must_know=_ids[:10] if kind[_c]["kind"] == "fact" else [], hand=True, topics_covered=None)
 (D / "chapter_kind.json").write_text(json.dumps({"about": "Phase 143 (REQ-14301): reviewed chapter types, one reason each", "chapters": kind}, indent=1, ensure_ascii=False))
 (D / "top_facts.json").write_text(json.dumps({"about": "Phase 143 (REQ-14302, 14306..14309, 14313): curated Top facts / Zaroori facts in rank order; "

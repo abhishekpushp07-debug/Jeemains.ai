@@ -31,7 +31,7 @@ _files: dict = {}
 
 
 def reviewed(name: str) -> dict:
-    """Phase 143: the hand-reviewed lists (weak_formulas, chapter_kind, top_facts), re-read when the file changes"""
+    """Phase 143: the hand-reviewed lists (weak_formulas, chapter_kind, top_facts, thumbs), re-read when the file changes"""
     f = DATA / f"{name}.json"
     m = f.stat().st_mtime if f.exists() else 0
     if _files.get(name, (None,))[0] != m:
@@ -100,6 +100,14 @@ def is_held(c: dict, held: dict) -> bool:
     return any(hidelist.keep_out(e, h) for e in held.get(c["id"], []))
 
 
+def thumb_ok(c: dict) -> bool:
+    """iteration_155: only a real diagram, structure or photo (reviewed rule in data/formula/thumbs.json); never a weak formula card"""
+    t, fig = reviewed("thumbs"), c.get("figure") or {}
+    if c["id"] in weak() or c["id"] in (t.get("deny_cards") or {}) or fig.get("source") in (t.get("deny_sources") or []):
+        return False
+    return fig.get("kind") != "kit" or str(fig.get("family")) not in set(t.get("deny_families") or [])
+
+
 def item(c: dict, sec: str) -> dict:
     x = {"id": c["id"], "title": c.get("title") or "", "gist": c.get("gist") or "", "sec": sec}
     if c.get("formula_svg"):
@@ -110,7 +118,7 @@ def item(c: dict, sec: str) -> dict:
     if c.get("beyond_ncert"):
         x["beyond_ncert"] = True
     fig = c.get("figure") or {}
-    if fig.get("key") and not c.get("_fig_blocked"):
+    if fig.get("key") and not c.get("_fig_blocked") and thumb_ok(c):
         x["figure"] = {"url": f"/api/witcards/fig/{fig['key']}", "w": fig.get("w"), "h": fig.get("h")}
     return x
 
@@ -170,7 +178,7 @@ async def chapter_payload(chapter_id: str) -> tuple[str, bytes, str]:
         if c.get("figure") and _is_blocked(c["figure"], blocked):
             c["_fig_blocked"] = True
     star, ssig = await stars()
-    sig = hashlib.sha256(("|".join(sorted(f"{c['id']}:{c.get('hash')}" for c in docs)) + ssig + str([_files.get(n, (0,))[0] for n in ("weak_formulas", "chapter_kind", "top_facts")])
+    sig = hashlib.sha256(("|".join(sorted(f"{c['id']}:{c.get('hash')}" for c in docs)) + ssig + str([(reviewed(n), _files[n][0])[1] for n in ("weak_formulas", "chapter_kind", "top_facts", "thumbs")])
                          + str(sorted(c["id"] for c in docs if c.get("_fig_blocked")))).encode()).hexdigest()[:24]
     hit = _cache.get(chapter_id)
     if not hit or hit[0] != sig:

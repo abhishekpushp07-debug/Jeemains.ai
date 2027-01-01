@@ -33,6 +33,8 @@ const SCREENS = [
   ['pblock', '/formula/jee-chem-12-p-block-elements', '[data-testid^="formula-item-"]'],
   ['lom', `/formula/${CH}`, '[data-testid^="formula-item-"]'],
   ['play-end', '/formula/neet-bio-12-evolution', '[data-testid^="formula-item-"]', endOf, 'NEET'],
+  ['hr', '/formula/neet-bio-12-human-reproduction', '[data-testid^="formula-item-"]', null, 'NEET'],
+  ['cc', '/formula/neet-chem-12-coordination-compounds', '[data-testid^="formula-item-"]', null, 'NEET'],
 ];
 const FOLD = ['chooser', 'botany', 'zoology-key', 'pblock', 'lom', 'play-end'];
 

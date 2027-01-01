@@ -12,7 +12,9 @@ HAND = json.loads(Path("/app/memory/product/phase143/hand_top.json").read_text()
 ND = {tuple(x) for x in json.loads(Path("/app/memory/product/phase143/not_dup.json").read_text())}
 get = lambda p: json.loads(urllib.request.urlopen("http://localhost:8001/api" + p, timeout=30).read())  # noqa: E731
 toks = lambda t: {w for w in re.sub(r"[^a-z0-9 ]", " ", t.lower()).split() if len(w) > 2}  # noqa: E731
-r = {"chapters": 0, "weak_shown_bio": 0, "weak_shown_all": 0, "dup_facts": 0, "coverage_gaps": 0, "over_cap": 0, "text_mismatch": 0, "must_know_wrong": 0}
+THUMB = json.loads((D / "thumbs.json").read_text())
+DENYF = set(THUMB["deny_families"])
+r = {"thumbs": 0, "thumbs_fact_led": 0, "bad_thumbs": 0, "chapters": 0, "weak_shown_bio": 0, "weak_shown_all": 0, "dup_facts": 0, "coverage_gaps": 0, "over_cap": 0, "text_mismatch": 0, "must_know_wrong": 0}
 tops, zar, kinds = [], [], {}
 for ch in chapter_index().values():
     if ch["exam"] not in ("JEE", "NEET"):
@@ -24,9 +26,15 @@ for ch in chapter_index().values():
     w = sum(1 for x in shown if x["id"] in WEAK)
     r["weak_shown_all"] += w
     r["weak_shown_bio"] += w if "-bio-" in ch["id"] else 0
-    cards = {c["id"]: c for c in db.witcards.find({"id": {"$in": [x["id"] for x in shown + p["facts"]]}}, {"_id": 0, "id": 1, "title": 1, "gist": 1})}
+    cards = {c["id"]: c for c in db.witcards.find({"id": {"$in": [x["id"] for x in shown + p["facts"]]}}, {"_id": 0, "id": 1, "title": 1, "gist": 1, "figure": 1})}
     r["text_mismatch"] += sum(1 for x in shown + p["facts"] if x["title"] != cards[x["id"]].get("title") or x["gist"] != (cards[x["id"]].get("gist") or ""))
     f = p["facts"]
+    for x in f:  # iteration_155: a thumbnail only for a real diagram / structure / photo, never text-only, formula or value chips
+        if x.get("figure"):
+            fg = cards[x["id"]].get("figure") or {}
+            r["thumbs"] += 1
+            r["thumbs_fact_led"] += p["kind"] == "fact"
+            r["bad_thumbs"] += x["id"] in WEAK or fg.get("source") in THUMB["deny_sources"] or (fg.get("kind") == "kit" and str(fg.get("family")) in DENYF)
     (tops if p["kind"] == "fact" else zar).append(len(f))
     r["over_cap"] += len(f) > (50 if p["kind"] == "fact" else 30)
     for i, a in enumerate(f):

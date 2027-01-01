@@ -41,15 +41,16 @@
 - Instead I hand-composed 3 sets per chapter (`thin143.py`). Every tile quotes a live NEET Wit Card of the chapter word-for-word (`source_card_id` + `source_quote`). I added conflict pairs by hand for close siblings and ran the automatic conflict pass.
 - Preview release: `p143-thin-hand` → match release `mr-5fd4e591f671`.
 
-| chapter | live | added | POST /sessions | deck |
+| chapter | live | added | POST /sessions | deck (rules 3.0.0) |
 |---|---|---|---|---|
-| neet-bio-11-biological-classification | 12 | 3 | 201 | 4 |
-| neet-bio-11-structural-organisation-in-animals | 12 | 3 | 201 | 4 |
-| neet-bio-12-biotechnology-and-its-applications | 12 | 3 | 201 | 4 |
-| neet-bio-12-organisms-and-populations | 12 | 3 | 201 | 4 |
-| neet-phy-11-mechanical-properties-of-solids | 12 | 3 | 201 | 4 |
-| neet-phy-11-motion-in-a-straight-line | 12 | 3 | 201 | 4 |
+| neet-bio-11-biological-classification | 12 | 3 | 201 | 3 sets at level 10–30 (4 at level 40+) |
+| neet-bio-11-structural-organisation-in-animals | 12 | 3 | 201 | 3 sets at level 10–30 (4 at level 40+) |
+| neet-bio-12-biotechnology-and-its-applications | 12 | 3 | 201 | 3 sets at level 10–30 (4 at level 40+) |
+| neet-bio-12-organisms-and-populations | 12 | 3 | 201 | 3 sets at level 10–30 (4 at level 40+) |
+| neet-phy-11-mechanical-properties-of-solids | 12 | 3 | 201 | 3 sets at level 10–30 (4 at level 40+) |
+| neet-phy-11-motion-in-a-straight-line | 12 | 3 | 201 | 3 sets at level 10–30 (4 at level 40+) |
 
+- The first run posted rules 2.0.0 at level 40 (deck 4). Under the current rules 3.0.0 a normal round deals **3 sets** (levels 10, 20 and 30 were checked); 4 only from level 40.
 - NEET live sets: 1324 → **1342**. No chapter fell short, and nothing was spent.
 
 ## Checks
@@ -59,3 +60,86 @@
   - p136 "an unplayable NEET Physics chapter exists": now skips, because every one is playable.
   - p139 iter150 `chem12-apae-v3-126`: accepts its documented P152 scope quarantine.
   - release r1 backup env: expects `production`, the intended result of the iteration_151 fix.
+
+
+## iteration_155 fixes ($0, no AI calls, preview only)
+
+### 1. Top facts quality: a stricter hand review of all 46 fact-led chapters
+- Dropped the tester's 17 bad ids: hr-v3-185/157/184/158, bpap-v3-092/093/010/014/083/003, cc-v3-168/075/113/070, pbe-v3-176/016, pk-v3-099.
+- I then read every Top facts list by hand in three passes: the current lists, then the first refills, then the second refills. I dropped near-duplicate clusters, trivia / numbers-only, history, off-NMC 2026 and vague facts. Each drop has a reason in `review155.json`: **650 cards**, or 782 chapter listings, because the 7 Chemistry chapters are shared by JEE and NEET.
+- Refill: `curate143.py` now ranks with a round-robin over NCERT topics, so no topic crowds the list (Plant Kingdom had 36/50 algae facts; now every group gets its turn). The dropped cards' places went to the next-best in-scope facts, and those refills were reviewed in the later passes.
+- After the third pass every fact-led list is frozen in `hand_top.json`, so no unreviewed card can refill it. Lists can have fewer than 50 when a chapter lacks 50 strong facts: min 16 / median 48.5 / max 50.
+- Must know: I hand-picked the top 10 for 11 chapters where the ranked top 10 leaned on examples or side facts: Animal Kingdom, Biomolecules, Body Fluids, Breathing, Locomotion, Structural Organisation, Living World, Biodiversity, Ecosystem, Microbes, Coordination.
+- NEET p-Block: Group 14, Group 16 and Trends have no in-scope fact card left. This is recorded with reasons in `hand_top.json`; those topics' trends are in the Formulas tab.
+
+| chapter | facts before → after | dropped from old list | Must know | thumbnails before → after |
+|---|---|---|---|---|
+| jee-chem-11-classification-of-elements-and-periodicity-in-properties | 50 → 41 | 24 | 10 | 50 → 10 |
+| jee-chem-11-organic-chemistry-some-basic-principles-and-techniques | 50 → 47 | 3 | 10 | 50 → 28 |
+| jee-chem-12-biomolecules | 50 → 50 | 2 | 10 | 50 → 35 |
+| jee-chem-12-coordination-compounds | 50 → 50 | 6 | 10 | 50 → 19 |
+| jee-chem-12-p-block-elements | 50 → 49 | 2 | 10 | 50 → 25 |
+| jee-chem-12-principles-related-to-practical-chemistry | 50 → 43 | 5 | 10 | 50 → 27 |
+| jee-chem-12-the-d-and-f-block-elements | 50 → 44 | 11 | 10 | 50 → 17 |
+| neet-bio-11-anatomy-of-flowering-plants | 50 → 49 | 4 | 10 | 50 → 10 |
+| neet-bio-11-animal-kingdom | 50 → 50 | 5 | 10 | 50 → 10 |
+| neet-bio-11-biological-classification | 50 → 50 | 0 | 10 | 50 → 19 |
+| neet-bio-11-biomolecules | 50 → 48 | 2 | 10 | 50 → 29 |
+| neet-bio-11-body-fluids-and-circulation | 50 → 50 | 1 | 10 | 50 → 29 |
+| neet-bio-11-breathing-and-exchange-of-gases | 50 → 50 | 5 | 10 | 50 → 29 |
+| neet-bio-11-cell-cycle-and-cell-division | 50 → 47 | 12 | 10 | 50 → 30 |
+| neet-bio-11-cell-the-unit-of-life | 50 → 50 | 8 | 10 | 50 → 31 |
+| neet-bio-11-chemical-coordination-and-integration | 50 → 50 | 4 | 10 | 50 → 26 |
+| neet-bio-11-excretory-products-and-their-elimination | 50 → 50 | 6 | 10 | 50 → 19 |
+| neet-bio-11-locomotion-and-movement | 50 → 49 | 13 | 10 | 50 → 27 |
+| neet-bio-11-morphology-of-flowering-plants | 50 → 49 | 5 | 10 | 50 → 21 |
+| neet-bio-11-neural-control-and-coordination | 50 → 48 | 10 | 10 | 50 → 38 |
+| neet-bio-11-photosynthesis-in-higher-plants | 50 → 48 | 8 | 10 | 50 → 22 |
+| neet-bio-11-plant-growth-and-development | 50 → 50 | 14 | 10 | 50 → 11 |
+| neet-bio-11-plant-kingdom | 50 → 50 | 3 | 10 | 50 → 15 |
+| neet-bio-11-respiration-in-plants | 50 → 47 | 11 | 10 | 50 → 10 |
+| neet-bio-11-structural-organisation-in-animals | 50 → 49 | 9 | 10 | 50 → 15 |
+| neet-bio-11-the-living-world | 50 → 45 | 18 | 10 | 50 → 11 |
+| neet-bio-12-biodiversity-and-conservation | 50 → 45 | 19 | 10 | 50 → 23 |
+| neet-bio-12-biotechnology-and-its-applications | 50 → 47 | 10 | 10 | 50 → 13 |
+| neet-bio-12-biotechnology-principles-and-processes | 50 → 49 | 13 | 10 | 50 → 21 |
+| neet-bio-12-ecosystem | 50 → 47 | 18 | 10 | 50 → 11 |
+| neet-bio-12-evolution | 50 → 48 | 9 | 9 | 50 → 17 |
+| neet-bio-12-human-health-and-disease | 50 → 50 | 5 | 10 | 50 → 19 |
+| neet-bio-12-human-reproduction | 50 → 50 | 5 | 10 | 50 → 28 |
+| neet-bio-12-microbes-in-human-welfare | 50 → 48 | 10 | 10 | 50 → 17 |
+| neet-bio-12-molecular-basis-of-inheritance | 50 → 49 | 1 | 10 | 50 → 24 |
+| neet-bio-12-organisms-and-populations | 50 → 46 | 22 | 10 | 50 → 16 |
+| neet-bio-12-principles-of-inheritance-and-variation | 50 → 49 | 6 | 10 | 50 → 24 |
+| neet-bio-12-reproductive-health | 50 → 47 | 17 | 10 | 50 → 15 |
+| neet-bio-12-sexual-reproduction-in-flowering-plants | 50 → 47 | 6 | 10 | 50 → 10 |
+| neet-chem-11-classification-of-elements-and-periodicity-in-properties | 50 → 41 | 24 | 10 | 50 → 10 |
+| neet-chem-11-organic-chemistry-some-basic-principles-and-techniques | 50 → 47 | 3 | 10 | 50 → 28 |
+| neet-chem-12-biomolecules | 50 → 50 | 2 | 10 | 50 → 35 |
+| neet-chem-12-coordination-compounds | 50 → 50 | 6 | 10 | 50 → 19 |
+| neet-chem-12-p-block-elements | 18 → 16 | 2 | 10 | 18 → 5 |
+| neet-chem-12-principles-related-to-practical-chemistry | 50 → 43 | 5 | 10 | 50 → 27 |
+| neet-chem-12-the-d-and-f-block-elements | 50 → 44 | 11 | 10 | 50 → 17 |
+| **all 46 fact-led** | | | | 2268 → 942 |
+
+
+### 2. Thumbnails: real diagrams, structures and photos only
+- Reviewed rule in `backend/data/formula/thumbs.json`, applied by the API in `thumb_ok`:
+  - Commons, OpenStax and LibreTexts photos and diagrams are allowed.
+  - Never shown: AI illustrations; text-only card faces (cardface, which includes every formula and value chip such as `2–2.5°C`, `4–5 cm`, `158.8 kJ/mol`); text box / table / tree / compare / flow families; 31 box-flowchart families found by a hand check of contact sheets; and any card in `weak_formulas.json`.
+- `wc-bio12-hr-v3-167` (S.P. = V_sv + V_p + V_bg) now has no thumbnail.
+- With no thumbnail the card text already uses the full width (the image is not rendered and the text column is flex: 1).
+- Tester's 5-chapter sample: 218 → 88 thumbnails; text-only 89 → 0. All 46 fact-led chapters: 2,268 → 942. All chapters including Zaroori facts: 4,941 → 2,334.
+- Fix in the same file: the page's ETag signature now re-reads the reviewed files, so an edit to them refreshes the cached pages.
+
+### Checks
+- `verify143.py` across all 157 chapters:
+  - 0 weak formulas shown, 0 duplicate facts, 0 topic gaps, 0 over the limit, 0 text mismatches, 0 wrong Must know.
+  - New check: `bad_thumbs 0` (2,334 thumbnails, 942 on fact-led pages).
+- Tests:
+  - `test_phase143` now has 5 tests, including new thumbnail and review-drop guards. With `test_phase142` and `test_phase152`: 16 passed.
+  - NEET Match suites: 49 passed, 7 skipped.
+- `tsc` exit 0; worklet check passed (496 files); Android export `--no-bytecode` exit 0. No frontend code changed.
+- Screenshots in `shots/r3/`: Plant Kingdom, Human Reproduction, Coordination, light + dark at 390.
+  - Contrast: 172 text items checked, 0 under 4.5:1.
+  - Time to first item: 802–819 ms for NEET d-and-f, 807–827 ms for JEE Application of Derivatives.
