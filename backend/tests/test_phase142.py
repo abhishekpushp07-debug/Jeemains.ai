@@ -11,7 +11,7 @@ def test_chapters_counts_and_page_agree():
     assert len(c) >= 70 and c["jee-phy-11-laws-of-motion"]["formulas"] > 3
     p = get("/formula/chapter/jee-phy-11-laws-of-motion")
     n = sum(len(t["items"]) for t in p["topics"])
-    assert n == c["jee-phy-11-laws-of-motion"]["formulas"] and len(p["facts"]) <= 20
+    assert n == c["jee-phy-11-laws-of-motion"]["formulas"] and len(p["facts"]) <= 30  # Phase 143: Zaroori up to 30
     assert all("svg" in x and "\\" not in x["title"] for t in p["topics"] for x in t["items"])  # images, never raw LaTeX in text
     assert all("svg" not in x for x in p["facts"])
 

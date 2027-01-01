@@ -25,7 +25,7 @@ def test_coverage_matches_doc():
     assert R["playable"] == sum(v[0] for v in R["subj"].values())
     import json
     rel = set(json.load(open("/app/memory/product/phase134/work/release.json"))["published"]) | set(json.load(open("/app/memory/product/phase134b/work/release.json"))["published"]) | set(json.load(open("/app/memory/product/phase139/work/r4/release.json")).get("published", []))
-    rel |= {x for r in ("r5", "chemreuse") for x in json.load(open(f"/app/memory/product/phase139/work/{r}/release.json")).get("published", [])}  # P151
+    rel |= {x for r in ("r5", "chemreuse", "p143") for x in json.load(open(f"/app/memory/product/phase139/work/{r}/release.json")).get("published", [])}  # P151
     assert db.match_v1_sets.count_documents({"set_id": {"$in": sorted(rel)}, "status": "published"}) == live
 
 

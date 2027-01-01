@@ -1,3 +1,4 @@
+import pytest
 """P136 JRN-13606/13607/13608/13609: NEET boards via the dev override (DEV_ROUTES=1 on preview), portal-off catalog, JEE unchanged."""
 import uuid
 import httpx
@@ -51,8 +52,10 @@ def test_catalog_hides_neet_while_portal_off():
 
 
 def test_not_playable_neet_chapter_is_clear_4xx():
-    unplayable = next(c["chapter_id"] for c in db.match_v1_chapters.find({"chapter_id": {"$regex": "^neet-phy-"}}, {"chapter_id": 1})
-                      if sum(1 for s in LIVE.values() if s["chapter_id"] == c["chapter_id"]) < 9)
+    unplayable = next((c["chapter_id"] for c in db.match_v1_chapters.find({"chapter_id": {"$regex": "^neet-phy-"}}, {"chapter_id": 1})
+                       if sum(1 for s in LIVE.values() if s["chapter_id"] == c["chapter_id"]) < 9), None)
+    if unplayable is None:  # since Phase 139 R5 / 153 every NEET Physics chapter has >= 9 live sets (Phase 143: >= 12 for the thin ones)
+        pytest.skip("every NEET Physics chapter is playable now")
     r = start(unplayable, "tscheck-p136-" + uuid.uuid4().hex[:10])
     assert 400 <= r.status_code < 500, (unplayable, r.status_code, r.text[:300])
     assert "error" in r.json()

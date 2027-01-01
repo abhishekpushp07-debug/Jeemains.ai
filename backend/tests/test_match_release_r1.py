@@ -125,6 +125,6 @@ def test_backup_env_follows_production_detection(monkeypatch):
     monkeypatch.setenv("COLLEGES_MODE", "production")
     assert backup74.env_prefix() == "production"
     monkeypatch.setattr(backup74, "_preview_container", lambda: True)
-    assert backup74.env_prefix() == "preview"  # the preview pod stays preview
+    assert backup74.env_prefix() == "production"  # iteration_151: production detection wins over preview files (deployed app ships them)
     monkeypatch.delenv("COLLEGES_MODE")
     assert mode.mode() == "preview"

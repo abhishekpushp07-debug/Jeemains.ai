@@ -66,9 +66,10 @@ def _st(i):
 
 
 def test_retest_specific_items_iter150():
-    for i in ("bio11-baeog-pyq-001", "chem12-apae-v3-126"):
-        s = _st(i)
-        assert s["status"] == "published" and s["beyond_ncert"]["source"].strip(), i
+    s = _st("bio11-baeog-pyq-001")
+    assert s["status"] == "published" and s["beyond_ncert"]["source"].strip()
+    s = _st("chem12-apae-v3-126")  # Phase 152 hand scope decision: methanol toxicity is outside NMC NEET 2026 -> quarantined, kept
+    assert s["status"] == "published" and s["beyond_ncert"]["source"].strip() or (s["status"] == "quarantined" and s["quarantine"]["why"])
     for i in ("chem12-e-v3-086", "bio11-pgad-v3-007"):
         assert _st(i)["status"] != "published", i
     assert not db.match_v1_sets.find_one({**Q, "fact_pool.text": {"$regex": "40%"}, "anchor.text": {"$regex": "Fuel cell"}})

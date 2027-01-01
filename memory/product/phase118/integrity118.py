@@ -143,7 +143,7 @@ _rel134b = json.loads(_p134b.read_text()) if _p134b.exists() else {"published": 
 _p139r4 = Path("/app/memory/product/phase139/work/r4/release.json")  # P139 round 4: a pending release (published after hand review)
 _rel139r4 = json.loads(_p139r4.read_text()) if _p139r4.exists() else {"published": [], "quarantined": [], "pending": []}
 # P139 round 5 (Physics reuse + writing) and the Chemistry JEE->NEET reuse: the same pending -> published records
-for _r in ("r5", "chemreuse"):
+for _r in ("r5", "chemreuse", "p143"):
     _p = Path(f"/app/memory/product/phase139/work/{_r}/release.json")
     _x = json.loads(_p.read_text()) if _p.exists() else {}
     for _k in ("published", "quarantined", "pending"):
