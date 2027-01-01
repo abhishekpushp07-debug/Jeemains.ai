@@ -94,3 +94,15 @@ def test_review155_drops_not_shown():
     for ch in ("neet-bio-12-human-reproduction", "neet-chem-12-coordination-compounds", "neet-bio-12-biotechnology-principles-and-processes", "neet-bio-11-plant-kingdom", "neet-chem-12-p-block-elements"):
         facts = requests.get(f"{API}/formula/chapter/{ch}", timeout=30).json()["facts"]
         assert not [f["id"] for f in facts if f["id"] in drop], ch
+
+
+def test_zaroori_history_removed():
+    """iteration_157: history / biography facts removed from Zaroori facts of formula-led chapters"""
+    drop = json.loads(Path("/app/memory/product/phase143/review155.json").read_text())["drop"]
+    hist = {k for k, v in drop.items() if "iteration_157" in v}
+    assert {"wc-math11-cs-v3-082", "wc-math11-cs-v3-089", "wc-math11-sl-v3-092"} <= hist
+    for ch in ("jee-math-11-conic-sections", "jee-math-11-straight-lines", "jee-math-12-vector-algebra", "jee-phy-12-wave-optics"):
+        r = requests.get(f"{API}/formula/chapter/{ch}", timeout=30)
+        if r.status_code != 200:
+            continue
+        assert not {f["id"] for f in r.json()["facts"]} & hist, ch

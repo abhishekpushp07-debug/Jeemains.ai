@@ -275,3 +275,24 @@
 - `tsc` 0; worklets passed (496 files); Android export `--no-bytecode` 0.
 - Screenshots in `shots/r4/`: Animal Kingdom, Body Fluids, Body Fluids after a fast scroll, JEE Periodicity, light + dark at 390. Contrast: 136 text items checked, 0 under 4.5:1. Time to first item 806–840 ms.
 - Left as is (not in this round's scope): a few maths Zaroori facts in formula-led chapters are history (e.g. Descartes, Leibniz). Their portraits are rejected as thumbnails, but the facts themselves remain.
+
+## iteration_157 fixes ($0, no AI calls, preview only)
+- **Thumbnails:** rejected with reasons in `thumbs.json`:
+  - `wc-bio11-bc-v3-016`: generic cell schematic.
+  - `wc-bio11-mofp-v3-050`: not clearly a coconut / fibrous mesocarp; looks like a stamped personal phone photo.
+  - `wc-bio11-ccai-v3-053`: the cortisol structure does not show the fact.
+  - `tdafbe-v3-034` and `mofp-v3-047` are kept.
+- **Zaroori facts (111 formula-led chapters):** I read every fact matching a history / biography / date / etymology check by hand. I removed history and discovery stories that the 2026 syllabus text does not list. Kept because the syllabi list them: Thomson / Rutherford / Bohr models, discovery of the sub-atomic particles in Structure of Atom, Oersted's experiment, Huygens' wave theory, Kepler's laws.
+  - The refills from the next-best ranked in-scope facts were re-checked in three passes; those passes removed 6 more history and 3 trivia facts.
+  - Decisions are in `review155.json`, reason tagged `iteration_157`.
+
+| Subject | Removed (listings / unique cards) | Refilled | Facts before → after |
+|---|---|---|---|
+| Maths | 72 / 72 | 8 | 573 → 509 |
+| Physics | 30 / 15 (JEE + NEET) | 18 | 1,364 → 1,352 |
+| Chemistry | 2 / 1 (JEE + NEET) | 2 | 838 → 838 |
+
+- **Correction to iteration_156:** my final examiner read dropped the d-and-f application trivia after the last `verify143` run, which left topic s07 with no fact. It is now recorded in `hand_top.json` `uncovered`, with the NMC / NTA reason.
+- **Checks:**
+  - `verify143` across 157 chapters: 0 weak formulas, 0 duplicates, 0 coverage gaps, 0 over the limit, 0 mismatches, 0 wrong Must know, 0 bad thumbnails, 0 duplicate images. 1,223 thumbnails in all.
+  - Tester test `e1_tests/test_tscheck_p143_r157.py` and `test_phase143` / 142 / 152: all pass.
