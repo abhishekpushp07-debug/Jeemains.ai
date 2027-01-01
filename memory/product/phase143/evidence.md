@@ -126,7 +126,7 @@
 ### 2. Thumbnails: real diagrams, structures and photos only
 - Reviewed rule in `backend/data/formula/thumbs.json`, applied by the API in `thumb_ok`:
   - Commons, OpenStax and LibreTexts photos and diagrams are allowed.
-  - Never shown: AI illustrations; text-only card faces (cardface, which includes every formula and value chip such as `2–2.5°C`, `4–5 cm`, `158.8 kJ/mol`); text box / table / tree / compare / flow families; 31 box-flowchart families found by a hand check of contact sheets; and any card in `weak_formulas.json`.
+  - Never shown: AI illustrations; text-only card faces (cardface, which includes every formula and value chip such as `2–2.5°C`, `4–5 cm`, `158.8 kJ/mol`); text box / table / tree / compare / flow families; 30 box-flowchart families found by a hand check of contact sheets; and any card in `weak_formulas.json`.
 - `wc-bio12-hr-v3-167` (S.P. = V_sv + V_p + V_bg) now has no thumbnail.
 - With no thumbnail the card text already uses the full width (the image is not rendered and the text column is flex: 1).
 - Tester's 5-chapter sample: 218 → 88 thumbnails; text-only 89 → 0. All 46 fact-led chapters: 2,268 → 942. All chapters including Zaroori facts: 4,941 → 2,334.
