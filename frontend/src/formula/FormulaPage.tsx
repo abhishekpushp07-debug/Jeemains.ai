@@ -223,7 +223,7 @@ const FactRow = memo(function FactRow({ x, n, accent, onOpen }: { x: FormulaItem
         <Chips x={x} />
       </View>
       {x.figure ? <Image testID={`formula-item-${x.id}-figure`} source={{ uri: x.figure.url.startsWith("/") ? BACKEND + x.figure.url : x.figure.url }} recyclingKey={x.id}
-        style={[styles.thumb, { borderColor: colors.hairline, backgroundColor: colors.surfaceSecondary }]} contentFit="contain" transition={120} accessibilityIgnoresInvertColors /> : null}
+        style={styles.thumb} contentFit="contain" transition={180} accessibilityIgnoresInvertColors /> : null}
     </Pressable>
   );
 });
@@ -242,7 +242,8 @@ const styles = StyleSheet.create({
   factTop: { flexDirection: "row", alignItems: "center", gap: 8 },
   num: { fontVariant: ["tabular-nums"], minWidth: 18 },
   must: { borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2 },
-  thumb: { width: 64, height: 64, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, alignSelf: "center" },
+  // iteration_156: fixed 64x64 slot (no layout jump), no frame or fill while loading, the image fades in when ready
+  thumb: { width: 64, height: 64, borderRadius: 12, alignSelf: "center" },
   svg: { alignItems: "flex-start", minHeight: 28 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   chip: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3 },

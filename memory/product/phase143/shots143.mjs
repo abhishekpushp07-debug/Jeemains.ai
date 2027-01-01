@@ -35,6 +35,10 @@ const SCREENS = [
   ['play-end', '/formula/neet-bio-12-evolution', '[data-testid^="formula-item-"]', endOf, 'NEET'],
   ['hr', '/formula/neet-bio-12-human-reproduction', '[data-testid^="formula-item-"]', null, 'NEET'],
   ['cc', '/formula/neet-chem-12-coordination-compounds', '[data-testid^="formula-item-"]', null, 'NEET'],
+  ['ak', '/formula/neet-bio-11-animal-kingdom', '[data-testid^="formula-item-"]', null, 'NEET'],
+  ['bfac', '/formula/neet-bio-11-body-fluids-and-circulation', '[data-testid^="formula-item-"]', null, 'NEET'],
+  ['bfac-fastscroll', '/formula/neet-bio-11-body-fluids-and-circulation', '[data-testid^="formula-item-"]', endOf, 'NEET'],
+  ['jee-periodicity', '/formula/jee-chem-11-classification-of-elements-and-periodicity-in-properties', '[data-testid^="formula-item-"]', null, 'JEE'],
 ];
 const FOLD = ['chooser', 'botany', 'zoology-key', 'pblock', 'lom', 'play-end'];
 

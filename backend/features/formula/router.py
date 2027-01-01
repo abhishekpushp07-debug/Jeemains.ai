@@ -100,15 +100,22 @@ def is_held(c: dict, held: dict) -> bool:
     return any(hidelist.keep_out(e, h) for e in held.get(c["id"], []))
 
 
-def thumb_ok(c: dict) -> bool:
-    """iteration_155: only a real diagram, structure or photo (reviewed rule in data/formula/thumbs.json); never a weak formula card"""
-    t, fig = reviewed("thumbs"), c.get("figure") or {}
-    if c["id"] in weak() or c["id"] in (t.get("deny_cards") or {}) or fig.get("source") in (t.get("deny_sources") or []):
+def thumb_ok(c: dict, chapter_id: str | None) -> bool:
+    """iteration_156: explicit hand-approved allow-list per chapter (data/formula/thumbs.json): a real diagram, structure or photo
+    that shows THAT fact, each picture at most once per chapter; never a weak formula card"""
+    if not chapter_id or c["id"] in weak():
         return False
-    return fig.get("kind") != "kit" or str(fig.get("family")) not in set(t.get("deny_families") or [])
+    return c["id"] in _approved(chapter_id)
 
 
-def item(c: dict, sec: str) -> dict:
+def _approved(chapter_id: str) -> set:
+    t = reviewed("thumbs")
+    if t.get("_sets") is None:
+        t["_sets"] = {k: set(v) for k, v in (t.get("approved") or {}).items()}
+    return t["_sets"].get(chapter_id, set())
+
+
+def item(c: dict, sec: str, chapter_id: str | None = None) -> dict:
     x = {"id": c["id"], "title": c.get("title") or "", "gist": c.get("gist") or "", "sec": sec}
     if c.get("formula_svg"):
         x["svg"] = c["formula_svg"]
@@ -118,7 +125,7 @@ def item(c: dict, sec: str) -> dict:
     if c.get("beyond_ncert"):
         x["beyond_ncert"] = True
     fig = c.get("figure") or {}
-    if fig.get("key") and not c.get("_fig_blocked") and thumb_ok(c):
+    if fig.get("key") and not c.get("_fig_blocked") and thumb_ok(c, chapter_id):
         x["figure"] = {"url": f"/api/witcards/fig/{fig['key']}", "w": fig.get("w"), "h": fig.get("h")}
     return x
 
@@ -154,10 +161,10 @@ def build(ch: dict, docs: list, star: Counter) -> dict:
     picked = [live[i] for i in cur.get("facts") or [] if i in live]  # rank order; hidden / retired cards drop here (REQ-14218)
     if not cur.get("facts"):  # no reviewed list (a new chapter): the Phase 142 ranking
         picked = sorted(facts, key=lambda ck: (0 if ck[0].get("asked_in") else 1, -star.get(ck[0]["id"], 0)))[:FACTS_MAX]
-    picked.sort(key=lambda ck: order.get(ck[1], 99))  # shown under NCERT topics in section order; within a topic, rank order
+    picked.sort(key=lambda ck: (order.get(ck[1], 99), ck[0]["id"]))  # iteration_156: NCERT topics in section order; within a topic, card (NCERT) order so it reads like the book
     out_facts = []
     for c, k in picked:
-        x = item(c, k)
+        x = item(c, k, ch["id"])
         x.pop("svg", None)  # a fact (or a reviewed weak formula, REQ-14302) never shows a formula image
         if c["id"] in must:
             x["must_know"] = True

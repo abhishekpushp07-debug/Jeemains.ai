@@ -51,21 +51,40 @@ def test_thin_neet_match_chapters_at_12(db):
         assert db.match_v1_sets.count_documents({"chapter_id": ch, "status": "published"}) >= 12, ch
 
 
-def test_thumbnails_only_real_figures(db):
-    """iteration_155: no text-only card face, formula / value chip, box flowchart or weak-formula card as a fact thumbnail"""
+def test_thumbnails_only_hand_approved():
+    """iteration_156: a fact thumbnail only from the hand-approved allow-list of its chapter, never for a weak formula card"""
     t, weak = load("thumbs"), set(load("weak_formulas")["cards"])
-    deny = set(t["deny_families"])
-    assert {"cardface", "flow", "ctable", "compare", "tree"} <= deny
-    for ch in ("neet-bio-11-plant-kingdom", "neet-bio-12-human-reproduction", "neet-chem-12-coordination-compounds", "neet-bio-12-biotechnology-principles-and-processes"):
-        facts = requests.get(f"{API}/formula/chapter/{ch}", timeout=30).json()["facts"]
-        figs = {c["id"]: c.get("figure") or {} for c in db.witcards.find({"id": {"$in": [f["id"] for f in facts]}}, {"_id": 0, "id": 1, "figure": 1})}
-        for f in facts:
+    for ch in ("neet-bio-11-animal-kingdom", "neet-bio-11-body-fluids-and-circulation", "jee-chem-11-classification-of-elements-and-periodicity-in-properties",
+               "neet-chem-12-the-d-and-f-block-elements", "neet-bio-12-human-reproduction", "neet-phy-11-laws-of-motion"):
+        ok = set(t["approved"].get(ch, []))
+        for f in requests.get(f"{API}/formula/chapter/{ch}", timeout=30).json()["facts"]:
             if f.get("figure"):
-                g = figs[f["id"]]
-                assert f["id"] not in weak and g.get("source") not in t["deny_sources"], f["id"]
-                assert g.get("kind") != "kit" or str(g.get("family")) not in deny, (f["id"], g.get("family"))
-    hr = requests.get(f"{API}/formula/chapter/neet-bio-12-human-reproduction", timeout=30).json()["facts"]
-    assert not [f for f in hr if f["id"] == "wc-bio12-hr-v3-167" and f.get("figure")]
+                assert f["id"] in ok and f["id"] not in weak, (ch, f["id"])
+    for bad in ("wc-chem12-tdafbe-v3-141", "wc-chem11-coeapip-v3-005", "wc-chem11-coeapip-v3-078", "wc-chem11-coeapip-v3-205", "wc-chem12-tdafbe-v3-082",
+                "wc-chem12-tdafbe-v3-284", "wc-bio11-bfac-v3-007", "wc-bio11-bfac-v3-008", "wc-chem12-tdafbe-v3-139", "wc-bio11-ak-v3-077"):
+        assert not any(bad in v for v in t["approved"].values()), bad
+
+
+def test_no_duplicate_image_hash_within_chapter():
+    """iteration_156: the same picture (same file bytes) appears at most once per chapter"""
+    import hashlib
+    for ch in ("neet-bio-11-body-fluids-and-circulation", "neet-chem-12-the-d-and-f-block-elements", "neet-bio-11-anatomy-of-flowering-plants",
+               "neet-bio-11-cell-cycle-and-cell-division", "neet-bio-12-biotechnology-principles-and-processes"):
+        urls = [f["figure"]["url"] for f in requests.get(f"{API}/formula/chapter/{ch}", timeout=30).json()["facts"] if f.get("figure")]
+        hs = [hashlib.sha1(requests.get("http://localhost:8001" + u, timeout=60).content).hexdigest() for u in urls]
+        assert len(hs) == len(set(hs)), ch
+
+
+def test_review156_decisions_applied():
+    rv = json.loads(Path("/app/memory/product/phase143/review156.json").read_text())
+    for ch, drops in rv["drop_chapter"].items():
+        shown = {f["id"] for f in requests.get(f"{API}/formula/chapter/{ch}", timeout=30).json()["facts"]}
+        assert not shown & set(drops), ch
+    ak = [f["title"] for f in requests.get(f"{API}/formula/chapter/neet-bio-11-animal-kingdom", timeout=30).json()["facts"]]
+    for cls in ("Cyclostomata", "Chondrichthyes", "Amphibia", "Reptilia", "Aves", "Mammalia"):
+        assert any(cls.lower() in t.lower() for t in ak), cls
+    pk = {f["id"] for f in requests.get(f"{API}/formula/chapter/neet-bio-11-plant-kingdom", timeout=30).json()["facts"]}
+    assert "wc-bio11-pk-pyq-003" not in pk
 
 
 def test_review155_drops_not_shown():

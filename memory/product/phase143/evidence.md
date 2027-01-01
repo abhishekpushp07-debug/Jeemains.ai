@@ -143,3 +143,135 @@
 - Screenshots in `shots/r3/`: Plant Kingdom, Human Reproduction, Coordination, light + dark at 390.
   - Contrast: 172 text items checked, 0 under 4.5:1.
   - Time to first item: 802–819 ms for NEET d-and-f, 807–827 ms for JEE Application of Derivatives.
+
+
+## iteration_156 fixes ($0, no AI calls, preview only; last round before the owner)
+
+### 1. Facts: tester ids, then an examiner read of all 46 fact-led lists
+- **Tester ids, all removed:**
+  - Plant Kingdom: Must know `pk-pyq-003` (Ustilago is a fungus; "haplontic" is doubtful).
+  - JEE Periodicity: history `coeapip-v3-203/204/205/005/006/007/008/009`, and the duplicates `-033/-144` of `-135`.
+  - Ecosystem: `eco-v3-089` (nutrient cycling) and `-084` (ecosystem services), both removed from rationalised NCERT; `-014` duplicates `-017`.
+  - Animal Kingdom: `ak-v3-077` duplicate; `-117` and `-084` trivia.
+  - Body Fluids: `bfac-v3-004` (= `-002`) and `-108` (= `-049/-050/-051`).
+  - d-and-f: `tdafbe-v3-072` trivia; `-146` under the wrong topic.
+- **Syllabus texts used:**
+  - NTA JEE Main 2026 Unit "Classification of elements and periodicity" starts at the modern periodic law, so JEE Periodicity keeps no history. NMC NEET 2026 keeps a "brief history", so NEET keeps only Mendeleev's law and the eka-aluminium prediction.
+  - JEE p-Block follows the same NTA scope as NEET: general introduction, configuration, trends, first-element anomaly.
+  - Rationalised NCERT (2023-24) removals applied:
+    - plant tissue culture (the removed "Strategies for Enhancement in Food Production" chapter) out of Biotech Applications;
+    - plant life cycles out of Plant Kingdom; early photosynthesis experiments out;
+    - the Brassicaceae / Malvaceae / Asteraceae families out of Morphology;
+    - secondary growth out of Anatomy;
+    - organism-and-environment material out of Organisms and Populations;
+    - nutrient cycling and ecosystem services out of Ecosystem.
+- **Examiner read:** every list was read top to bottom.
+  - Dropped: same-idea clusters (compared as ideas, not only titles), history and discovery stories, trivia / examples / numbers-only, vague facts and off-syllabus material.
+  - Added for coverage where an in-scope card exists:
+    - Animal Kingdom now covers Cyclostomata, Chondrichthyes, Osteichthyes, Amphibia, Reptilia, Aves and Mammalia;
+    - Biological Classification: the four fungal classes and the protozoan groups;
+    - Plant Kingdom: the Chlorophyceae / Phaeophyceae / Rhodophyceae classes;
+    - Photosynthesis: cyclic and non-cyclic flow;
+    - GOC: inductive, resonance and hyperconjugation effects and electrophiles / nucleophiles;
+    - d-and-f: magnetic, colour, catalytic, interstitial-compound and alloy properties;
+    - Animal tissues: muscle and neural tissue;
+    - Evolution: Miller's experiment.
+  - Topics left without a fact because their only cards are history, removed from the syllabus, or trivia are recorded with a reason in `hand_top.json` (`uncovered`).
+- **Must know:** hand-picked 10 core concepts for every one of the 46 chapters (`review156.json`, `must`).
+- **Files:**
+  - `review156.json`: chapter-scoped drops with reasons, additions, Must know, counts before.
+  - `hand_top.json`: the frozen final lists.
+  - Within a topic, facts are now shown in card (NCERT) order, so a list reads like the book; Must know is marked with the badge.
+
+| chapter | facts before → after | dropped | added | thumbnails before → after |
+|---|---|---|---|---|
+| jee-chem-11-classification-of-elements-and-periodicity-in-properties | 41 → 27 | 14 | 0 | 10 → 0 |
+| jee-chem-11-organic-chemistry-some-basic-principles-and-techniques | 47 → 50 | 0 | 0 | 28 → 26 |
+| jee-chem-12-biomolecules | 50 → 46 | 0 | 0 | 35 → 20 |
+| jee-chem-12-coordination-compounds | 50 → 46 | 0 | 0 | 19 → 10 |
+| jee-chem-12-p-block-elements | 49 → 16 | 0 | 0 | 25 → 2 |
+| jee-chem-12-principles-related-to-practical-chemistry | 43 → 42 | 0 | 0 | 27 → 21 |
+| jee-chem-12-the-d-and-f-block-elements | 44 → 37 | 4 | 0 | 17 → 3 |
+| neet-bio-11-anatomy-of-flowering-plants | 49 → 46 | 3 | 0 | 10 → 5 |
+| neet-bio-11-animal-kingdom | 50 → 47 | 18 | 16 | 10 → 8 |
+| neet-bio-11-biological-classification | 50 → 46 | 14 | 10 | 19 → 11 |
+| neet-bio-11-biomolecules | 48 → 34 | 14 | 0 | 29 → 12 |
+| neet-bio-11-body-fluids-and-circulation | 50 → 45 | 5 | 0 | 29 → 15 |
+| neet-bio-11-breathing-and-exchange-of-gases | 50 → 43 | 7 | 0 | 29 → 8 |
+| neet-bio-11-cell-cycle-and-cell-division | 47 → 39 | 8 | 0 | 30 → 3 |
+| neet-bio-11-cell-the-unit-of-life | 50 → 46 | 4 | 0 | 31 → 15 |
+| neet-bio-11-chemical-coordination-and-integration | 50 → 46 | 4 | 0 | 26 → 12 |
+| neet-bio-11-excretory-products-and-their-elimination | 50 → 49 | 1 | 0 | 19 → 3 |
+| neet-bio-11-locomotion-and-movement | 49 → 46 | 3 | 0 | 27 → 14 |
+| neet-bio-11-morphology-of-flowering-plants | 49 → 45 | 4 | 0 | 21 → 15 |
+| neet-bio-11-neural-control-and-coordination | 48 → 43 | 5 | 0 | 38 → 4 |
+| neet-bio-11-photosynthesis-in-higher-plants | 48 → 46 | 5 | 3 | 22 → 8 |
+| neet-bio-11-plant-growth-and-development | 50 → 41 | 9 | 0 | 11 → 5 |
+| neet-bio-11-plant-kingdom | 50 → 49 | 5 | 4 | 15 → 12 |
+| neet-bio-11-respiration-in-plants | 47 → 42 | 5 | 0 | 10 → 4 |
+| neet-bio-11-structural-organisation-in-animals | 49 → 45 | 7 | 3 | 15 → 8 |
+| neet-bio-11-the-living-world | 45 → 39 | 6 | 0 | 11 → 6 |
+| neet-bio-12-biodiversity-and-conservation | 45 → 37 | 8 | 0 | 23 → 7 |
+| neet-bio-12-biotechnology-and-its-applications | 47 → 37 | 10 | 0 | 13 → 2 |
+| neet-bio-12-biotechnology-principles-and-processes | 49 → 45 | 4 | 0 | 21 → 7 |
+| neet-bio-12-ecosystem | 47 → 36 | 11 | 0 | 11 → 2 |
+| neet-bio-12-evolution | 48 → 44 | 7 | 3 | 17 → 12 |
+| neet-bio-12-human-health-and-disease | 50 → 48 | 2 | 0 | 19 → 14 |
+| neet-bio-12-human-reproduction | 50 → 48 | 2 | 0 | 28 → 8 |
+| neet-bio-12-microbes-in-human-welfare | 48 → 44 | 4 | 0 | 17 → 10 |
+| neet-bio-12-molecular-basis-of-inheritance | 49 → 45 | 4 | 0 | 24 → 7 |
+| neet-bio-12-organisms-and-populations | 46 → 35 | 11 | 0 | 16 → 7 |
+| neet-bio-12-principles-of-inheritance-and-variation | 49 → 46 | 3 | 0 | 24 → 9 |
+| neet-bio-12-reproductive-health | 47 → 43 | 4 | 0 | 15 → 9 |
+| neet-bio-12-sexual-reproduction-in-flowering-plants | 47 → 41 | 6 | 0 | 10 → 4 |
+| neet-chem-11-classification-of-elements-and-periodicity-in-properties | 41 → 30 | 11 | 0 | 10 → 0 |
+| neet-chem-11-organic-chemistry-some-basic-principles-and-techniques | 47 → 50 | 3 | 7 | 28 → 26 |
+| neet-chem-12-biomolecules | 50 → 46 | 4 | 0 | 35 → 20 |
+| neet-chem-12-coordination-compounds | 50 → 46 | 4 | 0 | 19 → 13 |
+| neet-chem-12-p-block-elements | 16 → 16 | 0 | 0 | 5 → 1 |
+| neet-chem-12-principles-related-to-practical-chemistry | 43 → 42 | 1 | 0 | 27 → 21 |
+| neet-chem-12-the-d-and-f-block-elements | 44 → 37 | 13 | 6 | 17 → 3 |
+| **all 46 fact-led** | | | | 942 → 432 |
+
+
+### 2. Thumbnails: an explicit hand-approved allow-list
+- I opened every figure on a Top facts or Zaroori facts card in all 157 chapters on 21 contact sheets: 728 fact-led and 1,149 Zaroori candidates. Mirrored JEE/NEET cards were judged once.
+- A figure was approved only if it is a real diagram, structure or photo that clearly shows that fact.
+- Rejected:
+  - text-only faces and text boxes;
+  - number-only or made-up bar/line charts, and text tables (including Punnett grids);
+  - generic box schematics;
+  - images that don't match their fact (e.g. a human ear for the frog tympanum, a generic cell for protists' secondary metabolites);
+  - portraits and history images;
+  - images that did not load.
+- Same picture at most once per chapter:
+  - same file hash, or the same drawing with only a different highlight;
+  - plus same-picture copies I saw by eye (the 4 guard-cell copies, the cell-cycle pie charts, the heart box and the z-scheme reused 3×).
+- `backend/data/formula/thumbs.json` holds `approved` (per chapter) and `rejected` (per card and chapter, with a reason). The API now serves a thumbnail only from `approved`.
+- All tester examples are rejected: tdafbe-v3-141, coeapip-v3-005/078/205, tdafbe-v3-082/284, bfac-v3-007/008, tdafbe-v3-139, ak-v3-077, the repeated heart boxes on bfac-021/025/027/028/043/055, bfac-017 (= 016) and bfac-019 (= 018). tdafbe-042 is kept once, for the fact it fits.
+- Thumbnails before → after:
+
+| Scope | Before | After |
+|---|---|---|
+| All 46 fact-led chapters | 942 | 432 |
+| All chapters | 2,334 | 1,246 |
+
+- The image checks in `verify143.py` cover all 157 chapters and fetch every served image: `bad_thumbs 0` and `dup_images_in_chapter 0` (by SHA-1 of the bytes).
+
+### 3. Lazy placeholder
+- The thumbnail slot keeps its fixed 64×64 size, so there is no layout jump.
+- It no longer draws a frame or fill while loading; the image fades in over 180 ms when ready.
+- `shots/r4/*bfac-fastscroll*` shows the list right after a jump to the end.
+
+### Match: Biotech Applications scope
+- My 3 Phase 143 tissue-culture sets (explant, nutrient medium, micro-propagation) were outside NMC 2026. I quarantined them (kept, not deleted).
+- I replaced them with 3 hand-composed in-scope sets (cry genes, biopiracy, disease-model animals). Each tile quotes its live NEET Wit Card verbatim, with conflict pairs added.
+- The chapter stays at 12 live; NEET live stays 1342. All 6 thin chapters start a round under rules 3.0.0 at level 20 with a deck of 3.
+- `integrity118` ok, `bundlecheck118` ALL EQUAL.
+
+### Checks
+- `verify143.py` across all 157 chapters: 0 weak formulas, 0 duplicates, 0 coverage gaps, 0 over the limit, 0 text mismatches, 0 wrong Must know, 0 bad thumbnails, 0 duplicate images in a chapter. Top facts min 16 / median 44.5 / max 50.
+- Tests: `test_phase143` (8, including the allow-list, image-hash and review156 tests) + 142 + 152 + the NEET Match suites: 67 passed, 7 skipped.
+- `tsc` 0; worklets passed (496 files); Android export `--no-bytecode` 0.
+- Screenshots in `shots/r4/`: Animal Kingdom, Body Fluids, Body Fluids after a fast scroll, JEE Periodicity, light + dark at 390. Contrast: 136 text items checked, 0 under 4.5:1. Time to first item 806–840 ms.
+- Left as is (not in this round's scope): a few maths Zaroori facts in formula-led chapters are history (e.g. Descartes, Leibniz). Their portraits are rejected as thumbnails, but the facts themselves remain.
