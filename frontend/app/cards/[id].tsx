@@ -17,7 +17,7 @@ import { findChapter, OFFLINE_CARDS } from "@/app/chapter/[id]";
 import { GlassError } from "@/src/kit/WaterKit";
 
 export default function CardsPage() {
-  const { id, sub } = useLocalSearchParams<{ id: string; sub?: string }>();
+  const { id, sub, at: openAt } = useLocalSearchParams<{ id: string; sub?: string; at?: string }>(); // Phase 142: `at` opens this card (Formula page)
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { seen, fav_cards, toggleCard, markSeen } = useMarks();
@@ -44,7 +44,7 @@ export default function CardsPage() {
   }, [id]);
   const shown = useMemo(() => (cards ?? []).filter((c) => filter === "all" || c.subtopic_key === filter), [cards, filter]);
   const subs = useMemo(() => [...new Set((cards ?? []).map((c) => c.subtopic_key))], [cards]);
-  const startAt = useMemo(() => Math.max(0, shown.findIndex((c) => !seen.includes(c.id))), [shown]); // eslint-disable-line react-hooks/exhaustive-deps
+  const startAt = useMemo(() => Math.max(0, openAt && shown.some((c) => c.id === openAt) ? shown.findIndex((c) => c.id === openAt) : shown.findIndex((c) => !seen.includes(c.id))), [shown, openAt]); // eslint-disable-line react-hooks/exhaustive-deps
   const cardW = Math.min(width - 32, 560);
   const page = cardW + 12;
 

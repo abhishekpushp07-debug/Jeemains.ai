@@ -32,6 +32,7 @@ from features.art.router import router as art_router  # Phase 102: owner-art der
 from features import telemetry  # Phase 102: client-error reports, capped slow log (REQ-10202/10206)
 from features.colleges import errorlog as college_errorlog, release as college_release  # Phase 43c: error log + release loader
 from features.stories.router import router as stories_router  # Phase 34: Stories content (read API)
+from features.formula.router import router as formula_router
 from features.match.router import router as match_router  # Phase 90: Match API v1 (read-only pilot sets)
 from features.health.router import router as health_router
 from features.home.router import router as home_router
@@ -313,6 +314,7 @@ app.include_router(telemetry.router, prefix="/api")
 app.include_router(perf_router, prefix="/api")  # Phase 106: real-phone speed meter
 app.include_router(health_deep_router, prefix="/api")  # Phase 107: /api/health/deep
 app.include_router(stories_router, prefix="/api")
+app.include_router(formula_router, prefix="/api")  # Phase 142: chapter-wise Formula (read-only, $0)
 from features.legal.router import router as legal_router  # noqa: E402  Phase 71 (REQ-7106)
 app.include_router(legal_router, prefix="/api")
 from features.seo.router import router as seo_router  # noqa: E402  P116 (REQ-11609)
