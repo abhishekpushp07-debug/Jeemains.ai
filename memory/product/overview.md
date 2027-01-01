@@ -410,6 +410,7 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
 - **Phase 142** (owner, 1 Jan 2027) → Formula goes chapter-wise: pick a chapter, see ALL its formulas (no 3-per-chapter cap) plus up to 20 important facts, organised by topic. Built from live Wit Cards, $0 → [requirement](phase142/requirement.md), [journeys](phase142/journeys.md)
 - **Phase 143** (owner, 1 Jan 2027) → Fact-led chapters (all Biology, p-Block and other descriptive chapters) open on "Top facts" (up to 50, ranked, topic-grouped, beautiful cards, top 10 "Must know"). Weak formulas are hidden, "Play this chapter" opens Match, and the six NEET Match chapters at 9 sets go to ≥12. $0 → [requirement](phase143/requirement.md), [journeys](phase143/journeys.md)
   - Done (preview): 46 fact-led chapters with hand-reviewed Top facts (16–50, median 44.5); thumbnails from a hand allow-list; 440 weak formulas hidden; history removed from Zaroori facts; thin chapters at 12. Tester iterations 155–157: facts pass; the last 3 thumbnails were fixed in ef4bac6b, and the tester's test passes.
+- **Phase 144** (Jan 2027) → Play Store readiness fixes: real share link, test/admin screens and speed samples off in release builds, player Report/Block. Done (preview), commit 3fdcd3b7; tester iteration 158 passed 9/9 → [requirement](phase144/requirement.md), [journeys](phase144/journeys.md)
 
 ## UI/UX Rules
 - **Placement = JEELIVE's** (owner, 10 Dec 2026): every screen keeps JEELIVE's layout and order of things. **Only the look and feel change.**
