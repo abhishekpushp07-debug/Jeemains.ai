@@ -407,6 +407,7 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
 - **Phase 141** (owner, 31 Dec 2026) → Simple clean glass UI, CRED-like (bigger, plain background, clean transparent glass: one rim + one soft shadow, no sheen/tint/art). Covers the background and Wit Cards first; every screen inherits it through the shared tokens. Light + dark → [requirement](phase141/requirement.md), [journeys](phase141/journeys.md)
   - **Revision 2** (owner, 31 Dec 23:28): CRED reference dropped; "Apple UI". Original colourful 2-column Home tiles and colours restored, with clear transparent glass and a thin light border (REQ-14111..14115). Done; tester iterations 152 + 153 passed (10/10).
 - **Phase 139 R5 + Chemistry reuse + NMC scope sweep** (preview, 31 Dec): JEE Physics/Chemistry sets reused for NEET. NEET Physics 29/29 and Chemistry 21/21 playable. 1,324 live NEET sets after the $0 NMC 2026 scope sweep (release mr-8e863f0d422f). Spend r5 $7.28/$20, chem-reuse $1.09/$13. Six chapters sit at exactly 9 live. Backup integrity fixed (114/114 restore drill).
+- **Phase 142** (owner, 1 Jan 2027) → Formula goes chapter-wise: pick a chapter, see ALL its formulas (no 3-per-chapter cap) plus up to 20 important facts, organised by topic. Built from live Wit Cards, $0 → [requirement](phase142/requirement.md), [journeys](phase142/journeys.md)
 
 ## UI/UX Rules
 - **Placement = JEELIVE's** (owner, 10 Dec 2026): every screen keeps JEELIVE's layout and order of things. **Only the look and feel change.**
